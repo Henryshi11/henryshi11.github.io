@@ -6,7 +6,7 @@
   try { buildGame(); }
   catch (error) {
     byId('error').hidden = false;
-    byId('error').textContent = '画面未能启动。请使用开启图形加速的 Chrome 或 Edge 重新打开页面。';
+    byId('error').textContent = 'Unable to start WebGL view. Please reopen in Chrome, Edge, or Safari with hardware acceleration enabled.';
     console.error(error);
   }
 
@@ -84,20 +84,18 @@
     const trackedLoaders=loaders.map(p=>Promise.resolve(p).then(v=>{
       doneLoaders++;
       const pct=Math.min(99,Math.round(doneLoaders/loaders.length*100));
-      if(!skylineReady&&byId('start'))byId('start').textContent='正在展开草海… '+pct+'%';
+      if(!skylineReady&&byId('start'))byId('start').textContent='Loading world… '+pct+'%';
       return v;
     }));
     Promise.all(trackedLoaders).then(loaded=>{
       if(!loaded.every(Boolean)){
         byId('error').hidden=false;
-        byId('error').textContent='远景加载失败，请重新打开游戏。';
+        byId('error').textContent='Failed to load distant scenery. Please refresh the page.';
         return;
       }
       skylineReady=true;
       try{renderer.compile(scene,camera);}catch{}
-      byId('start').textContent='开始骑行';byId('start').disabled=false;
-      byId('map-intro').disabled=false;
-      byId('atelier-intro').disabled=false;
+      byId('start').textContent='Start Ride';byId('start').disabled=false;
       window.RideView.ready=true;
     });
     const audio = RideAudio.create();
@@ -114,10 +112,10 @@
       routeDistance:0,guided:false,pace:true,paceTarget:13.5,parked:false,mode:'intro',sound:true,atBarrier:false};
     const dynamics={effort:0,grade:0,acceleration:0,braking:false,barTurn:0,cruise:true,gust:0,crosswind:0,tailwind:0};
     const cameraPresets=[
-      {name:'史诗远景',az:-.12,pitch:.16,distance:7.1,height:1.68,fov:52},
-      {name:'侧后披风近景',az:-.48,pitch:.17,distance:3.75,height:.92,fov:43},
-      {name:'贴草低机位',az:-.22,pitch:.22,distance:4.85,height:.72,fov:56},
-      {name:'侧前电影视角',az:2.42,pitch:.14,distance:4.9,height:1.18,fov:48}
+      {name:'Wide Vista',az:-.12,pitch:.16,distance:7.1,height:1.68,fov:52},
+      {name:'Close Cape',az:-.48,pitch:.17,distance:3.75,height:.92,fov:43},
+      {name:'Low Grass',az:-.22,pitch:.22,distance:4.85,height:.72,fov:56},
+      {name:'Front Cinema',az:2.42,pitch:.14,distance:4.9,height:1.18,fov:48}
     ];
     const wideLens=cameraPresets[0],closeLens=cameraPresets[1];
     const look = {minPitch:-.22,maxPitch:.72,
@@ -126,12 +124,7 @@
       locked:false,lastLookAt:-10,pointerLook:false};
     const held = new Set();
     const joy={active:false,id:null,originX:0,originY:0,dx:0,dy:0,mag:0,angle:0,camRef:0,used:false};
-    const gearModes=[
-      {id:'normal',label:'速度·标准',scale:1.0},
-      {id:'fast',label:'速度·疾风',scale:1.30},
-      {id:'slow',label:'速度·悠闲',scale:0.66}
-    ];
-    let gearIndex=0,pinchDist=0;
+    let pinchDist=0;
     const camPointers=new Map();
     const routes=new Map();
     const stoneBridge=RideWhiteBridge;
@@ -145,7 +138,7 @@
       routes.set(source.id,{id:source.id,curve,length,samples,name:source.name});
     }
     let route=routes.get('grand'),region=RideWorld.zones(0,0),hudAt=-10;
-    const phases={sunny:'晴',cloud:'多云',shower:'太阳雨',clearing:'雨后初晴'};
+    const phases={sunny:'Sunny',cloud:'Cloudy',shower:'Sunshower',clearing:'Clearing'};
     const places=[...RideWorld.landmarks,RideTrails.landmark,RideVale.landmark,RideVale.bloomLandmark,stoneBridge.landmark].filter(Boolean);
     const map=RideMap(RideWorld,RideLand.height,routes,places);
     const temp=new T.Vector3(), nearWall=new T.Vector3();
@@ -423,7 +416,7 @@
       if(state.mode==='intro')mode('ride');
       joy.used=false;
       setPace(!state.pace);
-      tell(state.pace?'自由漫骑　·　自己选方向，刹车可停':'已松开踏板');
+      tell(state.pace?'Cruise · Steer freely, brake to stop':'Coasting');
     }
     const fork=RideTrails.cityFork,forkButton=byId('fork');
     const forkEast=Math.sin(fork.heading),forkNorth=Math.cos(fork.heading);
@@ -437,7 +430,7 @@
     function updateFork(){
       if(forkLocked&&Math.hypot(state.x-fork.x,state.z-fork.z)>82)forkLocked=false;
       forkButton.hidden=!nearFork();
-      if(!forkButton.hidden)byId('fork-label').textContent=route.id==='mill'?'回到全境巡游':'转入溪桥小径';
+      if(!forkButton.hidden)byId('fork-label').textContent=route.id==='mill'?'Rejoin Grand Tour':'Take Creek Trail';
     }
     function switchAtFork(){
       if(!nearFork())return;
@@ -448,7 +441,7 @@
     }
     function move(dt){
       const joyActive=joy.active&&joy.mag>.08;
-      const isJoySprint=joyActive&&(joy.mag>=.84||(gearIndex===1&&joy.mag>=.70));
+      const isJoySprint=joyActive&&joy.mag>=.84;
       const throttle=held.has('KeyW')||held.has('ArrowUp');
       const brake=held.has('KeyS')||held.has('ArrowDown');
       const sprint=held.has('ShiftLeft')||held.has('ShiftRight')||isJoySprint;
@@ -456,13 +449,13 @@
       if((throttle||joyActive)&&!brake)state.parked=false;
       if(state.pace&&(brake||state.atBarrier))setPace(false);
       const turn=Number(held.has('KeyD')||held.has('ArrowRight'))-Number(held.has('KeyA')||held.has('ArrowLeft'));
-      if((turn||joyActive)&&state.guided){setGuided(false);if(turn)tell('自由骑行　·　C 恢复巡游');}
+      if((turn||joyActive)&&state.guided){setGuided(false);if(turn)tell('Free Ride · Press C for Auto Tour');}
       const fx=Math.sin(state.heading)*.60,fz=-Math.cos(state.heading)*.60;
       const uphill=state.airborne?0:(wheelHeight(state.x+fx,state.z+fz)-wheelHeight(state.x-fx,state.z-fz))/1.2;
       state.grade=damp(state.grade,uphill,8,dt);
       state.throttle=throttle||joyActive;
       state.coastHold=0;
-      const gearScale=gearModes[gearIndex].scale;
+      const gearScale=1.0;
       const cruiseSpeed=clamp(19.5-state.grade*14-Math.abs(state.steer)*3.2,13.5,24.5)*gearScale;
       if(state.speed>cruiseSpeed+1.2)state.drive=false;
       if(state.speed<cruiseSpeed-1.45)state.drive=true;
@@ -502,7 +495,7 @@
       if(brake&&!state.airborne&&state.speed<.09&&!state.parked){
         state.parked=true;
         if(state.guided)setGuided(false);
-        tell(joy.used?'已停稳　·　推动轮盘继续骑行':'已停稳　·　按 W 踩踏继续');
+        tell(joy.used?'Stopped · Push joystick to ride':'Stopped · Press W to pedal');
       }
       if(state.parked)state.speed=0;
       state.acceleration=damp(state.acceleration,(state.speed-previousSpeed)/dt,7.5,dt);
@@ -721,7 +714,7 @@
       const lens=cameraPresets[idx-1];
       view.base=idx;view.targetAz=lens.az;view.targetDistance=lens.distance;
       view.targetPitch=lens.pitch;view.lastLookAt=-10;
-      if(announce)tell('镜位 '+idx+' · '+lens.name);
+      if(announce)tell('Camera '+idx+' · '+lens.name);
     }
     function showUI(){
       document.body.classList.remove('quiet');clearTimeout(quietTimer);
@@ -734,7 +727,7 @@
     function help(open){
       card.hidden=!open;byId('help').setAttribute('aria-expanded',String(open));showUI();
     }
-    const joyZone=byId('joy-zone'),joyBase=byId('joy-base'),joyKnob=byId('joy-knob'),gearBtn=byId('touch-gear');
+    const joyZone=byId('joy-zone'),joyBase=byId('joy-base'),joyKnob=byId('joy-knob');
     function resetJoy(){
       joy.active=false;joy.id=null;joy.dx=joy.dy=joy.mag=0;
       if(joyZone){joyZone.classList.remove('active','sprint');}
@@ -746,9 +739,9 @@
         state.speed=5.4;state.drive=true;state.effort=.32;
       }
       state.mode=next;document.body.dataset.mode=next;held.clear();drag=null;camPointers.clear();resetJoy();updateFork();
-      byId('pause').textContent=next==='ride'?'Ⅱ':'▷';byId('pause').setAttribute('aria-label',next==='ride'?'暂停':'继续');
+      byId('pause').textContent=next==='ride'?'Ⅱ':'▷';byId('pause').setAttribute('aria-label',next==='ride'?'Pause':'Resume');
       if(next==='ride'){audio.setEnabled(state.sound);canvas.focus({preventScroll:true});showUI();}
-      else{byId('start').textContent=next==='intro'?'开始骑行':'继续骑行';byId('where').textContent=next==='intro'?'白城草原 · 向阳草甸':'途中小憩';}
+      else{byId('start').textContent=next==='intro'?'Start Ride':'Resume Ride';byId('where').textContent=next==='intro'?'AURELRIDE':'PAUSED';}
       audio.update(state.speed,false,next==='ride');previousFrameReady=false;
     }
     function relocate(place,path){
@@ -763,7 +756,7 @@
       setGuided(true);preset(1,false);cameraPose(0,true);previousFrameReady=false;hudAt=-10;
     }
     function reset(){
-      relocate(RideWorld.landmarks[0],routes.get('grand'));state.speed=0;tell('已回到白城草甸');
+      relocate(RideWorld.landmarks[0],routes.get('grand'));state.speed=0;tell('Returned to Sunlit Meadow');
     }
     let beforeMap='intro';
     function openMap(){
@@ -781,7 +774,7 @@
       const place=grand?RideWorld.landmarks[0]:map.selected;
       map.close();relocate(place,routes.get(grand?'grand':place.id));
       if(roam)setPace(true);
-      mode('ride');tell(roam?'自由漫骑　·　刹车可停':grand?route.name:place.name);
+      mode('ride');tell(roam?'Free Roam · Brake to stop':grand?route.name:place.name);
     }
     const lookButton=byId('wardrobe');
     function saveEquipment(){
@@ -794,7 +787,7 @@
     function changeLook(){
       const selected=rider.cycleLook();
       byId('outfit-name').textContent=selected.name;
-      tell('衣装 · '+selected.name);
+      tell('Attire · '+selected.name);
       saveEquipment();
     }
     try{
@@ -826,7 +819,6 @@
       render(1/60);
       outfitter.open(opener);
     }
-    byId('atelier-intro').onclick=e=>openOutfit(e.currentTarget);
     byId('atelier-open').onclick=e=>openOutfit(e.currentTarget);
     function toggleSound(){
       state.sound=!state.sound;audio.setEnabled(state.sound);
@@ -835,10 +827,10 @@
     const qualityBtn=byId('quality');
     function syncQualityUI(){
       if(!qualityBtn)return;
-      const label=perfState.isEco?'流畅':'高清';
+      const label=perfState.isEco?'Eco':'HD';
       qualityBtn.textContent=label;
       qualityBtn.setAttribute('aria-pressed',String(perfState.isEco));
-      qualityBtn.title=perfState.isEco?'当前：流畅节能模式（点击切回高清）':'当前：高清模式（低配电脑可点击切换流畅）';
+      qualityBtn.title=perfState.isEco?'Graphics: Eco Mode (click for HD)':'Graphics: HD Mode (click for Eco)';
     }
     function toggleQuality(){
       perfState.isEco=!perfState.isEco;
@@ -848,32 +840,21 @@
       perfState.applyDensity(perfState.isEco?0.58:1.0);
       try{localStorage.setItem('aurelride-quality',perfState.mode);}catch{}
       syncQualityUI();resize();showUI();
-      tell(perfState.isEco?'已切换流畅模式（低配优化）':'已切换高清画质');
+      tell(perfState.isEco?'Eco Mode enabled':'HD Graphics enabled');
     }
     syncQualityUI();
     if(qualityBtn)qualityBtn.onclick=toggleQuality;
     const togglePause=()=>mode(state.mode==='ride'?'pause':'ride');
-    const toggleGuide=()=>{setGuided(!state.guided,true);tell(state.guided?route.name:'自由骑行');};
+    const toggleGuide=()=>{setGuided(!state.guided,true);tell(state.guided?route.name:'Free Ride');};
     byId('start').onclick=()=>mode('ride');byId('pause').onclick=togglePause;
     byId('mute').onclick=toggleSound;byId('guide').onclick=toggleGuide;
     byId('pace').onclick=togglePace;
     byId('help').onclick=()=>help(card.hidden);byId('close-help').onclick=()=>help(false);
-    byId('map-open').onclick=openMap;byId('map-intro').onclick=openMap;byId('map-close').onclick=closeMap;
+    byId('map-open').onclick=openMap;byId('map-close').onclick=closeMap;
     byId('map-depart').onclick=()=>depart(false);byId('map-tour').onclick=()=>depart(true);
     byId('map-roam').onclick=()=>depart(false,true);
     forkButton.onclick=switchAtFork;
     byId('world-map').addEventListener('cancel',e=>{e.preventDefault();closeMap();});
-    byId('touch-camera').onclick=()=>preset((view.base%cameraPresets.length)+1);
-    if(gearBtn){
-      gearBtn.onclick=()=>{
-        gearIndex=(gearIndex+1)%gearModes.length;
-        const g=gearModes[gearIndex];
-        gearBtn.textContent=g.label;
-        gearBtn.dataset.gear=g.id;
-        tell('骑行档位 · '+g.label.replace('速度·','')+(g.id==='fast'?'（轮盘拉满极速冲刺）':g.id==='slow'?'（舒缓观景）':'（随轮盘幅度快慢自如）'));
-        showUI();
-      };
-    }
     if(coarse)document.body.classList.add('touch-device');
     window.addEventListener('pointerdown',e=>{
       if(e.pointerType==='touch')document.body.classList.add('touch-device');
@@ -892,7 +873,7 @@
           joyKnob.style.setProperty('--jx',joy.dx.toFixed(1)+'px');
           joyKnob.style.setProperty('--jy',joy.dy.toFixed(1)+'px');
         }
-        const sprintingNow=joy.mag>=.84||(gearIndex===1&&joy.mag>=.70);
+        const sprintingNow=joy.mag>=.84;
         joyZone.classList.toggle('sprint',sprintingNow);
       };
       joyZone.addEventListener('pointerdown',e=>{
@@ -929,7 +910,7 @@
     }
     document.addEventListener('pointerlockchange',()=>{
       view.pointerLook=document.pointerLockElement===canvas;
-      if(view.pointerLook)tell('自由鼠标控镜 · Esc 退出');
+      if(view.pointerLook)tell('Mouse Look Locked · Esc to exit');
     });
     window.addEventListener('keydown',e=>{
       if(outfitter.visible){
@@ -942,7 +923,7 @@
       if(['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
       if(e.repeat)return;
       if(e.code==='Tab'&&state.mode==='ride'){togglePointerLook();return;}
-      if(e.code==='KeyL'){view.locked=!view.locked;tell(view.locked?'已锁定当前电影机位':'已开启视角柔和回正');return;}
+      if(e.code==='KeyL'){view.locked=!view.locked;tell(view.locked?'Camera angle locked':'Gentle camera recenter on');return;}
       if(e.code==='Space'){togglePause();return;}
       if(e.code==='KeyN'){switchAtFork();return;}
       if(e.code==='KeyF'){togglePace();return;}
@@ -1015,7 +996,7 @@
       const tap=pt.travel<6&&camPointers.size===1;
       camPointers.delete(e.pointerId);
       drag=camPointers.size===1?[...camPointers.values()][0]:null;
-      if(tap&&state.mode==='intro'&&e.type==='pointerup')mode('ride');
+      if(tap&&skylineReady&&state.mode==='intro'&&e.type==='pointerup')mode('ride');
     };
     canvas.addEventListener('pointerup',endCamPointer);
     canvas.addEventListener('pointercancel',endCamPointer);
@@ -1026,7 +1007,6 @@
       const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);
       view.targetDistance=clamp(view.targetDistance*Math.exp(clamp(pixels,-120,120)*.00085),look.near,look.far);
     },{passive:false});
-    if(coarse)byId('hint').textContent='左下轮盘控制方向与快慢（拉到底冲刺） · 右手滑屏 360° 环视';
     let sceneDraws=0,sceneTriangles=0;
     let perfAvgDt=1/60,perfSampleTime=0,perfCooldown=0;
     let steerHold=0,lastTurnSign=0,physAcc=0,riderSunVis=1;
@@ -1107,13 +1087,13 @@
       if(state.time-hudAt>.4){
         region=RideWorld.zones(state.x,state.z);hudAt=state.time;
         const closeToCreek=Math.hypot(state.x-RideTrails.bridge.x,state.z-RideTrails.bridge.z)<75;
-        byId('place').textContent=state.mode==='intro'?'白城骑行':state.deckId==='aqueduct'?'白石长桥':
-          state.deckId==='eastwall'?'白石长城':
-          closeToCreek?'溪桥河岸':
-          RideOrchard.coverage(state.x,state.z)>.20?'樱花林':RideVale.bloomNear(state.x,state.z)?RideVale.bloomLandmark.name:
+        byId('place').textContent=state.mode==='intro'?'AurelRide':state.deckId==='aqueduct'?'White Stone Bridge':
+          state.deckId==='eastwall'?'White Fortress Wall':
+          closeToCreek?'Creek Bridge':
+          RideOrchard.coverage(state.x,state.z)>.20?'Cherry Orchard':RideVale.bloomNear(state.x,state.z)?RideVale.bloomLandmark.name:
           RideVale.near(state.x,state.z)?RideVale.landmark.name:region.name;
         updateFork();
-        byId('conditions').textContent=(phases[w.phase]||'晴')+'　·　风速 '+w.windSpeed.toFixed(1)+' m/s';
+        byId('conditions').textContent=(phases[w.phase]||'Sunny')+' · Wind '+w.windSpeed.toFixed(1)+' m/s';
       }
       render(realDt);requestAnimationFrame(draw);
     };

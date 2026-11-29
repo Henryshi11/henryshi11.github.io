@@ -56,7 +56,7 @@ globalThis.RideOutfitter=function(T,renderer,liveRider,onClose){
     angle=targetAngle=-.99;drag=null;width=height=0;clock=0;
     still.width=Math.min(960,canvas.width);still.height=Math.max(1,Math.round(still.width*canvas.height/canvas.width));
     still.getContext('2d').drawImage(canvas,0,0,still.width,still.height);home.insertBefore(still,canvas);
-    stage.prepend(canvas);canvas.setAttribute('aria-label','骑手与单车预览，拖动旋转');
+    stage.prepend(canvas);canvas.setAttribute('aria-label','Rider and bicycle preview, drag to rotate');
     dialog.showModal();draw(0);
     get('atelier-characters').querySelector('[aria-pressed=true]').focus({preventScroll:true});
   }

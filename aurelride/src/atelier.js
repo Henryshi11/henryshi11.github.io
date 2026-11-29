@@ -2,14 +2,14 @@
 (function (scope) {
   "use strict";
   const characters=[
-    {id:"iris",name:"绯禾",description:"麦色短檐行帽、栗色短发与斜挎图囊",color:"#bd7552",skin:0xe3a477,shadow:0xce9073,hair:0x743d32,light:0xad6850,iris:0x487355},
-    {id:"ren",name:"岚舟",description:"深靛短发、邮差肩带与黄铜信袋",color:"#41516a",skin:0xeabe99,shadow:0xd29d79,hair:0x293344,light:0x616f83,iris:0x596c80},
-    {id:"orin",name:"朔岚",description:"银白高髻、青金发带与靛蓝护肩",color:"#9cb8be",skin:0xac7457,shadow:0x975e4a,hair:0xcdcebd,light:0xffefd6,iris:0x735833}
+    {id:"iris",name:"Iris",description:"Straw field hat, chestnut bob, and a slung map satchel",color:"#bd7552",skin:0xe3a477,shadow:0xce9073,hair:0x743d32,light:0xad6850,iris:0x487355},
+    {id:"ren",name:"Ren",description:"Deep indigo crop, courier strap, and brass mail pouch",color:"#41516a",skin:0xeabe99,shadow:0xd29d79,hair:0x293344,light:0x616f83,iris:0x596c80},
+    {id:"orin",name:"Orin",description:"Silver topknot, lapis ribbon, and indigo mantle",color:"#9cb8be",skin:0xac7457,shadow:0x975e4a,hair:0xcdcebd,light:0xffefd6,iris:0x735833}
   ];
   const bikes=[
-    {id:"road",name:"晴岚公路车",description:"靛蓝菱形车架、弯把与细胎",color:"#38568f"},
-    {id:"step",name:"花径漫游车",description:"鼠尾草绿低跨车架、藤篮与奶油色挡泥板",color:"#86afa1"},
-    {id:"gravel",name:"远行砾石车",description:"赭红宽胎车架、车架包与后载物架",color:"#bb664b"}
+    {id:"road",name:"Azure Road",description:"Indigo diamond frame, drop bars, and supple road tires",color:"#38568f"},
+    {id:"step",name:"Meadow Cruiser",description:"Sage step-through frame, wicker basket, and cream fenders",color:"#86afa1"},
+    {id:"gravel",name:"Terra Gravel",description:"Ochre wide-tire frame, frame pack, and rear expedition rack",color:"#bb664b"}
   ];
   function makeCharacters({T,V,batch,headGroup,bodyGroup}) {
     const tau=Math.PI*2,zero=V(0,0,0);

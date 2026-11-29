@@ -41,7 +41,7 @@
     const east=smooth(80,404,riverX(z)-x);
     return east*smooth(-1600,-830,z)*(1-smooth(180,970,z));
   }
-  const captions={city:'白城草原',flowers:'繁花原野',river:'银湾河谷',plateau:'长风高台'};
+  const captions={city:'Sunlit Meadow',flowers:'Blossom Fields',river:'Silver Bend',plateau:'Windward Plateau'};
   function zones(x,z){
     if(x>=-282&&z<=135)return {city:1,flowers:0,river:0,plateau:0,id:'city',name:captions.city};
     const dx=x-riverX(z);
@@ -179,15 +179,15 @@
     [-91,33],[-38,65],[-6,52]
   ];
   const routes=[
-    {id:'city',name:'向阳草甸环线',points:city},
-    {id:'flowers',name:'樱花林环线',points:flowers},
-    {id:'river',name:'银湾两岸环线',points:riverRoute},
-    {id:'plateau',name:'长风高台环线',points:plateau},
-    {id:'grand',name:'原野与河谷长线',points:grand}
+    {id:'city',name:'Sunlit Meadow Loop',points:city},
+    {id:'flowers',name:'Cherry Orchard Loop',points:flowers},
+    {id:'river',name:'Silver Bend Loop',points:riverRoute},
+    {id:'plateau',name:'Windward Plateau Loop',points:plateau},
+    {id:'grand',name:'Grand Valley Tour',points:grand}
   ];
   const landmarks=routes.slice(0,4).map(route=>{
     const [[x,z],[nx,nz]]=route.points;
-    return {id:route.id,name:route.id==='flowers'?'樱花林':captions[route.id],x,z,heading:Math.atan2(nx-x,z-nz)};
+    return {id:route.id,name:route.id==='flowers'?'Cherry Orchard':captions[route.id],x,z,heading:Math.atan2(nx-x,z-nz)};
   });
   globalThis.RideWorld={bounds,relief,terrainGLSL,zones,river,waterDepth,canRide,routes,landmarks};
 })();

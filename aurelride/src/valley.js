@@ -34,8 +34,8 @@
   const returnMeadow=[[-676,356],[-702,362],[-725,351],[-745,320]];
   const points=[...meadow,...westBank,...creekCrossing,...eastBank,...riverBend,...ford,...returnMeadow];
   const [[x,z],[nextX,nextZ]]=meadow;
-  const landmark={id:'vale',name:'薰衣草谷',x,z,heading:Math.atan2(nextX-x,z-nextZ)};
-  const route={id:'vale',name:'花谷与双岸环线',points};
+  const landmark={id:'vale',name:'Lavender Vale',x,z,heading:Math.atan2(nextX-x,z-nextZ)};
+  const route={id:'vale',name:'Lavender Vale Loop',points};
 
   // The name follows the actual grass valley when a rider leaves the guide.
   function near(x,z){
@@ -43,8 +43,8 @@
   }
   const bloomPoints=[[-100,805],[-137,770],[-181,716],[-202,648],[-180,588],[-134,547],[-59,564],[13,604],
     [67,665],[94,737],[73,818],[11,860],[-49,851]];
-  const bloomRoute={id:'bloom',name:'金穗与紫丘环线',points:bloomPoints};
-  const bloomLandmark={id:'bloom',name:'金穗花坡',x:-100,z:805,heading:Math.atan2(-37,35)};
+  const bloomRoute={id:'bloom',name:'Canola Hills Loop',points:bloomPoints};
+  const bloomLandmark={id:'bloom',name:'Canola Hills',x:-100,z:805,heading:Math.atan2(-37,35)};
   const bloomNear=(x,z)=>((x+60)/290)**2+((z-711)/230)**2<1;
   globalThis.RideVale={route,landmark,near,bloomRoute,bloomLandmark,bloomNear};
 })();

@@ -2,10 +2,10 @@
 (function (scope) {
   "use strict";
   const looks=[
-    {id:"vermilion",name:"朱砂",cut:"traveler",face:0xf24822,shade:0x9c2128,lining:0xc93a2b,thread:0xf8cf86,collar:0xb83526,belt:0x674a42},
-    {id:"tide",name:"晴潮",cut:"split",face:0x68c9c5,shade:0x337e86,lining:0xb8e4df,thread:0xffe5ae,collar:0x287477,belt:0x4e6967},
-    {id:"amber",name:"橘金",cut:"full",face:0xff7b2e,shade:0xb53c1e,lining:0xffcd89,thread:0xffe6a8,collar:0xc05233,belt:0x795b49},
-    {id:"lilac",name:"藤烟",cut:"scarf",face:0xbb9bdc,shade:0x776193,lining:0xe7d1ed,thread:0xffe9cc,collar:0x705b83,belt:0x675c75}
+    {id:"vermilion",name:"Vermilion",cut:"traveler",face:0xf24822,shade:0x9c2128,lining:0xc93a2b,thread:0xf8cf86,collar:0xb83526,belt:0x674a42},
+    {id:"tide",name:"Tide",cut:"split",face:0x68c9c5,shade:0x337e86,lining:0xb8e4df,thread:0xffe5ae,collar:0x287477,belt:0x4e6967},
+    {id:"amber",name:"Amber",cut:"full",face:0xff7b2e,shade:0xb53c1e,lining:0xffcd89,thread:0xffe6a8,collar:0xc05233,belt:0x795b49},
+    {id:"lilac",name:"Lilac",cut:"scarf",face:0xbb9bdc,shade:0x776193,lining:0xe7d1ed,thread:0xffe9cc,collar:0x705b83,belt:0x675c75}
   ];
   function create(T,terrain=scope.RideLand?.height,options={}) {
     const V = (x, y, z) => new T.Vector3(x, y, z);

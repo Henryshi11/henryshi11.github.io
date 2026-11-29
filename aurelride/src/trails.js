@@ -21,8 +21,8 @@
     [-107,-313],[-164,-334],[-231,-361],[-302,-373],[-369,-379],[-427,-394],
     [-486,-414],[-541,-418],[-580,-408]];
   const points=[...bridgeApproach,...crossing,...west,...ford,...home,...outward];
-  const route={id:'mill',name:'溪桥河岸环线',points};
-  const landmark={id:'mill',name:'溪桥河岸',x:points[0][0],z:points[0][1],heading:-Math.PI/2};
+  const route={id:'mill',name:'Creek Bridge Loop',points};
+  const landmark={id:'mill',name:'Creek Bridge',x:points[0][0],z:points[0][1],heading:-Math.PI/2};
   const junctions=[cityFork,{id:'east-bank',x:channel.x+29,z:-405,heading:-Math.PI/2},
     {id:'west-bank',x:channel.x-31,z:-405,heading:-Math.PI/2},
     {id:'north-ford',x:world.river(-645).x+48,z:-645,heading:Math.PI/2}];

@@ -8,14 +8,14 @@ globalThis.RideMap = function(world,height,paths,places) {
   const horizontal=x=>(x-minX)/(maxX-minX);
   const vertical=z=>(z-minZ)/(maxZ-minZ);
   const descriptions={
-    city:'从草坡上可以望见北面的白城巨拱。向东转，雪峰在草甸另一头升起。',
-    flowers:'从樱花树下出发，沿落满花瓣的小路穿林，也可以骑进林间空地。',
-    river:'沿银湾两岸骑行，在浅滩涉水过河。',
-    plateau:'沿高台环行。向西南望，层层瀑布从远处的白色崖台落下。',
-    mill:'从东岸碎石路出发，过木桥，沿溪骑到旧渡口。',
-    skybridge:'沿大坡骑上白石拱桥，冲出断口落回草地，沿河岸绕回。',
-    vale:'穿过银紫色的薰衣草与长草，沿河岸绕行。',
-    bloom:'穿过金黄的油菜花田，越过山脊，沿层层紫色花丘绕回。'
+    city:'Look north across the meadow toward the twin arches of the White City, with snow peaks rising to the east.',
+    flowers:'Set out beneath the cherry blossoms along petal-strewn paths and sunlit clearings.',
+    river:'Follow both banks of Silver Bend and splash across the shallow river fords.',
+    plateau:'Circle the high windward shelf overlooking tiered turquoise waterfalls to the southwest.',
+    mill:'Start on the east-bank gravel trail, cross the timber bridge, and ride along the creek to the old ferry.',
+    skybridge:'Climb the grand ramp onto the white-stone viaduct, launch from its broken span back to the grass, and loop by the river.',
+    vale:'Wind through silver-violet lavender fields and tall meadow grass along both riverbanks.',
+    bloom:'Ride through golden canola fields, crest the ridge, and curve back across violet flower hills.'
   };
   const palette=[[195,213,161],[202,211,151],[132,188,145],[220,199,139]];
   const goldInk=[237,199,83],cherryInk=[235,173,193],lavenderInk=[163,139,181],grassInk=[220,190,122],riverInk=[77,155,169];
@@ -118,7 +118,7 @@ globalThis.RideMap = function(world,height,paths,places) {
     selected=place;
     buttons.forEach((button,id)=>button.setAttribute('aria-pressed',String(id===place.id)));
     get('map-place').textContent=place.name;
-    get('map-detail').textContent=descriptions[place.id]+'　环线 '+(paths.get(place.id).length/1000).toFixed(1)+' km';
+    get('map-detail').textContent=descriptions[place.id]+' · '+(paths.get(place.id).length/1000).toFixed(1)+' km loop';
     draw();
   }
   for(const place of places){
@@ -131,7 +131,7 @@ globalThis.RideMap = function(world,height,paths,places) {
     labels.push({button:b,line,dot,px:horizontal(site.x),py:vertical(site.z)});
   }
   const resize=new ResizeObserver(layoutPins);resize.observe(pins);
-  get('map-tour').title='从向阳草甸出发，沿全境路线巡游 '+(paths.get('grand').length/1000).toFixed(1)+' km';
+  get('map-tour').title='Depart from Sunlit Meadow on the '+(paths.get('grand').length/1000).toFixed(1)+' km Grand Tour';
   function open(state,routeId){
     returnFocus=document.activeElement;
     const position=get('map-position');

@@ -92,7 +92,7 @@
     bank(-645,-31),bank(-645,-74),[-843,-595],[-919,-521],[-1023,-442],[-1105,-375],
     [-1164,-307],[-1186,-259],[-1182,-229],[-1164,-210],crossing(-466)
   ];
-  const route = {id:'skybridge', name:'白石长桥', points};
+  const route = {id:'skybridge', name:'White Stone Bridge', points};
   function start(route) {
     const [[x,z],[nx,nz]]=route.points;
     return {id:route.id,name:route.name,x,z,heading:Math.atan2(nx-x,z-nz)};
