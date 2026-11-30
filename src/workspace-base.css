@@ -1,0 +1,45 @@
+/* Shared shell for the standalone project workspaces. */
+:root {
+  color-scheme: light;
+  --sans: Inter, "Segoe UI", Arial, sans-serif;
+  font: 100%/1.55 var(--sans);
+  background: #f8f8f6;
+  color: #24231e;
+}
+* { box-sizing: border-box; }
+body, figure, h1, h2, h3, p { margin: 0; }
+body { min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: .23em; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #906923; outline-offset: 4px; }
+.skip:not(:focus), .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus { position: fixed; z-index: 10; top: 1rem; left: 1rem; padding: .6rem; background: white; }
+.wrap { width: min(76rem, calc(100% - clamp(2.3rem, 8vw, 9rem))); margin-inline: auto; }
+.mast, .mast nav, .foot, .backline, .gold-button { display: flex; align-items: center; }
+.mast, .foot { min-height: 4.6rem; justify-content: space-between; gap: 1rem; }
+.mast { border-bottom: 1px solid #d6d2c9; }
+.wordmark { font-weight: 650; font-size: 1.12rem; letter-spacing: -.04em; }
+.mast a, .foot a { text-decoration: none; }
+.mast nav { gap: clamp(.9rem, 3vw, 2.5rem); }
+.mast nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.mast a:hover, .foot a:hover { text-decoration: underline; }
+.foot { border-top: 1px solid #d6d2c9; color: #57534a; font-size: .88rem; }
+.gold-button { display: inline-flex; min-height: 42px; padding: .55rem 1rem; background: #2b2822; color: #fff; text-decoration: none; border-radius: 3px; }
+.menu-toggle { display: none; }
+@media (max-width: 560px) {
+  .mast { min-height: 3.7rem; flex-wrap: wrap; }
+  .menu-toggle { display: block; border: 1px solid #b6ab94; background: transparent; padding: .4rem .75rem; }
+  .mast nav { display: none; width: 100%; flex-wrap: wrap; }
+  .mast nav.expanded { display: flex; }
+}
+@media print { .mast, .foot, .skip { display: none !important; } }
+

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tidal Shelf</title>
+<style>html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;background:#0a7385}canvas{object-fit:cover}</style></head>
+<body><canvas aria-label="Sunlit turquoise ocean at a sandy shoal"></canvas>
+<script>
+"use strict";
+const TIDAL_SHELF = (() => {
+  const clamp=(v,lo=0,hi=1)=>Math.min(hi,Math.max(lo,v));
+  const mix=(a,b,k)=>a+(b-a)*k;
+  const smooth=k=>k*k*(3-2*k);
+  function hash(x,y){let n=Math.imul(x,1597334677)^Math.imul(y,3812015801);n=Math.imul(n^n>>>16,2246822519);return ((n^n>>>13)>>>0)/4294967296}
+  function noise(x,y){const ix=Math.floor(x),iy=Math.floor(y),fx=smooth(x-ix),fy=smooth(y-iy);return mix(mix(hash(ix,iy),hash(ix+1,iy),fx),mix(hash(ix,iy+1),hash(ix+1,iy+1),fx),fy)}
+  function fbm(x,y){return .59*noise(x,y)+.27*noise(x*2+18.1,y*2+47.3)+.14*noise(x*4.3+5,y*4.3+9.3)}
+  const palette=[
+    [-2,220,205,172],[-.065,236,219,184],[-.014,197,178,145],[.0,216,219,185],[.028,170,217,197],[.075,108,211,191],[.16,43,197,181],[.27,13,165,163],[.4,6,133,145],[.53,1,107,132],[.68,4,79,116],[.9,10,58,101],[1.35,12,41,78],[2,15,34,66]
+  ];
+  function color(depth){
+    let n=1;while(n<palette.length-1&&palette[n][0]<depth)n++;
+    const a=palette[n-1],b=palette[n],s=smooth(clamp((depth-a[0])/(b[0]-a[0])));
+    return [mix(a[1],b[1],s),mix(a[2],b[2],s),mix(a[3],b[3],s)];
+  }
+  const lut=new Float32Array(4096);for(let i=0;i<4096;i++)lut[i]=Math.sin(i*Math.PI/2048);
+  const sine=r=>lut[(r*651.89865)&4095];
+  function make(width,height){
+    const count=width*height,base=new Uint8ClampedArray(count*3);
+    const shore=new Float32Array(count),ax=new Float32Array(count),ay=new Float32Array(count),phase=new Float32Array(count),foam=new Float32Array(count),caustic=new Float32Array(count),sea=new Float32Array(count);
+    const aspect=width/height;
+    for(let j=0,p=0;j<height;j++)for(let i=0;i<width;i++,p++){
+      const x=(i+.5)/height+(1.6-aspect)*.5,y=(j+.5)/height;
+      const broad=fbm(x*2.5-6,y*2.6+9),detail=fbm(x*13+19,y*13-41),grain=hash(i,j);
+      const coastline=.21+.22*Math.sin(y*4.9-.9)+.06*Math.sin(y*10+.3)+.68*y-.32;
+      let depth=(x-coastline)*.58+(broad-.5)*.17+(detail-.5)*.028;
+      const shelfOffset=y-(.28+.13*Math.sin(4.0*x+.4)+.03*Math.sin(x*8.7));
+      const shelf=Math.exp(-shelfOffset*shelfOffset/.007)*Math.exp(-Math.pow(x-.48,2)/.23);
+      depth-=.064*shelf;
+      const shoal=(noise(x*4.6,y*4.6)-.5)*Math.exp(-Math.pow((depth-.16)/.3,2));
+      const c=color(depth+shoal*.075),ripple=Math.sin(160*depth+3.5*detail+2*broad);
+      const grit=depth<0?(grain-.5)*9+(detail-.5)*15+(broad-.5)*12:((detail-.5)*11+grain-0.5)*clamp(1-depth*.7);
+      const bottom=grit + (ripple*2.5+Math.sin(97*depth+4.3*broad)*1.7)*Math.exp(-Math.pow(depth/.21,2));
+      base[p*3]=c[0]+bottom;base[p*3+1]=c[1]+bottom;base[p*3+2]=c[2]+bottom*.85;
+      shore[p]=depth;
+      ax[p]=48*x+3*broad+9*detail;ay[p]=53*y+2*broad+7*detail;
+      phase[p]=broad*15+detail*3+x*8-y*5;foam[p]=fbm(x*43+7,y*42-23);
+      caustic[p]=clamp(depth/.018)*Math.exp(-Math.max(0,depth-.035)*6)*(.6+.56*detail);
+      sea[p]=clamp(depth/.04)*(.48+.52*noise(x*5+4,y*5+11));
+    }
+    function render(out,t){
+      for(let p=0,k=0,q=0;p<count;p++,k+=4,q+=3){
+        const d=shore[p],x=ax[p],y=ay[p],ph=phase[p];let white=0,shadow=0;
+        if(d>-.018){
+          const sx=x+1.1*sine(y*.49+t*.41+ph)+.61*sine(y*1.36-t*.26);
+          const sy=y+1.23*sine(x*.68-t*.29)+.7*sine(x*.28+y*.32+t*.52+ph);
+          const a=sine(sx+.99*sine(sy*.8+t*.37)-t*.49),b=sine(sy+1.1*sine(sx*.65-t*.42)+t*.38);
+          const r=Math.abs(a*.77+b*.67+.12*sine(x*2.8+y*1.4-t*.4));
+          let thread=clamp(1-r/.22);thread*=thread;
+          const refraction=caustic[p];
+          white+=refraction*(thread*.31+clamp(1-r/.55)*.075);
+          shadow+=refraction*clamp(1-Math.abs(r-.25)/.24)*6.5;
+          const glint=sine(y*1.25+x*.28+1.3*sine(x*.9+ph-t*.26)+.82*sine(y*.7-t*.36)+t*.62);
+          const spec=clamp((glint-.9)/.1)*clamp((foam[p]-.56)*4.4);
+          white+=sea[p]*(spec*.45+(glint+.1)*.017);
+        }
+        if(d<.08 && d>-.046){
+          const swash=d+.008*sine(ph*1.8+t*.36)+.011*sine(t*.55);
+          const lace=Math.abs(swash-.004-.002*sine(y*1.6+t*.6));
+          const crest=clamp(1-lace/.0075);
+          const secondary=clamp(1-Math.abs(swash-.024)/.0045)*clamp((foam[p]-.39)*4);
+          const foamMask=clamp((foam[p]-.17)*1.8);
+          white+=(crest*.82+secondary*.4)*foamMask;
+          white+=Math.exp(-Math.abs(swash-.01)*95)*clamp((foam[p]-.55)*4)*.44;
+        }
+        white=clamp(white,-.06,.91);
+        out[k]=mix(base[q]-shadow,248,white);out[k+1]=mix(base[q+1]-shadow,250,white);out[k+2]=mix(base[q+2]-shadow*.72,229,white);out[k+3]=255;
+      }
+    }
+    return render;
+  }
+  return {make};
+})();
+</script>
+<script>
+const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+let sizeKey="",render,bitmap,request=0,last=0,elapsed=0;
+function paint(){
+  const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;
+  const scale=Math.min(1,Math.sqrt(195000/(b.width*b.height)));
+  const w=Math.max(2,Math.round(b.width*scale)),h=Math.max(2,Math.round(b.height*scale)),key=w+"x"+h;
+  if(key!==sizeKey){sizeKey=key;canvas.width=w;canvas.height=h;bitmap=ctx.createImageData(w,h);render=TIDAL_SHELF.make(w,h)}
+  render(bitmap.data,elapsed);ctx.putImageData(bitmap,0,0);
+}
+function tick(now){request=0;if(document.hidden||reduced.matches)return;if(!last||now-last>=65){elapsed+=last?Math.min(.16,(now-last)/1000):0;last=now;paint()}request=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(request);request=0;last=0;paint();if(!document.hidden&&!reduced.matches)request=requestAnimationFrame(tick)}
+new ResizeObserver(sync).observe(canvas);reduced.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);sync();
+</script></body></html>
