@@ -197,7 +197,7 @@
       title = "Custom websites & project inquiries";
       focus = document.getElementById("page-title");
     } else if (route === "about") {
-      view.innerHTML = breadcrumb() + `<article><header class="detail-header"><p class="kicker">About the studio</p><h1 id="page-title" tabindex="-1">Meet Henry Shi.</h1><p class="detail-summary">${escapeHtml(about.querySelector("p").textContent)}</p></header>
+      view.innerHTML = breadcrumb() + `<article><header class="detail-header"><p class="kicker">About the developer</p><h1 id="page-title" tabindex="-1">Henry Shi</h1><p class="detail-summary">I’m an independent software developer based in Calgary, Alberta. I draw on computer science, mathematics and hands-on retail experience to build websites, practical tools and interactive games.</p></header>
         <div class="detail-layout"><section class="notes" aria-label="About Henry">
         ${note("Local experience", "Working in grocery retail gave me a close look at the records, handovers and small decisions that keep a shift running. Those observations shape the Calgary Local collection.")}
         ${note("Interactive work", "I also build games. AurelRide explores how a landscape feels in motion, and Photon Maze turns the geometry of a light path into a puzzle you can play.")}
