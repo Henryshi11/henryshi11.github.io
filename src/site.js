@@ -4,7 +4,7 @@
   const byId=new Map(projects.map(p=>[p.id,p]));
   const sections=new Map(categories.map(s=>[s.id,s]));
   const aliases={pilots:"calgary",collection:"prompts",creative:"prompts",tools:"software",top:"home",contact:"services",workflow:"project/invoice-match"};
-  const order=["aurelride","livingpond","photon-maze","data-impact","asmr-maker","market-margin","permit-watch","teris","snowboard","chonky-hop","chalkboard-runner"];
+  const order=["aurelride","snowboard","livingpond","photon-maze","data-impact","asmr-maker","market-margin","permit-watch","teris","chonky-hop","chalkboard-runner"];
   const rank=p=>order.includes(p.id)?order.indexOf(p.id):order.length;
   const sorted=[...projects].sort((a,b)=>rank(a)-rank(b));
   const home=document.querySelector("#home"),view=document.querySelector("#route-view");
@@ -63,7 +63,7 @@
   }
   function workspaceUrl(p,mode){
     const url=projectUrl(p.link);
-    if(p.bundle||p.id==="demo-recap"){url.searchParams.set(mode,"1");url.searchParams.set("v","13");}
+    if(p.bundle||p.id==="demo-recap"){url.searchParams.set(mode,"1");url.searchParams.set("v","alpine1");}
     return url.href;
   }
   function detail(p){

@@ -16,6 +16,7 @@
   function start(root,description,help,build) {
     root.innerHTML='<div class="work-card" style="padding:0;overflow:hidden"><canvas tabindex="0" style="display:block;width:100%;height:auto;aspect-ratio:900/440;touch-action:manipulation" aria-label="'+description+'"></canvas></div><p class="muted">'+help+'</p><div class="actions"></div><p class="muted" role="status"></p>';
     const canvas=root.querySelector("canvas"), actions=root.querySelector(".actions"), status=root.querySelector('[role="status"]'), c=canvas.getContext("2d");
+    root.classList.add("arcade-player", description.startsWith("Chalkboard")?"slate-stage":"river-stage");
     if(!c){status.textContent="This browser could not open a canvas.";return;}
     let frame=0,last=0;
     function animate(){if(!frame&&!document.hidden)frame=requestAnimationFrame(loop);}
@@ -42,7 +43,7 @@
     resize();if(scene.running())animate();
   }
 
-  studio["chalkboard-runner"]=root=>start(root,"Chalkboard runner. Press Space to jump the erasers.","Tap the board or press Space to jump. Clear each eraser to score a point. The first three jumps repeat with the same spacing on every run.",api=>{
+  studio["chalkboard-runner"]=root=>start(root,"Chalkboard runner. Press Space to jump the erasers.","Tap the board or press Space to jump. Clear each eraser to score a point. ",api=>{
     const {c}=api, ground=329, radius=17, runnerX=190, speed=230;
     let distance,y,vy,score,objects,nextId,mode,freeze,paused,pointsText;
     function add(){
@@ -93,39 +94,33 @@
       }
       if(objects[0].x+objects[0].width<distance-30){objects.shift();add();}
     }
+    const art=window.ArcadeArt;
+    const backdrop=art.painting(c.canvas,"chalk-night",api.repaint);
     function draw(){
-      const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#123e37");g.addColorStop(1,"#1b5146");
-      c.fillStyle=g;c.fillRect(0,0,W,H);
-      for(let i=0;i<114;i++){
-        const x=rand(i+13)*W,sy=rand(i+189)*H;
-        line(c,[[x,sy],[x+1+rand(i+96)*7,sy+.5]],"#e9f2d519",1);
+      c.fillStyle="#1c2b3b";c.fillRect(0,0,W,H);backdrop(c,W,H);
+      const g=c.createLinearGradient(0,ground,0,H);g.addColorStop(0,"#172636");g.addColorStop(1,"#253247");
+      c.fillStyle=g;c.fillRect(0,ground,W,H-ground);
+      line(c,[[0,ground],[W,ground]],"#ead8ae",3);
+      for(let j=0;j<38;j++){
+        const gx=j*27-distance%27;
+        line(c,[[gx,ground+4],[gx+14,ground+4]],"#8eabbb",.9);
+        line(c,[[gx,ground+9],[gx-7,ground+14]],"#8496a551",.8);
       }
-      const chalk="#d6e5cd72";
-      c.font="italic 25px Georgia,serif";c.fillStyle=chalk;c.fillText("y = x²",672,77);
-      line(c,[[550,138],[613,138],[550,92],[550,138]],chalk,2);
-      line(c,[[558,137],[558,128],[551,128]],chalk,1.1);
-      for(let j=0;j<6;j++){
-        const x0=(j*204-distance*.19)%1200;
-        line(c,[[x0,247],[x0+20,226],[x0+39,247]],"#cee0bc23",1.4);
-      }
-      c.fillStyle="#0d2e2a";c.fillRect(0,ground+1,W,H-ground);
-      line(c,[[0,ground],[W,ground]],"#e5e7c7",3);
-      for(let j=0;j<32;j++){const x=(j*34-(distance%34));line(c,[[x,ground+7],[x+6,ground+7]],"#e4e8ce6f",1);}
       for(const o of objects){
-        const x=o.x-distance,top=ground-o.height;if(x< -100||x>W)continue;
-        c.fillStyle="#755e5d";c.beginPath();c.roundRect(x,top,o.width,o.height,[4,4,2,2]);c.fill();
-        c.fillStyle="#c8a77a";c.beginPath();c.roundRect(x-2,top-1,o.width+4,11,4);c.fill();
-        for(let k=4;k<o.width-3;k+=8)line(c,[[x+k,top+17],[x+k+3,ground-3]],"#a59a85",1.3);
+        const x=o.x-distance;
+        if(x>=-100 && x<=W)art.eraser(c,x,ground-o.height,o.width,o.height);
       }
-      const jumpHeight=ground-radius-y;
-      oval(c,runnerX,ground+1,Math.max(6,16-jumpHeight*.09),2.5,"#e6ecc773");
-      for(let i=0;i<6;i++)oval(c,runnerX-19-i*5,y+3+Math.sin(distance*.08+i)*6,Math.max(.6,2-i*.2),1.3,"#e8db9c77");
-      c.save();c.translate(runnerX,y);c.rotate(distance*.051);
-      oval(c,0,0,radius,radius,"#f6e19d");oval(c,1,0,radius-3,radius-3,"#efd187");
-      line(c,[[-5,-5],[-2,-10],[3,-8]],"#fff6d5",2.3);c.restore();
-      const digits=String(score).padStart(2,"0");text(c,digits,26,60,pointsText>0?37:32,"#f6e5b4");text(c,"cleared",30,82,13,"#c3d4c4");
-      const caption=mode==="ready"?"Space or tap to jump":mode==="over"?"Run complete · Retry":mode==="crash"?"Chalk down":paused?"Paused":"";
-      if(caption){c.textAlign="center";text(c,caption,W/2,ground+66,24,"#f1e8c8");c.textAlign="left";}
+      const airborne=y<ground-radius-.5;
+      oval(c,runnerX,ground+1,Math.max(6,14-(ground-radius-y)*.08),2.4,"#f5e2b35c");
+      if(mode==="run")for(let i=0;i<8;i++){
+        const dx=(distance*.33+13*i)%42, opacity=.58*(1-dx/42);
+        oval(c,runnerX-9-dx,y+7+Math.sin(i*7+distance*.08)*4,1.4,1,"rgba(234,224,188,"+opacity+")");
+      }
+      art.chalkRunner(c,runnerX,y,distance/230,airborne);
+      c.fillStyle="#182332c9";c.beginPath();c.roundRect(18,15,110,48,7);c.fill();
+      text(c,String(score).padStart(2,"0"),29,49,pointsText>0?30:26,"#ffdfa2");text(c,"cleared",72,43,12,"#cee2df");
+      const caption=mode==="ready"?"Space or tap to jump":mode==="over"?"Run complete":mode==="crash"?"Chalk down":paused?"Paused":"";
+      if(caption){c.textAlign="center";text(c,caption,W/2,ground+64,19,"#e3ddc9");c.textAlign="left";}
     }
     return {draw,update:advance,running:()=>!paused&&(mode==="run"||mode==="crash"),tap:act,key:(k,repeat)=>{
       if(k===" "||k==="ArrowUp"||k==="Enter"){if(!repeat)act();return true;}
@@ -133,7 +128,7 @@
     }};
   });
 
-  studio["pocket-aquarium"]=root=>start(root,"Pocket aquarium with two schools of fish.","Watch amber tetras and blue minnows cruise at different speeds. Choose a population to resize the schools. Pause freezes the fish, bubbles and plants together.",api=>{
+  studio["pocket-aquarium"]=root=>start(root,"Pocket aquarium with two schools of fish.","Choose a school size, or pause to study the fish.",api=>{
     const {c}=api,fish=[],controls=[];
     let uid=0,time=0,paused=Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
     function spawn(initial){
@@ -167,60 +162,27 @@
         f.y+=(target-f.y)*Math.min(1,dt*1.8);
       }
     }
-    function swimmer(f){
-      const tail=Math.sin(time*6+f.phase)*2.5;
-      c.save();c.translate(f.x,f.y);c.scale(f.dir*f.scale,f.scale);
-      const body=f.group?"#8dd8eb":"#e9a34d", fin=f.group?"#5895b3":"#c17e3c";
-      c.fillStyle=fin;c.beginPath();c.moveTo(-11,0);c.lineTo(-21,-5+tail);c.lineTo(-18,tail);c.lineTo(-21,6+tail);c.closePath();c.fill();
-      c.beginPath();c.moveTo(-4,-4);c.lineTo(2,-9);c.lineTo(6,-4);c.closePath();c.fill();
-      oval(c,0,0,13,f.group?4.2:6,body);
-      line(c,[[-7,0],[4,0],[9,-1]],f.group?"#d0f3f8":"#f7d078",1.4);
-      oval(c,8,-1.7,1.6,1.6,"#25394b");c.restore();
-    }
-    function plant(bx,height,palette,stage){
-      const y0=388;
-      for(let j=0;j<5;j++){
-        const x=bx+(j-2)*6, h=height*(.58+rand(stage+j)*.46);
-        const bend=Math.sin(time*.68+stage+j*.32)*8;
-        c.beginPath();c.moveTo(x,y0);c.bezierCurveTo(x-19+j*6,y0-h*.4,x+11+j*2,y0-h*.65,x+bend+(j-2)*13,y0-h);
-        c.bezierCurveTo(x+17+j*2,y0-h*.61,x+7+j*2,y0-h*.31,x+3,y0);
-        c.fillStyle=palette[j%palette.length];c.fill();
-      }
-    }
+    const art=window.ArcadeArt;
+    const backdrop=art.painting(c.canvas,"aquarium-river",api.repaint);
     function draw(){
-      const water=c.createLinearGradient(0,0,0,H);water.addColorStop(0,"#79cdd3");water.addColorStop(.42,"#367e91");water.addColorStop(1,"#193e57");
-      c.fillStyle=water;c.fillRect(0,0,W,H);
-      for(let i=0;i<7;i++){
-        const x=i*148-45+Math.sin(time*.18+i)*8;
-        c.beginPath();c.moveTo(x,0);c.lineTo(x+31,0);c.lineTo(x-64,300);c.lineTo(x-100,300);c.fillStyle="#e8fcf50d";c.fill();
+      c.fillStyle="#23716a";c.fillRect(0,0,W,H);backdrop(c,W,H);
+      c.save();c.globalCompositeOperation="screen";
+      for(let i=0;i<4;i++){
+        const x=95+i*55+Math.sin(time*.22+i)*8;
+        const light=c.createLinearGradient(x,0,x-68,225);
+        light.addColorStop(0,"#baffd411");light.addColorStop(1,"#fff9cb00");
+        c.fillStyle=light;c.beginPath();c.moveTo(x,0);c.lineTo(x+18,0);c.lineTo(x-62,227);c.lineTo(x-102,230);c.fill();
       }
-      for(let i=0;i<9;i++){
-        const x=i*119,y=325+rand(i+75)*42;
-        oval(c,x,y,84+rand(i+41)*45,19+rand(i)*26,"#417183");
+      c.restore();
+      for(let i=0;i<30;i++) {
+        const z=rand(i+95),sy=365-(rand(i+37)*360+time*(5+z*10))%365;
+        const sx=rand(i+62)*W+Math.sin(time*.65+i+sy*.018)*4;
+        if(i%3===0){c.beginPath();c.arc(sx,sy,1.3+z*2,0,TAU);c.lineWidth=.7;c.strokeStyle="#cdf6e779";c.stroke();oval(c,sx-.6,sy-1,.7,.45,"#ecfff8be");}
+        else oval(c,sx,sy,.5+z,.5+z*.5,"#dbf4bc60");
       }
-      const bubbles=22;
-      for(let i=0;i<bubbles;i++){
-        const y=355-(rand(i+37)*380+time*(8+rand(i)*12))%380;
-        const x=rand(i+62)*W+Math.sin(time*.8+i+y*.03)*4;
-        c.beginPath();c.arc(x,y,1.5+rand(i+118)*3.3,0,TAU);c.lineWidth=1;c.strokeStyle="#c0ece680";c.stroke();
-      }
-      plant(141,82,["#448980","#519680"],25);plant(723,95,["#448980","#519680"],41);
-      fish.forEach(swimmer);
-      const floor=c.createLinearGradient(0,346,0,H);floor.addColorStop(0,"#bea987");floor.addColorStop(1,"#817c70");
-      c.beginPath();c.moveTo(0,H);c.lineTo(0,350);c.bezierCurveTo(205,323,416,403,657,356);c.quadraticCurveTo(790,340,W,357);c.lineTo(W,H);c.fillStyle=floor;c.fill();
-      for(let i=0;i<92;i++)oval(c,rand(i+315)*W,382+rand(i+42)*54,1+rand(i+22)*3.3,1.1,"#787e704d");
-      for(let i=0;i<12;i++){
-        const x=rand(i+131)*W,y=369+rand(i+171)*47;
-        oval(c,x,y,8+rand(i+88)*14,4+rand(i+63)*6,i%2?"#7f938c":"#88948e",-.16);
-      }
-      plant(37,125,["#356c64","#437e6d","#5a9779"],3);plant(836,112,["#416c66","#51876e","#609276"],63);
-      const surfaceY=10;
-      for(let i=0;i<13;i++){
-        const x=i*73+Math.sin(time*.32+i)*7;
-        line(c,[[x,surfaceY],[x+17,surfaceY+Math.sin(time+i)*1.7],[x+38,surfaceY-1]],"#d8eece77",1.5);
-      }
-      c.fillStyle="#133f53cc";c.beginPath();c.roundRect(15,18,165,40,9);c.fill();
-      text(c,fish.length+" fish"+(paused?" · Paused":""),27,44,17,"#eff4dc");
+      for(const f of fish)art.swimmer(c,f,time);
+      c.fillStyle="#102e2cd4";c.beginPath();c.roundRect(16,16,paused?123:83,32,15);c.fill();
+      text(c,fish.length+" fish"+(paused?" · Paused":""),29,37,13,"#e4eee0");
     }
     return {draw,update,running:()=>!paused,key:(k,repeat)=>{
       if(k!==" "&&k.toLowerCase()!=="p")return false;if(!repeat)pause();return true;

@@ -15,6 +15,11 @@
     }
   });
   const params = new URLSearchParams(location.search);
+  if (params.get("tool") === "snowboard") {
+    const standalone = self !== parent || params.has("standalone");
+    location.replace(standalone ? "./games/aurel-peak/index.html" : "./index.html#project/snowboard");
+    return;
+  }
   if (params.get("tool") === "livingpond") {
     location.replace(self === parent && !params.has("standalone") ? "./index.html#project/livingpond" : "https://henryshi11.github.io/lotus-pond/");
     return;
@@ -87,7 +92,7 @@
     root.innerHTML = '<p>This project could not be opened. <a href="">Reload the workspace</a> or <a href="./index.html#projects">choose another project</a>.</p>';
   }
   const script = document.createElement("script");
-  const revision = project.bundle === "permit-tool" ? "nov29" : "work1";
+  const revision = ["play-scenes", "prompt-scenes"].includes(project.bundle) ? "alpine1" : project.bundle === "permit-tool" ? "nov29" : "work1";
   script.src = "./src/workspaces/" + project.bundle + ".js?v=" + revision;
   script.onload = () => {
     try {

@@ -218,3 +218,14 @@
   .bench-main :is(input, textarea, select, button, a, summary, [tabindex]):focus-visible { outline-color: #906923; }
   .proof { background: #ece7dc; }
 }
+@media screen {
+  #workspace.arcade-player { --arcade-edge: #bda38b; --arcade-accent: #764955; }
+  #workspace.slate-stage { --arcade-edge: #637283; --arcade-accent: #344b63; }
+  #workspace.river-stage { --arcade-edge: #7eaaa1; --arcade-accent: #285a55; }
+  #workspace.arcade-player .work-card { border: 1px solid var(--arcade-edge); border-radius: .45rem; }
+  #workspace.arcade-player .actions { gap: .45rem; }
+  #workspace.arcade-player .actions button { min-height: 42px; border-radius: 2rem; padding-inline: 1.05rem; }
+  #workspace.arcade-player .actions button:is(.primary,[aria-pressed="true"]) { color: #fff; background: var(--arcade-accent); border-color: var(--arcade-accent); }
+  #workspace.arcade-player canvas:focus-visible { outline-offset: -3px; outline: 3px solid #f8dea5; }
+  #workspace.arcade-player [role="status"]:empty { display: none; }
+}

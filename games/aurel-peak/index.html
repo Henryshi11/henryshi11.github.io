@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#304e64"><title>Aurel Peak · Halo Run</title><link rel="stylesheet" href="style.css"></head>
+<body data-mode="intro">
+<main><canvas id="world" tabindex="0" aria-label="Snowboard on Crown Ridge"></canvas>
+<header class="top"><div class="brand"><i aria-hidden="true"></i>AUREL PEAK</div><div class="tools"><button id="sound" title="Toggle sound (M)" aria-pressed="true">Sound on</button><button id="help" title="Controls (H)" aria-expanded="false">Controls</button><button id="restart" title="Restart run (R)">Restart</button></div></header>
+<section id="intro"><div class="eyebrow">CROWN RIDGE <span></span> ENDLESS FREERIDE</div><h1>Halo Run</h1><button class="primary" id="start" disabled>Loading ridge…</button><p class="keys">A / D to carve <b>·</b> Hold and release Space to jump</p></section>
+<div id="rideHud"><div class="eyebrow" id="sector">CROWN RIDGE</div><div class="speed"><strong id="speed">0</strong> km/h</div><div id="charge"><i></i></div></div>
+<div id="trick" role="status" aria-live="polite"><strong></strong><small></small></div>
+<div id="profile"><div><span id="dist">0 m</span><span>Ahead</span></div><canvas width="364" height="50" aria-label="Upcoming snow profile"></canvas></div>
+<aside id="guide" hidden><div class="guide-head"><h2>Controls</h2><button id="close" aria-label="Close controls">×</button></div>
+<dl><dt>A / D or ← →</dt><dd>Carve</dd><dt>W / S or ↑ ↓</dt><dd>Tuck / brake</dd><dt>Space</dt><dd>Hold to load, release to jump</dd><dt>Z</dt><dd>Hold for Method grab, add W before grabbing for Nose grab</dd><dt>X / C</dt><dd>Spin / backflip in the air</dd><dt>Drag</dt><dd>Look around</dd><dt>R</dt><dd>Return to the summit</dd></dl>
+<p class="guide-note">Carve up a bank and release Jump to transfer. Paired flags mark a downhill takeoff.</p><button id="captions" aria-pressed="true" title="Toggle trick captions (V)">Trick captions on</button></aside>
+<div id="touch"><div class="pad" id="pad" aria-label="Drag to steer, tuck or brake"><i></i></div><div class="actions"><button id="tgrab">Grab</button><button id="tspin">Spin</button><button id="tflip">Flip</button><button id="tjump">Jump</button></div></div>
+<p id="error" hidden role="alert"></p></main>
+<script src="vendor/three.min.js"></script><script src="course.js"></script><script src="toon.js"></script><script src="mountain.js"></script><script src="sky.js"></script><script src="outfit.js"></script><script src="garment.js"></script><script src="rider-shadow.js"></script><script src="boarder.js"></script><script src="effects.js"></script><script src="sound.js"></script><script src="ride.js"></script><script src="game.js"></script>
+</body></html>

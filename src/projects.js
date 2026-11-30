@@ -246,7 +246,7 @@ window.portfolioCatalog = {
       "deliverable": "Six optical chambers explore reflection, refraction and absorption. Find a shorter path, then try a new layout in the endless labyrinth.",
       "link": "https://henryshi11.github.io/photon-maze/",
       "action": "Play Photon Maze",
-      "image": "./assets/work/photon-maze.webp"
+      "image": "./assets/work/photon-maze.webp?v=alpine1"
     },
     {
       "id": "teris",
@@ -275,23 +275,21 @@ window.portfolioCatalog = {
       "audience": "Mobile players and viewers who enjoy tactile animation and relaxing sound.",
       "deliverable": "A short route across three materials, playable by tapping or watchable as a continuous loop.",
       "test": "Show the same short route with two sound treatments. Ask viewers which landing they want to hear again.",
-      "image": "./assets/work/chonky-hop.webp"
+      "image": "./assets/work/chonky-hop.webp?v=alpine1"
     },
     {
       "id": "snowboard",
-      "title": "Alpine snowboard",
+      "title": "Aurel Peak · Halo Run",
       "categories": [
         "games"
       ],
-      "stage": "prototype",
-      "bundle": "play-scenes",
-      "link": "./workbench.html?tool=snowboard&v=arc8",
-      "action": "Ride the slope",
-      "summary": "Follow a snowboarder down a long mountain slope, with the landscape, speed and recovery from a fall at the centre of the experience.",
+      "stage": "browser",
+      "link": "./games/aurel-peak/index.html",
+      "action": "Ride Crown Ridge",
+      "summary": "Carve down Crown Ridge, load a jump and throw a grab, spin or backflip on an endless alpine run.",
       "audience": "Browser players looking for a short, scenic downhill run.",
-      "deliverable": "One continuous descent with a readable rider silhouette, a broad turn, a drop and a recoverable tumble.",
-      "test": "Give a new player one run on a laptop. Watch whether they can steer, recover and keep the mountain in view.",
-      "image": "./assets/work/snowboard.webp"
+      "deliverable": "A playable 3D snowboard descent with banked terrain, a look-ahead slope profile and keyboard or touch controls.",
+      "image": "./assets/work/snowboard.webp?v=alpine1"
     },
     {
       "id": "livingpond",
@@ -402,16 +400,16 @@ window.portfolioCatalog = {
       "categories": [
         "games"
       ],
-      "stage": "prompt",
+      "stage": "browser",
       "bundle": "prompt-scenes",
       "link": "./workbench.html?tool=chalkboard-runner&v=arc8",
       "action": "Play the runner",
-      "summary": "A one-button game brief with a repeatable opening sequence and an accessible restart.",
+      "summary": "Guide a chalk sparrow over wooden erasers on a moonlit slate skyline. Tap or press Space to jump.",
       "audience": "Anyone practising browser-game prototyping with Canvas.",
-      "deliverable": "Copy the brief into a coding assistant or use it as a small implementation exercise.",
+      "deliverable": "A one-button runner with a repeatable opening, chalk-dust trails and keyboard or touch controls.",
       "sampleTitle": "Copy the game prompt",
-      "sample": "Build a one-button game in a single HTML file. A chalk dot rolls across a blackboard. Let the player press Space or tap to jump over erasers. Score one point for each eraser cleared.\n\nGive the first three jumps equal spacing. After that, vary the gaps while keeping every jump reachable. On a collision, freeze for half a second and show a Retry button. Replay the same opening sequence so the player can learn its rhythm.\n\nDraw everything with Canvas. Put the score in the corner and make Retry work with a keyboard or a tap. Return the complete HTML file.",
-      "image": "./assets/work/chalkboard-runner.webp"
+      "sample": "Build a one-button game in a single HTML file. A little chalk sparrow runs across a midnight-blue slate board beneath a hand-drawn city skyline. Let the player press Space or tap to jump over erasers. Score one point for each eraser cleared.\n\nGive the first three jumps equal spacing. After that, vary the gaps while keeping every jump reachable. On a collision, freeze for half a second and show a Retry button. Replay the same opening sequence so the player can learn its rhythm.\n\nDraw everything with Canvas. Put the score in the corner and make Retry work with a keyboard or a tap. Return the complete HTML file.",
+      "image": "./assets/work/chalkboard-runner.webp?v=alpine1"
     },
     {
       "id": "pocket-aquarium",
@@ -423,12 +421,12 @@ window.portfolioCatalog = {
       "bundle": "prompt-scenes",
       "link": "./workbench.html?tool=pocket-aquarium&v=arc8",
       "action": "Open the aquarium",
-      "summary": "A small Canvas exercise in fish movement, population controls and pausing a scene.",
+      "summary": "Watch amber tetras and blue minnows drift through a sunlit freshwater tank. Change the size of the schools or pause the current.",
       "audience": "Creators learning to specify interactive animations.",
-      "deliverable": "Copy the brief and test whether the controls preserve each school’s movement when the count changes.",
+      "deliverable": "An interactive driftwood aquascape with two animated fish species and three population settings.",
       "sampleTitle": "Copy the aquarium prompt",
       "sample": "Create a small 2D fish tank in one self-contained HTML file. Draw two schools of fish with simple shapes. Give each school its own color and cruising speed.\n\nAdd controls for 8, 32 and 96 fish, plus a Pause button. When the count goes up, have new fish swim in from the edges while the others keep their positions. Pause should freeze the entire tank until I press it again.\n\nUse Canvas and plain JavaScript. On a phone, place the controls below the tank and keep them reachable by keyboard. Return the complete HTML file.",
-      "image": "./assets/work/pocket-aquarium.webp"
+      "image": "./assets/work/pocket-aquarium.webp?v=alpine1"
     },
     {
       "id": "comic-storyboards",
