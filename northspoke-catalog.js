@@ -3,19 +3,19 @@
    A planned project appears in Project plans automatically. */
 window.northspokeCatalog = {
   categories: [
-    { id: "calgary", title: "Calgary Local", description: "Project plans for Calgary retailers, contractors and property teams, plus a reusable retail brief." },
+    { id: "calgary", title: "Calgary Local", description: "Try the grocery demo recap, use a retail photo brief, or explore project plans for Calgary retailers, contractors and property teams." },
     { id: "games", title: "Games", description: "Play a browser game, explore an iPhone release, or read a design brief for an upcoming experiment." },
-    { id: "tools", title: "Tools & workflows", description: "Software ideas for handling records, comparing costs and making repeatable work easier." },
+    { id: "tools", title: "Tools & workflows", description: "Use the grocery demo recap and explore ideas for comparing costs, checking records and simplifying repeat work." },
     { id: "creative", title: "Prompts & media", description: "Original prompts you can copy and production plans for interactive stories, sound and video." }
   ],
-  stages: { plan: "Project plan", browser: "Browser game", ios: "iPhone game", prompt: "Usable prompt" },
+  stages: { plan: "Project plan", browser: "Browser game", ios: "iPhone game", prompt: "Usable prompt", tool: "Browser tool" },
   projects: [
     {
-      id: "demo-recap", title: "Grocery demo recap", categories: ["calgary", "tools"], stage: "plan",
+      id: "demo-recap", title: "Grocery demo recap", categories: ["calgary", "tools"], stage: "tool",
       summary: "Turn a sampling shift into a one-page report a food brand can use to plan its next store visit.",
       audience: "Calgary food brands and coordinators running in-store tastings.",
-      deliverable: "A shift sheet with the store, product, hours, samples handed out, units sold when known, shopper comments and stock issues. A coordinator reviews the numbers before sharing the recap.",
-      test: "Ask a coordinator to use the sheet for one shift. Time the write-up and ask which observation would change their next booking.",
+      deliverable: "Enter a store, product and date, add shift figures and shopper feedback, then print a report or save a PDF using your browser. Try the example to see a completed recap.",
+      link: "./demo-recap.html", action: "Open the recap tool",
       sampleTitle: "Copy the pilot shift sheet",
       sample: "Store and date:\nProduct and shift hours:\nSamples handed out:\nUnits sold (leave blank if unknown):\nStock or setup issues:\nOne shopper comment:\nWhat should change next time?\nReviewed by:"
     },

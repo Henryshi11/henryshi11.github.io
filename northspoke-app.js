@@ -4,7 +4,7 @@
   const categoriesById = new Map(categories.map(category => [category.id, category]));
   const projectsById = new Map(projects.map(project => [project.id, project]));
   const directories = new Map([
-    ["projects", { title: "All projects", description: "Browse the studio’s released games, reusable prompts and proposed projects." }],
+    ["projects", { title: "All projects", description: "Browse working tools, released games, reusable prompts and proposed projects." }],
     ...categories.map(category => [category.id, category]),
     ["plans", { title: "Project plans", description: "Each brief names the audience, a first deliverable and a small test. These proposals are open for exploration." }]
   ]);
@@ -39,6 +39,7 @@
     let action = "View game";
     if (project.stage === "plan") action = "Read project plan";
     if (project.stage === "prompt") action = "Open prompt";
+    if (project.stage === "tool") action = "View tool";
     return `<a class="entry" href="#project/${project.id}">
       <div class="entry-head"><span class="meta">${escapeHtml(categoriesById.get(project.categories[0]).title)}</span>${stageLabel(project)}</div>
       <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.summary)}</p>
@@ -52,7 +53,7 @@
       return `<a class="small-gate" href="#${id}"><span><strong>${escapeHtml(directories.get(id).title)}</strong>
         <small>${directoryEntries(id).length} ${label}</small></span><span class="round-arrow" aria-hidden="true">→</span></a>`;
     }).join("");
-    const picks = ["demo-recap", "aurelride", "supplier-quotes", "retail-photo-brief"];
+    const picks = ["photon-maze", "retail-photo-brief"];
     document.getElementById("featured-list").innerHTML = picks.map(id => projectCard(projectsById.get(id))).join("");
     document.getElementById("featured").hidden = false;
   }
