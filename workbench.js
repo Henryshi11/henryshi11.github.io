@@ -72,7 +72,8 @@
     root.innerHTML = '<p>This project could not be opened. <a href="">Reload the workspace</a> or <a href="./#projects">choose another project</a>.</p>';
   }
   const script = document.createElement("script");
-  script.src = "./" + project.bundle + ".js?v=work1";
+  const revision = project.bundle === "permit-tool" ? "nov29" : "work1";
+  script.src = "./" + project.bundle + ".js?v=" + revision;
   script.onload = () => {
     try {
       root.replaceChildren();
