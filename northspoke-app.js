@@ -84,6 +84,7 @@
   }
   function projectUrl(p, mode) {
     const url = new URL(p.link, location.href);
+    if (p.id === "photon-maze") url.searchParams.set("v","prism1");
     if (p.bundle || p.id === "demo-recap") {
       url.searchParams.set("v","arc8");
       url.searchParams.set(mode,"1");
@@ -94,7 +95,7 @@
   let stopSizing = null;
   function sizeWorkspace(frame) {
     const doc = frame.contentDocument;
-    const content = doc?.querySelector(".bench-main");
+    const content = doc?.querySelector(".bench-main") || doc?.querySelector("#board")?.closest("main");
     if (!content) return;
     const update = () => {
       const height = Math.ceil(content.getBoundingClientRect().height);
@@ -108,8 +109,7 @@
 
   function detail(p) {
     const shelf = shelves.get(p.categories[0]);
-    const [label, color] = window.projectCards.finish(p);
-    const cover = window.projectCards.cover(p);
+    const label = window.projectCards.label(p);
     const external = p.link && new URL(p.link,location.href).origin !== location.origin;
     const canEmbed = p.link && !external;
     const tool = Boolean(p.bundle || p.id === "demo-recap");
@@ -124,12 +124,12 @@
     } else {
       content = '<section class="special-project">'+(sample || note("Inside the project",p.deliverable))+'</section>';
     }
-    view.innerHTML = breadcrumb(shelf)+`<article class="project-open"><div class="folio-shell" style="--edge:${color};--cover:url('${cover}')"><div class="folio-inner">
-      <header class="folio-heading"><img class="folio-thumb" src="${cover}" alt=""><div><p class="eyebrow">${escape(label)}</p><h1 id="page-title" tabindex="-1">${escape(p.title)}</h1><p>${escape(p.summary)}</p></div>${separate}</header>${content}
+    view.innerHTML = breadcrumb(shelf)+`<article class="project-open"><div class="folio-shell"><div class="folio-inner">
+      <header class="folio-heading"><div><p class="eyebrow">${escape(label)}</p><h1 id="page-title" tabindex="-1">${escape(p.title)}</h1><p>${escape(p.summary)}</p></div>${separate}</header>${content}
       </div></div><details class="folio-notes"><summary>Project notes</summary><div class="story-notes">${note("Who it’s for",p.audience)}${external ? "" : note("Inside the project",p.deliverable)}${p.test ? note("Field test",p.test) : ""}${p.link ? sample : ""}${trailer}</div></details></article>`;
     if (canEmbed) {
       const frame = view.querySelector("iframe");
-      if (tool) frame.addEventListener("load", () => { if (frame.isConnected) sizeWorkspace(frame); },{once:true});
+      if (tool || p.id === "photon-maze") frame.addEventListener("load", () => { if (frame.isConnected) sizeWorkspace(frame); },{once:true});
       frame.src=projectUrl(p,"embed");
     }
     if (p.sample) document.getElementById("copy-sample").addEventListener("click",async ()=>{

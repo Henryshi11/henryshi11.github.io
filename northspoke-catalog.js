@@ -116,9 +116,9 @@ window.northspokeCatalog = {
     },
     {
       id: "photon-maze", title: "Photon Maze", categories: ["games"], stage: "browser",
-      summary: "Guide a beam through an optical maze where the angle of a mirror changes the entire path.",
+      summary: "Aim a beam through brass mirrors and cut-glass prisms to light the receiver.",
       audience: "Puzzle players interested in light and geometry.",
-      deliverable: "A Canvas puzzle built around light paths, reflection and refraction. Move through the browser game and watch how the beam responds.",
+      deliverable: "Six optical chambers explore reflection, refraction and absorption. Find a shorter path, then try a new layout in the endless labyrinth.",
       link: "/photon-maze/", action: "Play Photon Maze"
     },
     {

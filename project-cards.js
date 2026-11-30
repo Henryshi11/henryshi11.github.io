@@ -1,32 +1,36 @@
 (() => {
   "use strict";
-  const finishes = {
-    aurelride:["Cycling world","#edb9a2"], "photon-maze":["Optical puzzle","#93c8ff"], teris:["iPhone tower defense","#ffca72"],
-    "chonky-hop":["Arcade game","#f9a57e"], snowboard:["Snowboard descent","#98e1f0"], livingpond:["Interactive pond","#dec380"],
-    "chalkboard-runner":["One-button runner","#9fe6c6"], "pocket-aquarium":["Aquarium simulation","#9adce3"],
-    "snow-visit":["Field records","#abd4e2"], "market-margin":["Market calculator","#f6be81"], "permit-watch":["Permit explorer","#98ccd2"],
-    "demo-recap":["Sampling report","#eda97d"], "contractor-renewals":["Renewal tracker","#d6c48a"],
-    "cleaning-handover":["Inspection report","#91dcba"], "bid-packet":["Bid checklist","#d7a993"],
-    "label-review":["Packaging review","#c5d795"], "supplier-quotes":["Quote comparison","#e7b078"],
-    "property-handover":["Property record","#ead49f"], "invoice-match":["Invoice review","#a6b5da"],
-    "asmr-maker":["Sound studio","#c7a9f4"], "data-impact":["Chart animation","#fea781"], "prompt-catalog":["Prompt library","#dec290"],
-    "retail-photo-brief":["Photography prompt","#f9bf93"], "comic-storyboards":["Storyboard studio","#b5abf4"],
-    "quiz-engine":["Quiz builder","#b9b0fa"], "study-practice":["Math notebook","#93d7d1"], "conversation-companion":["Conversation prototype","#ecb3ce"]
+  const labels = {
+    aurelride:"Cycling world", "photon-maze":"Optical puzzle", teris:"iPhone tower defense",
+    "chonky-hop":"Arcade game", snowboard:"Snowboard descent", livingpond:"Interactive pond",
+    "chalkboard-runner":"One-button runner", "pocket-aquarium":"Aquarium simulation",
+    "snow-visit":"Field records", "market-margin":"Market calculator", "permit-watch":"Permit explorer",
+    "demo-recap":"Sampling report", "contractor-renewals":"Renewal tracker",
+    "cleaning-handover":"Inspection report", "bid-packet":"Bid checklist",
+    "label-review":"Packaging review", "supplier-quotes":"Quote comparison",
+    "property-handover":"Property record", "invoice-match":"Invoice review",
+    "asmr-maker":"Sound studio", "data-impact":"Chart animation", "prompt-catalog":"Prompt library",
+    "retail-photo-brief":"Photography prompt", "comic-storyboards":"Storyboard studio",
+    "quiz-engine":"Quiz builder", "study-practice":"Math notebook", "conversation-companion":"Conversation prototype"
   };
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const finish = p => finishes[p.id] || ["Project","#d9bf83"];
-  const cover = p => p.id==="livingpond" ? "./foil-livingpond.webp" : "./cover-"+p.id+".webp";
+  const label = p => labels[p.id] || "Project";
+  const frames = new Set(["chonky-hop", "snowboard", "livingpond", "chalkboard-runner", "pocket-aquarium", "photon-maze"]);
+  function preview(p) {
+    if (frames.has(p.id)) return "./gameplay-" + p.id + ".webp";
+    return p.image || "";
+  }
   function front(p, eager=false) {
-    return `<span class="card-image"><img src="${cover(p)}" loading="${eager ? 'eager' : 'lazy'}" width="480" height="680" decoding="async" alt=""></span>
-      <span class="engraving" aria-hidden="true"></span><span class="foil-light" aria-hidden="true"></span>
-      <span class="card-type">${esc(finish(p)[0])}</span>
-      <span class="card-title"><strong>${esc(p.title)}</strong><i aria-hidden="true">↗</i></span>`;
+    const image = preview(p);
+    const media = image ? `<span class="card-image"><img src="${esc(image)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></span>` : "";
+    const description = image ? "" : `<span class="card-summary">${esc(p.summary)}</span>`;
+    return `<span class="card-face${image ? " with-preview" : ""}">${media}<span class="card-caption"><span class="card-type">${esc(label(p))}</span><span class="card-title"><strong>${esc(p.title)}</strong><i aria-hidden="true">↗</i></span>${description}</span></span>`;
   }
   function card(p) {
-    return `<a class="project-card" data-project="${esc(p.id)}" href="#project/${esc(p.id)}" style="--edge:${finish(p)[1]}" aria-label="Open ${esc(p.title)}">${front(p)}</a>`;
+    return `<a class="project-card" data-project="${esc(p.id)}" href="#project/${esc(p.id)}" aria-label="Open ${esc(p.title)}">${front(p)}</a>`;
   }
   function reverse(p) {
-    return `<span class="back-pattern" aria-hidden="true"></span><span class="back-title"><small>${esc(finish(p)[0])}</small><strong>${esc(p.title)}</strong></span>`;
+    return `<span class="back-pattern" aria-hidden="true"></span><span class="back-title"><small>${esc(label(p))}</small><strong>${esc(p.title)}</strong></span>`;
   }
   let transition = null;
   function dismiss() {
@@ -56,7 +60,6 @@
     layer.innerHTML='<div class="turn-veil"></div><div class="turn-object"><span class="turn-front project-card">'+front(p,true)+'</span><span class="turn-back">'+reverse(p)+'</span></div>';
     const item=layer.querySelector(".turn-object");
     Object.assign(item.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px"});
-    item.style.setProperty("--edge",finish(p)[1]);
     document.body.append(layer);
     source.classList.add("card-in-transit");
     const animation=item.animate([
@@ -98,5 +101,5 @@
       ["--rx","--ry","--light-x"].forEach(key=>el.style.removeProperty(key));
     });
   }
-  window.projectCards = {card,cover,finish,bind,onRoute};
+  window.projectCards = {card,label,bind,onRoute};
 })();
