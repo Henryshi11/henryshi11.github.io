@@ -32,10 +32,7 @@
     return String(value).replace(/[&<>"']/g, char => chars[char]);
   }
   const arrow = '<span aria-hidden="true">↗</span>';
-  function art(project) {
-    if (project.id === "livingpond") return '<img src="./foil-livingpond.webp" alt="" loading="lazy">';
-    return window.studioPreview(project.id);
-  }
+
   function entries(id) {
     if (id === "projects") return projects;
     if (id === "plans") return projects.filter(p => p.test || p.stage === "plan" || p.sample);
@@ -45,11 +42,7 @@
     return '<nav class="backline" aria-label="Breadcrumb"><a href="#projects">Archive</a>' +
       (shelf ? '<span aria-hidden="true">/</span><a href="#'+shelf.id+'">'+escape(shelf.title)+'</a>' : '')+'</nav>';
   }
-  function projectCard(p) {
-    const brief = "#project/"+p.id;
-    const action = p.link ? '<a class="entry-action" href="'+escape(p.link)+'">'+escape(p.action)+' '+arrow+'</a>' : '';
-    return `<article class="entry"><div class="entry-art">${art(p)}</div><div class="entry-content"><p class="meta">${escape(stages[p.stage])}</p><h2><a href="${brief}">${escape(p.title)}</a></h2><p>${escape(p.summary)}</p>${action}</div></article>`;
-  }
+
   function shelvesMarkup() {
     return '<div class="shelves">'+categories.map(shelf =>
       `<a class="shelf shelf-${shelf.id}" href="#${shelf.id}"><span class="shelf-mark" aria-hidden="true"></span><span class="shelf-copy"><strong>${escape(shelf.title)}</strong><small>${escape(shelf.description)}</small></span><span class="shelf-arrow" aria-hidden="true">↗</span></a>`
@@ -63,21 +56,15 @@
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const listing = document.getElementById("listing");
     const status = document.getElementById("result-count");
-    if (shelf.id === "projects" && !words.length) {
-      listing.innerHTML = shelvesMarkup();
-      status.textContent = "";
-      return;
-    }
+
     const found = entries(shelf.id).filter(p => matchProject(p,words));
     status.textContent = found.length+' '+(found.length===1?'project':'projects');
     if (!found.length) {
       listing.innerHTML = '<p class="empty">No projects match your search.</p>';
-    } else if (shelf.id === "plans") {
-      listing.innerHTML = '<div class="brief-index">'+found.map(p=>'<a href="#project/'+p.id+'">'+escape(p.title)+arrow+'</a>').join("")+'</div>';
     } else {
-      listing.innerHTML = '<div class="entry-list">'+found.map(projectCard).join("")+'</div>';
-    }
-  }
+       listing.innerHTML = '<div class="card-grid">'+found.map(window.projectCards.card).join("")+'</div>';
+     }
+   }
   function directory(shelf) {
     const isArchive = shelf.id === "projects";
     view.innerHTML = (isArchive ? '' : breadcrumb())+`<section class="archive" aria-labelledby="page-title">
@@ -95,21 +82,67 @@
   function note(heading, text) {
     return '<section class="note"><h2>'+heading+'</h2><p>'+escape(text)+'</p></section>';
   }
+  function projectUrl(p, mode) {
+    const url = new URL(p.link, location.href);
+    if (p.bundle || p.id === "demo-recap") {
+      url.searchParams.set("v","arc8");
+      url.searchParams.set(mode,"1");
+    }
+    return url.href;
+  }
+
+  let stopSizing = null;
+  function sizeWorkspace(frame) {
+    const doc = frame.contentDocument;
+    const content = doc?.querySelector(".bench-main");
+    if (!content) return;
+    const update = () => {
+      const height = Math.ceil(content.getBoundingClientRect().height);
+      if (height > 0 && frame.isConnected) frame.style.height = height + "px";
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(content);
+    update();
+    stopSizing = () => observer.disconnect();
+  }
+
   function detail(p) {
     const shelf = shelves.get(p.categories[0]);
+    const [label, color] = window.projectCards.finish(p);
+    const cover = window.projectCards.cover(p);
+    const external = p.link && new URL(p.link,location.href).origin !== location.origin;
+    const canEmbed = p.link && !external;
+    const tool = Boolean(p.bundle || p.id === "demo-recap");
     const sample = p.sample ? `<section class="sample"><h2>${p.stage === "prompt" ? "Original prompt" : "Worksheet"}</h2><pre id="sample-text">${escape(p.sample)}</pre><button class="copy" id="copy-sample" type="button">${escape(p.sampleTitle)}</button> <span role="status" id="copy-status"></span></section>` : "";
     const trailer = p.video ? `<details class="trailer"><summary>Watch gameplay</summary><video controls playsinline preload="none" poster="${escape(p.image)}" src="${escape(p.video)}"></video></details>` : "";
-    const action = p.link ? '<a class="gold-button" href="'+escape(p.link)+'">'+escape(p.action)+' '+arrow+'</a>' : '';
-    view.innerHTML = breadcrumb(shelf)+`<article class="story"><header class="story-header"><div><p class="eyebrow">${escape(stages[p.stage])}</p><h1 id="page-title" tabindex="-1">${escape(p.title)}</h1><p class="deck">${escape(p.summary)}</p>${action}</div><div class="story-art">${art(p)}</div></header>
-      <div class="story-notes">${note("Who it’s for",p.audience)}${note("Inside the project",p.deliverable)}${p.test ? note("Field test",p.test) : ""}${sample}${trailer}</div></article>`;
-    if (p.sample) document.getElementById("copy-sample").addEventListener("click", async () => {
-      const text = document.getElementById("sample-text");
-      const status = document.getElementById("copy-status");
-      try { await navigator.clipboard.writeText(text.textContent); status.textContent = "Copied."; }
+    const separate = canEmbed ? `<a class="direct-link" href="${escape(projectUrl(p,"standalone"))}" target="_blank" rel="noopener">Open in a new tab ${arrow}</a>` : "";
+    let content;
+    if (canEmbed) {
+      content = `<div class="live-pane${tool ? "" : " stage-game"}"><iframe title="${escape(p.title)} workspace" allow="fullscreen; autoplay" allowfullscreen></iframe></div>`;
+    } else if (p.link) {
+      content = `<section class="special-project"><p>${escape(p.deliverable)}</p><a class="gold-button" href="${escape(p.link)}">${escape(p.action)} ${arrow}</a></section>`;
+    } else {
+      content = '<section class="special-project">'+(sample || note("Inside the project",p.deliverable))+'</section>';
+    }
+    view.innerHTML = breadcrumb(shelf)+`<article class="project-open"><div class="folio-shell" style="--edge:${color};--cover:url('${cover}')"><div class="folio-inner">
+      <header class="folio-heading"><img class="folio-thumb" src="${cover}" alt=""><div><p class="eyebrow">${escape(label)}</p><h1 id="page-title" tabindex="-1">${escape(p.title)}</h1><p>${escape(p.summary)}</p></div>${separate}</header>${content}
+      </div></div><details class="folio-notes"><summary>Project notes</summary><div class="story-notes">${note("Who it’s for",p.audience)}${external ? "" : note("Inside the project",p.deliverable)}${p.test ? note("Field test",p.test) : ""}${p.link ? sample : ""}${trailer}</div></details></article>`;
+    if (canEmbed) {
+      const frame = view.querySelector("iframe");
+      if (tool) frame.addEventListener("load", () => { if (frame.isConnected) sizeWorkspace(frame); },{once:true});
+      frame.src=projectUrl(p,"embed");
+    }
+    if (p.sample) document.getElementById("copy-sample").addEventListener("click",async ()=>{
+      const text=document.getElementById("sample-text"), status=document.getElementById("copy-status");
+      try { await navigator.clipboard.writeText(text.textContent);status.textContent="Copied."; }
       catch { const range=document.createRange();range.selectNodeContents(text);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent="Text selected. Use your device’s Copy command."; }
     });
-    const video = view.querySelector("details");
-    if (video) video.addEventListener("toggle",()=>{if (!video.open) video.querySelector("video").pause();});
+    const video=view.querySelector("video");
+    if (video) {
+      const trailerPanel=video.closest("details");
+      const notesPanel=trailerPanel.parentElement.closest("details");
+      [trailerPanel,notesPanel].forEach(panel=>panel.addEventListener("toggle",()=>{if(!panel.open)video.pause();}));
+    }
   }
   function profile(contact) {
     const heading = contact ? "Get in touch." : "I’m Henry.";
@@ -120,13 +153,15 @@
   }
   function route() {
     toggleMenu(false);
+    if (stopSizing) {stopSizing();stopSizing=null;}
+    window.projectCards.onRoute();
     const fragment = location.hash.slice(1);
     const page = Object.hasOwn(aliases,fragment) ? aliases[fragment] : fragment || "home";
     const project = page.startsWith("project/") ? lookup.get(page.slice(8)) : null;
     const shelf = page==="projects" ? archive : page==="plans" ? briefs : shelves.get(page);
     const atHome = page==="home";
     home.hidden = !atHome;view.hidden = atHome;
-    let title = "The Collection";
+    let title = "Henry Shi";
     if(atHome) view.replaceChildren();
     else if(shelf){directory(shelf);title=shelf.title;}
     else if(project){detail(project);title=project.title;}
@@ -140,20 +175,16 @@
     if(previous!==null && previous!==page) {
       const heading = document.getElementById(atHome ? "index-title" : "page-title");
       heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});
-      window.scrollTo(0,0);
+      const back = history.state?.cardReturn;
+       const card = previous.startsWith("project/") && back?.route === location.hash
+         ? Array.from(view.querySelectorAll("a.project-card")).find(a=>a.dataset.project===back.project) : null;
+       if (card) {card.focus({preventScroll:true});window.scrollTo(0,back.y);}
+       else window.scrollTo(0,0);
     }
     previous=page;
   }
-  const card = document.querySelector(".collector-card");
-  if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
-    card.addEventListener("pointermove",event=>{
-      const bounds=card.getBoundingClientRect();
-      const x=(event.clientX-bounds.left)/bounds.width, y=(event.clientY-bounds.top)/bounds.height;
-      card.style.setProperty("--tilt-x",((.5-y)*7)+"deg");card.style.setProperty("--tilt-y",((x-.5)*10)+"deg");
-      card.style.setProperty("--gleam",Math.round(x*100)+"%");
-    });
-    card.addEventListener("pointerleave",()=>{for(const key of ["--tilt-x","--tilt-y","--gleam"])card.style.removeProperty(key);});
-  }
+  document.getElementById("home-collections").innerHTML = shelvesMarkup();
+  window.projectCards.bind(view,lookup);
   document.querySelector(".skip").addEventListener("click",event=>{event.preventDefault();document.getElementById("main").focus();});
   window.addEventListener("hashchange",route);route();
 })();

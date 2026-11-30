@@ -14,6 +14,12 @@
       menu.focus();
     }
   });
+  const params = new URLSearchParams(location.search);
+  const wrapDirectLink = self === parent && !params.has("standalone") && !location.hash;
+  if (wrapDirectLink && document.querySelector(".recap-main")) {
+    location.replace("./?v=arc8#project/demo-recap");
+    return;
+  }
   const root = document.getElementById("workspace");
   if (!root) return;
   const catalog = window.northspokeCatalog;
@@ -21,17 +27,22 @@
   const project = catalog.projects.find(item => item.id === id && item.bundle);
   if (!project) {
     document.getElementById("title").textContent = "Choose a project";
-    root.innerHTML = '<p><a href="./?v=folio6#projects">Browse the studio directory</a></p>';
+    root.innerHTML = '<p><a href="./?v=arc8#projects">Browse the studio directory</a></p>';
+    return;
+  }
+  if (wrapDirectLink) {
+    location.replace("./?v=arc8#project/" + project.id);
     return;
   }
   const category = catalog.categories.find(item => item.id === project.categories[0]);
+  document.documentElement.dataset.collection = category.id;
   document.title = project.title + " · Northspoke Works";
   document.getElementById("title").textContent = project.title;
   document.getElementById("description").textContent = project.summary;
   const back = document.getElementById("back");
-  back.href = "./?v=folio6#" + category.id;
+  back.href = "./?v=arc8#" + category.id;
   back.textContent = "← " + category.title;
-  document.getElementById("brief").href = "./?v=folio6#project/" + id;
+  document.getElementById("brief").href = "./?v=arc8#project/" + id;
   window.studioTools = Object.create(null);
   const escapeChars = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const ui = {
@@ -69,7 +80,7 @@
     }
   };
   function showFailure() {
-    root.innerHTML = '<p>This project could not be opened. <a href="">Reload the workspace</a> or <a href="./?v=folio6#projects">choose another project</a>.</p>';
+    root.innerHTML = '<p>This project could not be opened. <a href="">Reload the workspace</a> or <a href="./?v=arc8#projects">choose another project</a>.</p>';
   }
   const script = document.createElement("script");
   const revision = project.bundle === "permit-tool" ? "nov29" : "work1";

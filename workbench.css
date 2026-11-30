@@ -181,3 +181,21 @@
   .workspace tr, .workspace figure, .observations, .figures { break-inside: avoid; }
   #photo-preview { max-height: 54mm; }
 }
+
+@media screen {
+  .embedded-tool,.embedded-tool body {min-height:0;background:#f7f5ee}
+  .embedded-tool :is(.mast,.foot,.bench-intro,.skip) {display:none}
+  .embedded-tool .bench-main {width:100%;max-width:none;margin:0;padding:clamp(.7rem,2vw,1.5rem)}
+}
+
+@media screen {
+.embedded-tool .bench-main{--bench-accent:#61513a;--bench-line:#cfc7b6;--bench-mint:#ebe7dc}
+.embedded-tool[data-collection="games"] body{background:#14191c;color:#eae2ce}
+.embedded-tool[data-collection="games"] .workspace{color:#eae2ce}
+.embedded-tool[data-collection="games"] .workspace .muted{color:#d0ccbe}
+.embedded-tool[data-collection="games"] .workspace .work-card{background:#191f22;border-color:#71624b}
+.embedded-tool[data-collection="games"] #workspace button{background:#242727;color:#f1e1ba;border-color:#7c6e52}
+.embedded-tool[data-collection="games"] #workspace button:hover{background:#383a30}
+.embedded-tool[data-collection="games"] #workspace button.primary{background:#e5cd93;color:#26231c}
+.embedded-tool[data-collection="games"] .workspace :where(h2,h3,h4){color:inherit}
+}
