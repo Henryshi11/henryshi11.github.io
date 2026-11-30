@@ -1,0 +1,19 @@
+[
+ {"weather": 0},
+ {"advance": 5.0},
+ {"pointer": [0.2, 0.7]},
+ {"advance": 0.05},
+ {"pointer": [0.3, 0.62]},
+ {"advance": 0.05},
+ {"pointer": [0.4, 0.55]},
+ {"advance": 0.05},
+ {"pointer": [0.5, 0.5]},
+ {"advance": 0.05},
+ {"pointer": [0.6, 0.45]},
+ {"advance": 0.4},
+ {"shot": "m_a"},
+ {"advance": 3.0},
+ {"shot": "m_b"},
+ {"advance": 3.0},
+ {"shot": "m_c"}
+]

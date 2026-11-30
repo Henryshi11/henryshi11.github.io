@@ -1,0 +1,11 @@
+[
+ {"weather": 0},
+ {"advance": 4.0},
+ {"shot": "l0"},
+ {"advance": 1.5},
+ {"shot": "l1"},
+ {"advance": 1.5},
+ {"shot": "l2"},
+ {"advance": 1.5},
+ {"shot": "l3"}
+]

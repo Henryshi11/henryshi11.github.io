@@ -15,6 +15,10 @@
     }
   });
   const params = new URLSearchParams(location.search);
+  if (params.get("tool") === "livingpond") {
+    location.replace(self === parent && !params.has("standalone") ? "./?v=pond10#project/livingpond" : "./lotus-pond/");
+    return;
+  }
   const wrapDirectLink = self === parent && !params.has("standalone") && !location.hash;
   if (wrapDirectLink && document.querySelector(".recap-main")) {
     location.replace("./?v=arc8#project/demo-recap");

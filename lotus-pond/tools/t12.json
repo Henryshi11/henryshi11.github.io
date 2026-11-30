@@ -1,0 +1,13 @@
+[
+ {"weather": 0},
+ {"advance": 4.0},
+ {"eval": "JSON.stringify(__pond.fish.fish.slice(0,15).map(f=>[+f.x.toFixed(2),+f.y.toFixed(2)]))"},
+ {"shot": "k0"},
+ {"click": [0.40, 0.52]},
+ {"advance": 0.35},
+ {"shot": "k1"},
+ {"advance": 0.8},
+ {"shot": "k2"},
+ {"advance": 4.0},
+ {"shot": "k3"}
+]

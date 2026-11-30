@@ -1,0 +1,1 @@
+[{"eval": "(()=>{const w=__pond.weather; w.fixed=null; const out=[]; for(let t=0;t<1300;t+=1){ w.update(1); if(t%60===0) out.push([t, +w.w.toFixed(2)]); } return JSON.stringify(out);})()"}]
