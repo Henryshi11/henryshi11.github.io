@@ -9,6 +9,7 @@
     ["plans", { title: "Project plans", description: "Each brief names the audience, a first deliverable and a small test. These proposals are open for exploration." }]
   ]);
   const aliases = { collection: "creative", workflow: "project/invoice-match", top: "home" };
+  const inquiryUrl = "https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform";
   const home = document.getElementById("home");
   const view = document.getElementById("route-view");
   const about = document.getElementById("about");
@@ -100,6 +101,26 @@
     return '<div class="note"><h2>' + title + '</h2><p>' + escapeHtml(body) + '</p></div>';
   }
 
+  function inquiryPanel() {
+    return `<aside class="inquiry-panel"><h2>Tell me about your project</h2>
+      <p>A few lines about what you want to build and the best email for a reply are enough. An existing site or a target date is helpful if you have one.</p>
+      <a class="primary" href="${inquiryUrl}">Send a project inquiry <span aria-hidden="true">↗</span></a>
+      <small>Opens the studio’s inquiry form.</small></aside>`;
+  }
+
+  function renderServices() {
+    view.innerHTML = breadcrumb() + `<article>
+      <header class="detail-header"><p class="kicker">Work with me · Calgary &amp; remote</p>
+      <h1 id="page-title" tabindex="-1">Custom websites, from design to launch.</h1>
+      <p class="detail-summary">I’m Henry. I design and develop websites for small businesses, independent professionals and creators. You can come to me with a rough idea, an existing site to improve, or a specific part of a project that needs a developer.</p></header>
+      <div class="detail-layout"><section class="notes" aria-label="Website services">
+      ${note("Design", "We work out who the site is for, what visitors should be able to do and which pages it needs. I turn that into a layout you can review before development.")}
+      ${note("Development", "I build responsive business sites, portfolios and landing pages, and can add forms, searchable directories or interactive features where they serve the project.")}
+      ${note("Launch & handover", "I can handle deployment, connect a domain you own and check the live site on desktop and mobile. We agree on how you’ll update it after launch.")}
+      ${note("Other software", "For a small web app, a workflow tool, a prototype or an unusual idea, tell me what you want to achieve. I’ll review the scope with you.")}
+      </section>${inquiryPanel()}</div></article>`;
+  }
+
   function samplePanel(project) {
     if (!project.sample) return "";
     const heading = project.stage === "prompt" ? "Original prompt" : "Pilot worksheet";
@@ -137,7 +158,7 @@
       <p class="detail-summary">${escapeHtml(project.summary)}</p>${launch}</header>
       <div class="detail-layout"><div><div class="notes">${note("Who it’s for", project.audience)}${note(noteHeading, project.deliverable)}${project.test ? note("First test", project.test) : ""}</div>
       ${samplePanel(project)}${trailer}</div>
-      <aside class="related"><h2>Filed under</h2>${links}</aside></div></article>`;
+      <aside class="related"><h2>Filed under</h2>${links}<a class="project-inquiry" href="#services">Discuss a project like this →</a></aside></div></article>`;
     if (project.sample) document.getElementById("copy-sample").addEventListener("click", copySample);
     const preview = view.querySelector("details.trailer");
     if (preview) preview.addEventListener("toggle", () => {
@@ -151,7 +172,7 @@
     const project = route.startsWith("project/") ? projectsById.get(route.slice(8)) : null;
     const directory = directories.has(route) ? route : "";
     home.hidden = route !== "home";
-    view.hidden = route === "home" || route === "about";
+    view.hidden = route === "home";
     about.hidden = route !== "home";
     document.querySelectorAll(".mast nav a").forEach(link => {
       if (link.hash === "#" + route) link.setAttribute("aria-current", "page");
@@ -170,9 +191,16 @@
       renderProject(project, from);
       title = project.title;
       focus = document.getElementById("page-title");
+    } else if (route === "services" || route === "contact") {
+      renderServices();
+      title = "Custom websites & project inquiries";
+      focus = document.getElementById("page-title");
     } else if (route === "about") {
-      view.hidden = false;
-      view.innerHTML = breadcrumb() + '<header class="view-header"><p class="kicker">Calgary, Alberta</p><h1 id="page-title" tabindex="-1">About the studio</h1><p class="view-intro">' + escapeHtml(about.querySelector("p").textContent) + '</p><div class="detail-links"><a class="primary" href="#projects">Browse the projects →</a></div></header>';
+      view.innerHTML = breadcrumb() + `<article><header class="detail-header"><p class="kicker">About the studio</p><h1 id="page-title" tabindex="-1">Meet Henry Shi.</h1><p class="detail-summary">${escapeHtml(about.querySelector("p").textContent)}</p></header>
+        <div class="detail-layout"><section class="notes" aria-label="About Henry">
+        ${note("Local experience", "Working in grocery retail gave me a close look at the records, handovers and small decisions that keep a shift running. Those observations shape the Calgary Local collection.")}
+        ${note("Interactive work", "I also build games. AurelRide explores how a landscape feels in motion, and Photon Maze turns the geometry of a light path into a puzzle you can play.")}
+        <div class="detail-links"><a class="primary" href="#games">Explore the games →</a><a href="#services">Website services</a></div></section>${inquiryPanel()}</div></article>`;
       title = "About the studio";
       focus = document.getElementById("page-title");
     } else if (route === "home") {
