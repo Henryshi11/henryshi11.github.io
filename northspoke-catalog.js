@@ -8,7 +8,7 @@ window.northspokeCatalog = {
     { id: "creative", title: "Creative projects", description: "Sound, images, prompts and visual storytelling." },
     { id: "tools", title: "Learning & experiments", description: "Math practice, quizzes and conversational characters." }
   ],
-  stages: { plan: "Project plan", prototype: "Working prototype", browser: "Browser game", ios: "iPhone game", prompt: "Usable prompt", tool: "Browser tool" },
+  stages: { wallpaper: "Interactive wallpaper", plan: "Project plan", prototype: "Working prototype", browser: "Browser game", ios: "iPhone game", prompt: "Usable prompt", tool: "Browser tool" },
   projects: [
     {
       id: "snow-visit", title: "Snow service packet", categories: ["calgary", "tools"], stage: "prototype",
@@ -145,12 +145,12 @@ window.northspokeCatalog = {
       test: "Give a new player one run on a laptop. Watch whether they can steer, recover and keep the mountain in view."
     },
     {
-      id: "livingpond", title: "LivingPond", categories: ["games", "creative"], stage: "prototype",
-      bundle: "play-scenes", link: "./workbench.html?tool=livingpond&v=arc8", action: "Visit the pond",
-      summary: "An interactive desktop pond where koi respond differently to the same ripple.",
-      audience: "People who like quiet, lightly interactive desktop scenes.",
-      deliverable: "A public preview built around one pond, clusters of lotus leaves and a ripple that a viewer can trigger.",
-      test: "Record a calm scene followed by one interaction. Check whether viewers can distinguish the bold fish from the cautious ones."
+      id: "livingpond", title: "LivingPond", categories: ["games", "creative"], stage: "wallpaper",
+      link: "./lotus-pond/", action: "Visit the pond", image: "./lotus-pond/release/LotusPond/preview.jpg",
+      download: "./lotus-pond/lotus-pond-github-repo.zip",
+      summary: "Watch koi swim beneath lotus leaves. Tap the water to scatter nearby fish, or switch from sunlight to rain.",
+      audience: "People who enjoy a quiet desktop wallpaper they can interact with.",
+      deliverable: "The original WebGL 2 wallpaper runs here in your browser. Its source package also includes desktop files for Lively Wallpaper and Wallpaper Engine."
     },
     {
       id: "quiz-engine", title: "Quiz Engine", categories: ["tools", "creative"], stage: "prototype",

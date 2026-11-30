@@ -115,6 +115,7 @@
     const tool = Boolean(p.bundle || p.id === "demo-recap");
     const sample = p.sample ? `<section class="sample"><h2>${p.stage === "prompt" ? "Original prompt" : "Worksheet"}</h2><pre id="sample-text">${escape(p.sample)}</pre><button class="copy" id="copy-sample" type="button">${escape(p.sampleTitle)}</button> <span role="status" id="copy-status"></span></section>` : "";
     const trailer = p.video ? `<details class="trailer"><summary>Watch gameplay</summary><video controls playsinline preload="none" poster="${escape(p.image)}" src="${escape(p.video)}"></video></details>` : "";
+    const download = p.download ? `<a class="direct-link" href="${escape(p.download)}" download>Download the original project (.zip)</a>` : "";
     const separate = canEmbed ? `<a class="direct-link" href="${escape(projectUrl(p,"standalone"))}" target="_blank" rel="noopener">Open in a new tab ${arrow}</a>` : "";
     let content;
     if (canEmbed) {
@@ -126,7 +127,7 @@
     }
     view.innerHTML = breadcrumb(shelf)+`<article class="project-open"><div class="folio-shell"><div class="folio-inner">
       <header class="folio-heading"><div><p class="eyebrow">${escape(label)}</p><h1 id="page-title" tabindex="-1">${escape(p.title)}</h1><p>${escape(p.summary)}</p></div>${separate}</header>${content}
-      </div></div><details class="folio-notes"><summary>Project notes</summary><div class="story-notes">${note("Who it’s for",p.audience)}${external ? "" : note("Inside the project",p.deliverable)}${p.test ? note("Field test",p.test) : ""}${p.link ? sample : ""}${trailer}</div></details></article>`;
+      </div></div><details class="folio-notes"><summary>Project notes</summary><div class="story-notes">${note("Who it’s for",p.audience)}${external ? "" : note("Inside the project",p.deliverable)}${p.test ? note("Field test",p.test) : ""}${p.link ? sample : ""}${trailer}${download}</div></details></article>`;
     if (canEmbed) {
       const frame = view.querySelector("iframe");
       if (tool || p.id === "photon-maze") frame.addEventListener("load", () => { if (frame.isConnected) sizeWorkspace(frame); },{once:true});

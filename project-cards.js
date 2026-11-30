@@ -15,7 +15,7 @@
   };
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   const label = p => labels[p.id] || "Project";
-  const frames = new Set(["chonky-hop", "snowboard", "livingpond", "chalkboard-runner", "pocket-aquarium", "photon-maze"]);
+  const frames = new Set(["chonky-hop", "snowboard", "chalkboard-runner", "pocket-aquarium", "photon-maze"]);
   function preview(p) {
     if (frames.has(p.id)) return "./gameplay-" + p.id + ".webp";
     return p.image || "";
