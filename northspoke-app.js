@@ -45,7 +45,7 @@
 
   function shelvesMarkup() {
     return '<div class="shelves">'+categories.map(shelf =>
-      `<a class="shelf shelf-${shelf.id}" href="#${shelf.id}"><span class="shelf-mark" aria-hidden="true"></span><span class="shelf-copy"><strong>${escape(shelf.title)}</strong><small>${escape(shelf.description)}</small></span><span class="shelf-arrow" aria-hidden="true">↗</span></a>`
+      `<a class="shelf shelf-${shelf.id}" href="#${shelf.id}"><span class="shelf-medal" aria-hidden="true">${window.projectCards.emblem(shelf.id)}</span><strong>${escape(shelf.title)}</strong><span class="shelf-arrow" aria-hidden="true">↗</span></a>`
     ).join("")+'</div>';
   }
   function matchProject(p, words) {
@@ -68,9 +68,9 @@
   function directory(shelf) {
     const isArchive = shelf.id === "projects";
     view.innerHTML = (isArchive ? '' : breadcrumb())+`<section class="archive" aria-labelledby="page-title">
-      <header class="archive-head"><div><h1 id="page-title" tabindex="-1">${escape(shelf.title)}</h1>${shelf.description ? '<p>'+escape(shelf.description)+'</p>' : ''}</div>
-      <label class="search"><span class="visually-hidden">Search ${isArchive ? "all projects" : "this collection"}</span><input id="filter-projects" type="search" autocomplete="off" placeholder="Search ${isArchive ? "all projects" : "this collection"}"></label></header>
-      <p id="result-count" role="status"></p><div id="listing"></div></section>`;
+      <header class="archive-head"><div><h1 id="page-title" tabindex="-1">${escape(shelf.title)}</h1></div>
+      <label class="search"><span class="visually-hidden">Search ${isArchive ? "all projects" : "this collection"}</span><input id="filter-projects" type="search" autocomplete="off" placeholder="Search"></label></header>
+      <p class="visually-hidden" id="result-count" role="status"></p><div id="listing"></div></section>`;
     const input = document.getElementById("filter-projects");
     input.value = searchTerms.get(shelf.id) || "";
     updateListing(shelf,input.value);
@@ -109,14 +109,13 @@
 
   function detail(p) {
     const shelf = shelves.get(p.categories[0]);
-    const label = window.projectCards.label(p);
     const external = p.link && new URL(p.link,location.href).origin !== location.origin;
     const canEmbed = p.link && !external;
     const tool = Boolean(p.bundle || p.id === "demo-recap");
     const sample = p.sample ? `<section class="sample"><h2>${p.stage === "prompt" ? "Original prompt" : "Worksheet"}</h2><pre id="sample-text">${escape(p.sample)}</pre><button class="copy" id="copy-sample" type="button">${escape(p.sampleTitle)}</button> <span role="status" id="copy-status"></span></section>` : "";
     const trailer = p.video ? `<details class="trailer"><summary>Watch gameplay</summary><video controls playsinline preload="none" poster="${escape(p.image)}" src="${escape(p.video)}"></video></details>` : "";
     const download = p.download ? `<a class="direct-link" href="${escape(p.download)}" download>Download the original project (.zip)</a>` : "";
-    const separate = canEmbed ? `<a class="direct-link" href="${escape(projectUrl(p,"standalone"))}" target="_blank" rel="noopener">Open in a new tab ${arrow}</a>` : "";
+    const separate = canEmbed ? `<a class="direct-link" href="${escape(projectUrl(p,"standalone"))}" target="_blank" rel="noopener">Open separately ${arrow}</a>` : "";
     let content;
     if (canEmbed) {
       content = `<div class="live-pane${tool ? "" : " stage-game"}"><iframe title="${escape(p.title)} workspace" allow="fullscreen; autoplay" allowfullscreen></iframe></div>`;
@@ -126,7 +125,7 @@
       content = '<section class="special-project">'+(sample || note("Inside the project",p.deliverable))+'</section>';
     }
     view.innerHTML = breadcrumb(shelf)+`<article class="project-open"><div class="folio-shell"><div class="folio-inner">
-      <header class="folio-heading"><div><p class="eyebrow">${escape(label)}</p><h1 id="page-title" tabindex="-1">${escape(p.title)}</h1><p>${escape(p.summary)}</p></div>${separate}</header>${content}
+      <header class="folio-heading"><div><h1 id="page-title" tabindex="-1">${escape(p.title)}</h1></div>${separate}</header>${content}
       </div></div><details class="folio-notes"><summary>Project notes</summary><div class="story-notes">${note("Who it’s for",p.audience)}${external ? "" : note("Inside the project",p.deliverable)}${p.test ? note("Field test",p.test) : ""}${p.link ? sample : ""}${trailer}${download}</div></details></article>`;
     if (canEmbed) {
       const frame = view.querySelector("iframe");
@@ -147,10 +146,8 @@
   }
   function profile(contact) {
     const heading = contact ? "Get in touch." : "I’m Henry.";
-    const copy = contact ? "Have a website in mind, a tool your team needs, or feedback on something you tried? I’d love to hear from you." : "I’m an independent developer in Calgary. I design and build websites, make browser games, and write small tools for everyday work.";
-    const second = contact ? "For a website project, I can help with design, development and deployment." : "";
-    const cta = contact ? "Open contact form" : "Contact me";
-    view.innerHTML = `<article class="profile"><p class="eyebrow">${contact ? "Contact" : "Henry Shi · Calgary, Alberta"}</p><h1 id="page-title" tabindex="-1">${heading}</h1><p class="deck">${copy}</p>${second ? '<p>'+second+'</p>' : ''}<a class="gold-button" href="${contact ? inquiry : '#services'}">${cta} ${arrow}</a></article>`;
+    const copy = contact ? "Have a website or tool in mind? I can help with design, development and deployment." : "I’m a developer in Calgary. I build websites, browser games and tools for everyday work.";
+    view.innerHTML = `<article class="profile"><h1 id="page-title" tabindex="-1">${heading}</h1><p class="deck">${copy}</p><a class="gold-button" href="${contact ? inquiry : '#services'}">${contact ? "Contact form" : "Contact me"} ${arrow}</a></article>`;
   }
   function route() {
     toggleMenu(false);

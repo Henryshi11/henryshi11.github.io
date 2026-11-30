@@ -1,36 +1,26 @@
 (() => {
   "use strict";
-  const labels = {
-    aurelride:"Cycling world", "photon-maze":"Optical puzzle", teris:"iPhone tower defense",
-    "chonky-hop":"Arcade game", snowboard:"Snowboard descent", livingpond:"Interactive pond",
-    "chalkboard-runner":"One-button runner", "pocket-aquarium":"Aquarium simulation",
-    "snow-visit":"Field records", "market-margin":"Market calculator", "permit-watch":"Permit explorer",
-    "demo-recap":"Sampling report", "contractor-renewals":"Renewal tracker",
-    "cleaning-handover":"Inspection report", "bid-packet":"Bid checklist",
-    "label-review":"Packaging review", "supplier-quotes":"Quote comparison",
-    "property-handover":"Property record", "invoice-match":"Invoice review",
-    "asmr-maker":"Sound studio", "data-impact":"Chart animation", "prompt-catalog":"Prompt library",
-    "retail-photo-brief":"Photography prompt", "comic-storyboards":"Storyboard studio",
-    "quiz-engine":"Quiz builder", "study-practice":"Math notebook", "conversation-companion":"Conversation prototype"
-  };
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const label = p => labels[p.id] || "Project";
+
   const frames = new Set(["chonky-hop", "snowboard", "chalkboard-runner", "pocket-aquarium", "photon-maze"]);
   function preview(p) {
     if (frames.has(p.id)) return "./gameplay-" + p.id + ".webp";
     return p.image || "";
   }
+  function emblem(id) {
+    return `<svg class="mint-mark" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="./gold-emblems.svg#${esc(id)}"></use></svg>`;
+  }
   function front(p, eager=false) {
-    const image = preview(p);
-    const media = image ? `<span class="card-image"><img src="${esc(image)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></span>` : "";
-    const description = image ? "" : `<span class="card-summary">${esc(p.summary)}</span>`;
-    return `<span class="card-face${image ? " with-preview" : ""}">${media}<span class="card-caption"><span class="card-type">${esc(label(p))}</span><span class="card-title"><strong>${esc(p.title)}</strong><i aria-hidden="true">↗</i></span>${description}</span></span>`;
+    const img=preview(p);
+    const suit=p.categories[0];
+    const mark=p.id==="teris" ? "games" : p.id;
+    const art=img
+      ? `<span class="card-window"><img src="${esc(img)}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async"></span>`
+      : `<span class="coin-field" aria-hidden="true"><span class="coin-rays"></span><span class="coin-center">${emblem(mark)}</span></span>`;
+    return `<span class="mint-face suit-${esc(suit)}">${art}<span class="cartouche"><strong>${esc(p.title)}</strong></span><span class="mint-frame" aria-hidden="true"></span><span class="mint-glint" aria-hidden="true"></span></span>`;
   }
   function card(p) {
     return `<a class="project-card" data-project="${esc(p.id)}" href="#project/${esc(p.id)}" aria-label="Open ${esc(p.title)}">${front(p)}</a>`;
-  }
-  function reverse(p) {
-    return `<span class="back-pattern" aria-hidden="true"></span><span class="back-title"><small>${esc(label(p))}</small><strong>${esc(p.title)}</strong></span>`;
   }
   let transition = null;
   function dismiss() {
@@ -57,7 +47,8 @@
     const layer=document.createElement("div");
     layer.className="turn-stage";
     layer.setAttribute("aria-hidden","true");
-    layer.innerHTML='<div class="turn-veil"></div><div class="turn-object"><span class="turn-front project-card">'+front(p,true)+'</span><span class="turn-back">'+reverse(p)+'</span></div>';
+    layer.innerHTML='<div class="turn-veil"></div><div class="turn-object"><span class="turn-front project-card">'+front(p,true)+'</span><span class="turn-back"></span></div>';
+    layer.querySelector(".turn-front").dataset.project=p.id;
     const item=layer.querySelector(".turn-object");
     Object.assign(item.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px"});
     document.body.append(layer);
@@ -101,5 +92,5 @@
       ["--rx","--ry","--light-x"].forEach(key=>el.style.removeProperty(key));
     });
   }
-  window.projectCards = {card,label,bind,onRoute};
+  window.projectCards = {card,emblem,bind,onRoute};
 })();

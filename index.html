@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101216">
+  <meta name="theme-color" content="#e5cea2">
   <meta name="description" content="Henry Shi’s collection of free games, creative experiments and practical tools, made in Calgary.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Henry Shi · Northspoke Works">
@@ -12,30 +12,34 @@
   <meta name="twitter:card" content="summary">
   <title>Henry Shi · Northspoke Works</title>
   <link rel="stylesheet" href="./northspoke-studio.css?v=rim9">
-  <link rel="stylesheet" href="./project-cards.css?v=rim9">
+  <link rel="stylesheet" href="./project-cards.css?v=aurum11">
   <script src="./northspoke-catalog.js?v=pond10" defer></script>
-  <script src="./project-cards.js?v=pond10" defer></script>
-  <script src="./northspoke-app.js?v=pond10" defer></script>
+  <script src="./project-cards.js?v=aurum11" defer></script>
+  <script src="./northspoke-app.js?v=aurum11" defer></script>
 </head>
 <body class="gallery">
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap mast">
-    <a class="wordmark" href="#home" aria-label="Northspoke Works home"><i class="monogram" aria-hidden="true"></i>Northspoke Works</a>
+    <a class="wordmark" href="#home" aria-label="Northspoke Works home"><svg class="brand-seal" aria-hidden="true" viewBox="0 0 32 32"><use href="./gold-emblems.svg#compass"></use></svg>Northspoke Works</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
-    <nav id="site-navigation" aria-label="Main navigation"><a href="#projects">Project archive</a><a href="#about">About</a><a href="#services">Contact <span aria-hidden="true">↗</span></a></nav>
+    <nav id="site-navigation" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#services">Contact <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <div id="gallery-home">
       <section class="studio-home" aria-labelledby="index-title">
-        <header><p class="eyebrow signature">Henry Shi <span aria-hidden="true"></span> Calgary, Canada</p>
-          <h1 id="index-title">Games, tools<br> <em>&amp; experiments.</em></h1>
-          <p class="deck">I’m an independent developer. Explore my projects and try them for free.</p></header>
+        <header class="portrait-panel">
+          <div class="portrait-copy"><span class="hero-rule" aria-hidden="true"></span>
+            <h1 id="index-title">Henry <em>Shi</em></h1>
+            <p>Independent developer in Calgary.</p>
+            <a class="gold-button" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
         <nav id="home-collections" aria-label="Project collections"></nav>
       </section>
       <noscript><p class="no-script">Enable JavaScript to browse the archive. You can also <a href="./aurelride/">play AurelRide</a> or <a href="./demo-recap.html?v=rim9">open the grocery demo recap</a>.</p></noscript>
     </div>
     <div id="route-view" hidden></div>
   </main>
-  <footer class="wrap foot"><span>Henry Shi</span><span>Calgary, Alberta</span></footer>
+  <div class="end-rule wrap" aria-hidden="true"><span></span></div>
 </body>
 </html>
