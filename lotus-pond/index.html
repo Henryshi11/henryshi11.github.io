@@ -11,9 +11,8 @@
     canvas, #still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
     canvas { display: block; touch-action: none }
     [hidden] { display: none !important }
-    .controls { position: absolute; right: 12px; bottom: max(12px,env(safe-area-inset-bottom)); left: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none }
-    .controls span, .controls label { background: #102823e8; border-radius: 5px; padding: 6px 9px }
-    .controls label { display: flex; align-items: center; gap: 6px; pointer-events: auto }
+    .controls { position: absolute; right: 12px; bottom: max(12px,env(safe-area-inset-bottom)) }
+    .controls label { display: flex; align-items: center; gap: 6px; background: #102823e8; border-radius: 5px; padding: 6px 9px }
     select { font: inherit; color: #fff; background: #132f29; border: 1px solid #a3b7a8; border-radius: 3px; padding: 4px }
     #fallback { position: absolute; bottom: 0; margin: 12px; max-width: 34rem; padding: 8px 12px; background: #102823ed; border-radius: 5px }
     a { color: #fff1be }
@@ -24,7 +23,6 @@
   <canvas id="pond" tabindex="0" aria-label="Interactive koi pond. Click or tap the water for ripples. Press W to change the weather."></canvas>
   <img id="still" hidden src="release/LotusPond/preview.jpg" alt="Koi and lotus leaves in the sunlit pond">
   <div class="controls" hidden>
-    <span>Tap the water to make ripples.</span>
     <label>Weather <select id="weather"><option value="auto">Auto</option><option value="sunny">Sunny</option><option value="rain">Rain</option></select></label>
   </div>
   <p id="fallback" hidden>This is a still from the pond. The live scene needs WebGL 2 with floating-point rendering. <a href="release/LotusPond/preview.jpg">View the full image</a></p>
