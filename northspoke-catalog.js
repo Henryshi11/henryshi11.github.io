@@ -12,7 +12,7 @@ window.northspokeCatalog = {
   projects: [
     {
       id: "snow-visit", title: "Snow service packet", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "local-tools", link: "./workbench.html?tool=snow-visit", action: "Build a service packet",
+      bundle: "local-tools", link: "./workbench.html?tool=snow-visit&v=showcase5", action: "Build a service packet",
       summary: "Group snow visits by property, attach completion photos and separate chargeable visits from seasonal work.",
       audience: "Small snow contractors preparing property-specific billing attachments.",
       deliverable: "Enter completed visits, dates, time on site, work and material notes. Review the packet, print it and export billing lines.",
@@ -20,7 +20,7 @@ window.northspokeCatalog = {
     },
     {
       id: "market-margin", title: "Market stall break-even", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "market-tool", link: "./workbench.html?tool=market-margin", action: "Calculate stall earnings",
+      bundle: "market-tool", link: "./workbench.html?tool=market-margin&v=showcase5", action: "Calculate stall earnings",
       summary: "Compare a flat booth fee with a sales commission. See the units needed to break even and check the organizer’s payout.",
       audience: "Food vendors choosing a Calgary market or reconciling the day’s sales.",
       deliverable: "Enter a menu mix, product costs and event expenses to calculate projected earnings. Compare a settlement with the expected payout and export the figures.",
@@ -28,7 +28,7 @@ window.northspokeCatalog = {
     },
     {
       id: "permit-watch", title: "Commercial permit shortlist", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "permit-tool", link: "./workbench.html?tool=permit-watch", action: "Explore commercial permits",
+      bundle: "permit-tool", link: "./workbench.html?tool=permit-watch&v=showcase5", action: "Explore commercial permits",
       summary: "Find recent Calgary commercial permit activity, narrow it to your trade and export a shortlist for further research.",
       audience: "Commercial cleaning and sign shops researching new local projects.",
       deliverable: "Filter the City’s public permit records by trade and timing. Review the source before deciding whether to pursue a project.",
@@ -36,7 +36,7 @@ window.northspokeCatalog = {
     },
     {
       id: "asmr-maker", title: "ASMR loop maker", categories: ["creative", "tools"], stage: "prototype",
-      bundle: "media-tools", link: "./workbench.html?tool=asmr-maker", action: "Make an ASMR loop",
+      bundle: "media-tools", link: "./workbench.html?tool=asmr-maker&v=showcase5", action: "Make an ASMR loop",
       summary: "Compose a short animated sound loop from different materials and record it in a supported browser.",
       audience: "Creators testing short audiovisual loops for vertical video.",
       deliverable: "Preview an animation, choose its sound treatment and record a clip in browsers with media recording support.",
@@ -47,13 +47,13 @@ window.northspokeCatalog = {
       summary: "Turn a sampling shift into a one-page report a food brand can use to plan its next store visit.",
       audience: "Calgary food brands and coordinators running in-store tastings.",
       deliverable: "Enter a store, product and date, add shift figures and shopper feedback, then print a report or save a PDF using your browser. Try the example to see a completed recap.",
-      link: "./demo-recap.html", action: "Open the recap tool",
+      link: "./demo-recap.html?v=showcase5", action: "Open the recap tool",
       sampleTitle: "Copy the shift worksheet",
       sample: "Store and date:\nProduct and shift hours:\nSamples handed out:\nUnits sold (leave blank if unknown):\nStock or setup issues:\nOne shopper comment:\nWhat should change next time?\nReviewed by:"
     },
     {
       id: "contractor-renewals", title: "Contractor renewal tracker", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "field-tools", link: "./workbench.html?tool=contractor-renewals", action: "Open renewal tracker",
+      bundle: "field-tools", link: "./workbench.html?tool=contractor-renewals&v=showcase5", action: "Open renewal tracker",
       summary: "Give a small contractor one place to see whose certificate or insurance document needs attention before the next job.",
       audience: "Owners and office coordinators at small Calgary contracting firms.",
       deliverable: "A roster showing document type, expiry date, responsible person and renewal status. A weekly list highlights upcoming dates and missing records.",
@@ -61,7 +61,7 @@ window.northspokeCatalog = {
     },
     {
       id: "cleaning-handover", title: "Cleaning sign-off report", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "field-tools", link: "./workbench.html?tool=cleaning-handover", action: "Build a cleaning report",
+      bundle: "field-tools", link: "./workbench.html?tool=cleaning-handover&v=showcase5", action: "Build a cleaning report",
       summary: "Hand a site manager a room-by-room record of a commercial clean, including anything that still needs attention.",
       audience: "Calgary cleaning crews and the managers who accept completed work.",
       deliverable: "A mobile room checklist with space for a photo, an exception and the name of the reviewer. The handover groups unresolved items on the first page.",
@@ -69,7 +69,7 @@ window.northspokeCatalog = {
     },
     {
       id: "bid-packet", title: "Bid document checklist", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "field-tools", link: "./workbench.html?tool=bid-packet", action: "Build a bid checklist",
+      bundle: "field-tools", link: "./workbench.html?tool=bid-packet&v=showcase5", action: "Build a bid checklist",
       summary: "Pull submission requirements, attachments and deadlines out of a tender so a small bidder can check its package.",
       audience: "Estimators and owners preparing construction or engineering bids in the Calgary area.",
       deliverable: "A review sheet with a source page for each requirement, an owner, a due date and a space for questions. The bidder signs off on the final interpretation.",
@@ -77,7 +77,7 @@ window.northspokeCatalog = {
     },
     {
       id: "label-review", title: "Food label review packet", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "commerce-tools", link: "./workbench.html?tool=label-review", action: "Compare labels",
+      bundle: "commerce-tools", link: "./workbench.html?tool=label-review&v=showcase5", action: "Compare labels",
       summary: "Put package artwork and product specifications side by side so a reviewer can resolve discrepancies before printing.",
       audience: "Small food importers, distributors and label reviewers serving local retailers.",
       deliverable: "A comparison of product names, ingredients, quantities and language versions with page references and a list of open questions for the qualified reviewer.",
@@ -85,7 +85,7 @@ window.northspokeCatalog = {
     },
     {
       id: "supplier-quotes", title: "Supplier quote comparison", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "commerce-tools", link: "./workbench.html?tool=supplier-quotes", action: "Compare quotes",
+      bundle: "commerce-tools", link: "./workbench.html?tool=supplier-quotes&v=showcase5", action: "Compare quotes",
       summary: "Compare quotes after pack size, minimum order and delivery fees have been brought onto the same basis.",
       audience: "Independent grocers, cafés and wholesale buyers in Calgary.",
       deliverable: "A comparison sheet showing unit cost and delivered order total at the buyer’s chosen quantity, with missing terms flagged before a supplier is selected.",
@@ -93,7 +93,7 @@ window.northspokeCatalog = {
     },
     {
       id: "property-handover", title: "Property handover record", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "field-tools", link: "./workbench.html?tool=property-handover", action: "Create a handover record",
+      bundle: "field-tools", link: "./workbench.html?tool=property-handover&v=showcase5", action: "Create a handover record",
       summary: "Pair move-in and move-out observations by room so a property manager can trace when a condition was recorded.",
       audience: "Small Calgary property management teams handling unit turnovers.",
       deliverable: "A dated room-by-room packet with matched photos, notes, missing views and space for both parties’ observations.",
@@ -101,7 +101,7 @@ window.northspokeCatalog = {
     },
     {
       id: "invoice-match", title: "Invoice and work-log check", categories: ["calgary", "tools"], stage: "prototype",
-      bundle: "commerce-tools", link: "./workbench.html?tool=invoice-match", action: "Reconcile work logs",
+      bundle: "commerce-tools", link: "./workbench.html?tool=invoice-match&v=showcase5", action: "Reconcile work logs",
       summary: "Match billed visits and hours against completed job records before an invoice goes out.",
       audience: "Local service companies that bill for shifts, visits or hours on site.",
       deliverable: "A reconciliation table linking each invoice line to a job, date and recorded hours. Unmatched entries and rate differences go into a review list.",
@@ -130,7 +130,7 @@ window.northspokeCatalog = {
     },
     {
       id: "chonky-hop", title: "Chonky Hop", categories: ["games", "creative"], stage: "prototype",
-      bundle: "play-scenes", link: "./workbench.html?tool=chonky-hop", action: "Play Chonky Hop",
+      bundle: "play-scenes", link: "./workbench.html?tool=chonky-hop&v=showcase5", action: "Play Chonky Hop",
       summary: "A round cat hops between soft surfaces, with a different landing sound and bounce for each one.",
       audience: "Mobile players and viewers who enjoy tactile animation and relaxing sound.",
       deliverable: "A short route across three materials, playable by tapping or watchable as a continuous loop.",
@@ -138,7 +138,7 @@ window.northspokeCatalog = {
     },
     {
       id: "snowboard", title: "Alpine snowboard", categories: ["games"], stage: "prototype",
-      bundle: "play-scenes", link: "./workbench.html?tool=snowboard", action: "Ride the slope",
+      bundle: "play-scenes", link: "./workbench.html?tool=snowboard&v=showcase5", action: "Ride the slope",
       summary: "Follow a snowboarder down a long mountain slope, with the landscape, speed and recovery from a fall at the centre of the experience.",
       audience: "Browser players looking for a short, scenic downhill run.",
       deliverable: "One continuous descent with a readable rider silhouette, a broad turn, a drop and a recoverable tumble.",
@@ -146,7 +146,7 @@ window.northspokeCatalog = {
     },
     {
       id: "livingpond", title: "LivingPond", categories: ["games", "creative"], stage: "prototype",
-      bundle: "play-scenes", link: "./workbench.html?tool=livingpond", action: "Visit the pond",
+      bundle: "play-scenes", link: "./workbench.html?tool=livingpond&v=showcase5", action: "Visit the pond",
       summary: "An interactive desktop pond where koi respond differently to the same ripple.",
       audience: "People who like quiet, lightly interactive desktop scenes.",
       deliverable: "A public preview built around one pond, clusters of lotus leaves and a ripple that a viewer can trigger.",
@@ -154,7 +154,7 @@ window.northspokeCatalog = {
     },
     {
       id: "quiz-engine", title: "Quiz Engine", categories: ["tools", "creative"], stage: "prototype",
-      bundle: "creative-tools", link: "./workbench.html?tool=quiz-engine", action: "Build a quiz",
+      bundle: "creative-tools", link: "./workbench.html?tool=quiz-engine&v=showcase5", action: "Build a quiz",
       summary: "Turn a short set of questions and scoring rules into a mobile-friendly quiz with a shareable result.",
       audience: "Creators who want to publish and revise a themed quiz.",
       deliverable: "One complete quiz with editable questions, transparent scoring and a distinct result for each outcome.",
@@ -162,7 +162,7 @@ window.northspokeCatalog = {
     },
     {
       id: "data-impact", title: "Data Impact Engine", categories: ["tools", "creative"], stage: "prototype",
-      bundle: "media-tools", link: "./workbench.html?tool=data-impact", action: "Edit a sequence",
+      bundle: "media-tools", link: "./workbench.html?tool=data-impact&v=showcase5", action: "Edit a sequence",
       summary: "Edit a long time series into a short video where viewers can follow the turning points.",
       audience: "Video creators explaining market history, games or other subjects with time-series data.",
       deliverable: "A captioned sequence with consistent axes, dated milestones and sound cues matched to the underlying numbers.",
@@ -170,7 +170,7 @@ window.northspokeCatalog = {
     },
     {
       id: "prompt-catalog", title: "Prompt card library", categories: ["tools", "creative"], stage: "prototype",
-      bundle: "creative-tools", link: "./workbench.html?tool=prompt-catalog", action: "Browse prompt cards",
+      bundle: "creative-tools", link: "./workbench.html?tool=prompt-catalog&v=showcase5", action: "Browse prompt cards",
       summary: "Pair each original prompt with the task it solves and a small example of the expected output.",
       audience: "Creators who keep rewriting prompts for repeatable tasks.",
       deliverable: "A browsable set of cards with a short brief, editable inputs and a copyable prompt. The two browser exercises here are early examples.",
@@ -178,7 +178,7 @@ window.northspokeCatalog = {
     },
     {
       id: "study-practice", title: "Math practice notebook", categories: ["tools"], stage: "prototype",
-      bundle: "creative-tools", link: "./workbench.html?tool=study-practice", action: "Practice math",
+      bundle: "creative-tools", link: "./workbench.html?tool=study-practice&v=showcase5", action: "Practice math",
       summary: "Help a student find the first incorrect step in a worked problem and retry that step on a nearby example.",
       audience: "Introductory university mathematics students and tutors.",
       deliverable: "One topic with worked examples, a short hint at each common mistake and a fresh problem to try independently.",
@@ -186,7 +186,7 @@ window.northspokeCatalog = {
     },
     {
       id: "conversation-companion", title: "AI conversation companion", categories: ["tools"], stage: "prototype",
-      bundle: "media-tools", link: "./workbench.html?tool=conversation-companion", action: "Meet the character",
+      bundle: "media-tools", link: "./workbench.html?tool=conversation-companion&v=showcase5", action: "Meet the character",
       summary: "Explore how a fictional conversation partner can remember chosen details across short sessions.",
       audience: "People interested in character-driven conversation.",
       deliverable: "A single character and a small set of user-editable memories, with a clear way to start fresh.",
@@ -202,7 +202,7 @@ window.northspokeCatalog = {
     },
     {
       id: "chalkboard-runner", title: "Chalkboard runner prompt", categories: ["creative"], stage: "prompt",
-      bundle: "prompt-scenes", link: "./workbench.html?tool=chalkboard-runner", action: "Play the runner",
+      bundle: "prompt-scenes", link: "./workbench.html?tool=chalkboard-runner&v=showcase5", action: "Play the runner",
       summary: "A one-button game brief with a repeatable opening sequence and an accessible restart.",
       audience: "Anyone practising browser-game prototyping with Canvas.",
       deliverable: "Copy the brief into a coding assistant or use it as a small implementation exercise.",
@@ -210,7 +210,7 @@ window.northspokeCatalog = {
     },
     {
       id: "pocket-aquarium", title: "Pocket aquarium prompt", categories: ["creative"], stage: "prompt",
-      bundle: "prompt-scenes", link: "./workbench.html?tool=pocket-aquarium", action: "Open the aquarium",
+      bundle: "prompt-scenes", link: "./workbench.html?tool=pocket-aquarium&v=showcase5", action: "Open the aquarium",
       summary: "A small Canvas exercise in fish movement, population controls and pausing a scene.",
       audience: "Creators learning to specify interactive animations.",
       deliverable: "Copy the brief and test whether the controls preserve each school’s movement when the count changes.",
@@ -218,7 +218,7 @@ window.northspokeCatalog = {
     },
     {
       id: "comic-storyboards", title: "Short comic storyboard", categories: ["creative"], stage: "prototype",
-      bundle: "creative-tools", link: "./workbench.html?tool=comic-storyboards", action: "Build a storyboard",
+      bundle: "creative-tools", link: "./workbench.html?tool=comic-storyboards&v=showcase5", action: "Build a storyboard",
       summary: "Plan a vertical comic around a final image that changes how the audience reads the opening scene.",
       audience: "Independent creators making short English-language comics.",
       deliverable: "A four-page storyboard with a visible action, a camera choice and a dialogue limit for each page.",
