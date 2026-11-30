@@ -2,17 +2,20 @@
   "use strict";
   const api = "https://data.calgary.ca/resource/c2es-76ed.json";
   const catalogue = "https://data.calgary.ca/d/c2es-76ed";
-  const fields = ["permitnum","issueddate","statuscurrent","permitclassgroup","permitclassmapped","permitclass","workclass","communityname","estprojectcost"];
+  const fields = ["permitnum","issueddate","statuscurrent","permitclassgroup","permitclassmapped","permitclass","workclass","communityname","estprojectcost","originaladdress"];
   const cap = 1000;
   const cad = new Intl.NumberFormat("en-CA", {style:"currency", currency:"CAD", maximumFractionDigits:0});
 
-  // Historical examples from City of Calgary Open Data, Building Permits (c2es-76ed).
+  // Selected records checked against the City's feed on 2026-11-29.
+  const sampleWeekEnd = "2026-11-29";
   const archive = [
-    ["BP2023-21956","2024-02-22","Completed","3402 - Office","Alteration","BELTLINE","324000"],
-    ["BP2023-19979","2024-02-12","Completed","3106 - Retail Shop","Alteration","RAMSAY",""],
-    ["BP2023-20704","2024-01-08","Completed","3402 - Office","Alteration","DOWNTOWN COMMERCIAL CORE","96078"],
-  ].map(([permitnum,issueddate,statuscurrent,permitclass,workclass,communityname,estprojectcost]) =>
-    ({permitnum,issueddate,statuscurrent,permitclassgroup:"Commercial",permitclassmapped:"Non-Residential",permitclass,workclass,communityname,estprojectcost}));
+    ["BP2026-16758","2026-11-25","3106 - Retail Shop","Alteration","WILLOW PARK","120000","Retail fit-out. Ask the general contractor whether the tenant or builder handles final cleaning and storefront signage."],
+    ["BP2026-19355","2026-11-26","3605 - Food Kiosk","Alteration","DOWNTOWN COMMERCIAL CORE","300000","Kiosk alteration. Ask the tenant coordinator about the handover date and whether common-area cleaning is covered separately."],
+    ["BP2026-19909","2026-11-26","3403 - Office, Medical","Alteration","SOUTHWOOD","376000","Medical office alteration. Ask the project manager who awards the post-construction clean and which areas are included."],
+    ["BP2026-21023","2026-11-26","3508 - Exhibition Building","Alteration","BELTLINE","881345","Exhibition building alteration. Check whether the operator’s existing team covers the handover or if the builder retains that scope."],
+    ["BP2026-10798","2026-11-25","3203 - Warehouse","New","STONEY 1","12104715","New warehouse. Ask the general contractor about the construction schedule and whether office and warehouse handovers are tendered separately."]
+  ].map(([permitnum,issueddate,permitclass,workclass,communityname,estprojectcost,note]) =>
+    ({permitnum,issueddate,statuscurrent:"Issued Permit",permitclassgroup:"Commercial",permitclassmapped:"Non-Residential",permitclass,workclass,communityname,estprojectcost,note}));
 
   function dateOnly(value) {
     const text = String(value || "").trim();
@@ -89,12 +92,12 @@
           <label>Status<select id="pw-status"><option value="all">All recorded statuses</option><option value="active">Exclude closed records</option></select></label>
         </div>
         <div class="actions print-hide"><button class="primary" type="button" id="pw-live">Load current permits</button>
-          <button type="button" id="pw-archive">View historical examples</button><button id="pw-export" type="button" disabled>Export matches (CSV)</button></div>
+          <button type="button" id="pw-archive">View the Nov 29 sample issue</button><button id="pw-export" type="button" disabled>Export matches (CSV)</button></div>
         <details class="print-hide"><summary>Import a City CSV</summary><p>Export a filtered file from <a href="${catalogue}" target="_blank" rel="noopener">Open Calgary</a>. Include permit number, issue date and both class fields. Files up to 10 MB are read in this tab. The date window ends on the newest eligible issue date in the file.</p>
           <label>Permit data <input id="pw-file" type="file" accept=".csv,text/csv"></label></details>
       </section>
       <p id="pw-message" role="status"></p><section class="work-card output" aria-label="Permit results">
-        <h2 id="pw-title">Historical examples</h2><p id="pw-context" class="muted"></p><p id="pw-count" aria-live="polite"></p><div id="pw-rows"></div>
+        <h2 id="pw-title">Sample issue · November 29, 2026</h2><p id="pw-context" class="muted"></p><p id="pw-count" aria-live="polite"></p><div id="pw-rows"></div>
       </section><p class="muted">Source: City of Calgary, <a href="${catalogue}" target="_blank" rel="noopener">Building Permits (c2es-76ed)</a>, under the <a href="https://data.calgary.ca/d/u45n-7awa" target="_blank" rel="noopener">Open Calgary terms</a>. Only records classified both Commercial and Non-Residential are eligible. Estimates refer to the full construction project.</p>`;
     const el=id=>root.querySelector("#pw-"+id);
     let rows=[], shown=[], mode="", anchor="", request=0, controller, checked="", importLabel="", capped=false, liveDays="";
@@ -103,8 +106,8 @@
       const area=el("area").value.trim().toUpperCase(), active=el("status").value === "active";
       shown=rows.filter(r=>r.issueddate>=start && r.issueddate<=anchor && tradeFits(r,trade) &&
         (r.communityname||"").toUpperCase().includes(area) && (!active || !/completed|closed|cancelled|canceled|revoked|expired|refused|withdrawn/i.test(r.statuscurrent || "")));
-      el("title").textContent=mode==="archive"?"Historical examples":mode==="live"?"City permit results":"Imported permit results";
-      el("context").textContent=(mode==="archive"?"Archived City records. These completed projects illustrate the report. ":
+      el("title").textContent=mode==="archive"?"Sample issue · November 29, 2026":mode==="live"?"City permit results":"Imported permit results";
+      el("context").textContent=(mode==="archive"?"Five selected permits from the November 23–29 issue, with a follow-up question for each. Statuses were recorded on November 29. ":
         mode==="live"?"City feed checked "+checked+". ":"File: "+importLabel+". ")+"Issue-date window: "+start+" to "+anchor+"."+
         (capped?" Showing the newest "+cap+" commercial records in this window. Shorten the period for a smaller source set.":"");
       el("count").textContent=shown.length+(shown.length===1?" matching permit.":" matching permits.")+
@@ -114,6 +117,8 @@
         const hasCost=String(r.estprojectcost??"").trim()!=="" && Number.isFinite(cost) && cost>=0;
         return `<article style="border-top:1px solid #c9ceca;padding:.8rem 0"><strong>${esc(r.permitclass || "Commercial project")}</strong> · ${esc(r.communityname || "Community unlisted")}
           <p>${esc(r.workclass || "Work type unlisted")} · ${esc(r.statuscurrent || "Status unlisted")} · Issued ${esc(r.issueddate)}${hasCost?" · Project estimate "+esc(cad.format(cost)):""}</p>
+          ${r.originaladdress?"<p>Commercial site: "+esc(r.originaladdress)+"</p>":""}
+          ${r.note?"<p>"+esc(r.note)+"</p>":""}
           <a href="${esc(sourceRecord(r.permitnum))}" target="_blank" rel="noopener">${esc(r.permitnum)} · City record</a></article>`;
       }).join("") || "<p>Try another trade, community or date window.</p>";
       el("export").disabled=!shown.length;
@@ -123,7 +128,7 @@
       for(const row of records) if(eligible(row)) unique.set(row.permitnum,{...row,issueddate:dateOnly(row.issueddate)});
       rows=[...unique.values()].sort((a,b)=>b.issueddate.localeCompare(a.issueddate)||a.permitnum.localeCompare(b.permitnum));
       mode=kind;
-      anchor=kind==="live"?today():rows[0]?.issueddate||today();
+      anchor=kind==="live"?today():kind==="archive"?sampleWeekEnd:rows[0]?.issueddate||today();
       render();
     }
     function invalidate() {
@@ -157,7 +162,7 @@
       }
     }
     el("live").onclick=live;
-    el("archive").onclick=()=>{invalidate(); capped=false; el("message").textContent=""; el("days").value="90"; el("area").value=""; el("trade").value="all"; el("status").value="all"; setRows(archive,"archive");};
+    el("archive").onclick=()=>{invalidate(); capped=false; el("message").textContent=""; el("days").value="7"; el("area").value=""; el("trade").value="all"; el("status").value="all"; setRows(archive,"archive");};
     el("days").onchange=()=>{if(mode==="live" || el("live").disabled)live();else render();};
     el("trade").onchange=el("status").onchange=render; el("area").oninput=render;
     el("file").onchange=async()=>{
@@ -171,9 +176,9 @@
       finally{el("file").value="";}
     };
     el("export").onclick=()=>{
-      const lines=[["Source","Window end","Permit","Issued","Status","Use","Work","Community","Project estimate CAD","City record"],...shown.map(r=>[mode==="archive"?"Historical examples":mode==="live"?"City API":"Imported CSV",anchor,r.permitnum,r.issueddate,r.statuscurrent,r.permitclass,r.workclass,r.communityname,r.estprojectcost,sourceRecord(r.permitnum)])];
+      const lines=[["Source","Window end","Permit","Issued","Status","Use","Work","Community","Commercial site","Project estimate CAD","Follow-up","City record"],...shown.map(r=>[mode==="archive"?"November 29 sample issue":mode==="live"?"City API":"Imported CSV",anchor,r.permitnum,r.issueddate,r.statuscurrent,r.permitclass,r.workclass,r.communityname,r.originaladdress,r.estprojectcost,r.note,sourceRecord(r.permitnum)])];
       ui.download("calgary-commercial-permits-"+mode+"-"+anchor+".csv",lines.map(row=>row.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
     };
-    el("days").value="90"; setRows(archive,"archive");
+    el("days").value="7"; setRows(archive,"archive");
   };
 })();
