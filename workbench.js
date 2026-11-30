@@ -21,7 +21,7 @@
   const project = catalog.projects.find(item => item.id === id && item.bundle);
   if (!project) {
     document.getElementById("title").textContent = "Choose a project";
-    root.innerHTML = '<p><a href="./?v=showcase5#projects">Browse the studio directory</a></p>';
+    root.innerHTML = '<p><a href="./?v=folio6#projects">Browse the studio directory</a></p>';
     return;
   }
   const category = catalog.categories.find(item => item.id === project.categories[0]);
@@ -29,15 +29,9 @@
   document.getElementById("title").textContent = project.title;
   document.getElementById("description").textContent = project.summary;
   const back = document.getElementById("back");
-  back.href = "./?v=showcase5#" + category.id;
+  back.href = "./?v=folio6#" + category.id;
   back.textContent = "← " + category.title;
-  document.getElementById("brief").href = "./?v=showcase5#project/" + id;
-  const contact = document.querySelector(".bench-contact");
-  document.getElementById("contact-copy").textContent = category.description;
-  const collectionLink = document.getElementById("collection-link");
-  collectionLink.href = "./?v=showcase5#" + category.id;
-  collectionLink.textContent = "Browse " + category.title;
-  contact.hidden = false;
+  document.getElementById("brief").href = "./?v=folio6#project/" + id;
   window.studioTools = Object.create(null);
   const escapeChars = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const ui = {
@@ -75,7 +69,7 @@
     }
   };
   function showFailure() {
-    root.innerHTML = '<p>This project could not be opened. <a href="">Reload the workspace</a> or <a href="./?v=showcase5#projects">choose another project</a>.</p>';
+    root.innerHTML = '<p>This project could not be opened. <a href="">Reload the workspace</a> or <a href="./?v=folio6#projects">choose another project</a>.</p>';
   }
   const script = document.createElement("script");
   const revision = project.bundle === "permit-tool" ? "nov29" : "work1";

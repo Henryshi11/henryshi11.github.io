@@ -1,255 +1,159 @@
 (() => {
   "use strict";
   const { categories, projects, stages } = window.northspokeCatalog;
-  const categoriesById = new Map(categories.map(category => [category.id, category]));
-  const projectsById = new Map(projects.map(project => [project.id, project]));
-  const directories = new Map([
-    ["projects", { title: "All projects", description: "Try a free tool, play a game or explore a creative experiment. Open a project brief to read how it works." }],
-    ...categories.map(category => [category.id, category]),
-    ["plans", { title: "Project briefs", description: "Explore the original project ideas, their working versions and the next question to test with users." }]
-  ]);
-  const aliases = { collection: "creative", workflow: "project/invoice-match", top: "home", pilots: "calgary" };
-  const inquiryUrl = "https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform";
+  const lookup = new Map(projects.map(project => [project.id, project]));
+  const shelves = new Map(categories.map(category => [category.id, category]));
+  const archive = {id:"projects", title:"Project archive"};
+  const briefs = {id:"plans", title:"Project briefs"};
+  const aliases = {pilots:"calgary", collection:"creative", workflow:"project/invoice-match", top:"home", contact:"services"};
+  const inquiry = "https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform";
   const home = document.getElementById("home");
   const view = document.getElementById("route-view");
-  const about = document.getElementById("about");
-  const main = document.getElementById("main");
-  const searchTerms = new Map();
-  const previewArt = id => typeof window.studioPreview === "function" ? window.studioPreview(id) : "";
   const menu = document.querySelector(".menu-toggle");
   const navigation = document.getElementById("site-navigation");
-  function closeMenu() {
-    menu.setAttribute("aria-expanded","false");
-    navigation.classList.remove("expanded");
-  }
-  menu.addEventListener("click", () => {
-    const expanded = menu.getAttribute("aria-expanded") !== "true";
+  const searchTerms = new Map();
+  let previous = null;
+
+  function toggleMenu(expanded) {
     menu.setAttribute("aria-expanded", String(expanded));
     navigation.classList.toggle("expanded", expanded);
-  });
-  navigation.addEventListener("click", closeMenu);
+  }
+  menu.addEventListener("click", () => toggleMenu(menu.getAttribute("aria-expanded") !== "true"));
+  navigation.addEventListener("click", () => toggleMenu(false));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      closeMenu();
+      toggleMenu(false);
       menu.focus();
     }
   });
-  let currentDirectory = "";
-  let previousRoute = "";
-  let firstRender = true;
 
-  function escapeHtml(value) {
-    const escapes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-    return String(value).replace(/[&<>"']/g, character => escapes[character]);
+  function escape(value) {
+    const chars = {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"};
+    return String(value).replace(/[&<>"']/g, char => chars[char]);
   }
-
-  function directoryEntries(id) {
+  const arrow = '<span aria-hidden="true">↗</span>';
+  function art(project) {
+    if (project.id === "livingpond") return '<img src="./foil-livingpond.webp" alt="" loading="lazy">';
+    return window.studioPreview(project.id);
+  }
+  function entries(id) {
     if (id === "projects") return projects;
-    if (id === "plans") return projects.filter(project => project.test || project.stage === "plan");
-    return projects.filter(project => project.categories.includes(id));
+    if (id === "plans") return projects.filter(p => p.test || p.stage === "plan" || p.sample);
+    return projects.filter(p => p.categories[0] === id);
   }
-
-  function stageLabel(project) {
-    const className = project.stage === "plan" ? "phase" : "phase available";
-    return '<span class="' + className + '">' + escapeHtml(stages[project.stage]) + '</span>';
+  function breadcrumb(shelf) {
+    return '<nav class="backline" aria-label="Breadcrumb"><a href="#projects">Archive</a>' +
+      (shelf ? '<span aria-hidden="true">/</span><a href="#'+shelf.id+'">'+escape(shelf.title)+'</a>' : '')+'</nav>';
   }
-
-  function projectCard(project) {
-    const brief = "#project/" + project.id;
-    const action = project.action || (project.stage === "prompt" ? "Open prompt" : "Read brief");
-    return `<article class="entry">
-      <div class="entry-art">${previewArt(project.id)}</div><div class="entry-content">
-      <div class="entry-head"><span class="meta">${escapeHtml(categoriesById.get(project.categories[0]).title)}</span>${stageLabel(project)}</div>
-      <h3><a href="${brief}">${escapeHtml(project.title)}</a></h3><p>${escapeHtml(project.summary)}</p>
-      <div class="entry-actions"><a class="entry-action" href="${escapeHtml(project.link || brief)}">${escapeHtml(action)} <span aria-hidden="true">→</span></a>
-      ${project.link ? `<a class="brief-link" href="${brief}">Project brief</a>` : ""}</div></div></article>`;
+  function projectCard(p) {
+    const brief = "#project/"+p.id;
+    const action = p.link ? '<a class="entry-action" href="'+escape(p.link)+'">'+escape(p.action)+' '+arrow+'</a>' : '';
+    return `<article class="entry"><div class="entry-art">${art(p)}</div><div class="entry-content"><p class="meta">${escape(stages[p.stage])}</p><h2><a href="${brief}">${escape(p.title)}</a></h2><p>${escape(p.summary)}</p>${action}</div></article>`;
   }
-
-  function initHome() {
-    const secondary = categories.map(category => category.id).filter(id => id !== "calgary" && id !== "games");
-    document.getElementById("other-gates").innerHTML = [...secondary, "plans"].map(id => {
-      const label = id === "plans" ? "briefs" : "entries";
-      return `<a class="small-gate" href="#${id}"><span><strong>${escapeHtml(directories.get(id).title)}</strong>
-        <small>${directoryEntries(id).length} ${label}</small></span><span class="round-arrow" aria-hidden="true">→</span></a>`;
-    }).join("");
-    const picks = ["aurelride", "demo-recap", "photon-maze", "market-margin"];
-    document.getElementById("featured-list").innerHTML = picks.map(id => projectCard(projectsById.get(id))).join("");
-    document.getElementById("featured").hidden = false;
+  function shelvesMarkup() {
+    return '<div class="shelves">'+categories.map(shelf =>
+      `<a class="shelf shelf-${shelf.id}" href="#${shelf.id}"><span class="shelf-mark" aria-hidden="true"></span><span class="shelf-copy"><strong>${escape(shelf.title)}</strong><small>${escape(shelf.description)}</small></span><span class="shelf-arrow" aria-hidden="true">↗</span></a>`
+    ).join("")+'</div>';
   }
-
-  function breadcrumb(parts = []) {
-    const links = ['<a href="#home">Home</a>', ...parts.map(([id, title]) => '<a href="#' + escapeHtml(id) + '">' + escapeHtml(title) + '</a>')];
-    return '<nav class="backline" aria-label="Breadcrumb">' + links.join('<span aria-hidden="true">/</span>') + '</nav>';
+  function matchProject(p, words) {
+    const text = [p.title,p.summary,p.audience,shelves.get(p.categories[0]).title,stages[p.stage]].join(" ").toLowerCase();
+    return words.every(word => text.includes(word));
   }
-
-  function updateResults(directory, query) {
-    const words = query.trim().toLocaleLowerCase("en").split(/\s+/).filter(Boolean);
-    const matches = directoryEntries(directory).filter(project => {
-      const categoryNames = project.categories.map(id => categoriesById.get(id).title);
-      const text = [project.title, project.summary, project.audience, stages[project.stage], ...categoryNames].join(" ").toLocaleLowerCase("en");
-      return words.every(word => text.includes(word));
-    });
-    document.getElementById("result-count").textContent = matches.length + (matches.length === 1 ? " entry" : " entries");
-    document.getElementById("listing").innerHTML = matches.length
-      ? matches.map(projectCard).join("")
-      : '<p class="empty">No matching projects. Try a shorter search or choose another collection.</p>';
-  }
-
-  function renderDirectory(id) {
-    const directory = directories.get(id);
-    const tabs = Array.from(directories, ([key, info]) => {
-      const current = key === id ? ' aria-current="page"' : "";
-      return '<a class="chip" href="#' + key + '"' + current + '>' + escapeHtml(info.title) + '</a>';
-    }).join("");
-    const heading = id === "calgary"
-      ? `<header class="collection-hero"><img src="./studio-calgary.webp" alt="" fetchpriority="high"><div class="collection-copy"><p class="kicker">Calgary, Alberta</p><h1 id="page-title" tabindex="-1">Local business<br><em>tools.</em></h1><p>Free tools for the work I see around Calgary. Report on a sampling shift, compare supplier quotes or check a market payout in your browser.</p></div></header>`
-      : `<header class="view-header"><div><p class="kicker">Project directory</p><h1 id="page-title" tabindex="-1">${escapeHtml(directory.title)}</h1></div><p class="view-intro">${escapeHtml(directory.description)}</p></header>`;
-    view.innerHTML = (id === "calgary" ? "" : breadcrumb()) + `<section aria-labelledby="page-title">${heading}<nav class="chipbar" aria-label="Collections">${tabs}</nav>
-      <div class="results-head"><label class="search" for="filter-projects">Search this collection
-        <input id="filter-projects" type="search" placeholder="Project or keyword" autocomplete="off"></label>
-        <p class="count" id="result-count" role="status"></p></div>
-      <div class="entry-list" id="listing"></div></section>`;
-    const field = document.getElementById("filter-projects");
-    field.value = searchTerms.get(id) || "";
-    updateResults(id, field.value);
-    field.addEventListener("input", () => {
-      searchTerms.set(id, field.value);
-      updateResults(id, field.value);
-    });
-  }
-
-  function note(title, body) {
-    return '<div class="note"><h2>' + title + '</h2><p>' + escapeHtml(body) + '</p></div>';
-  }
-
-  function inquiryPanel() {
-    return `<aside class="inquiry-panel"><h2>Tell me about your project</h2>
-      <p>A few lines about what you want to build and the best email for a reply are enough. An existing site or a target date is helpful if you have one.</p>
-      <a class="primary" href="${inquiryUrl}">Send a project inquiry <span aria-hidden="true">↗</span></a>
-      <small>Opens the studio’s inquiry form.</small></aside>`;
-  }
-
-  function renderServices() {
-    view.innerHTML = breadcrumb() + `<article>
-      <header class="story-header"><div><p class="kicker">Work with me · Calgary &amp; remote</p>
-      <h1 id="page-title" tabindex="-1">Custom websites,<br><em>built for you.</em></h1>
-      <p class="detail-summary">I design, develop and launch websites for businesses and independent professionals. Tell me what visitors need to do and what you’d like to improve.</p>
-      <a class="primary" href="${inquiryUrl}">Tell me about your project <span aria-hidden="true">↗</span></a></div>
-      <a class="story-art website-example" href="#project/aurelride" aria-label="Explore my AurelRide browser game"><img src="./aurelride/preview.webp" alt=""><span>AurelRide <small>Explore the project ↗</small></span></a></header>
-      <div class="detail-layout"><section class="notes" aria-label="Website services">
-      ${note("Design", "We work out who the site is for, what visitors should be able to do and which pages it needs. I turn that into a layout you can review before development.")}
-      ${note("Development", "I build responsive business sites, portfolios and landing pages, and can add forms, searchable directories or interactive features where they serve the project.")}
-      ${note("Launch & handover", "I can handle deployment, connect a domain you own and check the live site on desktop and mobile. We agree on how you’ll update it after launch.")}
-      ${note("Other software", "For a small web app, a workflow tool, a prototype or an unusual idea, tell me what you want to achieve. I’ll review the scope with you.")}
-      </section>${inquiryPanel()}</div></article>`;
-  }
-
-  function samplePanel(project) {
-    if (!project.sample) return "";
-    const heading = project.stage === "prompt" ? "Original prompt" : "Project worksheet";
-    return `<section class="sample"><h2>${heading}</h2><pre id="sample-text">${escapeHtml(project.sample)}</pre>
-      <button class="copy" id="copy-sample" type="button">${escapeHtml(project.sampleTitle)}</button>
-      <span class="copy-status" id="copy-status" role="status"></span></section>`;
-  }
-
-  async function copySample() {
-    const sample = document.getElementById("sample-text");
-    const status = document.getElementById("copy-status");
-    try {
-      await navigator.clipboard.writeText(sample.textContent);
-      status.textContent = "Copied.";
-    } catch {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(sample);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = "Text selected. Use your device’s Copy command.";
+  function updateListing(shelf, query) {
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const listing = document.getElementById("listing");
+    const status = document.getElementById("result-count");
+    if (shelf.id === "projects" && !words.length) {
+      listing.innerHTML = shelvesMarkup();
+      status.textContent = "";
+      return;
     }
-  }
-
-  function renderProject(project, from) {
-    const isPlan = project.stage === "plan";
-    const collectionIds = isPlan || project.test ? [...project.categories, "plans"] : project.categories;
-    const links = collectionIds.map(id => '<a href="#' + id + '">' + escapeHtml(directories.get(id).title) + '</a>').join("");
-    const noteHeading = isPlan ? "First deliverable" : "Inside the project";
-    const launch = project.link ? '<div class="detail-links"><a class="primary" href="' + escapeHtml(project.link) + '">' + escapeHtml(project.action) + ' ↗</a></div>' : "";
-    const trailer = project.video ? `<details class="trailer"><summary>Watch AurelRide gameplay</summary>
-      <video controls playsinline preload="none" poster="${escapeHtml(project.image)}" aria-label="AurelRide gameplay preview" src="${escapeHtml(project.video)}"></video></details>` : "";
-    view.innerHTML = breadcrumb([[from, directories.get(from).title]]) + `<article>
-      <header class="story-header"><div>${stageLabel(project)}<h1 id="page-title" tabindex="-1">${escapeHtml(project.title)}</h1>
-      <p class="detail-summary">${escapeHtml(project.summary)}</p>${launch}</div><div class="story-art">${previewArt(project.id)}</div></header>
-      <div class="detail-layout"><div><div class="notes">${note("Who it’s for", project.audience)}${note(noteHeading, project.deliverable)}${project.test ? note("First test", project.test) : ""}</div>
-      ${samplePanel(project)}${trailer}</div>
-      <aside class="related"><h2>Filed under</h2>${links}<a class="project-inquiry" href="#services">Discuss a project like this →</a></aside></div></article>`;
-    if (project.sample) document.getElementById("copy-sample").addEventListener("click", copySample);
-    const preview = view.querySelector("details.trailer");
-    if (preview) preview.addEventListener("toggle", () => {
-      if (!preview.open) preview.querySelector("video").pause();
-    });
-  }
-
-  function renderRoute() {
-    closeMenu();
-    const fragment = location.hash.slice(1);
-    const route = Object.hasOwn(aliases, fragment) ? aliases[fragment] : fragment || "home";
-    const project = route.startsWith("project/") ? projectsById.get(route.slice(8)) : null;
-    const directory = directories.has(route) ? route : "";
-    home.hidden = route !== "home";
-    view.hidden = route === "home";
-    about.hidden = route !== "home";
-    document.querySelectorAll(".mast nav a").forEach(link => {
-      if (link.hash === "#" + route) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-    let title = "Studio Index";
-    let focus = document.getElementById("index-title");
-    if (directory) {
-      currentDirectory = directory;
-      renderDirectory(directory);
-      title = directories.get(directory).title;
-      focus = document.getElementById("page-title");
-    } else if (project) {
-      const validOrigin = currentDirectory && directoryEntries(currentDirectory).includes(project);
-      const from = validOrigin ? currentDirectory : project.categories[0];
-      renderProject(project, from);
-      title = project.title;
-      focus = document.getElementById("page-title");
-    } else if (route === "services" || route === "contact") {
-      renderServices();
-      title = "Custom websites & project inquiries";
-      focus = document.getElementById("page-title");
-    } else if (route === "about") {
-      view.innerHTML = breadcrumb() + `<article><header class="story-header"><div><p class="kicker">About the developer</p><h1 id="page-title" tabindex="-1">Henry Shi</h1><p class="detail-summary">I’m an independent software developer in Calgary. I bring my background in computer science, mathematics and grocery retail to the websites, tools and games I build.</p><a class="text-link" href="#projects">Explore my work →</a></div><div class="story-art"><img src="./studio-calgary.webp" alt="Calgary skyline and the Bow River at dusk"></div></header>
-        <div class="detail-layout"><section class="notes" aria-label="About Henry">
-        ${note("Local experience", "Working in grocery retail gave me a close look at the records, handovers and small decisions that keep a shift running. Those observations shape the Calgary Local collection.")}
-        ${note("Interactive work", "I also build games. AurelRide explores how a landscape feels in motion, and Photon Maze turns the geometry of a light path into a puzzle you can play.")}
-        <div class="detail-links"><a class="primary" href="#games">Explore the games →</a><a href="#services">Website services</a></div></section>${inquiryPanel()}</div></article>`;
-      title = "About the studio";
-      focus = document.getElementById("page-title");
-    } else if (route === "home") {
-      view.replaceChildren();
-      currentDirectory = "";
+    const found = entries(shelf.id).filter(p => matchProject(p,words));
+    status.textContent = found.length+' '+(found.length===1?'project':'projects');
+    if (!found.length) {
+      listing.innerHTML = '<p class="empty">No projects match your search.</p>';
+    } else if (shelf.id === "plans") {
+      listing.innerHTML = '<div class="brief-index">'+found.map(p=>'<a href="#project/'+p.id+'">'+escape(p.title)+arrow+'</a>').join("")+'</div>';
     } else {
-      view.innerHTML = breadcrumb() + '<header class="view-header"><h1 id="page-title" tabindex="-1">Page not found</h1><p class="view-intro">Return to the studio index or <a href="#projects">browse all projects</a>.</p></header>';
-      title = "Page not found";
-      focus = document.getElementById("page-title");
+      listing.innerHTML = '<div class="entry-list">'+found.map(projectCard).join("")+'</div>';
     }
-    document.title = title + " — Northspoke Works";
-    if (!firstRender && previousRoute !== route && focus) {
-      focus.setAttribute("tabindex", "-1");
-      focus.focus({ preventScroll: true });
-    }
-    if (!firstRender || fragment) window.scrollTo(0, 0);
-    previousRoute = route;
-    firstRender = false;
   }
-
-  document.querySelector(".skip").addEventListener("click", event => {
-    event.preventDefault();
-    main.focus();
-  });
-  initHome();
-  window.addEventListener("hashchange", renderRoute);
-  renderRoute();
+  function directory(shelf) {
+    const isArchive = shelf.id === "projects";
+    view.innerHTML = (isArchive ? '' : breadcrumb())+`<section class="archive" aria-labelledby="page-title">
+      <header class="archive-head"><div><h1 id="page-title" tabindex="-1">${escape(shelf.title)}</h1>${shelf.description ? '<p>'+escape(shelf.description)+'</p>' : ''}</div>
+      <label class="search"><span class="visually-hidden">Search ${isArchive ? "all projects" : "this collection"}</span><input id="filter-projects" type="search" autocomplete="off" placeholder="Search ${isArchive ? "all projects" : "this collection"}"></label></header>
+      <p id="result-count" role="status"></p><div id="listing"></div></section>`;
+    const input = document.getElementById("filter-projects");
+    input.value = searchTerms.get(shelf.id) || "";
+    updateListing(shelf,input.value);
+    input.addEventListener("input", () => {
+      searchTerms.set(shelf.id,input.value);
+      updateListing(shelf,input.value);
+    });
+  }
+  function note(heading, text) {
+    return '<section class="note"><h2>'+heading+'</h2><p>'+escape(text)+'</p></section>';
+  }
+  function detail(p) {
+    const shelf = shelves.get(p.categories[0]);
+    const sample = p.sample ? `<section class="sample"><h2>${p.stage === "prompt" ? "Original prompt" : "Worksheet"}</h2><pre id="sample-text">${escape(p.sample)}</pre><button class="copy" id="copy-sample" type="button">${escape(p.sampleTitle)}</button> <span role="status" id="copy-status"></span></section>` : "";
+    const trailer = p.video ? `<details class="trailer"><summary>Watch gameplay</summary><video controls playsinline preload="none" poster="${escape(p.image)}" src="${escape(p.video)}"></video></details>` : "";
+    const action = p.link ? '<a class="gold-button" href="'+escape(p.link)+'">'+escape(p.action)+' '+arrow+'</a>' : '';
+    view.innerHTML = breadcrumb(shelf)+`<article class="story"><header class="story-header"><div><p class="eyebrow">${escape(stages[p.stage])}</p><h1 id="page-title" tabindex="-1">${escape(p.title)}</h1><p class="deck">${escape(p.summary)}</p>${action}</div><div class="story-art">${art(p)}</div></header>
+      <div class="story-notes">${note("Who it’s for",p.audience)}${note("Inside the project",p.deliverable)}${p.test ? note("Field test",p.test) : ""}${sample}${trailer}</div></article>`;
+    if (p.sample) document.getElementById("copy-sample").addEventListener("click", async () => {
+      const text = document.getElementById("sample-text");
+      const status = document.getElementById("copy-status");
+      try { await navigator.clipboard.writeText(text.textContent); status.textContent = "Copied."; }
+      catch { const range=document.createRange();range.selectNodeContents(text);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent="Text selected. Use your device’s Copy command."; }
+    });
+    const video = view.querySelector("details");
+    if (video) video.addEventListener("toggle",()=>{if (!video.open) video.querySelector("video").pause();});
+  }
+  function profile(contact) {
+    const heading = contact ? "Get in touch." : "I’m Henry.";
+    const copy = contact ? "Have a website in mind, a tool your team needs, or feedback on something you tried? I’d love to hear from you." : "I’m an independent developer in Calgary. I design and build websites, make browser games, and write small tools for everyday work.";
+    const second = contact ? "For a website project, I can help with design, development and deployment." : "";
+    const cta = contact ? "Open contact form" : "Contact me";
+    view.innerHTML = `<article class="profile"><p class="eyebrow">${contact ? "Contact" : "Henry Shi · Calgary, Alberta"}</p><h1 id="page-title" tabindex="-1">${heading}</h1><p class="deck">${copy}</p>${second ? '<p>'+second+'</p>' : ''}<a class="gold-button" href="${contact ? inquiry : '#services'}">${cta} ${arrow}</a></article>`;
+  }
+  function route() {
+    toggleMenu(false);
+    const fragment = location.hash.slice(1);
+    const page = Object.hasOwn(aliases,fragment) ? aliases[fragment] : fragment || "home";
+    const project = page.startsWith("project/") ? lookup.get(page.slice(8)) : null;
+    const shelf = page==="projects" ? archive : page==="plans" ? briefs : shelves.get(page);
+    const atHome = page==="home";
+    home.hidden = !atHome;view.hidden = atHome;
+    let title = "The Collection";
+    if(atHome) view.replaceChildren();
+    else if(shelf){directory(shelf);title=shelf.title;}
+    else if(project){detail(project);title=project.title;}
+    else if(page==="about"||page==="services"){profile(page==="services");title=page==="about"?"Henry Shi":"Contact";}
+    else {view.innerHTML='<section class="profile"><h1 id="page-title" tabindex="-1">Page not found</h1><a class="gold-button" href="#projects">Open the archive →</a></section>';title="Page not found";}
+    for(const link of navigation.querySelectorAll("a")) {
+      const current=link.hash==="#"+page;
+      if(current)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+    }
+    document.title=title+" · Northspoke Works";
+    if(previous!==null && previous!==page) {
+      const heading = document.getElementById(atHome ? "index-title" : "page-title");
+      heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+    previous=page;
+  }
+  const card = document.querySelector(".collector-card");
+  if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
+    card.addEventListener("pointermove",event=>{
+      const bounds=card.getBoundingClientRect();
+      const x=(event.clientX-bounds.left)/bounds.width, y=(event.clientY-bounds.top)/bounds.height;
+      card.style.setProperty("--tilt-x",((.5-y)*7)+"deg");card.style.setProperty("--tilt-y",((x-.5)*10)+"deg");
+      card.style.setProperty("--gleam",Math.round(x*100)+"%");
+    });
+    card.addEventListener("pointerleave",()=>{for(const key of ["--tilt-x","--tilt-y","--gleam"])card.style.removeProperty(key);});
+  }
+  document.querySelector(".skip").addEventListener("click",event=>{event.preventDefault();document.getElementById("main").focus();});
+  window.addEventListener("hashchange",route);route();
 })();
