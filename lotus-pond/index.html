@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10352e">
+  <title>Lotus Pond · Henry Shi</title>
+  <style>
+    * { box-sizing: border-box }
+    html, body { height: 100%; margin: 0; overflow: hidden; background: #10352e; color: #fff; font: 14px/1.4 "Segoe UI", sans-serif }
+    canvas, #still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+    canvas { display: block; touch-action: none }
+    [hidden] { display: none !important }
+    .controls { position: absolute; right: 12px; bottom: max(12px,env(safe-area-inset-bottom)); left: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none }
+    .controls span, .controls label { background: #102823e8; border-radius: 5px; padding: 6px 9px }
+    .controls label { display: flex; align-items: center; gap: 6px; pointer-events: auto }
+    select { font: inherit; color: #fff; background: #132f29; border: 1px solid #a3b7a8; border-radius: 3px; padding: 4px }
+    #fallback { position: absolute; bottom: 0; margin: 12px; max-width: 34rem; padding: 8px 12px; background: #102823ed; border-radius: 5px }
+    a { color: #fff1be }
+    @media (max-width: 420px) { .controls { font-size: 12px } }
+  </style>
+</head>
+<body>
+  <canvas id="pond" tabindex="0" aria-label="Interactive koi pond. Click or tap the water for ripples. Press W to change the weather."></canvas>
+  <img id="still" hidden src="release/LotusPond/preview.jpg" alt="Koi and lotus leaves in the sunlit pond">
+  <div class="controls" hidden>
+    <span>Tap the water to make ripples.</span>
+    <label>Weather <select id="weather"><option value="auto">Auto</option><option value="sunny">Sunny</option><option value="rain">Rain</option></select></label>
+  </div>
+  <p id="fallback" hidden>This is a still from the pond. The live scene needs WebGL 2 with floating-point rendering. <a href="release/LotusPond/preview.jpg">View the full image</a></p>
+  <script src="release/LotusPond/app.js"></script>
+  <script>
+    const controls = document.querySelector('.controls');
+    const weather = document.getElementById('weather');
+    function showStill() {
+      controls.hidden = true;
+      document.getElementById('pond').hidden = true;
+      document.getElementById('still').hidden = false;
+      document.getElementById('fallback').hidden = false;
+    }
+    if (window.__pond && window.livelyPropertyListener) {
+      controls.hidden = false;
+      weather.value = window.__pond.settings.weather;
+      weather.addEventListener('change', () => window.livelyPropertyListener('weather', weather.selectedIndex));
+      window.addEventListener('keydown', () => { weather.value = window.__pond.settings.weather; });
+      for (const event of ['mousedown', 'mousemove', 'pointerdown']) {
+        controls.addEventListener(event, e => e.stopPropagation());
+      }
+      document.getElementById('pond').addEventListener('webglcontextlost', showStill);
+    } else {
+      showStill();
+    }
+  </script>
+  <noscript><style>#still[hidden], #fallback[hidden] {display:block!important}</style></noscript>
+</body>
+</html>
