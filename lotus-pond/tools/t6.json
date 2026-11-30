@@ -1,0 +1,6 @@
+[
+ {"weather": 0},
+ {"advance": 8.0},
+ {"shot": "e_a"},
+ {"eval": "JSON.stringify({pads:__pond.plants.padCount,petals:__pond.plants.petalCount,fish:__pond.fish.fish.length, weeds:__pond.plants.weedCount})"}
+]

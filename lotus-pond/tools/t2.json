@@ -1,0 +1,9 @@
+[
+ {"weather": 0},
+ {"advance": 2.0},
+ {"click": [0.35, 0.40]},
+ {"advance": 0.5},
+ {"shot": "c_a"},
+ {"advance": 0.7},
+ {"shot": "c_b"}
+]

@@ -1,0 +1,8 @@
+[
+ {"weather": 0},
+ {"advance": 20.0},
+ {"shot": "hero_sun"},
+ {"weather": 1},
+ {"advance": 8.0},
+ {"shot": "hero_rain"}
+]

@@ -1,0 +1,9 @@
+[
+ {"weather": 0},
+ {"advance": 1.0},
+ {"click": [0.5, 0.5]},
+ {"advance": 0.05},
+ {"eval": "(()=>{const p=window.__pond,gl=p.gl,s=p.sim;s.a.bind();const b=new Float32Array(4);let mx=0,mn=0;const w=s.w,h=s.h;const row=new Float32Array(w*4);gl.readPixels(0,h>>1,w,1,gl.RGBA,gl.FLOAT,row);for(let i=0;i<w;i++){mx=Math.max(mx,row[i*4]);mn=Math.min(mn,row[i*4])}return JSON.stringify({w,h,mx,mn,clicks:s.clicks.length,step:s.stepIndex})})()"},
+ {"advance": 0.4},
+ {"eval": "(()=>{const p=window.__pond,gl=p.gl,s=p.sim;s.a.bind();const w=s.w,h=s.h;const row=new Float32Array(w*4);gl.readPixels(0,h>>1,w,1,gl.RGBA,gl.FLOAT,row);let mx=0,mn=0,ix=0;for(let i=0;i<w;i++){if(row[i*4]>mx){mx=row[i*4];ix=i};mn=Math.min(mn,row[i*4])}return JSON.stringify({mx,mn,ix,mid:w>>1})})()"}
+]
