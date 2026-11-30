@@ -33,19 +33,10 @@
   back.textContent = "← " + category.title;
   document.getElementById("brief").href = "./#project/" + id;
   const contact = document.querySelector(".bench-contact");
-  document.getElementById("contact-copy").textContent = project.categories.includes("calgary")
-    ? "Tell me which report or task you’d like to improve. I’ll outline a custom version for your business."
-    : "Tell me what you’d like to build, adapt or publish.";
-  let topic = "I’d like to discuss a custom version of " + project.title + ".";
-  if (project.pilot) {
-    document.getElementById("contact-heading").textContent = project.pilot.title + " · CA$" + project.pilot.price + " pilot";
-    document.getElementById("contact-copy").textContent = project.pilot.scope + " I’ll confirm the scope and price with you before I start.";
-    document.getElementById("inquire").textContent = "Request a pilot quote";
-    topic = "Please quote the " + project.pilot.title + " pilot (CA$" + project.pilot.price + " indicative). My business needs: ";
-  }
-  const inquiry = new URL("https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform");
-  inquiry.search = new URLSearchParams({usp:"pp_url","entry.1595843785":topic});
-  document.getElementById("inquire").href = inquiry.href;
+  document.getElementById("contact-copy").textContent = category.description;
+  const collectionLink = document.getElementById("collection-link");
+  collectionLink.href = "./#" + category.id;
+  collectionLink.textContent = "Browse " + category.title;
   contact.hidden = false;
   window.studioTools = Object.create(null);
   const escapeChars = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };

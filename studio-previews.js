@@ -7,7 +7,7 @@
   const ink = "#193a34", cream = "#fff7e3";
   const covers = new Map();
   const photographs = {
-    aurelride: "./aurelride/preview.webp", "snow-visit": "./studio-calgary.webp",
+    aurelride: "./aurelride/preview.webp",
     "market-margin": "./studio-market.webp", "permit-watch": "./studio-fitout.webp",
     "cleaning-handover": "./studio-cleaning.webp"
   };

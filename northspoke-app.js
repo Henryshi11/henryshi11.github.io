@@ -4,11 +4,11 @@
   const categoriesById = new Map(categories.map(category => [category.id, category]));
   const projectsById = new Map(projects.map(project => [project.id, project]));
   const directories = new Map([
-    ["projects", { title: "All projects", description: "Open a working business tool, play a game or try a creative experiment. Each project also has a brief." }],
+    ["projects", { title: "All projects", description: "Try a free tool, play a game or explore a creative experiment. Open a project brief to read how it works." }],
     ...categories.map(category => [category.id, category]),
     ["plans", { title: "Project briefs", description: "Explore the original project ideas, their working versions and the next question to test with users." }]
   ]);
-  const aliases = { collection: "creative", workflow: "project/invoice-match", top: "home" };
+  const aliases = { collection: "creative", workflow: "project/invoice-match", top: "home", pilots: "calgary" };
   const inquiryUrl = "https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform";
   const home = document.getElementById("home");
   const view = document.getElementById("route-view");
@@ -72,13 +72,13 @@
       return `<a class="small-gate" href="#${id}"><span><strong>${escapeHtml(directories.get(id).title)}</strong>
         <small>${directoryEntries(id).length} ${label}</small></span><span class="round-arrow" aria-hidden="true">→</span></a>`;
     }).join("");
-    const picks = ["snow-visit", "permit-watch", "market-margin", "supplier-quotes"];
+    const picks = ["aurelride", "demo-recap", "photon-maze", "market-margin"];
     document.getElementById("featured-list").innerHTML = picks.map(id => projectCard(projectsById.get(id))).join("");
     document.getElementById("featured").hidden = false;
   }
 
   function breadcrumb(parts = []) {
-    const links = ['<a href="#home">Studio index</a>', ...parts.map(([id, title]) => '<a href="#' + escapeHtml(id) + '">' + escapeHtml(title) + '</a>')];
+    const links = ['<a href="#home">Home</a>', ...parts.map(([id, title]) => '<a href="#' + escapeHtml(id) + '">' + escapeHtml(title) + '</a>')];
     return '<nav class="backline" aria-label="Breadcrumb">' + links.join('<span aria-hidden="true">/</span>') + '</nav>';
   }
 
@@ -101,9 +101,10 @@
       const current = key === id ? ' aria-current="page"' : "";
       return '<a class="chip" href="#' + key + '"' + current + '>' + escapeHtml(info.title) + '</a>';
     }).join("");
-    view.innerHTML = breadcrumb() + `<section aria-labelledby="page-title"><header class="view-header">
-      <div><p class="kicker">Project directory</p><h1 id="page-title" tabindex="-1">${escapeHtml(directory.title)}</h1></div><p class="view-intro">${escapeHtml(directory.description)}</p>
-      </header><nav class="chipbar" aria-label="Collections">${tabs}</nav>
+    const heading = id === "calgary"
+      ? `<header class="collection-hero"><img src="./studio-calgary.webp" alt="" fetchpriority="high"><div class="collection-copy"><p class="kicker">Calgary, Alberta</p><h1 id="page-title" tabindex="-1">Local business<br><em>tools.</em></h1><p>Free tools for the work I see around Calgary. Report on a sampling shift, compare supplier quotes or check a market payout in your browser.</p></div></header>`
+      : `<header class="view-header"><div><p class="kicker">Project directory</p><h1 id="page-title" tabindex="-1">${escapeHtml(directory.title)}</h1></div><p class="view-intro">${escapeHtml(directory.description)}</p></header>`;
+    view.innerHTML = (id === "calgary" ? "" : breadcrumb()) + `<section aria-labelledby="page-title">${heading}<nav class="chipbar" aria-label="Collections">${tabs}</nav>
       <div class="results-head"><label class="search" for="filter-projects">Search this collection
         <input id="filter-projects" type="search" placeholder="Project or keyword" autocomplete="off"></label>
         <p class="count" id="result-count" role="status"></p></div>
@@ -134,7 +135,7 @@
       <h1 id="page-title" tabindex="-1">Custom websites,<br><em>built for you.</em></h1>
       <p class="detail-summary">I design, develop and launch websites for businesses and independent professionals. Tell me what visitors need to do and what you’d like to improve.</p>
       <a class="primary" href="${inquiryUrl}">Tell me about your project <span aria-hidden="true">↗</span></a></div>
-      <div class="story-art">${previewArt("supplier-quotes")}</div></header>
+      <a class="story-art website-example" href="#project/aurelride" aria-label="Explore my AurelRide browser game"><img src="./aurelride/preview.webp" alt=""><span>AurelRide <small>Explore the project ↗</small></span></a></header>
       <div class="detail-layout"><section class="notes" aria-label="Website services">
       ${note("Design", "We work out who the site is for, what visitors should be able to do and which pages it needs. I turn that into a layout you can review before development.")}
       ${note("Development", "I build responsive business sites, portfolios and landing pages, and can add forms, searchable directories or interactive features where they serve the project.")}
@@ -143,26 +144,9 @@
       </section>${inquiryPanel()}</div></article>`;
   }
 
-  function renderPilots() {
-    const sectors = {"snow-visit":"Snow contractors","market-margin":"Market vendors","permit-watch":"Commercial trades","cleaning-handover":"Cleaning teams"};
-    const offers = projects.filter(project => project.pilot).map(project => {
-      const {title, price, scope} = project.pilot;
-      const url = new URL(inquiryUrl);
-      url.search = new URLSearchParams({usp:"pp_url","entry.1595843785":"Please quote the " + title + " pilot (CA$" + price + " indicative). My business needs: "});
-      return `<article class="offer"><div class="offer-art">${previewArt(project.id)}</div><div class="offer-content">
-        <div class="offer-head"><p class="meta">${escapeHtml(sectors[project.id] || "Local businesses")}</p><p class="price"><span>CA$</span>${price}</p></div>
-        <h2>${escapeHtml(title)}</h2><p class="offer-scope">${escapeHtml(scope)}</p>
-        <div class="offer-actions"><a class="primary" aria-label="Request a quote for ${escapeHtml(title)}" href="${escapeHtml(url.href)}">Request a quote <span aria-hidden="true">↗</span></a><a class="text-link" href="${escapeHtml(project.link)}">Try the tool <span aria-hidden="true">→</span></a></div></div></article>`;
-    });
-    view.innerHTML = `<section class="pilots-page"><header class="pilot-hero"><img src="./studio-calgary.webp" alt="" fetchpriority="high"><div class="pilot-copy"><p class="kicker">Calgary, Alberta</p>
-      <h1 id="page-title" tabindex="-1">Local business<br><em>services.</em></h1><p>I turn field notes, invoices and public records into reports you can use. Try a tool for free or ask me to do the work.</p></div></header>
-      <div class="offer-intro"><h2>One-time pilots</h2><p>Estimates in Canadian dollars. I’ll confirm the scope and price with you before I start.</p></div>
-      <div class="offer-list">${offers.join("")}</div></section>`;
-  }
-
   function samplePanel(project) {
     if (!project.sample) return "";
-    const heading = project.stage === "prompt" ? "Original prompt" : "Pilot worksheet";
+    const heading = project.stage === "prompt" ? "Original prompt" : "Project worksheet";
     return `<section class="sample"><h2>${heading}</h2><pre id="sample-text">${escapeHtml(project.sample)}</pre>
       <button class="copy" id="copy-sample" type="button">${escapeHtml(project.sampleTitle)}</button>
       <span class="copy-status" id="copy-status" role="status"></span></section>`;
@@ -206,6 +190,7 @@
   }
 
   function renderRoute() {
+    closeMenu();
     const fragment = location.hash.slice(1);
     const route = Object.hasOwn(aliases, fragment) ? aliases[fragment] : fragment || "home";
     const project = route.startsWith("project/") ? projectsById.get(route.slice(8)) : null;
@@ -229,10 +214,6 @@
       const from = validOrigin ? currentDirectory : project.categories[0];
       renderProject(project, from);
       title = project.title;
-      focus = document.getElementById("page-title");
-    } else if (route === "pilots") {
-      renderPilots();
-      title = "Local business services";
       focus = document.getElementById("page-title");
     } else if (route === "services" || route === "contact") {
       renderServices();
