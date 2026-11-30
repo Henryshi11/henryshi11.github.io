@@ -15,6 +15,25 @@
   const about = document.getElementById("about");
   const main = document.getElementById("main");
   const searchTerms = new Map();
+  const previewArt = id => typeof window.studioPreview === "function" ? window.studioPreview(id) : "";
+  const menu = document.querySelector(".menu-toggle");
+  const navigation = document.getElementById("site-navigation");
+  function closeMenu() {
+    menu.setAttribute("aria-expanded","false");
+    navigation.classList.remove("expanded");
+  }
+  menu.addEventListener("click", () => {
+    const expanded = menu.getAttribute("aria-expanded") !== "true";
+    menu.setAttribute("aria-expanded", String(expanded));
+    navigation.classList.toggle("expanded", expanded);
+  });
+  navigation.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menu.focus();
+    }
+  });
   let currentDirectory = "";
   let previousRoute = "";
   let firstRender = true;
@@ -39,10 +58,11 @@
     const brief = "#project/" + project.id;
     const action = project.action || (project.stage === "prompt" ? "Open prompt" : "Read brief");
     return `<article class="entry">
+      <div class="entry-art">${previewArt(project.id)}</div><div class="entry-content">
       <div class="entry-head"><span class="meta">${escapeHtml(categoriesById.get(project.categories[0]).title)}</span>${stageLabel(project)}</div>
       <h3><a href="${brief}">${escapeHtml(project.title)}</a></h3><p>${escapeHtml(project.summary)}</p>
       <div class="entry-actions"><a class="entry-action" href="${escapeHtml(project.link || brief)}">${escapeHtml(action)} <span aria-hidden="true">→</span></a>
-      ${project.link ? `<a class="brief-link" href="${brief}">Project brief</a>` : ""}</div></article>`;
+      ${project.link ? `<a class="brief-link" href="${brief}">Project brief</a>` : ""}</div></div></article>`;
   }
 
   function initHome() {
@@ -82,7 +102,7 @@
       return '<a class="chip" href="#' + key + '"' + current + '>' + escapeHtml(info.title) + '</a>';
     }).join("");
     view.innerHTML = breadcrumb() + `<section aria-labelledby="page-title"><header class="view-header">
-      <p class="kicker">Studio directory</p><h1 id="page-title" tabindex="-1">${escapeHtml(directory.title)}</h1><p class="view-intro">${escapeHtml(directory.description)}</p>
+      <div><p class="kicker">Project directory</p><h1 id="page-title" tabindex="-1">${escapeHtml(directory.title)}</h1></div><p class="view-intro">${escapeHtml(directory.description)}</p>
       </header><nav class="chipbar" aria-label="Collections">${tabs}</nav>
       <div class="results-head"><label class="search" for="filter-projects">Search this collection
         <input id="filter-projects" type="search" placeholder="Project or keyword" autocomplete="off"></label>
@@ -110,9 +130,11 @@
 
   function renderServices() {
     view.innerHTML = breadcrumb() + `<article>
-      <header class="detail-header"><p class="kicker">Work with me · Calgary &amp; remote</p>
-      <h1 id="page-title" tabindex="-1">Custom websites, from design to launch.</h1>
-      <p class="detail-summary">I’m Henry. I design and develop websites for small businesses, independent professionals and creators. You can come to me with a rough idea, an existing site to improve, or a specific part of a project that needs a developer.</p></header>
+      <header class="story-header"><div><p class="kicker">Work with me · Calgary &amp; remote</p>
+      <h1 id="page-title" tabindex="-1">Custom websites,<br><em>built for you.</em></h1>
+      <p class="detail-summary">I design, develop and launch websites for businesses and independent professionals. Tell me what visitors need to do and what you’d like to improve.</p>
+      <a class="primary" href="${inquiryUrl}">Tell me about your project <span aria-hidden="true">↗</span></a></div>
+      <div class="story-art">${previewArt("supplier-quotes")}</div></header>
       <div class="detail-layout"><section class="notes" aria-label="Website services">
       ${note("Design", "We work out who the site is for, what visitors should be able to do and which pages it needs. I turn that into a layout you can review before development.")}
       ${note("Development", "I build responsive business sites, portfolios and landing pages, and can add forms, searchable directories or interactive features where they serve the project.")}
@@ -122,16 +144,20 @@
   }
 
   function renderPilots() {
+    const sectors = {"snow-visit":"Snow contractors","market-margin":"Market vendors","permit-watch":"Commercial trades","cleaning-handover":"Cleaning teams"};
     const offers = projects.filter(project => project.pilot).map(project => {
       const {title, price, scope} = project.pilot;
       const url = new URL(inquiryUrl);
       url.search = new URLSearchParams({usp:"pp_url","entry.1595843785":"Please quote the " + title + " pilot (CA$" + price + " indicative). My business needs: "});
-      return `<article class="entry"><span class="meta">One-time pilot · CAD</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(scope)}</p>
-        <div class="entry-actions"><a class="entry-action" href="${escapeHtml(url.href)}">Request a quote · CA$${price}</a><a class="brief-link" href="${escapeHtml(project.link)}">Try the tool</a></div></article>`;
+      return `<article class="offer"><div class="offer-art">${previewArt(project.id)}</div><div class="offer-content">
+        <div class="offer-head"><p class="meta">${escapeHtml(sectors[project.id] || "Local businesses")}</p><p class="price"><span>CA$</span>${price}</p></div>
+        <h2>${escapeHtml(title)}</h2><p class="offer-scope">${escapeHtml(scope)}</p>
+        <div class="offer-actions"><a class="primary" aria-label="Request a quote for ${escapeHtml(title)}" href="${escapeHtml(url.href)}">Request a quote <span aria-hidden="true">↗</span></a><a class="text-link" href="${escapeHtml(project.link)}">Try the tool <span aria-hidden="true">→</span></a></div></div></article>`;
     });
-    view.innerHTML = breadcrumb() + `<section><header class="view-header"><p class="kicker">Calgary business services</p>
-      <h1 id="page-title" tabindex="-1">Local paid pilots</h1><p class="view-intro">Try the tools for free. If you want the work done for your business, choose a pilot below. Prices are estimates in Canadian dollars. Henry will confirm the scope and quote before work begins.</p></header>
-      <div class="entry-list">${offers.join("")}</div></section>`;
+    view.innerHTML = `<section class="pilots-page"><header class="pilot-hero"><img src="./studio-calgary.webp" alt="" fetchpriority="high"><div class="pilot-copy"><p class="kicker">Calgary, Alberta</p>
+      <h1 id="page-title" tabindex="-1">Local business<br><em>services.</em></h1><p>I turn field notes, invoices and public records into reports you can use. Try a tool for free or ask me to do the work.</p></div></header>
+      <div class="offer-intro"><h2>One-time pilots</h2><p>Estimates in Canadian dollars. I’ll confirm the scope and price with you before I start.</p></div>
+      <div class="offer-list">${offers.join("")}</div></section>`;
   }
 
   function samplePanel(project) {
@@ -167,8 +193,8 @@
     const trailer = project.video ? `<details class="trailer"><summary>Watch AurelRide gameplay</summary>
       <video controls playsinline preload="none" poster="${escapeHtml(project.image)}" aria-label="AurelRide gameplay preview" src="${escapeHtml(project.video)}"></video></details>` : "";
     view.innerHTML = breadcrumb([[from, directories.get(from).title]]) + `<article>
-      <header class="detail-header">${stageLabel(project)}<h1 id="page-title" tabindex="-1">${escapeHtml(project.title)}</h1>
-      <p class="detail-summary">${escapeHtml(project.summary)}</p>${launch}</header>
+      <header class="story-header"><div>${stageLabel(project)}<h1 id="page-title" tabindex="-1">${escapeHtml(project.title)}</h1>
+      <p class="detail-summary">${escapeHtml(project.summary)}</p>${launch}</div><div class="story-art">${previewArt(project.id)}</div></header>
       <div class="detail-layout"><div><div class="notes">${note("Who it’s for", project.audience)}${note(noteHeading, project.deliverable)}${project.test ? note("First test", project.test) : ""}</div>
       ${samplePanel(project)}${trailer}</div>
       <aside class="related"><h2>Filed under</h2>${links}<a class="project-inquiry" href="#services">Discuss a project like this →</a></aside></div></article>`;
@@ -206,14 +232,14 @@
       focus = document.getElementById("page-title");
     } else if (route === "pilots") {
       renderPilots();
-      title = "Local paid pilots";
+      title = "Local business services";
       focus = document.getElementById("page-title");
     } else if (route === "services" || route === "contact") {
       renderServices();
       title = "Custom websites & project inquiries";
       focus = document.getElementById("page-title");
     } else if (route === "about") {
-      view.innerHTML = breadcrumb() + `<article><header class="detail-header"><p class="kicker">About the developer</p><h1 id="page-title" tabindex="-1">Henry Shi</h1><p class="detail-summary">I’m an independent software developer based in Calgary, Alberta. I draw on computer science, mathematics and hands-on retail experience to build websites, practical tools and interactive games.</p></header>
+      view.innerHTML = breadcrumb() + `<article><header class="story-header"><div><p class="kicker">About the developer</p><h1 id="page-title" tabindex="-1">Henry Shi</h1><p class="detail-summary">I’m an independent software developer in Calgary. I bring my background in computer science, mathematics and grocery retail to the websites, tools and games I build.</p><a class="text-link" href="#projects">Explore my work →</a></div><div class="story-art"><img src="./studio-calgary.webp" alt="Calgary skyline and the Bow River at dusk"></div></header>
         <div class="detail-layout"><section class="notes" aria-label="About Henry">
         ${note("Local experience", "Working in grocery retail gave me a close look at the records, handovers and small decisions that keep a shift running. Those observations shape the Calgary Local collection.")}
         ${note("Interactive work", "I also build games. AurelRide explores how a landscape feels in motion, and Photon Maze turns the geometry of a light path into a puzzle you can play.")}

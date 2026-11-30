@@ -1,6 +1,21 @@
 (() => {
   "use strict";
+  const menu = document.querySelector(".menu-toggle");
+  const navigation = document.getElementById("site-navigation");
+  function setMenu(expanded) {
+    menu.setAttribute("aria-expanded", String(expanded));
+    navigation.classList.toggle("expanded", expanded);
+  }
+  menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+  navigation.addEventListener("click", () => setMenu(false));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menu.focus();
+    }
+  });
   const root = document.getElementById("workspace");
+  if (!root) return;
   const catalog = window.northspokeCatalog;
   const id = new URLSearchParams(location.search).get("tool");
   const project = catalog.projects.find(item => item.id === id && item.bundle);
@@ -19,12 +34,12 @@
   document.getElementById("brief").href = "./#project/" + id;
   const contact = document.querySelector(".bench-contact");
   document.getElementById("contact-copy").textContent = project.categories.includes("calgary")
-    ? "Send the name of this tool and the report or task you want to improve. Henry can scope a custom version for your business."
-    : "Tell Henry what you would like to build, adapt or publish.";
+    ? "Tell me which report or task you’d like to improve. I’ll outline a custom version for your business."
+    : "Tell me what you’d like to build, adapt or publish.";
   let topic = "I’d like to discuss a custom version of " + project.title + ".";
   if (project.pilot) {
     document.getElementById("contact-heading").textContent = project.pilot.title + " · CA$" + project.pilot.price + " pilot";
-    document.getElementById("contact-copy").textContent = project.pilot.scope + " Final scope and price are confirmed before work begins.";
+    document.getElementById("contact-copy").textContent = project.pilot.scope + " I’ll confirm the scope and price with you before I start.";
     document.getElementById("inquire").textContent = "Request a pilot quote";
     topic = "Please quote the " + project.pilot.title + " pilot (CA$" + project.pilot.price + " indicative). My business needs: ";
   }

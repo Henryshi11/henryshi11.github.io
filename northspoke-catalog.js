@@ -13,7 +13,7 @@ window.northspokeCatalog = {
     {
       id: "snow-visit", title: "Snow service packet", categories: ["calgary", "tools"], stage: "prototype",
       bundle: "local-tools", link: "./workbench.html?tool=snow-visit", action: "Build a service packet",
-      pilot: {title:"Snow billing packet", price:149, scope:"One snow event, up to three properties. Henry organizes your existing visit records into property-specific PDF attachments and a billing CSV, with missing fees or photos flagged."},
+      pilot: {title:"Snow billing packet", price:149, scope:"For one snow event at up to three properties, I’ll organize your visit records into a PDF for each property and a billing CSV. I’ll flag any missing fees or photos."},
       summary: "Group snow visits by property, attach completion photos and separate chargeable visits from seasonal work.",
       audience: "Small snow contractors preparing property-specific billing attachments.",
       deliverable: "Enter completed visits, dates, time on site, work and material notes. Review the packet, print it and export billing lines.",
@@ -22,7 +22,7 @@ window.northspokeCatalog = {
     {
       id: "market-margin", title: "Market stall break-even", categories: ["calgary", "tools"], stage: "prototype",
       bundle: "market-tool", link: "./workbench.html?tool=market-margin", action: "Calculate stall earnings",
-      pilot: {title:"Market settlement check", price:49, scope:"One event, up to three menu items. Henry compares your fee agreement, menu costs and payout, then sends a break-even sheet and a list of differences to review."},
+      pilot: {title:"Market settlement check", price:49, scope:"For one event and up to three menu items, I’ll compare your fee agreement, menu costs and payout. I’ll send you a break-even sheet and flag any differences."},
       summary: "Compare a flat booth fee with a sales commission. See the units needed to break even and check the organizer’s payout.",
       audience: "Food vendors choosing a Calgary market or reconciling the day’s sales.",
       deliverable: "Enter a menu mix, product costs and event expenses to calculate projected earnings. Compare a settlement with the expected payout and export the figures.",
@@ -31,7 +31,7 @@ window.northspokeCatalog = {
     {
       id: "permit-watch", title: "Commercial permit shortlist", categories: ["calgary", "tools"], stage: "prototype",
       bundle: "permit-tool", link: "./workbench.html?tool=permit-watch", action: "Explore commercial permits",
-      pilot: {title:"Commercial project shortlist", price:49, scope:"Two weekly lists for one trade and a chosen Calgary area. Each entry includes the permit source, the reason for inclusion and the purchasing stage to verify."},
+      pilot: {title:"Commercial project shortlist", price:49, scope:"I’ll send you two weekly lists for your trade and chosen Calgary area. For each project, I’ll link the permit, explain why I picked it and suggest what to ask about purchasing."},
       summary: "Find recent Calgary commercial permit activity, narrow it to your trade and export a shortlist for further research.",
       audience: "Commercial cleaning and sign shops researching new local projects.",
       deliverable: "Filter the City’s public permit records by trade and timing. Review the source before deciding whether to pursue a project.",
@@ -65,7 +65,7 @@ window.northspokeCatalog = {
     {
       id: "cleaning-handover", title: "Cleaning sign-off report", categories: ["calgary", "tools"], stage: "prototype",
       bundle: "field-tools", link: "./workbench.html?tool=cleaning-handover", action: "Build a cleaning report",
-      pilot: {title:"Cleaning handover setup", price:125, scope:"One property and one week of records. Henry adapts the checklist to your rooms and tasks and prepares a client handover showing outstanding work."},
+      pilot: {title:"Cleaning handover setup", price:125, scope:"For one property, I’ll tailor the checklist to your rooms and tasks. I’ll use one week of records to prepare a handover that shows your client what still needs attention."},
       summary: "Hand a site manager a room-by-room record of a commercial clean, including anything that still needs attention.",
       audience: "Calgary cleaning crews and the managers who accept completed work.",
       deliverable: "A mobile room checklist with space for a photo, an exception and the name of the reviewer. The handover groups unresolved items on the first page.",
