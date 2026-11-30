@@ -7,7 +7,7 @@
   const briefs = {id:"plans", title:"Project briefs"};
   const aliases = {pilots:"calgary", collection:"creative", workflow:"project/invoice-match", top:"home", contact:"services"};
   const inquiry = "https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform";
-  const home = document.getElementById("home");
+  const home = document.getElementById("gallery-home");
   const view = document.getElementById("route-view");
   const menu = document.querySelector(".menu-toggle");
   const navigation = document.getElementById("site-navigation");

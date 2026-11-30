@@ -33,6 +33,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .menu-toggle{display:none}
 .foot{min-height:4.6rem;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);color:var(--quiet);font-size:.8rem}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+#gallery-home{overflow-x:clip}
 .salon{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;min-height:clamp(35rem,calc(100svh - 9.7rem),55rem);padding:clamp(2rem,4.8vw,4.5rem) 0;isolation:isolate}
 .salon-copy,.display-case,.card-face,.collector-card,.shelf-mark{position:relative}
 .salon-copy{z-index:1;padding-left:clamp(0rem,1.2vw,1.2rem)}
