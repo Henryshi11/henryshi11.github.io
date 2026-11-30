@@ -82,6 +82,10 @@ h2 { line-height: 1.15; letter-spacing: -.045em; font-size: clamp(1.9rem,3vw,3re
 .entry p { color: var(--quiet); line-height: 1.5; font-size: .94rem; }
 .entry-action { color: var(--blue); font-size: .84rem; font-weight: 650; margin-top: .5rem; }
 .entry:hover .entry-action { text-decoration: underline; }
+.entry h3 a { text-decoration:none; }
+.entry h3 a:hover { text-decoration:underline; }
+.entry-actions { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.45rem; }
+.brief-link { font-size:.8rem; color:var(--quiet); }
 .about { border-top: 1px solid var(--line); padding-block: 2.25rem; display: grid; grid-template-columns: .75fr 1.25fr; gap: 2rem; align-items: baseline; }
 .about p { color: var(--quiet); max-width: 66ch; }
 .foot { justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); min-height: 4.4rem; color: var(--quiet); font-size: .83rem; }

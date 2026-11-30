@@ -4,9 +4,9 @@
   const categoriesById = new Map(categories.map(category => [category.id, category]));
   const projectsById = new Map(projects.map(project => [project.id, project]));
   const directories = new Map([
-    ["projects", { title: "All projects", description: "Browse working tools, released games, reusable prompts and proposed projects." }],
+    ["projects", { title: "All projects", description: "Open a working business tool, play a game or try a creative experiment. Each project also has a brief." }],
     ...categories.map(category => [category.id, category]),
-    ["plans", { title: "Project plans", description: "Each brief names the audience, a first deliverable and a small test. These proposals are open for exploration." }]
+    ["plans", { title: "Project briefs", description: "Explore the original project ideas, their working versions and the next question to test with users." }]
   ]);
   const aliases = { collection: "creative", workflow: "project/invoice-match", top: "home" };
   const inquiryUrl = "https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform";
@@ -26,7 +26,7 @@
 
   function directoryEntries(id) {
     if (id === "projects") return projects;
-    if (id === "plans") return projects.filter(project => project.stage === "plan");
+    if (id === "plans") return projects.filter(project => project.test || project.stage === "plan");
     return projects.filter(project => project.categories.includes(id));
   }
 
@@ -36,14 +36,13 @@
   }
 
   function projectCard(project) {
-    let action = "View game";
-    if (project.stage === "plan") action = "Read project plan";
-    if (project.stage === "prompt") action = "Open prompt";
-    if (project.stage === "tool") action = "View tool";
-    return `<a class="entry" href="#project/${project.id}">
+    const brief = "#project/" + project.id;
+    const action = project.action || (project.stage === "prompt" ? "Open prompt" : "Read brief");
+    return `<article class="entry">
       <div class="entry-head"><span class="meta">${escapeHtml(categoriesById.get(project.categories[0]).title)}</span>${stageLabel(project)}</div>
-      <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.summary)}</p>
-      <span class="entry-action">${action} <span aria-hidden="true">→</span></span></a>`;
+      <h3><a href="${brief}">${escapeHtml(project.title)}</a></h3><p>${escapeHtml(project.summary)}</p>
+      <div class="entry-actions"><a class="entry-action" href="${escapeHtml(project.link || brief)}">${escapeHtml(action)} <span aria-hidden="true">→</span></a>
+      ${project.link ? `<a class="brief-link" href="${brief}">Project brief</a>` : ""}</div></article>`;
   }
 
   function initHome() {
@@ -53,7 +52,7 @@
       return `<a class="small-gate" href="#${id}"><span><strong>${escapeHtml(directories.get(id).title)}</strong>
         <small>${directoryEntries(id).length} ${label}</small></span><span class="round-arrow" aria-hidden="true">→</span></a>`;
     }).join("");
-    const picks = ["photon-maze", "retail-photo-brief"];
+    const picks = ["snow-visit", "permit-watch", "market-margin", "supplier-quotes"];
     document.getElementById("featured-list").innerHTML = picks.map(id => projectCard(projectsById.get(id))).join("");
     document.getElementById("featured").hidden = false;
   }
@@ -122,6 +121,19 @@
       </section>${inquiryPanel()}</div></article>`;
   }
 
+  function renderPilots() {
+    const offers = projects.filter(project => project.pilot).map(project => {
+      const {title, price, scope} = project.pilot;
+      const url = new URL(inquiryUrl);
+      url.search = new URLSearchParams({usp:"pp_url","entry.1595843785":"Please quote the " + title + " pilot (CA$" + price + " indicative). My business needs: "});
+      return `<article class="entry"><span class="meta">One-time pilot · CAD</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(scope)}</p>
+        <div class="entry-actions"><a class="entry-action" href="${escapeHtml(url.href)}">Request a quote · CA$${price}</a><a class="brief-link" href="${escapeHtml(project.link)}">Try the tool</a></div></article>`;
+    });
+    view.innerHTML = breadcrumb() + `<section><header class="view-header"><p class="kicker">Calgary business services</p>
+      <h1 id="page-title" tabindex="-1">Local paid pilots</h1><p class="view-intro">Try the tools for free. If you want the work done for your business, choose a pilot below. Prices are estimates in Canadian dollars. Henry will confirm the scope and quote before work begins.</p></header>
+      <div class="entry-list">${offers.join("")}</div></section>`;
+  }
+
   function samplePanel(project) {
     if (!project.sample) return "";
     const heading = project.stage === "prompt" ? "Original prompt" : "Pilot worksheet";
@@ -148,7 +160,7 @@
 
   function renderProject(project, from) {
     const isPlan = project.stage === "plan";
-    const collectionIds = isPlan ? [...project.categories, "plans"] : project.categories;
+    const collectionIds = isPlan || project.test ? [...project.categories, "plans"] : project.categories;
     const links = collectionIds.map(id => '<a href="#' + id + '">' + escapeHtml(directories.get(id).title) + '</a>').join("");
     const noteHeading = isPlan ? "First deliverable" : "Inside the project";
     const launch = project.link ? '<div class="detail-links"><a class="primary" href="' + escapeHtml(project.link) + '">' + escapeHtml(project.action) + ' ↗</a></div>' : "";
@@ -191,6 +203,10 @@
       const from = validOrigin ? currentDirectory : project.categories[0];
       renderProject(project, from);
       title = project.title;
+      focus = document.getElementById("page-title");
+    } else if (route === "pilots") {
+      renderPilots();
+      title = "Local paid pilots";
       focus = document.getElementById("page-title");
     } else if (route === "services" || route === "contact") {
       renderServices();
