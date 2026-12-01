@@ -58,9 +58,9 @@
             <p class="template" id="text-break-assumption">My plan is [plan]. Find the assumption that would make the whole thing a bad idea if it were false. Describe a plausible world where it is false but my current evidence still looks good. Give me one cheap test whose result would actually change my decision.</p>
           </article>
           <article class="prompt-item" id="flight-rules">
-            <header><h3>Turn a near miss into a flight rule</h3><div><button hidden type="button" class="copy" data-template="text-flight-rules" aria-label="Copy Turn a near miss into a flight rule">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-flight-rules">Read [incident notes]. Find the earliest signal we could actually have seen before the failure. Write one rule: “When we see X, do Y, because Z.” Replay it against the incident and one harmless look-alike. Tighten the trigger if it fires on both.</p>
-            <small><a href="https://github.com/k88hudson/git-flight-rules">Method adapted from Flight Rules for Git</a></small>
+            <header><h3 id="plain-english">Say it in plain English</h3><div><button hidden type="button" class="copy" data-template="text-plain-english" aria-label="Copy Say it in plain English">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-plain-english">Explain [topic] in the simplest words that keep the meaning exact. Use short, active sentences. Give each thing one name and use it throughout. If a technical term matters, define it once. For instructions, put the condition first and give one action per step. Keep every number, limit and warning.</p>
+            <small><a href="https://www.asd-ste100.org/STE_faq.html">Inspired by ASD-STE100 Simplified Technical English</a></small>
           </article>
         </section>
         <section id="design" aria-labelledby="heading-design">
