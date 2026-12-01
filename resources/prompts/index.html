@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prompt library · Henry Shi</title>
-  <meta name="description" content="Copy practical prompts for design, engineering, research, writing and film.">
+  <meta name="description" content="A shortlist of reusable prompts for better decisions, design, engineering and editing.">
   <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://henryshi11.github.io/resources/prompts/">
   <link rel="stylesheet" href="../guide.css?v=2">
@@ -41,130 +41,63 @@
     </div>
     <div class="prompt-layout">
       <nav class="prompt-index" aria-label="Prompt categories">
-        <a href="#universal">Universal</a>
+        <a href="#universal">General purpose</a>
         <a href="#design">Design &amp; UI</a>
         <a href="#engineering">Engineering</a>
-        <a href="#research">Research &amp; decisions</a>
-        <a href="#writing">Writing &amp; work</a>
-        <a href="#film">Film &amp; visuals</a>
+        <a href="#film">Film &amp; editing</a>
       </nav>
       <div class="prompt-list">
         <section id="universal" aria-labelledby="heading-universal">
-          <h2 id="heading-universal">Universal</h2>
+          <h2 id="heading-universal">General purpose</h2>
           <article class="prompt-item" id="end-state">
-            <header><h3>Aim for the full version</h3><div><button hidden type="button" class="copy" data-template="text-end-state" aria-label="Copy Aim for the full version">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-end-state">Imagine [goal] works exceptionally well. Walk me through one person using the finished version. Work backward to what must exist, name the hardest dependency, and build the first piece that proves it can work.</p>
-          </article>
-          <article class="prompt-item" id="reframe">
-            <header><h3>Rethink the brief</h3><div><button hidden type="button" class="copy" data-template="text-reframe" aria-label="Copy Rethink the brief">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-reframe">Take [brief] back to first principles. What outcome does the user care about? Which constraints are real, and which did we invent? Give me two genuinely different ways to reach that outcome. Pick one and show the first result.</p>
+            <header><h3>Start with the finished version</h3><div><button hidden type="button" class="copy" data-template="text-end-state" aria-label="Copy Start with the finished version">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-end-state">Show me [goal] working at its full potential. Walk through one real use from start to finish, including the moment that makes it worth using. Then identify the hardest assumption and build the smallest demonstration that could prove it.</p>
           </article>
           <article class="prompt-item" id="break-assumption">
-            <header><h3>Find what would change my mind</h3><div><button hidden type="button" class="copy" data-template="text-break-assumption" aria-label="Copy Find what would change my mind">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-break-assumption">Read [plan]. Find the assumption whose failure would cost me the most. Describe a plausible counterexample and the cheapest test that would distinguish it from my current belief.</p>
+            <header><h3>Find the test that could change my mind</h3><div><button hidden type="button" class="copy" data-template="text-break-assumption" aria-label="Copy Find the test that could change my mind">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-break-assumption">My plan is [plan]. Find the assumption that would make the whole thing a bad idea if it were false. Describe a plausible world where it is false but my current evidence still looks good. Give me one cheap test whose result would actually change my decision.</p>
           </article>
-          <article class="prompt-item" id="raise-the-bar">
-            <header><h3>Push a first draft further</h3><div><button hidden type="button" class="copy" data-template="text-raise-the-bar" aria-label="Copy Push a first draft further">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-raise-the-bar">Keep the strongest part of [draft]. Show me one revision that pushes its central idea much further. Name the exact choice you changed so I can decide whether to keep it.</p>
+          <article class="prompt-item" id="flight-rules">
+            <header><h3>Turn a near miss into a flight rule</h3><div><button hidden type="button" class="copy" data-template="text-flight-rules" aria-label="Copy Turn a near miss into a flight rule">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-flight-rules">Read [incident notes]. Find the earliest signal we could actually have seen before the failure. Write one rule: “When we see X, do Y, because Z.” Replay it against the incident and one harmless look-alike. Tighten the trigger if it fires on both.</p>
+            <small><a href="https://github.com/k88hudson/git-flight-rules">Method adapted from Flight Rules for Git</a></small>
           </article>
         </section>
         <section id="design" aria-labelledby="heading-design">
           <h2 id="heading-design">Design &amp; UI</h2>
           <article class="prompt-item" id="poster-spec">
-            <header><h3>Extract a poster’s design rules</h3><div><button hidden type="button" class="copy" data-template="text-poster-spec" aria-label="Copy Extract a poster’s design rules">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-poster-spec">Study the attached poster. Map the grid, margins, reading order, colour roles, type scale, imagery and surface texture. Mark inferred fonts and measurements as estimates. Finish with five rules I can apply to a new poster and three changes that would break the style.</p>
+            <header><h3>Turn one poster into a reusable style sheet</h3><div><button hidden type="button" class="copy" data-template="text-poster-spec" aria-label="Copy Turn one poster into a reusable style sheet">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-poster-spec">From [reference poster], extract the layout grid, margin ratios, reading order, colour roles, type hierarchy and image treatment. Mark estimates. Apply those rules to [different subject] with a much longer headline. Show what stays fixed and what flexes so the two posters still belong to the same series.</p>
           </article>
           <article class="prompt-item" id="less-copy">
-            <header><h3>Let the layout explain</h3><div><button hidden type="button" class="copy" data-template="text-less-copy" aria-label="Copy Let the layout explain">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-less-copy">Review [screen] as someone trying to [task]. Remove labels that repeat what the layout already shows. Where removing text makes the next step unclear, fix the grouping, spacing or control first. Keep essential instructions, errors and accessible names. Show the revised screen copy in reading order.</p>
-          </article>
-          <article class="prompt-item" id="poster-series">
-            <header><h3>Make a matching poster series</h3><div><button hidden type="button" class="copy" data-template="text-poster-series" aria-label="Copy Make a matching poster series">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-poster-series">Using [style rules], design three posters for [events]. Lock the grid, type scale and date placement. Give each event a distinct focal image. Return three production briefs with exact copy and placement. Preserve supplied logos and product packaging.</p>
-          </article>
-          <article class="prompt-item" id="compare-layouts">
-            <header><h3>Explore three different layouts</h3><div><button hidden type="button" class="copy" data-template="text-compare-layouts" aria-label="Copy Explore three different layouts">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-compare-layouts">Design three layouts for [content] on [screen size]. Give each a different reading path. Use the same copy and assets in all three so I can judge the composition. Sketch each layout and point out what a visitor notices first.</p>
-          </article>
-          <article class="prompt-item" id="responsive">
-            <header><h3>Fix the small-screen version</h3><div><button hidden type="button" class="copy" data-template="text-responsive" aria-label="Copy Fix the small-screen version">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-responsive">Inspect [page] at 320 px wide. Follow the route from first glance to [primary action]. Identify the first point where order, wrapping or controls get in the way. Show the smallest layout change that fixes it, plus how the desktop view behaves.</p>
+            <header><h3>Make the layout do the explaining</h3><div><button hidden type="button" class="copy" data-template="text-less-copy" aria-label="Copy Make the layout do the explaining">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-less-copy">On [screen], someone needs to [task]. Hide the helper copy and trace what they can still understand. Fix the first ambiguous step using order, grouping or control placement. Show the revised screen with only the text a visitor actually needs, including errors and accessible names.</p>
           </article>
         </section>
         <section id="engineering" aria-labelledby="heading-engineering">
           <h2 id="heading-engineering">Engineering</h2>
           <article class="prompt-item" id="performance">
             <header><h3>Chase a 100× speedup</h3><div><button hidden type="button" class="copy" data-template="text-performance" aria-label="Copy Chase a 100× speedup">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-performance">Treat 100× faster as a stretch target for [operation]. Define one representative input, measure a baseline, and find the dominant cost. Try the change with the largest plausible gain. Report before and after on the same input, or give the benchmark command if you cannot run it.</p>
+            <p class="template" id="text-performance">Aim for 100× faster on [operation]. Benchmark a representative input, then look for work the system could skip entirely. Try the largest plausible improvement. Use identical inputs, verify identical results, and report measured times. If you cannot run it, give me the benchmark and leave the result open.</p>
           </article>
           <article class="prompt-item" id="less-code">
-            <header><h3>Try removing half the code</h3><div><button hidden type="button" class="copy" data-template="text-less-code" aria-label="Copy Try removing half the code">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-less-code">Look for a way to cut [module] roughly in half while preserving its public behavior. List the contracts callers depend on. Remove one source of duplication, show the diff and compare outputs on existing and edge cases. Stop if the shorter version is harder to maintain.</p>
+            <header><h3>Cut the code, keep the contract</h3><div><button hidden type="button" class="copy" data-template="text-less-code" aria-label="Copy Cut the code, keep the contract">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-less-code">Try cutting [module] in half. First identify what callers can observe, including errors and side effects. Find one abstraction whose removal eliminates more code than it adds. Show the patch and a before-and-after behavior check. Keep the original if the shorter version is harder to understand.</p>
           </article>
           <article class="prompt-item" id="property-tests">
-            <header><h3>Turn past bugs into property tests</h3><div><button hidden type="button" class="copy" data-template="text-property-tests" aria-label="Copy Turn past bugs into property tests">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-property-tests">Read [bug fixes]. For each, name the rule that should always hold, generate inputs around the old failure, and write a property test. Show the smallest failing example against the old implementation. Use a conventional regression test where a property adds little.</p>
+            <header><h3>Make a fixed bug police its whole family</h3><div><button hidden type="button" class="copy" data-template="text-property-tests" aria-label="Copy Make a fixed bug police its whole family">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-property-tests">Given [bug fix], state the property that failed in one sentence. Generate a family of inputs around the failure. Write a test that shrinks a failing case, show that it catches the old implementation, and run it on the fix. Distinguish observed results from expected ones.</p>
           </article>
           <article class="prompt-item" id="invariants">
-            <header><h3>Prove it or find a counterexample</h3><div><button hidden type="button" class="copy" data-template="text-invariants" aria-label="Copy Prove it or find a counterexample">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-invariants">Inspect [algorithm or state machine]. Write its hidden invariants as precise statements. For each, give the assumptions and a proof, or the smallest input and sequence that breaks it. Label any statement you could only test empirically.</p>
-          </article>
-          <article class="prompt-item" id="qa">
-            <header><h3>Reproduce a reported bug</h3><div><button hidden type="button" class="copy" data-template="text-qa" aria-label="Copy Reproduce a reported bug">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-qa">From [bug report], give the starting state, shortest reproduction, expected result and actual result. Write one observable pass condition and one neighbouring case that should still work. If a key step is unknown, ask for that observation.</p>
-          </article>
-        </section>
-        <section id="research" aria-labelledby="heading-research">
-          <h2 id="heading-research">Research &amp; decisions</h2>
-          <article class="prompt-item" id="claim-check">
-            <header><h3>Check a subscription perk</h3><div><button hidden type="button" class="copy" data-template="text-claim-check" aria-label="Copy Check a subscription perk">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-claim-check">Can [plan] in [country] claim [perk] today? Check the provider’s current terms. Give eligibility, first-grant amount, expiry, claim link and possible charges. Link the evidence for each disputed detail. If you cannot browse, ask me for the terms.</p>
-          </article>
-          <article class="prompt-item" id="compare-quotes">
-            <header><h3>Compare supplier quotes</h3><div><button hidden type="button" class="copy" data-template="text-compare-quotes" aria-label="Copy Compare supplier quotes">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-compare-quotes">Compare [quote A] and [quote B] for [quantity] delivered to [city]. Show packs needed, units received, freight, fees, currency and delivered cost per usable unit. Flag missing inputs and finish with the one supplier question most likely to change my choice.</p>
-          </article>
-          <article class="prompt-item" id="test-demand">
-            <header><h3>Test whether anyone will pay</h3><div><button hidden type="button" class="copy" data-template="text-test-demand" aria-label="Copy Test whether anyone will pay">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-test-demand">For [product idea] and [buyer], identify what they already spend to solve the problem. Separate evidence from guesses. Design one offer I can put in front of five buyers this week, with a price and a response that would count as real demand.</p>
-          </article>
-          <article class="prompt-item" id="source-conflict">
-            <header><h3>Resolve conflicting sources</h3><div><button hidden type="button" class="copy" data-template="text-source-conflict" aria-label="Copy Resolve conflicting sources">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-source-conflict">Compare [source A] and [source B] on [claim]. Quote the exact point of disagreement. Check date, definition, population and units. Tell me which conclusion the evidence supports and what remains unresolved.</p>
-          </article>
-        </section>
-        <section id="writing" aria-labelledby="heading-writing">
-          <h2 id="heading-writing">Writing &amp; work</h2>
-          <article class="prompt-item" id="meeting-actions">
-            <header><h3>Extract actual commitments</h3><div><button hidden type="button" class="copy" data-template="text-meeting-actions" aria-label="Copy Extract actual commitments">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-meeting-actions">Turn [meeting notes] into a table of action, owner, due date and supporting quote. Put unaccepted suggestions in a separate list. Leave missing owners or dates explicit. Draft a two-sentence follow-up.</p>
-          </article>
-          <article class="prompt-item" id="resume">
-            <header><h3>Write defensible résumé bullets</h3><div><button hidden type="button" class="copy" data-template="text-resume" aria-label="Copy Write defensible résumé bullets">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-resume">Match [job posting] against [my project evidence]. Draft three bullets describing a decision I made and its observed result. Use only metrics I supplied. Turn the largest unsupported requirement into an interview-prep question.</p>
-          </article>
-          <article class="prompt-item" id="edit-voice">
-            <header><h3>Edit without losing my voice</h3><div><button hidden type="button" class="copy" data-template="text-edit-voice" aria-label="Copy Edit without losing my voice">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-edit-voice">Edit [draft] for [reader]. Keep the most distinctive line and all factual claims. Cut repetition, put the ask where the reader needs it, and give me the finished text. Flag any sentence whose meaning you had to guess.</p>
+            <header><h3>Prove the rule or break it</h3><div><button hidden type="button" class="copy" data-template="text-invariants" aria-label="Copy Prove the rule or break it">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-invariants">For [algorithm], find an unstated rule its correctness depends on. State it precisely. Either prove it across every allowed transition or give the shortest sequence that violates it. If neither succeeds, name the missing assumption.</p>
           </article>
         </section>
         <section id="film" aria-labelledby="heading-film">
-          <h2 id="heading-film">Film &amp; visuals</h2>
-          <article class="prompt-item" id="one-shot">
-            <header><h3>Direct one continuous shot</h3><div><button hidden type="button" class="copy" data-template="text-one-shot" aria-label="Copy Direct one continuous shot">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-one-shot">Write two [duration]-second video prompts for [subject and setting]. Start on [opening image] and land on [closing image] in one continuous action. Specify framing, light and one camera move. In the second prompt change only the camera move.</p>
-          </article>
+          <h2 id="heading-film">Film &amp; editing</h2>
           <article class="prompt-item" id="edit-list">
-            <header><h3>Cut a transcript to time</h3><div><button hidden type="button" class="copy" data-template="text-edit-list" aria-label="Copy Cut a transcript to time">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-edit-list">Build a [duration]-second cut from [timestamped transcript]. Give source in, source out, exact spoken words and total runtime. Open with a line that stands alone. If a missing beat prevents a coherent cut, identify it without inventing dialogue.</p>
-          </article>
-          <article class="prompt-item" id="storyboard">
-            <header><h3>Tell a story without captions</h3><div><button hidden type="button" class="copy" data-template="text-storyboard" aria-label="Copy Tell a story without captions">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-storyboard">Turn [story] into four silent panels. Give each panel one visible action. Plant a small detail in panel one that takes on new meaning in panel four. Keep character silhouettes, props and screen direction consistent.</p>
-          </article>
-          <article class="prompt-item" id="sound-pass">
-            <header><h3>Score the turning point</h3><div><button hidden type="button" class="copy" data-template="text-sound-pass" aria-label="Copy Score the turning point">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-sound-pass">Map sound onto [shot list with timings]. Choose the instant the audience should feel [emotion]. Work backward from it: mark where sound enters, builds, drops out and returns. Give exact cues a video editor can place on the timeline.</p>
+            <header><h3>Find the cut that changes the story</h3><div><button hidden type="button" class="copy" data-template="text-edit-list" aria-label="Copy Find the cut that changes the story">Copy</button><span class="status" role="status"></span></div></header>
+            <p class="template" id="text-edit-list">Cut [timestamped transcript] to [duration]. Find a later line that changes how an earlier line lands. Build the edit around that pair without distorting either speaker’s meaning. Give exact source in/out points, spoken words and total runtime. Flag any timing you cannot verify.</p>
           </article>
         </section>
       </div>
