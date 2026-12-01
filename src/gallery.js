@@ -18,7 +18,7 @@
     const current=groups.some(([key])=>key===group)?group:"scenes";
     const tabs=groups.map(([key,label])=>'<a href="#prompts/'+key+'" '+(key===current?'aria-current="page"':'')+'>'+label+'</a>').join("");
     const list=studies.filter(s=>s.group===current);
-    host.innerHTML='<nav class="study-tabs" aria-label="Prompt collections">'+tabs+'</nav><div class="study-wall '+current+'">'+list.map(s=>
+    host.innerHTML='<nav class="study-tabs" aria-label="Prompt collections">'+tabs+'<a href="./resources/prompts/">Practical prompts</a></nav><div class="study-wall '+current+'">'+list.map(s=>
       '<button class="study" data-study="'+s.id+'"><span class="mat"><img src="'+s.image+'" alt="'+escape(s.alt)+'"></span><span class="study-name">'+escape(s.title)+' <span aria-hidden="true">↗</span></span></button>').join("")+'</div>';
     host.querySelectorAll("[data-study]").forEach(b=>b.addEventListener("click",()=>openStudy(list.find(s=>s.id===b.dataset.study),b,escape)));
   }

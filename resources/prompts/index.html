@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompts you can use · Henry Shi</title>
+  <meta name="description" content="Choose a task, copy the template and replace the brackets with your own material.">
+  <meta name="theme-color" content="#faf8f3">
+  <link rel="canonical" href="https://henryshi11.github.io/resources/prompts/">
+  <link rel="stylesheet" href="../guide.css?v=1">
+  <script defer src="../guide.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div><a class="signature" href="../../">Henry Shi</a>
+      <nav aria-label="Main navigation"><a href="../../#projects">Work</a><a href="../" aria-current="location">Resources</a><a href="../../#about">About</a><a href="../../#services">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="heading">
+      <nav class="sections" aria-label="Resource collections"><a href="../">Perks</a><a href="../tools/">Tools</a><a href="../prompts/" aria-current="page">Prompts</a></nav>
+      <h1>Prompts you can use</h1>
+      <p>Choose a task, copy the template and replace the brackets with your own material.</p>
+      <time datetime="2026-12-01">Checked Dec 1, 2026</time>
+    </div>
+    <div class="directory prompts">
+      <section class="group" aria-label="Work &amp; study">
+        <h2>Work &amp; study</h2>
+        <div class="entries">
+          <details id="compare-quotes">
+            <summary><span class="identity"><strong>Compare supplier quotes</strong><span>A like-for-like cost per unit and the one question that could change the order.</span></span><span class="disclose" aria-hidden="true"></span></summary>
+            <div class="inside"><div class="template" id="text-compare-quotes">Compare the two quotes below for [order quantity] units delivered to [city]. Use only the pasted terms. For each quote, show pack size, packs needed (round up), units actually bought, goods cost, freight, non-refundable fees, currency and total delivered cost per usable unit. Show the arithmetic. Separate refundable deposits and taxes with unknown treatment. If currency, freight or a pack size is missing, leave that comparison unresolved. End with the one supplier question most likely to change the choice.
+
+Quote A:
+[paste quote]
+
+Quote B:
+[paste quote]</div>
+              <div class="links"><button class="action copy" type="button" hidden data-template="text-compare-quotes">Copy prompt</button><span role="status" class="status"></span><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Anthropic · Grounding in sources</a></div></div>
+          </details>
+          <details id="claim-check">
+            <summary><span class="identity"><strong>Check a subscription perk</strong><span>An eligibility verdict with the exact terms and a claim route.</span></span><span class="disclose" aria-hidden="true"></span></summary>
+            <div class="inside"><div class="template" id="text-claim-check">Can someone on [exact plan], billed in [country], claim [benefit] on [date]? Check the provider’s current plan table and support terms. If you cannot browse, ask me to paste them. Separate the advertised full allowance from what a first-time claimant actually receives. Return four lines: Eligible if / Amount and expiry / Where to claim / Possible extra charges. Give an official link and the relevant wording for each disputed point. Mark anything the sources do not settle as unknown.</div>
+              <div class="links"><button class="action copy" type="button" hidden data-template="text-claim-check">Copy prompt</button><span role="status" class="status"></span><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Anthropic · Grounding in sources</a></div></div>
+          </details>
+          <details id="meeting-actions">
+            <summary><span class="identity"><strong>Turn meeting notes into assignments</strong><span>A follow-up list that keeps suggestions separate from commitments.</span></span><span class="disclose" aria-hidden="true"></span></summary>
+            <div class="inside"><div class="template" id="text-meeting-actions">Extract only commitments people actually made in the notes below. Return a table with action, owner, deadline and a short supporting quote. Write “unassigned” or “no date agreed” where appropriate. Keep ideas that nobody accepted in a separate parking list. Finish with a two-sentence follow-up I can send. Use [meeting date] to interpret relative dates only when the wording is unambiguous.
+
+Meeting notes:
+[paste notes]</div>
+              <div class="links"><button class="action copy" type="button" hidden data-template="text-meeting-actions">Copy prompt</button><span role="status" class="status"></span><a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">OpenAI · Prompt writing</a></div></div>
+          </details>
+          <details id="resume">
+            <summary><span class="identity"><strong>Match a résumé to a posting</strong><span>Three defensible résumé bullets and one gap to prepare for.</span></span><span class="disclose" aria-hidden="true"></span></summary>
+            <div class="inside"><div class="template" id="text-resume">Match the three most important requirements in this job posting to my evidence below. For each match, quote the evidence and draft one concise résumé bullet using an action, the technical decision I made and the observed result. Include numbers only when I supplied them. Where I have no evidence, write one interview-prep question instead. Use the posting’s vocabulary only when it accurately describes my work.
+
+Posting:
+[paste job description]
+
+My evidence:
+[paste projects, responsibilities and outcomes]</div>
+              <div class="links"><button class="action copy" type="button" hidden data-template="text-resume">Copy prompt</button><span role="status" class="status"></span><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Anthropic · Grounding in sources</a></div></div>
+          </details>
+        </div>
+      </section>
+      <section class="group" aria-label="Software">
+        <h2>Software</h2>
+        <div class="entries">
+          <details id="qa">
+            <summary><span class="identity"><strong>Turn a bug report into a regression check</strong><span>A minimal reproduction and a test with an observable pass condition.</span></span><span class="disclose" aria-hidden="true"></span></summary>
+            <div class="inside"><div class="template" id="text-qa">Use this bug report to draft a regression check for [app and version]. Separate observed facts from hypotheses. Give the initial state, shortest reproducible sequence, expected result, actual result and one pass/fail assertion visible to a tester. If the steps cannot be inferred, ask for the single missing observation that would narrow it down most. Include a neighbouring case that should still work.
+
+Report:
+[paste report or anonymized notes]</div>
+              <div class="links"><button class="action copy" type="button" hidden data-template="text-qa">Copy prompt</button><span role="status" class="status"></span><a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">OpenAI · Prompt writing</a></div></div>
+          </details>
+        </div>
+      </section>
+      <section class="group" aria-label="Video &amp; sound">
+        <h2>Video &amp; sound</h2>
+        <div class="entries">
+          <details id="one-shot">
+            <summary><span class="identity"><strong>Plan one continuous video shot</strong><span>Two copy-ready video prompts that isolate a single camera choice.</span></span><span class="disclose" aria-hidden="true"></span></summary>
+            <div class="inside"><div class="template" id="text-one-shot">Write two video-generation prompts for one [duration]-second, [aspect ratio] shot. Subject: [subject and identifying details]. Location and light: [setting]. The action starts with [first visible state] and ends on [last visible state]. Describe framing, one physical action and one camera movement in plain language. No cuts, captions or extra characters. In version B change only the camera movement. Return the two prompts and one visual detail I can compare between the results.</div>
+              <div class="links"><button class="action copy" type="button" hidden data-template="text-one-shot">Copy prompt</button><span role="status" class="status"></span><a href="https://deepmind.google/models/veo/prompt-guide/">Google DeepMind · Veo prompt guide</a></div></div>
+          </details>
+          <details id="edit-list">
+            <summary><span class="identity"><strong>Find the strongest cut in a transcript</strong><span>An edit list a video editor can trace back to the source.</span></span><span class="disclose" aria-hidden="true"></span></summary>
+            <div class="inside"><div class="template" id="text-edit-list">Build a [target length]-second rough cut from this timestamped transcript for [audience]. Pick an opening line that makes sense on its own. Return source in, source out, exact spoken words and why the beat earns its time. Keep source timestamps and words intact. Sum the durations. If the footage cannot support the target, give the closest honest cut and identify the missing beat. Never invent speech or a timecode.
+
+Transcript:
+[paste timestamped lines]</div>
+              <div class="links"><button class="action copy" type="button" hidden data-template="text-edit-list">Copy prompt</button><span role="status" class="status"></span><a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">OpenAI · Prompt writing</a></div></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
