@@ -90,3 +90,22 @@ dd, .inside p { color: #454137; }
   .mast > div { gap: .35rem; }
   .mast nav { gap: .6rem; }
 }
+
+.eligibility b { font-weight: 600; color: var(--ink); margin-right: .25em; }
+.sections { flex-wrap: wrap; }
+.student-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.jumps { display: flex; align-items: center; gap: .25rem 1rem; flex-wrap: wrap; }
+.jumps a { color: var(--gold); display: inline-flex; align-items: center; min-height: 36px; font-size: .9rem; }
+.finder:not([hidden]) { display: grid; gap: .3rem; min-width: 13rem; }
+.finder label, .finder output { font-size: .82rem; color: var(--secondary); }
+.finder output:empty { display: none; }
+.finder input { font: inherit; font-size: 1rem; color: var(--ink); border: 1px solid #9e9076; border-radius: .35rem; padding: .6rem .8rem; background: #fffdf8; }
+.finder input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.guide-index { padding: 1rem .25rem; }
+.guide-index p { margin-top: .4rem; color: var(--secondary); }
+.student-link { font-weight: 650; font-size: 1.13rem; }
+@media (max-width: 490px) {
+  .sections a { padding-inline: .8rem; }
+  .student-controls { display: block; }
+  .finder { margin-top: .75rem; }
+}
