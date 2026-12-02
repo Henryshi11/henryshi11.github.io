@@ -3,7 +3,8 @@
   const esc = value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   function front(p, eager=false) {
     const art='<img class="card-art" src="'+esc(p.cover)+'" alt="" decoding="async" loading="'+(eager?'eager':'lazy')+'">';
-    return '<span class="card-metal">'+art+'<span class="card-title">'+esc(p.title)+'</span><span class="card-frame" aria-hidden="true"></span><span class="card-shine" aria-hidden="true"></span></span>';
+    const open='<span class="card-open art-button" aria-hidden="true">Open <span>&#8594;</span></span>';
+    return '<span class="card-metal">'+art+'<span class="card-title">'+esc(p.title)+'</span><span class="card-frame" aria-hidden="true"></span><span class="card-shine" aria-hidden="true"></span>'+open+'</span>';
   }
   function card(p,eager=false) {
     return '<a class="project-card" href="#project/'+esc(p.id)+'" aria-label="Open '+esc(p.title)+'" data-project="'+esc(p.id)+'">'+front(p,eager===true)+'</a>';

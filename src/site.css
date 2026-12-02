@@ -85,20 +85,46 @@ h1:focus,main:focus { outline: none }
   background: radial-gradient(ellipse 55% 28% at left bottom, #16231ee3, transparent);
   box-shadow: inset 0 0 0 1px #6d603125;
 }
+.art-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  border: 1px solid #776239;
+  border-radius: .4rem;
+  background: linear-gradient(155deg,#fffdf4,#f2e2bd);
+  color: #302b20;
+  box-shadow: inset 0 1px #fffef8, 0 2px 0 #665432, 0 3px 8px #231e1540;
+  font: 600 .94rem/1 var(--font);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.art-button > span { font-size: 1.1em; font-weight: 500 }
 .cover-title {
   position: absolute;
   z-index: 1;
-  left: clamp(1.2rem,3vw,2.65rem);
-  bottom: clamp(.95rem,2.1vw,1.85rem);
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  font: italic 400 clamp(1.8rem,3vw,2.85rem)/1 var(--serif);
-  letter-spacing: -.05em;
-  text-shadow: 0 1px 5px #15251ab0;
+  left: clamp(1rem,2.8vw,2.35rem);
+  bottom: clamp(1rem,2.1vw,1.85rem);
+  min-height: 46px;
+  padding: .75rem 1.1rem;
 }
-.cover-title span { font: 400 .47em/1 var(--font); transition: transform .2s ease-out }
-.cover-link:is(:hover,:focus-visible) .cover-title span { transform: translate(.13em,-.13em) }
+.card-open {
+  position: absolute;
+  z-index: 4;
+  right: 6.5%;
+  bottom: 16%;
+  min-height: 29px;
+  padding: .36rem .65rem;
+  font-size: clamp(.78rem,5cqi,.94rem);
+}
+:is(.cover-link,.project-card):is(:hover,:focus-visible) .art-button {
+  border-color: #473b23;
+  background: #fff9e7;
+}
+:is(.cover-link,.project-card):active .art-button {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px #65543850;
+}
 .folio h2,.page h2 { font: 400 clamp(1.85rem,3.25vw,3.1rem)/1.1 var(--serif); letter-spacing: -.045em }
 .text-link,.sub-link { font-size: .93rem; font-weight: 550; color: var(--gold) }
 .home-library {
