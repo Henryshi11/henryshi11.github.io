@@ -1,0 +1,206 @@
+(() => {
+  "use strict";
+
+  const mounts = [...document.querySelectorAll("[data-news-brief]")];
+  if (!mounts.length) return;
+  const directory = new URL("./", document.currentScript.src);
+  // Alberta stopped seasonal clock changes in November 2026. Older user devices
+  // can still have the former winter rule for America/Edmonton.
+  const permanentTime = Date.parse("2026-11-01T06:00:00Z");
+  function formatters(timeZone, showZone) {
+    return {
+      day: new Intl.DateTimeFormat("en-CA", {timeZone, year: "numeric", month: "2-digit", day: "2-digit"}),
+      date: new Intl.DateTimeFormat("en-CA", {timeZone, year: "numeric", month: "short", day: "numeric"}),
+      clock: new Intl.DateTimeFormat("en-CA", {timeZone, hour: "numeric", minute: "2-digit", ...(showZone && {timeZoneName: "short"})})
+    };
+  }
+  const historical = formatters("America/Edmonton", true);
+  const alberta = formatters("Etc/GMT+6", false);
+  const zoneFor = instant => instant.getTime() >= permanentTime ? alberta : historical;
+  function dayKey(instant) { return zoneFor(instant).day.format(instant); }
+  const hasText = value => typeof value === "string" && value.trim().length > 0;
+  const isTimestamp = value => hasText(value)
+    && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)
+    && Number.isFinite(Date.parse(value));
+  function calendarDate(value) {
+    if (!hasText(value) || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const instant = new Date(value + "T12:00:00Z");
+    return Number.isFinite(instant.getTime()) && instant.toISOString().slice(0, 10) === value ? instant : null;
+  }
+
+  function safeSource(source) {
+    if (!source || !hasText(source.name) || !hasText(source.url)) return false;
+    try {
+      const url = new URL(source.url);
+      return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password;
+    } catch { return false; }
+  }
+
+  function usableStory(story) {
+    return story && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story.id || "")
+      && [story.headline, story.summary, story.impact].every(hasText)
+      && isTimestamp(story.updatedAt) && Array.isArray(story.sources) && story.sources.some(safeSource);
+  }
+
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content) node.textContent = content;
+    return node;
+  }
+
+  function timeLabel(value, editionDay) {
+    const civilDate = calendarDate(value);
+    if (civilDate) {
+      const node = element("time", "", zoneFor(civilDate).date.format(civilDate));
+      node.dateTime = value;
+      return node;
+    }
+    const instant = new Date(value);
+    const zone = zoneFor(instant);
+    const time = zone.clock.format(instant) + (zone === alberta ? " ABT" : "");
+    const full = zone.date.format(instant) + " · " + time;
+    const node = element("time", "", dayKey(instant) === editionDay ? time : full);
+    node.dateTime = value;
+    node.title = full + " · Calgary time";
+    return node;
+  }
+
+  function header(full, edition, index) {
+    const head = element("header", "nb-header");
+    const title = element(full ? "h1" : "h2", "nb-title", "Daily brief");
+    title.id = "nb-title-" + index;
+    head.append(title);
+    if (edition) {
+      const stamp = element("p", "nb-edition");
+      const period = edition.edition === "morning" ? "Morning" : "Evening";
+      const stale = dayKey(new Date(edition.updatedAt)) !== dayKey(new Date());
+      stamp.append(element("span", "nb-period", stale ? "Latest " + period.toLowerCase() + " edition" : period + " edition"),
+        timeLabel(edition.updatedAt));
+      head.append(stamp);
+    }
+    if (!full) {
+      const link = element("a", "nb-all", "Full brief");
+      link.href = directory.href;
+      head.append(link);
+    }
+    return head;
+  }
+
+  function setOpen(button, panel, open) {
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.closest(".nb-card").classList.toggle("nb-open", open);
+  }
+
+  function openFromHash() {
+    const section = mounts.find(node => node.dataset.newsBrief === "full");
+    if (!section) return;
+    section.querySelector(".nb-rotated")?.remove();
+    const id = location.hash.slice(1);
+    if (!id.startsWith("story-")) return;
+    const card = document.getElementById(id);
+    const button = card?.querySelector("button.nb-trigger");
+    if (!button) {
+      const grid = section.querySelector(".nb-grid");
+      if (grid) grid.before(element("p", "nb-rotated", "That story is no longer in the current edition."));
+      return;
+    }
+    setOpen(button, card.querySelector(".nb-detail"), true);
+    card.scrollIntoView({block: "start"});
+  }
+
+  function storyCard(story, full, editionDay) {
+    const id = "story-" + story.id;
+    const article = element("article", "nb-card");
+    if (full) article.id = id;
+    const meta = element("div", "nb-meta");
+    if (hasText(story.topic)) meta.append(element("span", "nb-topic", story.topic));
+    const sources = story.sources.filter(safeSource);
+    const reporting = sources.find(source => isTimestamp(source.publishedAt))
+      || sources.find(source => calendarDate(source.publishedAt));
+    const stamp = element("span", "nb-asof");
+    if (reporting) stamp.append("Reported ", timeLabel(reporting.publishedAt, editionDay));
+    else if (calendarDate(story.eventDate)) stamp.append("Event ", timeLabel(story.eventDate));
+    else stamp.append("Reviewed ", timeLabel(story.updatedAt, editionDay));
+    meta.append(stamp);
+    const heading = element(full ? "h2" : "h3", "nb-headline");
+    const trigger = element(full ? "button" : "a", "nb-trigger", story.headline);
+    const mark = element("span", "nb-mark");
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = full ? "+" : "↗";
+    trigger.append(mark);
+    heading.append(trigger);
+    const impact = element("p", "nb-impact");
+    impact.append(element("strong", "", "Impact"), " " + story.impact);
+    article.append(meta, heading, element("p", "nb-summary", story.summary), impact);
+    if (!full) {
+      trigger.href = new URL("#" + id, directory).href;
+      return article;
+    }
+
+    const panel = element("div", "nb-detail");
+    panel.id = id + "-detail";
+    panel.hidden = true;
+    if (hasText(story.detail)) panel.append(element("p", "", story.detail));
+    const reviewed = element("p", "nb-reviewed", "Reviewed ");
+    reviewed.append(timeLabel(story.updatedAt));
+    panel.append(reviewed);
+    const references = element("ul", "nb-sources");
+    references.setAttribute("aria-label", "Sources");
+    for (const source of sources) {
+      const li = element("li", "");
+      const link = element("a", "", source.name);
+      link.href = source.url;
+      li.append(link);
+      if (isTimestamp(source.publishedAt) || calendarDate(source.publishedAt)) li.append(" · Reported ", timeLabel(source.publishedAt));
+      references.append(li);
+    }
+    panel.append(element("p", "nb-source-heading", references.children.length === 1 ? "Source" : "Sources"), references);
+    article.append(panel);
+    trigger.type = "button";
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", panel.id);
+    trigger.addEventListener("click", () => {
+      const open = panel.hidden;
+      setOpen(trigger, panel, open);
+      if (open) history.replaceState(history.state, "", "#" + id);
+      else if (location.hash === "#" + id) history.replaceState(history.state, "", location.pathname + location.search);
+    });
+    return article;
+  }
+
+  function render(data) {
+    const edition = data && ["morning", "evening"].includes(data.edition)
+      && isTimestamp(data.updatedAt) && Array.isArray(data.stories) ? data : null;
+    const ids = new Set();
+    const stories = (edition?.stories || []).filter(story => {
+      if (!usableStory(story) || ids.has(story.id)) return false;
+      ids.add(story.id);
+      return true;
+    }).slice(0, 4);
+    for (const [index, section] of mounts.entries()) {
+      const full = section.dataset.newsBrief === "full";
+      section.setAttribute("aria-labelledby", "nb-title-" + index);
+      section.replaceChildren(header(full, stories.length ? edition : null, index));
+      if (!stories.length) {
+        section.append(element("p", "nb-empty", "No verified edition is available yet."));
+        continue;
+      }
+      const grid = element("div", "nb-grid");
+      const editionDay = dayKey(new Date(edition.updatedAt));
+      for (const story of stories) grid.append(storyCard(story, full, editionDay));
+      section.append(grid);
+    }
+    if (mounts.some(node => node.dataset.newsBrief === "full")) openFromHash();
+  }
+
+  window.addEventListener("hashchange", openFromHash);
+  fetch(new URL("edition.json", directory), {cache: "no-cache"})
+    .then(response => {
+      if (!response.ok) throw Error("Edition unavailable");
+      return response.json();
+    })
+    .then(render)
+    .catch(() => render(null));
+})();

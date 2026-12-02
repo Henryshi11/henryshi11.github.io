@@ -143,8 +143,6 @@
     previous = path;
   }
 
-  const cover = home.querySelector(".cover-link");
-  cover.href = "#project/" + cover.dataset.project;
   window.projectCards.bind(document.querySelector("main"), byId);
   document.querySelector(".skip").addEventListener("click", event => {
     event.preventDefault();

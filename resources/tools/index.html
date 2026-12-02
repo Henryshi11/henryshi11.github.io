@@ -7,40 +7,53 @@
   <meta name="description" content="Free tools for editing media and cleaning data.">
   <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://henryshi11.github.io/resources/tools/">
-  <link rel="stylesheet" href="../guide.css?v=3">
-  <script defer src="../guide.js?v=2"></script>
+  <link rel="stylesheet" href="../guide.css?v=brief1">
+  <link rel="stylesheet" href="/news/brief.css?v=brief1">
+  <link rel="stylesheet" href="../../src/navigation.css?v=brief1">
+  <script defer src="../guide.js?v=brief1"></script>
+  <script defer src="/news/brief.js?v=brief1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
-    <div><a class="signature" href="../../">Henry Shi</a>
-      <nav aria-label="Main navigation"><a href="../../#projects">Work</a><a href="../" aria-current="location">Resources</a><a href="../../#about">About</a><a href="../../#services">Contact</a></nav>
+    <div><a class="signature" aria-label="Henry Shi home" href="../../">Henry Shi</a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="../../#projects">Work</a><a href="/news/">News</a><a href="/resources/tools/" aria-current="page">Tools</a><a href="../">Resources</a><a href="../../#about">About</a><a href="../../#services">Contact</a></nav>
     </div>
   </header>
   <main id="main">
+    <div class="guide-content">
     <div class="heading">
       <nav class="sections" aria-label="Resource collections"><a href="../benefits/">Benefits</a><a href="../tools/" aria-current="page">Tools</a><a href="../prompts/">Prompts</a></nav>
       <h1>Practical tools</h1>
       <p>Free tools for editing media and cleaning data.</p>
     </div>
-    <div class="tool-list">
-      <article id="losslesscut">
+    <div class="tool-filter" role="group" aria-label="Filter tools by platform" hidden>
+      <button type="button" data-platform="all" aria-pressed="true" aria-controls="tool-list">All</button>
+      <button type="button" data-platform="browser" aria-pressed="false" aria-controls="tool-list">Browser</button>
+      <button type="button" data-platform="desktop" aria-pressed="false" aria-controls="tool-list">Desktop</button>
+      <output aria-live="polite"></output>
+    </div>
+    <div class="tool-list" id="tool-list">
+      <article id="losslesscut" data-platform="desktop">
         <div><h2>Cut a clip without re-encoding</h2><p>Mark the start and end of the segment, then export. Check the first frame. The clip can start at a keyframe just before your mark.</p></div>
         <div class="tool-pick"><a class="action" href="https://github.com/mifi/lossless-cut">LosslessCut <span aria-hidden="true">↗</span></a><small>Desktop</small></div>
       </article>
-      <article id="buzz">
+      <article id="buzz" data-platform="desktop">
         <div><h2>Make subtitles offline</h2><p>Download a local Whisper model and transcribe a short recording. Correct names in the transcript and export an SRT for your video editor.</p></div>
         <div class="tool-pick"><a class="action" href="https://buzzcaptions.com/">Buzz Classic <span aria-hidden="true">↗</span></a><small>Desktop</small></div>
       </article>
-      <article id="squoosh">
+      <article id="squoosh" data-platform="browser">
         <div><h2>Shrink an image and check the detail</h2><p>Drop in an image, choose WebP and zoom in on fine lettering. Compare the original and compressed sides before downloading.</p></div>
         <div class="tool-pick"><a class="action" href="https://squoosh.app/">Squoosh <span aria-hidden="true">↗</span></a><small>Browser</small></div>
       </article>
-      <article id="openrefine">
+      <article id="openrefine" data-platform="desktop">
         <div><h2>Clean inconsistent names in a spreadsheet</h2><p>Import a copy of the CSV. In the name column, choose Edit cells → Cluster and edit. Approve suggested matches individually, then export the cleaned table.</p></div>
         <div class="tool-pick"><a class="action" href="https://openrefine.org/">OpenRefine <span aria-hidden="true">↗</span></a><small>Desktop</small></div>
       </article>
     </div>
+    </div>
+    <section data-news-brief></section>
+    <noscript><p class="brief-fallback"><a href="/news/">Read the daily news</a></p></noscript>
   </main>
 </body>
 </html>

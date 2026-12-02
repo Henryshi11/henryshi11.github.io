@@ -1,0 +1,36 @@
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+  gap: .18rem;
+  padding: .18rem;
+  border: 1px solid #d6cebc;
+  border-radius: .75rem;
+  background: #fffdf8;
+}
+.site-nav > a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: .38rem clamp(.65rem,1.2vw,1.1rem);
+  border-radius: .52rem;
+  font: 550 .9rem/1.15 Inter, "Segoe UI", Arial, sans-serif;
+  color: #24251e;
+  text-decoration: none;
+}
+.site-nav > a:hover { background: #f1ece0; }
+.site-nav > a[aria-current] { background: #242b28; color: #fffdf7; }
+.site-nav > a:focus-visible { outline: 3px solid #946721; outline-offset: -3px; }
+@media (max-width: 670px) {
+  .site-nav { gap: 0; border-radius: .6rem; }
+  .site-nav > a { padding-inline: .55rem; font-size: .85rem; }
+}
+@media (max-width: 535px) {
+  .site-nav { width: 100%; }
+  .site-nav > a { flex: 1 0 auto; padding-inline: .35rem; }
+}
+@media (max-width: 400px) {
+  .site-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+}

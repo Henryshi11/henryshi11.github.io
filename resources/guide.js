@@ -51,6 +51,35 @@
   }
   revealAnchor();
   window.addEventListener("hashchange", revealAnchor);
+  const toolFilter = document.querySelector(".tool-filter");
+  if (toolFilter) {
+    const choices = [...toolFilter.querySelectorAll("button[data-platform]")];
+    const tools = [...document.querySelectorAll("#tool-list article[data-platform]")];
+    const output = toolFilter.querySelector("output");
+    function showTools(platform) {
+      let count = 0;
+      for (const tool of tools) {
+        tool.hidden = platform !== "all" && tool.dataset.platform !== platform;
+        if (!tool.hidden) count++;
+      }
+      for (const choice of choices) {
+        choice.setAttribute("aria-pressed", String(choice.dataset.platform === platform));
+      }
+      output.textContent = count + (count === 1 ? " tool" : " tools");
+    }
+    for (const choice of choices) {
+      choice.addEventListener("click", () => showTools(choice.dataset.platform));
+    }
+    window.addEventListener("hashchange", () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.hidden && tools.includes(target)) {
+        showTools("all");
+        target.scrollIntoView();
+      }
+    });
+    showTools("all");
+    toolFilter.hidden = false;
+  }
   document.querySelectorAll("button[data-template]").forEach(button => {
     button.hidden = false;
     button.addEventListener("click", async () => {
