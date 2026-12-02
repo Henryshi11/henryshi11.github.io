@@ -91,7 +91,6 @@ dd, .inside p { color: #454137; }
   .mast nav { gap: .6rem; }
 }
 
-.eligibility b { font-weight: 600; color: var(--ink); margin-right: .25em; }
 .sections { flex-wrap: wrap; }
 .student-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 .jumps { display: flex; align-items: center; gap: .25rem 1rem; flex-wrap: wrap; }
@@ -101,11 +100,30 @@ dd, .inside p { color: #454137; }
 .finder output:empty { display: none; }
 .finder input { font: inherit; font-size: 1rem; color: var(--ink); border: 1px solid #9e9076; border-radius: .35rem; padding: .6rem .8rem; background: #fffdf8; }
 .finder input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.guide-index { padding: 1rem .25rem; }
-.guide-index p { margin-top: .4rem; color: var(--secondary); }
-.student-link { font-weight: 650; font-size: 1.13rem; }
 @media (max-width: 490px) {
   .sections a { padding-inline: .8rem; }
   .student-controls { display: block; }
   .finder { margin-top: .75rem; }
+}
+
+.shelf, .tool-list { margin: 0 0 4rem; }
+.shelf section, .tool-list article { display: grid; gap: clamp(1rem, 4vw, 3rem); align-items: baseline; padding: clamp(1.35rem, 3.2vw, 2.6rem) 0; border-bottom: 1px solid var(--line); }
+.shelf section { grid-template-columns: 2fr 3fr; }
+.shelf h2, .tool-list h2 { padding: 0; }
+.shelf h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); }
+.shelf h2 a { text-decoration: none; }
+.shelf h2 a:hover { text-decoration: underline; }
+.shelf p, .tool-list p { max-width: 52ch; line-height: 1.5; color: var(--secondary); }
+.guide-arrow { color: var(--gold); font: .6em system-ui,sans-serif; vertical-align: .1em; }
+.student-guide { display: inline-block; padding: .45rem 0; margin: .15rem 0; color: var(--gold); text-underline-offset: .22em; font-weight: 600; }
+.heading .student-guide { margin: 0 1rem .4rem 0; }
+.heading time { white-space: nowrap; }
+.tool-list article { grid-template-columns: 1fr auto; }
+.tool-list h2 { font-size: clamp(1.35rem, 2.5vw, 1.85rem); margin-bottom: .45rem; }
+.tool-pick { display: grid; justify-items: end; gap: .3rem; }
+.tool-pick a { gap: .45rem; }
+.tool-pick small { color: var(--secondary); }
+@media(max-width: 620px) {
+  .shelf section, .tool-list article { grid-template-columns: 1fr; gap: .55rem; }
+  .tool-pick { display: flex; align-items: center; gap: .7rem; }
 }

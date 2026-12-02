@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prompt library · Henry Shi</title>
-  <meta name="description" content="A shortlist of reusable prompts for better decisions, design, engineering and editing.">
+  <meta name="description" content="Reusable prompts for clear writing, design and software engineering.">
   <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://henryshi11.github.io/resources/prompts/">
-  <link rel="stylesheet" href="../guide.css?v=2">
+  <link rel="stylesheet" href="../guide.css?v=3">
   <style>
     .prompt-layout { display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,3fr);gap:clamp(2rem,6vw,5rem);margin:2rem 0 5rem }
     .prompt-index { position:sticky;top:1rem;align-self:start;display:grid;gap:.25rem }
@@ -35,7 +35,7 @@
   </header>
   <main id="main">
     <div class="heading">
-      <nav class="sections" aria-label="Resource collections"><a href="../">Perks</a><a href="../students/">Students</a><a href="../tools/">Tools</a><a href="../prompts/" aria-current="page">Prompts</a></nav>
+      <nav class="sections" aria-label="Resource collections"><a href="../benefits/">Benefits</a><a href="../tools/">Tools</a><a href="../prompts/" aria-current="page">Prompts</a></nav>
       <h1>Prompt library</h1>
       <p>Copy a prompt and replace the brackets with your material.</p>
     </div>
@@ -44,7 +44,6 @@
         <a href="#universal">General purpose</a>
         <a href="#design">Design &amp; UI</a>
         <a href="#engineering">Engineering</a>
-        <a href="#film">Film &amp; editing</a>
       </nav>
       <div class="prompt-list">
         <section id="universal" aria-labelledby="heading-universal">
@@ -52,10 +51,6 @@
           <article class="prompt-item" id="end-state">
             <header><h3>Start with the finished version</h3><div><button hidden type="button" class="copy" data-template="text-end-state" aria-label="Copy Start with the finished version">Copy</button><span class="status" role="status"></span></div></header>
             <p class="template" id="text-end-state">Show me [goal] working at its full potential. Walk through one real use from start to finish, including the moment that makes it worth using. Then identify the hardest assumption and build the smallest demonstration that could prove it.</p>
-          </article>
-          <article class="prompt-item" id="break-assumption">
-            <header><h3>Find the test that could change my mind</h3><div><button hidden type="button" class="copy" data-template="text-break-assumption" aria-label="Copy Find the test that could change my mind">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-break-assumption">My plan is [plan]. Find the assumption that would make the whole thing a bad idea if it were false. Describe a plausible world where it is false but my current evidence still looks good. Give me one cheap test whose result would actually change my decision.</p>
           </article>
           <article class="prompt-item" id="flight-rules">
             <header><h3 id="plain-english">Say it in plain English</h3><div><button hidden type="button" class="copy" data-template="text-plain-english" aria-label="Copy Say it in plain English">Copy</button><span class="status" role="status"></span></div></header>
@@ -91,13 +86,6 @@
           <article class="prompt-item" id="invariants">
             <header><h3>Prove the rule or break it</h3><div><button hidden type="button" class="copy" data-template="text-invariants" aria-label="Copy Prove the rule or break it">Copy</button><span class="status" role="status"></span></div></header>
             <p class="template" id="text-invariants">For [algorithm], find an unstated rule its correctness depends on. State it precisely. Either prove it across every allowed transition or give the shortest sequence that violates it. If neither succeeds, name the missing assumption.</p>
-          </article>
-        </section>
-        <section id="film" aria-labelledby="heading-film">
-          <h2 id="heading-film">Film &amp; editing</h2>
-          <article class="prompt-item" id="edit-list">
-            <header><h3>Find the cut that changes the story</h3><div><button hidden type="button" class="copy" data-template="text-edit-list" aria-label="Copy Find the cut that changes the story">Copy</button><span class="status" role="status"></span></div></header>
-            <p class="template" id="text-edit-list">Cut [timestamped transcript] to [duration]. Find a later line that changes how an earlier line lands. Build the edit around that pair without distorting either speaker’s meaning. Give exact source in/out points, spoken words and total runtime. Flag any timing you cannot verify.</p>
           </article>
         </section>
       </div>

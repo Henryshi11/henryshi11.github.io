@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Practical tools · Henry Shi</title>
-  <meta name="description" content="Record a demo, clean a spreadsheet or shrink a heavy image. Each pick includes a short workflow and a direct link.">
+  <meta name="description" content="Free tools for editing media and cleaning data.">
   <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://henryshi11.github.io/resources/tools/">
-  <link rel="stylesheet" href="../guide.css?v=2">
+  <link rel="stylesheet" href="../guide.css?v=3">
   <script defer src="../guide.js?v=2"></script>
 </head>
 <body>
@@ -19,55 +19,27 @@
   </header>
   <main id="main">
     <div class="heading">
-      <nav class="sections" aria-label="Resource collections"><a href="../">Perks</a><a href="../students/">Students</a><a href="../tools/" aria-current="page">Tools</a><a href="../prompts/">Prompts</a></nav>
+      <nav class="sections" aria-label="Resource collections"><a href="../benefits/">Benefits</a><a href="../tools/" aria-current="page">Tools</a><a href="../prompts/">Prompts</a></nav>
       <h1>Practical tools</h1>
-      <p>Record a demo, clean a spreadsheet or shrink a heavy image. Each pick includes a short workflow and a direct link.</p>
-      <time datetime="2026-12-01">Checked Dec 1, 2026</time>
+      <p>Free tools for editing media and cleaning data.</p>
     </div>
-    <div class="directory tools">
-      <section class="group" aria-label="Video &amp; audio">
-        <h2>Video &amp; audio</h2>
-        <div class="entries">
-          <details id="openscreen">
-            <summary><span class="identity"><strong>OpenScreen</strong><span>Make a product demo that follows the cursor.</span></span><span class="platform">Desktop · Free</span><span class="disclose" aria-hidden="true"></span></summary>
-            <div class="inside"><p>Record a single task. Keep a zoom on the click that matters, remove the others, then export the clip.</p><div class="links"><a class="action" href="https://getopenscreen.com/">Open OpenScreen</a></div></div>
-          </details>
-          <details id="buzz">
-            <summary><span class="identity"><strong>Buzz Classic</strong><span>Turn a recording into editable subtitles on your computer.</span></span><span class="platform">Desktop · Free</span><span class="disclose" aria-hidden="true"></span></summary>
-            <div class="inside"><p>Install Classic, select a local Whisper model and transcribe a short clip. Review names and export an SRT for your editor.</p><div class="links"><a class="action" href="https://buzzcaptions.com/">Open Buzz Classic</a></div></div>
-          </details>
-          <details id="losslesscut">
-            <summary><span class="identity"><strong>LosslessCut</strong><span>Pull a short clip out of a long recording without re-encoding it.</span></span><span class="platform">Desktop · Free on GitHub</span><span class="disclose" aria-hidden="true"></span></summary>
-            <div class="inside"><p>Mark the in and out points, then export the segment. Preview the first frame. With keyframe cuts the clip can begin earlier than your mark.</p><div class="links"><a class="action" href="https://github.com/mifi/lossless-cut">Open LosslessCut</a></div></div>
-          </details>
-        </div>
-      </section>
-      <section class="group" aria-label="Files &amp; images">
-        <h2>Files &amp; images</h2>
-        <div class="entries">
-          <details id="squoosh">
-            <summary><span class="identity"><strong>Squoosh</strong><span>Find the smallest image that still looks good.</span></span><span class="platform">Browser · Free</span><span class="disclose" aria-hidden="true"></span></summary>
-            <div class="inside"><p>Drop in your cover image, select WebP and zoom in on fine lettering. Move the quality slider until the lettering starts to soften, then back it up and download.</p><div class="links"><a class="action" href="https://squoosh.app/">Open Squoosh</a></div></div>
-          </details>
-          <details id="bentopdf">
-            <summary><span class="identity"><strong>BentoPDF</strong><span>Reorder and merge PDF pages on your device.</span></span><span class="platform">Browser · Free</span><span class="disclose" aria-hidden="true"></span></summary>
-            <div class="inside"><p>Open Merge PDF, add the documents in the order you want and export. Use Organize PDF to move individual pages before sharing.</p><div class="links"><a class="action" href="https://www.bentopdf.com/">Open BentoPDF</a></div></div>
-          </details>
-        </div>
-      </section>
-      <section class="group" aria-label="Data &amp; web">
-        <h2>Data &amp; web</h2>
-        <div class="entries">
-          <details id="openrefine">
-            <summary><span class="identity"><strong>OpenRefine</strong><span>Catch supplier names split across several spellings.</span></span><span class="platform">Desktop · Free</span><span class="disclose" aria-hidden="true"></span></summary>
-            <div class="inside"><p>Import a copy of your CSV. In the supplier column choose Edit cells → Cluster and edit. Approve matches individually, keeping similarly named companies separate.</p><div class="links"><a class="action" href="https://openrefine.org/">Open OpenRefine</a><a href="https://openrefine.org/docs/manual/cellediting">Clustering guide</a></div></div>
-          </details>
-          <details id="pagespeed">
-            <summary><span class="identity"><strong>PageSpeed Insights</strong><span>Find what delays the first useful view of your site.</span></span><span class="platform">Browser · Free</span><span class="disclose" aria-hidden="true"></span></summary>
-            <div class="inside"><p>Run a public URL on Mobile. Find the largest contentful paint (LCP) element and inspect its loading suggestions. Change one thing, then rerun. Low-traffic sites may only show lab data.</p><div class="links"><a class="action" href="https://pagespeed.web.dev/">Open PageSpeed Insights</a><a href="https://developers.google.com/speed/docs/insights/v5/about">Reading the report</a></div></div>
-          </details>
-        </div>
-      </section>
+    <div class="tool-list">
+      <article id="losslesscut">
+        <div><h2>Cut a clip without re-encoding</h2><p>Mark the start and end of the segment, then export. Check the first frame. The clip can start at a keyframe just before your mark.</p></div>
+        <div class="tool-pick"><a class="action" href="https://github.com/mifi/lossless-cut">LosslessCut <span aria-hidden="true">↗</span></a><small>Desktop</small></div>
+      </article>
+      <article id="buzz">
+        <div><h2>Make subtitles offline</h2><p>Download a local Whisper model and transcribe a short recording. Correct names in the transcript and export an SRT for your video editor.</p></div>
+        <div class="tool-pick"><a class="action" href="https://buzzcaptions.com/">Buzz Classic <span aria-hidden="true">↗</span></a><small>Desktop</small></div>
+      </article>
+      <article id="squoosh">
+        <div><h2>Shrink an image and check the detail</h2><p>Drop in an image, choose WebP and zoom in on fine lettering. Compare the original and compressed sides before downloading.</p></div>
+        <div class="tool-pick"><a class="action" href="https://squoosh.app/">Squoosh <span aria-hidden="true">↗</span></a><small>Browser</small></div>
+      </article>
+      <article id="openrefine">
+        <div><h2>Clean inconsistent names in a spreadsheet</h2><p>Import a copy of the CSV. In the name column, choose Edit cells → Cluster and edit. Approve suggested matches individually, then export the cleaned table.</p></div>
+        <div class="tool-pick"><a class="action" href="https://openrefine.org/">OpenRefine <span aria-hidden="true">↗</span></a><small>Desktop</small></div>
+      </article>
     </div>
   </main>
 </body>

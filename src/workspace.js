@@ -32,11 +32,12 @@
   const root = document.getElementById("workspace");
   if (!root) return;
   const catalog = window.portfolioCatalog;
-  const id = new URLSearchParams(location.search).get("tool");
+  const id = params.get("tool");
   const project = catalog.projects.find(item => item.id === id && item.bundle);
   if (!project) {
-    document.getElementById("title").textContent = "Choose a project";
-    root.innerHTML = '<p><a href="./index.html#projects">Browse the studio directory</a></p>';
+    document.getElementById("title").textContent = "Workspace unavailable";
+    document.getElementById("brief").hidden = true;
+    root.innerHTML = '<p><a href="./index.html#software">Browse software</a></p>';
     return;
   }
   if (wrapDirectLink) {

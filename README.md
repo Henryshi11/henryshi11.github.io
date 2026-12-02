@@ -1,30 +1,15 @@
 # Henry Shi
 
-My portfolio of browser games, interactive worlds, software and visual prompts. The homepage runs on GitHub Pages.
+My portfolio of browser games, interactive worlds and software in Calgary.
 
 [Open the portfolio](https://henryshi11.github.io/)
 
-## Explore
+## Work
 
-- **Games** — engraved portrait cards open playable work or its published store page.
-- **Interactive Worlds** — panoramic previews lead into each scene.
-- **Software** — a searchable index includes Calgary Local and browser-based workspaces.
-- **Prompt Gallery** — original scene studies, comic treatments and interactive briefs with copyable prompts.
+The public catalogue lives in `src/projects.js`. Each entry links to a playable project, an interactive software tool or a store listing. AurelRide, Photon Maze and the example grocery shift feature on the home page.
+
+The resource directory lives in `resources/`. It links to benefit guides, third-party tools and copyable prompts. The Canadian student guide is part of Benefits.
 
 ## Run locally
 
-Open `index.html` or serve this directory with any static HTTP server. There is no build step. Browser features such as clipboard access work best on HTTPS or localhost.
-
-## Repository layout
-
-| Path | Purpose |
-| --- | --- |
-| `index.html` | Portfolio entry |
-| `src/projects.js` | Project titles, categories, launch targets and credits |
-| `src/` | Navigation, card interactions, prompt gallery and styles |
-| `src/workspaces/` | Browser tools opened by the project workbench |
-| `assets/` | Project captures, prompt studies and UI artwork |
-| `workbench.html`, `demo-recap.html` | Standalone workspaces and existing shared entry points |
-
-Full project sources such as AurelRide and LivingPond are maintained separately. To add a project to the portfolio, add its entry to the catalogue and include a project capture when available.
-
+Serve the directory with a static HTTP server. No build step is required. The site uses hash routes for its work catalogue and regular URLs for its resource guides.

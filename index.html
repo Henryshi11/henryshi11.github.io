@@ -3,30 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eee1c5">
-  <meta name="description" content="Henry Shi, software developer in Calgary. Games, interactive worlds, software and original visual prompts.">
+  <meta name="theme-color" content="#faf8f3">
+  <meta name="description" content="Henry Shi, software developer in Calgary. Selected games, interactive worlds, and retail software.">
   <meta property="og:title" content="Henry Shi · Software developer">
-  <meta property="og:description" content="Games, interactive worlds and software built in Calgary.">
-  <meta property="og:image" content="https://henryshi11.github.io/assets/work/livingpond.jpg">
+  <meta property="og:description" content="Selected work by Henry Shi, a software developer in Calgary.">
+  <meta property="og:image" content="https://henryshi11.github.io/assets/work/aurelride.webp">
   <title>Henry Shi · Software developer</title>
-  <link rel="stylesheet" href="./src/site.css?v=alpine1">
-  <script src="./src/projects.js?v=alpine1" defer></script>
+  <link rel="stylesheet" href="./src/site.css?v=selection">
+  <script src="./src/projects.js?v=selection" defer></script>
   <script src="./src/cards.js?v=c13" defer></script>
-  <script src="./src/gallery.js?v=resources1" defer></script>
-  <script src="./src/site.js?v=alpine1" defer></script>
-  <script>
-    if (new URLSearchParams(location.search).get("preview") === "carousel") {
-      const style = document.createElement("link");
-      style.rel = "stylesheet";
-      style.href = "./src/carousel.css?v=1";
-      document.head.append(style);
-      document.addEventListener("DOMContentLoaded", () => {
-        const script = document.createElement("script");
-        script.src = "./src/carousel.js?v=1";
-        document.head.append(script);
-      });
-    }
-  </script>
+  <script src="./src/site.js?v=selection" defer></script>
 </head>
 <body class="at-home">
   <a class="skip" href="#main">Skip to content</a>
@@ -35,15 +21,36 @@
     <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="./resources/">Resources</a><a href="#about">About</a><a href="#services">Contact</a></nav>
   </header>
   <main id="main" tabindex="-1">
-    <section id="home" class="exhibition" aria-labelledby="home-name">
-      <div class="gold-leaf">
-        <div class="nameplate"><h1 id="home-name" tabindex="-1">Henry <br>Shi</h1><p>Developer in Calgary</p></div>
-        <nav id="home-sections" aria-label="Collections"><a href="#games">Games</a><a href="#worlds">Interactive Worlds</a><a href="#software">Software</a><a href="#prompts">Prompt Gallery</a></nav>
-      </div>
-      <div id="display" class="showcase" aria-label="Selected projects" role="group"></div>
-    </section>
+    <div id="home" class="folio">
+      <section class="cover" aria-labelledby="home-name">
+        <div class="cover-copy">
+          <h1 id="home-name" tabindex="-1">Henry Shi</h1>
+          <p class="location">Software developer &middot; Calgary, Canada</p>
+        </div>
+        <div class="cover-art">
+          <div class="cover-card" data-home-card="aurelride"><a href="./aurelride/"><img src="./assets/work/aurelride.webp" alt="Play AurelRide"></a></div>
+        </div>
+      </section>
+      <section class="spotlights" aria-labelledby="selected-title">
+        <header class="section-title"><h2 id="selected-title">Selected work</h2><a href="#projects">All work <span aria-hidden="true">↗</span></a></header>
+        <div class="spotlight-pair">
+          <a class="spotlight" href="./demo-recap.html?standalone=1&amp;sample=1">
+            <div class="spotlight-image sheet-preview"><img src="./assets/work/grocery-recap.webp" alt="Example shift report for pear and ginger tea, showing 92 samples served and 14 units sold." loading="lazy"></div>
+            <div class="spotlight-head"><h3>Grocery Demo Recap</h3><span aria-hidden="true">&nearr;</span></div>
+          </a>
+          <a class="spotlight" href="#project/photon-maze">
+            <div class="spotlight-image prism-preview"><img src="./assets/work/photon-maze.webp" loading="lazy" alt="A beam of light splits into colours as it passes through a prism in Photon Maze."></div>
+            <div class="spotlight-head"><h3>Photon Maze</h3><span aria-hidden="true">&nearr;</span></div>
+          </a>
+        </div>
+      </section>
+      <section class="home-library" aria-labelledby="resources-title">
+        <div><h2 id="resources-title"><a href="./resources/">Resources <span aria-hidden="true">↗</span></a></h2></div>
+        <nav aria-label="Selected resources"><a href="./resources/benefits/">Benefit guides</a><a href="./resources/tools/">Practical tools</a><a href="./resources/prompts/">Prompt library</a></nav>
+      </section>
+      <noscript><p>Explore <a href="./aurelride/">AurelRide</a>, <a href="./lotus-pond/">LivingPond</a> or the <a href="./resources/">resource guides</a>. Enable JavaScript to browse all work.</p></noscript>
+    </div>
     <div id="route-view" class="page" hidden></div>
-    <noscript><p class="noscript">Explore <a href="https://henryshi11.github.io/aurelride/">AurelRide</a> or <a href="https://henryshi11.github.io/lotus-pond/">LivingPond</a>. Enable JavaScript to browse all projects.</p></noscript>
   </main>
 </body>
 </html>

@@ -8,19 +8,19 @@
   <title>Grocery demo recap · Henry Shi</title>
   <link rel="stylesheet" href="./src/workspace-base.css?v=13">
   <link rel="stylesheet" href="./src/workspace.css?v=13">
-  <script src="./src/workspace.js?v=13" defer></script>
+  <script src="./src/workspace.js?v=curated1" defer></script>
 </head>
 <body class="tool-page">
   <a class="skip" href="#editor">Skip to shift details</a>
   <header class="wrap mast">
     <a class="wordmark" href="./index.html#home" aria-label="Henry Shi home">Henry Shi</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
-    <nav id="site-navigation" aria-label="Main navigation"><a href="./index.html#projects">Project archive</a><a href="./index.html#about">About</a><a href="./index.html#services">Contact <span aria-hidden="true">↗</span></a></nav>
+    <nav id="site-navigation" aria-label="Main navigation"><a href="./index.html#projects">Work</a><a href="./resources/">Resources</a><a href="./index.html#about">About</a><a href="./index.html#services">Contact</a></nav>
   </header>
   <main class="wrap bench-main recap-main">
-    <header class="bench-intro"><div class="backline"><a href="./index.html#calgary">&larr; Calgary Local</a></div>
+    <header class="bench-intro"><div class="backline"><a href="./index.html#software">&larr; Software</a></div>
       <h1>Grocery demo recap</h1><p class="view-intro">Record a tasting shift, review the report, then print it or save a PDF. Your entries stay in this tab until you leave.</p></header>
-    <noscript><p>Enable JavaScript to generate a recap, or use the <a href="./index.html#project/demo-recap">shift worksheet</a>.</p></noscript>
+    <noscript><p>Enable JavaScript to update the shift report.</p></noscript>
     <div class="bench">
       <form id="editor">
         <div class="example-row"><button class="text-button" type="button" id="example">Try an example shift</button>
@@ -57,7 +57,7 @@
       </aside>
     </div>
   </main>
-  <footer class="foot wrap"><a href="./index.html#calgary">Back to Calgary Local</a><a href="./index.html#projects">All projects</a></footer>
+  <footer class="foot wrap"><a href="./index.html#project/demo-recap">About this project</a><a href="./index.html#projects">All work</a></footer>
   <script>
     const form = document.getElementById("editor");
     const exampleButton = document.getElementById("example");
@@ -115,10 +115,13 @@
       photoStatus.textContent = "This photo could not be opened. Choose a JPEG, PNG or WebP image.";
       updateReport();
     });
-    exampleButton.addEventListener("click", () => {
+    function loadExample() {
       for (const [key,value] of Object.entries(example)) form.elements[key].value = value;
       sampleMode = true;
       updateReport();
+    }
+    exampleButton.addEventListener("click", () => {
+      loadExample();
       clearExample.focus();
     });
     clearExample.addEventListener("click", () => {
@@ -134,7 +137,11 @@
       updateReport();
       if (form.reportValidity()) window.print();
     });
-    updateReport();
+    if (new URLSearchParams(location.search).get("sample") === "1") {
+      loadExample();
+    } else {
+      updateReport();
+    }
   </script>
 </body>
 </html>
