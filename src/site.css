@@ -29,7 +29,7 @@ h1:focus,main:focus { outline: none }
 .masthead nav { display: flex; gap: clamp(.7rem,2.2vw,2rem) }
 .masthead a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem }
 .masthead .signature { font: 650 1.18rem var(--font); letter-spacing: -.055em }
-.masthead a:hover,.masthead [aria-current],.text-link:hover,.sub-link:hover,.section-title a:hover,.home-library nav a:hover { text-decoration: underline; text-underline-offset: .28em; text-decoration-color: var(--gold) }
+.masthead a:hover,.masthead [aria-current],.text-link:hover,.sub-link:hover,.home-library nav a:hover { text-decoration: underline; text-underline-offset: .28em; text-decoration-color: var(--gold) }
 .cover { display: grid; grid-template-columns: 1fr 1.06fr; align-items: stretch; border-bottom: 1px solid var(--rule); padding-block: clamp(1.1rem,3.2vw,2.75rem); gap: clamp(1rem,4vw,4.5rem) }
 .cover-copy { align-self: center; padding: 1rem 0 }
 .location { color: var(--gold); font-size: clamp(.9rem,1.3vw,1.04rem); font-weight: 550 }
@@ -41,21 +41,14 @@ h1:focus,main:focus { outline: none }
 .cover-art::before { content: ""; position: absolute; inset: .55rem; border: 1px solid #e8d49452; pointer-events: none }
 .cover-card { position: relative; width: clamp(12rem,19.5vw,17.4rem); transform: rotate(5deg) }
 .cover-card > a:not(.project-card) img { width: 100% }
-.section-title,.spotlight-head,.home-library { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem }
+.home-library { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem }
 .spotlights { padding-block: clamp(2rem,5vw,4rem) }
 .folio h2,.page h2 { font: 400 clamp(1.85rem,3.25vw,3.1rem)/1.1 var(--serif); letter-spacing: -.045em }
-.section-title { margin-bottom: 1.3rem }
-.section-title a,.spotlight-head span,.text-link,.sub-link { font-size: .93rem; font-weight: 550; color: var(--gold) }
-.spotlight-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.3rem,3vw,2.8rem) }
-.spotlight-image { aspect-ratio: 2.35; overflow: hidden; position: relative; border-bottom: 2px solid #ad9365 }
-.prism-preview { background: #10182e }
-.prism-preview img { width: 100%; height: 100%; object-fit: cover }
-.sheet-preview { background: #dfddce; background-image: linear-gradient(125deg,#e5e6da,#ddd7c5) }
-.sheet-preview img { width: 72%; display: block; margin: 4% auto 0; transform: rotate(-3deg); box-shadow: .6rem .65rem 1.4rem #363b2729 }
-.spotlight-head { padding: 1rem 0 .2rem; align-items: center }
-.spotlight-head h3 { font: 400 clamp(1.4rem,2.2vw,2.25rem)/1.15 var(--serif); letter-spacing: -.04em }
-.spotlight:hover h3 { text-decoration: underline; text-decoration-color: #b79a61; text-underline-offset: .15em }
-.spotlight-head span { white-space: nowrap }
+.text-link,.sub-link { font-size: .93rem; font-weight: 550; color: var(--gold) }
+.spotlight { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(2rem,8vw,7rem) }
+.prism-preview { aspect-ratio: 2; overflow: hidden; background: #10182e }
+.prism-preview img { display: block; width: 100%; height: 100%; object-fit: cover }
+.spotlight:hover h2 { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .15em }
 .home-library { border-top: 1px solid var(--rule); padding-block: 2rem; align-items: center }
 .home-library nav { display: flex; gap: .9rem clamp(1rem,2vw,2rem); flex-wrap: wrap }
 .home-library h2 span { font: 1.05rem var(--font); color: var(--gold); vertical-align: middle }
@@ -115,7 +108,7 @@ a.project-card:hover{filter:drop-shadow(2px 3px 1px #765028) drop-shadow(1px 20p
   .cover h1 { font-size: clamp(4.1rem,14vw,5rem); margin: .5rem 0 }
   .cover-art { min-height: 0; padding: 1.4rem }
   .cover-card { width: clamp(9.7rem,39vw,12.6rem) }
-  .spotlight-pair { grid-template-columns: 1fr; gap: 1.75rem }
+  .spotlight { grid-template-columns: 1fr; gap: .75rem }
   .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .software-row { grid-template-columns: 1fr 1.2rem; gap: .3rem }
   .row-desc { grid-column: 1; grid-row: 2 }

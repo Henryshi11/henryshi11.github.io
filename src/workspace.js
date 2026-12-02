@@ -24,35 +24,24 @@
     location.replace(self === parent && !params.has("standalone") ? "./index.html#project/livingpond" : "https://henryshi11.github.io/lotus-pond/");
     return;
   }
-  const wrapDirectLink = self === parent && !params.has("standalone") && !location.hash;
-  if (wrapDirectLink && document.querySelector(".recap-main")) {
-    location.replace("./index.html#project/demo-recap");
-    return;
-  }
   const root = document.getElementById("workspace");
   if (!root) return;
-  const catalog = window.portfolioCatalog;
   const id = params.get("tool");
-  const project = catalog.projects.find(item => item.id === id && item.bundle);
-  if (!project) {
+  const brief = document.getElementById("brief");
+  if (brief) brief.hidden = true;
+  if (id !== "invoice-match") {
     document.getElementById("title").textContent = "Workspace unavailable";
-    document.getElementById("brief").hidden = true;
-    root.innerHTML = '<p><a href="./index.html#software">Browse software</a></p>';
+    root.innerHTML = '<p><a href="./index.html#projects">Browse work</a></p>';
     return;
   }
-  if (wrapDirectLink) {
-    location.replace("./index.html#project/" + project.id);
-    return;
-  }
-  const category = catalog.categories.find(item => item.id === project.categories[0]);
-  document.documentElement.dataset.collection = category.id;
-  document.title = project.title + " · Henry Shi";
-  document.getElementById("title").textContent = project.title;
-  document.getElementById("description").textContent = project.summary;
+  const title = "Invoice & Work-log Check";
+  document.documentElement.dataset.collection = "software";
+  document.title = title + " · Henry Shi";
+  document.getElementById("title").textContent = title;
+  document.getElementById("description").textContent = "Compare billed work with recorded visits and export the differences by job and date.";
   const back = document.getElementById("back");
-  back.href = "./index.html#" + category.id;
-  back.textContent = "← " + category.title;
-  document.getElementById("brief").href = "./index.html#project/" + id;
+  back.href = "./index.html#projects";
+  back.textContent = "← Work";
   window.studioTools = Object.create(null);
   const escapeChars = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const ui = {
@@ -93,8 +82,7 @@
     root.innerHTML = '<p>This project could not be opened. <a href="">Reload the workspace</a> or <a href="./index.html#projects">choose another project</a>.</p>';
   }
   const script = document.createElement("script");
-  const revision = ["play-scenes", "prompt-scenes"].includes(project.bundle) ? "alpine1" : project.bundle === "permit-tool" ? "nov29" : "work1";
-  script.src = "./src/workspaces/" + project.bundle + ".js?v=" + revision;
+  script.src = "./src/workspaces/commerce-tools.js?v=work1";
   script.onload = () => {
     try {
       root.replaceChildren();
