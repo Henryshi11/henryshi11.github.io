@@ -27,16 +27,11 @@
     return '<h1 id="page-title" tabindex="-1">' + escape(title) + '</h1>';
   }
 
-  function row(project) {
-    return '<a class="software-row" href="#project/' + project.id + '"><span class="row-name">' + escape(project.title)
-      + '</span><span class="row-desc">' + escape(project.summary) + '</span><span aria-hidden="true">→</span></a>';
-  }
-
   function listing(section) {
-    const items = projects.filter(project => project.categories.includes(section.id));
-    const cards = items.filter(project => project.image).map(project => window.projectCards.card(project));
-    const storeLinks = items.filter(project => !project.image).map(row);
-    return '<div class="card-grid">' + cards.join("") + '</div>' + storeLinks.join("");
+    const cards = projects
+      .filter(project => project.categories.includes(section.id))
+      .map(project => window.projectCards.card(project));
+    return '<div class="card-grid">' + cards.join("") + '</div>';
   }
 
   function directory(id) {
@@ -72,7 +67,7 @@
       + escape(project.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
     const download = project.download ? '<a class="sub-link" href="' + escape(project.download) + '">Download wallpaper source (.zip) ↓</a>' : "";
     const preview = project.video ? '<details class="more"><summary>Watch gameplay</summary><video controls playsinline preload="none" poster="'
-      + escape(project.image) + '" src="' + escape(project.video) + '"></video></details>' : "";
+      + escape(project.gameplayPoster) + '" src="' + escape(project.video) + '"></video></details>' : "";
     view.innerHTML = '<nav class="crumb" aria-label="Breadcrumb"><a href="#projects">Work</a> / <a href="#'
       + section.id + '">' + escape(section.title) + '</a></nav><article><header class="detail-head">' + heading(project.title)
       + '</header><p class="project-lead">' + escape(project.summary) + '</p><div class="actions project-actions"><a class="text-link" href="'
@@ -148,10 +143,8 @@
     previous = path;
   }
 
-  for (const slot of home.querySelectorAll("[data-home-card]")) {
-    const project = byId.get(slot.dataset.homeCard);
-    if (project) slot.innerHTML = window.projectCards.card(project, true);
-  }
+  const cover = home.querySelector(".cover-link");
+  cover.href = "#project/" + cover.dataset.project;
   window.projectCards.bind(document.querySelector("main"), byId);
   document.querySelector(".skip").addEventListener("click", event => {
     event.preventDefault();

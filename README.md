@@ -6,7 +6,7 @@ My portfolio of games and interactive worlds in Calgary.
 
 ## Work
 
-The public catalogue lives in `src/projects.js`. Each entry links to a playable project or a store listing. AurelRide and Photon Maze feature on the home page.
+The public catalogue lives in `src/projects.js`. Its five illustrated covers link to playable projects or a store listing. The home page features AurelRide, with separate wide and portrait artwork in `assets/covers/`.
 
 The resource directory lives in `resources/`. It links to benefit guides, third-party tools and copyable prompts. The Canadian student guide is part of Benefits.
 

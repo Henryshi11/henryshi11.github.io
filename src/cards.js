@@ -2,7 +2,7 @@
   "use strict";
   const esc = value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   function front(p, eager=false) {
-    const art=p.image ? '<img class="card-art" src="'+esc(p.image)+'" alt="" decoding="async" loading="'+(eager?'eager':'lazy')+'">' : '<span class="tower-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    const art='<img class="card-art" src="'+esc(p.cover)+'" alt="" decoding="async" loading="'+(eager?'eager':'lazy')+'">';
     return '<span class="card-metal">'+art+'<span class="card-title">'+esc(p.title)+'</span><span class="card-frame" aria-hidden="true"></span><span class="card-shine" aria-hidden="true"></span></span>';
   }
   function card(p,eager=false) {
@@ -20,7 +20,6 @@
   function turn(source, p) {
     if (transition) return;
     const href = source.hash;
-    history.replaceState({...history.state,cardReturn:{route:location.hash,project:p.id,y:window.scrollY}},"");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) {
       location.hash=href;
       return;
@@ -59,10 +58,12 @@
   const canHover=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
   function bind(container,lookup) {
     container.addEventListener("click",ev=>{
-      const source=ev.target.closest("a.project-card[data-project]");
+      const source=ev.target.closest("a[data-project]");
       if (!source || ev.defaultPrevented || ev.button!==0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       const p=lookup.get(source.dataset.project);
       if(!p)return;
+      history.replaceState({...history.state,cardReturn:{route:location.hash,project:p.id,y:window.scrollY}},"");
+      if(!source.classList.contains("project-card"))return;
       ev.preventDefault();turn(source,p);
     });
     document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&transition)dismiss();});
