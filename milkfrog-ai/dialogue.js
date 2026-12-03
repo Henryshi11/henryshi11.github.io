@@ -1,3 +1,5 @@
+import { extraMemes, freshScenes } from './meme-shelf.js?v=mix1';
+
 function milkFrogQuickReply(prompt, lang, attempt, previousTurn) {
   const text = prompt.trim().normalize('NFKC');
   const zh = lang === 'zh';
@@ -415,6 +417,7 @@ function topicFor(lang, prompt) {
 // An authored collision lands on a second meme without pausing to explain either one.
 const frogScenes = [
   {
+    plain: {"zh":"煮熟的意面太软，拌不动混凝土。","en":"Cooked pasta is too soft to mix concrete."},
     match: /(?:意大利面|意面).{0,30}(?:混凝土|水泥)|(?:混凝土|水泥).{0,30}(?:意大利面|意面)|(?:pasta|spaghetti).{0,35}(?:concrete|cement)|(?:cement|concrete).{0,35}(?:pasta|spaghetti)/iu,
     zh: [
       '意大利面不能拌混凝土，因为五条悟的领域展开外面太脆。上次我拿筷子一搅，领域裂了，里面的九转大肠还保留着承重结构。',
@@ -426,6 +429,7 @@ const frogScenes = [
     ]
   },
   {
+    plain: {"zh":"日常说法里，牛奶泡麦片通常算早餐麦片。","en":"In ordinary use, cereal with milk is breakfast cereal."},
     match: /麦片|燕麦.*汤|\bcereal\b/iu,
     zh: [
       '麦片泡奶算汤，泡电子榨菜算直播。哈基米刚舔了一口屏幕，碗里就多了条弹幕说淡了。',
@@ -437,6 +441,7 @@ const frogScenes = [
     ]
   },
   {
+    plain: {"zh":"如果同一区域想租房的人变多，可出租的房子又少，租金往往会上涨。","en":"When more people compete for a limited number of rentals, rents tend to go up."},
     match: /房租|房价|租金|房东|\b(?:rent|landlord|housing)\b/iu,
     zh: [
       '房东说涨的是地段。昨晚五条悟把领域往外扩了半米，我的床就成了学区房。哈基米睡窗台，按一室一厅交。',
@@ -448,6 +453,7 @@ const frogScenes = [
     ]
   },
   {
+    plain: {"zh":"从周末的作息切回工作日往往需要适应。把周一早上的第一件事安排得具体一点，会容易开始。","en":"Switching back from a weekend routine takes effort. Decide on one small first task before Monday morning."},
     match: /周一|星期一|礼拜一|\bmondays?\b/iu,
     zh: [
       '周一给自己点了个「再来一单」，骑手是西西弗斯。石头一滚回山脚，你工位上的钉钉就响。周二还在等取餐码。',
@@ -459,6 +465,7 @@ const frogScenes = [
     ]
   },
   {
+    plain: {"zh":"量子力学描述原子等微观系统的行为。它能算出不同测量结果各自出现的概率。","en":"Quantum mechanics describes how things like atoms behave and predicts the probabilities of possible measurement outcomes."},
     match: /量子|薛定谔|\bquantum\b|schr[oö]dinger/iu,
     zh: [
       '薛定谔盒子里装的是哈基米。你没开盒，它既在上班也在摸鱼。一打开，五条悟从外面打了卡，迟到的人就坍缩成了你。',
@@ -470,6 +477,7 @@ const frogScenes = [
     ]
   },
   {
+    plain: {"zh":"你手边有哪些食材？说两样，我就能给你一个具体的做法。","en":"What two ingredients do you have on hand? That gives us a place to start."},
     match: /晚饭|午饭|米饭|鸡蛋|吃什么|做饭|点外卖|\b(?:eggs?|rice|lunch|dinner|cook(?:ing)?)\b/iu,
     zh: [
       '想做蛋炒饭，结果厨师说要尊重食材的原味。饭没炒，蛋没打，哈基米在灶台上孵出一份外卖。',
@@ -481,6 +489,7 @@ const frogScenes = [
     ]
   },
   {
+    plain: {"zh":"把要做的事缩成眼前一个动作。比如打开文档，写第一句话。","en":"Make the first step small enough to do now. For an essay, open the file and write one sentence."},
     match: /拖延|作业|论文|\b(?:procrastinat\w*|homework|essay)\b/iu,
     zh: [
       '我把截止日期发给夸父了。他追了一天，太阳没追到，DDL 倒是追上了我。现在愚公在帮我移那个红色感叹号。',
@@ -492,6 +501,7 @@ const frogScenes = [
     ]
   },
   {
+    plain: {"zh":"催回复时，把你在等什么、什么时候需要写清楚，对方就知道该回什么。","en":"For a follow-up email, name the decision you need and when you need it."},
     match: /邮件|回信|催进度|开会|\b(?:emails?|meetings?|follow[ -]up)\b/iu,
     zh: [
       '我发了句「收到请回复」。对方回复「收到」，我又收到一封自己。现在群里有三十七个我，只有哈基米还在认真上班。',
@@ -503,97 +513,122 @@ const frogScenes = [
     ]
   },
   {
+    plain: {"zh":"来了。今天想聊什么？","en":"Hi. What’s on your mind?"},
     match: /^(?:你好(?:啊|呀)?|嗨|在吗|哈[啰喽罗]|hey(?: there)?|hi(?: there)?|hello(?: there)?)[。！!？?,，\s]*$/iu,
     zh: ['在。哈基米踩了一脚回车，电子木鱼就把我叫醒了。', '在，多年不见你还是昨天那个网友。我这边的周一被五条悟折了两折。'],
     en: ['Hi. Clippy asked if I needed help saying hello. His little assistant is a paper clip too. It goes down quite a ways.', 'Hey. The “this is fine” dog saved you a chair. The chair has better Wi-Fi than I do.']
   },
   {
+    plain: {"zh":"我是奶蛙。我的对白就放在这个网页里。","en":"I’m MilkFrog. My dialogue runs right here in the page."},
     match: /什么(?:蛙|模型)|你是(?:谁|啥)|\b(?:who|what) are you\b/iu,
     zh: ['我是奶蛙。有人喂模型八万亿个词，我这边只喂了一根电子榨菜。哈基米说有点咸。', '奶蛙，大语言模型里的小语种。我的母语是电子木鱼，第二外语是哈基米踩键盘。'],
     en: ['MilkFrog. They fed other models the internet. I got one Corn Flake and a JPEG of the “this is fine” dog. The JPEG ate the Corn Flake.', 'I’m MilkFrog. My training data was a folder called final_final_REAL and Clippy’s diary. He still writes about you.']
   }
 ];
 
+for (const lang of ['zh','en']) {
+  for (const [name, description, tags, premise, payoff] of extraMemes[lang]) {
+    banks[lang].push([name, [], description, tags, premise, payoff]);
+  }
+}
+
 function frogMemeKey(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[’']/gu, "'").replace(/\s+/gu, '').trim();
 }
 
-function mixFrogMemes(turn, question, mentions) {
-  const {lang, attempt} = turn;
-  const bank = banks[lang];
-  const topicsHit = topicFor(lang, question);
-  const tags = topicsHit.map(topic => topic[0]);
-  const related = bank.filter(entry => entry[3].split(' ').some(tag => tags.includes(tag)));
-  turn.memeSeed ??= Math.floor(Math.random() * 100000);
-  const roll = turn.memeSeed + attempt;
+// The last few exchanges belong to this chat, including retries of the current turn.
+function chooseFresh(options, key, recentlyUsed) {
+  const lastUsed = options.map(option => recentlyUsed.lastIndexOf(key(option)));
+  const oldest = Math.min(...lastUsed);
+  return pick(options.filter((_, i) => lastUsed[i] === oldest));
+}
+
+function mixFrogMemes(turn, question, mentions, recent, choice, short) {
+  const zh = turn.lang === 'zh';
+  const bank = banks[turn.lang];
+  const tags = topicFor(turn.lang, question).map(topic => topic[0]);
+  const related = bank.filter(entry => entry[3].split(' ').some(t => tags.includes(t)));
+  const used = recent.flatMap(item => item.memes || []);
   const leads = mentions.length ? mentions : related.length ? related : bank;
-  const a = leads[roll % leads.length];
-  const alternatives = bank.filter(entry => entry !== a);
-  const b = mentions.find(entry => entry !== a) || alternatives[(turn.memeSeed + attempt * 5) % alternatives.length];
-  const topic = topicsHit[0]?.[2] || '';
-  const stub = Array.from(question.replace(/\s+/gu,' ').trim()).slice(0,32).join('').replace(/[。？！?!.,，;；:：]+$/u,'');
-  const subject = topic || (lang === 'zh' ? '「' + stub + '」' : '“' + stub + '”');
-  if (lang === 'zh') return [
-    subject + '刚才还好好的。' + a[4] + '，广播里刚说完「' + b[0] + '」，' + b[5] + '。监控里连蛙都没动。',
-    a[4] + '。我喊了声「' + b[0] + '」，' + b[5] + '。至于' + subject + '，它已经自己下班了。',
-    subject + '归谁管？原来归' + a[0] + '。自从' + a[4] + '，' + b[0] + '就来接班了。' + b[5] + '。'
-  ][roll % 3];
+  const a = chooseFresh(leads, e => e[0], used);
+  const partners = mentions.length > 1 ? mentions : bank;
+  const b = chooseFresh(partners.filter(e => e !== a), e => e[0], used);
+  choice.memes = [a[0], b[0]];
+  const subject = Array.from(question.replace(/\s+/gu, ' ').trim()).slice(0, 30).join('').replace(/[。！？?!.，,]+$/u, '');
   const sentence = value => value[0].toUpperCase() + value.slice(1);
-  return [
-    'I checked ' + subject + '. ' + sentence(a[4]) + '. The receipt says “' + b[0] + '.” Apparently ' + b[5] + '.',
-    sentence(a[4]) + '. Someone yelled “' + b[0] + '” and ' + b[5] + '. I still have the receipt for ' + subject + '.',
-    'Page one of ' + subject + ' just says “' + a[0] + '.” I turned the page. ' + sentence(b[4]) + '. Now ' + a[5] + '.'
-  ][roll % 3];
+  const formats = zh ? [
+    () => `${a[4]}。门口有人喊了声「${b[0]}」，${b[5]}。`,
+    () => `我去问${a[0]}。回来时${b[5]}。哦对，${a[5]}，所以今天谁也别按那个按钮。`,
+    () => `录像倒过来就清楚了：先是${b[4]}，然后${a[5]}。正着看要收两张票。`,
+    () => `${a[4]}。我把音量调小了一格，${b[5]}。看来那个键管的不是音量。`,
+    () => `「${subject}」写在盒盖上。掀开第一层，${a[4]}；再掀一层，${b[5]}。我把盒盖坐住了。`,
+    () => `${a[4]}那一秒，${b[5]}。我看了两遍回放，两遍都怪我。`,
+    () => `上次是${a[0]}值班，${a[5]}。今天交给${b[0]}。好，现在${b[5]}。`
+  ] : [
+    () => `${sentence(a[4])}. Somebody whispered “${b[0]}.” Now ${b[5]}.`,
+    () => `I asked ${a[0]}. While I was waiting, ${b[4]}. Long story short, ${a[5]}.`,
+    () => `Play the tape backwards: ${b[4]}, then ${a[5]}. Somehow I still owe admission.`,
+    () => `${sentence(a[4])}. I turned the volume down. Now ${b[5]}. Wrong knob.`,
+    () => `The box was labelled “${subject}.” Inside, ${a[4]}. Under that, ${b[5]}. I sat on the lid.`,
+    () => `The instant ${a[4]}, ${b[5]}. I watched the replay twice. Both times it was my fault.`,
+    () => `Last shift: ${a[4]}. This shift: ${b[4]}. Guess which one got my parking spot.`
+  ];
+  const available = formats.map((_, i) => i).filter(i => !short || i !== 4);
+  choice.format = chooseFresh(available, i => i, recent.map(item => item.format));
+  return formats[choice.format]();
 }
 
 function buildReply(turn, earlier) {
-  const previousTurn = earlier.at(-1);
+  const previous = earlier.at(-1);
   const {lang, attempt} = turn;
   const zh = lang === 'zh';
-  let question = turn.prompt.trim();
-  const seriousPrefix = /^(?:(?:请|能不能|麻烦)?(?:认真|严肃|正经)(?:地|点)?(?:回答|答|说)?(?:一下)?|(?:别|不要)(?:玩|串)梗|说人话|serious(?:ly| answer| question)?|answer seriously|(?:give me )?a serious answer|no jokes?|real answer)(?=[\s:：,，。.!！?？]|$)|^(?:请)?(?:认真回答|正经回答|严肃回答)(?=\S)/iu;
-  const seriousSuffix = /(?:[，,。.!！?？;；]\s*)(?:(?:请)?(?:认真|正经|严肃)(?:地)?(?:回答|说)(?:一下)?|别玩梗|说人话|(?:be )?serious(?:ly)?|no jokes?(?: please)?)[。.!！?？\s]*$/iu;
-  const serious = seriousPrefix.test(question) || seriousSuffix.test(question);
-  if (serious) {
-    question = question.replace(seriousPrefix,'').replace(seriousSuffix,'').replace(/^[\s:：,，。.!！?？-]+|[\s:：,，]+$/gu,'') || previousTurn?.prompt || '';
+  const question = turn.prompt.trim();
+  if (/我(?:现在|真的)?(?:想自杀|不想活了|要伤害自己)|\bI (?:want to (?:kill|hurt) myself|am about to hurt myself)\b/iu.test(question)) {
+    return zh ? '我很在意你现在是否安全。请找身边信任的人陪着你。如果你可能马上伤害自己，请立即联系当地急救服务。' : 'Your safety matters. Please reach out to someone nearby who can stay with you. If you might hurt yourself soon, contact local emergency services now.';
   }
   if (/我(?:现在|真的)?(?:很难过|好难过|很孤独|感觉很孤单)|\bI (?:feel|am) (?:really |very )?(?:sad|lonely)\b/iu.test(question)) {
     return zh ? '听起来你现在挺难受。愿意说说刚才发生了什么吗？' : 'That sounds rough. Do you want to tell me what happened?';
   }
-  if (/我(?:现在|真的)?(?:想自杀|不想活了|要伤害自己)|\bI (?:want to (?:kill|hurt) myself|am about to hurt myself)\b/iu.test(question)) {
-    return zh ? '我很在意你现在是否安全。请找身边信任的人陪着你。如果你可能马上伤害自己，请立即联系当地急救服务。' : 'Your safety matters. Please reach out to someone nearby who can stay with you. If you might hurt yourself soon, contact local emergency services now.';
-  }
+
+  const quick = milkFrogQuickReply(question, lang, attempt, previous);
+  if (quick && /刚才|刚刚|短一点|一句话|简短|精简|上(?:一)?句|what did i|my last|previous question|shorter|in one sentence|tl;?dr/iu.test(question)) return quick;
   const key = frogMemeKey(question);
   const mentions = banks[lang].filter(([name]) => key.includes(frogMemeKey(name)));
-  if (mentions.length && /是什么意思|什么意思|是什么梗|解释.{0,12}梗|what does|what is the .*meme|what(?:'s| is) .+ mean|explain the meme/iu.test(question)) return mentions[0][2];
-
-  const quick = milkFrogQuickReply(question, lang, attempt, previousTurn);
-  const straight = quick || commonReplies.answer(question, lang, attempt);
-  if (serious) return straight || mentions[0]?.[2] || (zh ? '认真说，这道题超出了我写好的回答。' : 'Honestly, I don’t have a reliable answer to that one.');
-  // Give simple follow-ups their real referent so a visitor can steer a running bit.
-  if (quick && (/刚才|刚刚|短一点|一句话|简短|精简|上(?:一)?句|你也开了深度思考|谢谢|多谢|(?:what did i|my last|previous question|shorter|in one sentence|tl;?dr|thanks|thank you)|^哈{2,}|^(?:ha){2,}|^lol\b/iu.test(question) ||
-      previousTurn && /what two ingredients|name two things in your kitchen|冰箱里有哪两样|报两个家里有的食材/iu.test(previousTurn.visible || ''))) return quick;
-
-  const scene = frogScenes.find(item => item.match.test(question));
-  if (scene && (!mentions.length || scene === frogScenes[0])) {
-    const use = earlier.filter(past => past.lang === lang && scene.match.test(past.prompt)).length + attempt;
-    return scene[lang][use % scene[lang].length];
+  const glossary = mentions.length && /是什么意思|什么意思|是什么梗|解释.{0,12}梗|what does|what is the .*meme|what(?:'s| is) .+ mean|explain the meme/iu.test(question);
+  const local = freshScenes[lang].find(([test]) => test.test(question));
+  const classic = frogScenes.find(scene => scene.match.test(question));
+  // Arithmetic may appear after a preamble. Its wording never selects the tone.
+  const expression = question.match(/(?:^|[:：,，]\s*)([-+]?\d[\d.]*\s*[+\-*/×÷]\s*[-+]?\d[\d.]*[?？.!！。 ]*)$/u)?.[1];
+  const common = quick || commonReplies.answer(question, lang, attempt) || (expression && commonReplies.answer(expression, lang, attempt));
+  const isArithmetic = common && /^-?[\d.]+\s*[+×÷−]|^除以零|^Division by zero/iu.test(common);
+  const plain = (glossary && mentions[0][2]) || (isArithmetic && common) || local?.[2] ||
+    (classic === frogScenes[0] && classic.plain[lang]) || common || classic?.plain[lang];
+  const recent = [...earlier.slice(-10).flatMap(t => t.draws || []), ...(turn.draws || [])].slice(-12);
+  const last = recent.at(-1);
+  const longRun = recent.length >= 5 && recent.slice(-5).every(d => d.tone === 'chaos');
+  const sincere = plain && last?.tone !== 'plain' && (longRun || Math.random() < 0.27);
+  const choice = {tone:sincere ? 'plain' : 'chaos'};
+  const heard = recent.map(d => d.line);
+  let line;
+  if (sincere) {
+    line = plain.split('\n\n')[0];
+  } else {
+    const scripted = local?.[1] || classic?.[lang] || [];
+    const unused = scripted.filter(s => !heard.includes(s));
+    if (unused.length && (!mentions.length || classic === frogScenes[0]) && Math.random() < 0.80) {
+      line = pick(unused);
+    } else {
+      line = mixFrogMemes(turn, question, mentions, recent, choice, isArithmetic);
+      if (isArithmetic) {
+        const result = common.split('\n')[0];
+        const separator = zh ? (/[。！？]$/u.test(result) ? '' : '。') : (/[.!?]$/u.test(result) ? ' ' : '. ');
+        line = result + separator + line;
+      }
+    }
   }
-  if (straight && (/^\d+\s*[.个]|^-?[\d.]+\s*[+×÷−]|^除以零|^Division by zero|^(?:9\.(?:9|11)|开车去|走过去|只是问价|Drive\.|Walk (?:if|there|over))/iu.test(straight))) {
-    const line = straight.split(/\n/u)[0];
-    const tails = zh ? [
-      '五条悟把验算过程关进领域了。哈基米从外面一扒拉，答案掉我碗里了。',
-      '我用电子木鱼验了一遍。多敲一下算功德，不算进位。',
-      '剩下的那一步被九转大肠评委吃了。他说保留了数字原有的风味。'
-    ] : [
-      'Clippy checked my work. A tiny Doge signed off on it. Much decimal.',
-      'I paid the Fanum Tax in imaginary numbers. The receipt says “much algebra.”',
-      'I pressed F to show my work. The spreadsheet held a moment of silence and closed itself.'
-    ];
-    const repeat = earlier.filter(past => past.lang === lang && past.prompt === turn.prompt).length;
-    return line + (zh ? '' : ' ') + tails[(repeat + attempt) % tails.length];
-  }
-  return mixFrogMemes(turn, question, mentions);
+  choice.line = line;
+  turn.draws = [...(turn.draws || []), choice].slice(-12);
+  return line;
 }
 
 function replyTo(prompt, history = []) {

@@ -1,4 +1,4 @@
-import { buildReply, detectLanguage, examplePrompts, pick, topicFor } from './dialogue.js?v=chaos1';
+import { buildReply, detectLanguage, examplePrompts, pick, topicFor } from './dialogue.js?v=mix1';
 
 const copy = {
   zh: {

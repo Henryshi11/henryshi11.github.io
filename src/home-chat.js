@@ -37,7 +37,7 @@ form.addEventListener('submit', async event => {
   }, 20000);
   try {
     if (!engine) {
-      const path = new URL('../milkfrog-ai/dialogue.js?v=chaos1', import.meta.url);
+      const path = new URL('../milkfrog-ai/dialogue.js?v=mix1', import.meta.url);
       if (current > 1) path.searchParams.set('retry', String(current));
       const loaded = await import(path.href);
       if (current !== attempt) return;
