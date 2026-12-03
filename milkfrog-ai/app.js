@@ -1208,3 +1208,4 @@ fitPrompt();
 
 
 setAvatar(document.getElementById('brandPhoto'), 'idle');
+document.querySelector('.shell').inert = false;
