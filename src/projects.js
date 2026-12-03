@@ -1,9 +1,16 @@
 window.portfolioCatalog = {
   categories: [
     { id: "games", title: "Games" },
-    { id: "worlds", title: "Interactive Worlds" }
+    { id: "worlds", title: "Interactive Worlds" },
+    { id: "experiments", title: "Experiments" }
   ],
   projects: [
+    {
+      id: "milkfrog-ai", title: "MilkFrog AI", categories: ["experiments"], stage: "browser",
+      cover: "./milkfrog-ai/cover.webp", link: "./milkfrog-ai/",
+      action: "Ask MilkFrog",
+      summary: "Ask Naiwa a question in English or Chinese. Open its thinking log if you catch it laughing."
+    },
     {
       id: "aurelride", title: "AurelRide", categories: ["worlds"], stage: "browser",
       cover: "./assets/covers/aurelride.webp", link: "https://henryshi11.github.io/aurelride/",
