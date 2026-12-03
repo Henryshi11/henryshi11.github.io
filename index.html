@@ -8,7 +8,7 @@
   <meta property="og:title" content="Henry Shi · Software developer">
   <meta property="og:description" content="Selected work, tools and the daily brief from Calgary-based software developer Henry Shi.">
   <title>Henry Shi · Software developer</title>
-  <link rel="stylesheet" href="./src/site.css?v=home-chat1">
+  <link rel="stylesheet" href="./src/site.css?v=home-chat2">
   <link rel="stylesheet" href="./src/find.css?v=brief1">
   <link rel="stylesheet" href="./news/brief.css?v=brief1">
   <link rel="stylesheet" href="src/navigation.css?v=brief1">
@@ -16,6 +16,7 @@
   <script src="./src/cards.js?v=button-shapes" defer></script>
   <script src="./src/site.js?v=studio-index" defer></script>
   <script src="./src/find.js?v=brief1" defer></script>
+  <script type="module" src="./src/home-chat.js?v=chaos1"></script>
   <script src="./news/brief.js?v=brief1" defer></script>
 </head>
 <body class="at-home">
@@ -32,7 +33,20 @@
         <section class="home-profile" aria-labelledby="home-name">
           <h1 id="home-name" tabindex="-1">Henry Shi</h1>
           <p>Software developer <span aria-hidden="true">&middot;</span> Calgary, Canada</p>
-          <a class="home-chat" href="./milkfrog-ai/"><span class="chat-symbol" aria-hidden="true"></span>Chat with MilkFrog AI</a>
+          <section class="home-chat" id="home-chat" aria-labelledby="home-chat-title">
+            <header class="home-chat-head">
+              <span class="home-chat-face"><img src="./milkfrog-ai/cover.webp" width="48" height="48" alt=""></span>
+              <h2 id="home-chat-title">MilkFrog AI</h2>
+              <a class="home-chat-full" href="./milkfrog-ai/">Full chat</a>
+            </header>
+            <div id="home-chat-history" role="log" aria-label="Conversation with MilkFrog" aria-live="polite" hidden></div>
+            <form id="home-chat-form" hidden>
+              <label class="sr" for="home-chat-prompt">Message MilkFrog AI</label>
+              <input id="home-chat-prompt" type="text" maxlength="1000" placeholder="Ask the frog anything…" autocomplete="off" enterkeyhint="send" dir="auto" required>
+              <button type="submit">Ask</button>
+            </form>
+            <div id="home-chat-status" role="status" aria-live="polite"></div>
+          </section>
           <div class="quick-find" data-quick-find></div>
           <nav class="resource-shortcuts" aria-label="Resource shortcuts">
             <a href="./resources/tools/">Practical tools</a>
