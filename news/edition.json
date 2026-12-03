@@ -1,92 +1,91 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-02T16:01:00Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-03T00:00:31Z",
   "stories": [
-    {
-      "id": "huang-chip-export-hearings",
-      "topic": "Technology",
-      "headline": "Huang returns to Capitol Hill ahead of public testimony",
-      "summary": "Nvidia’s CEO returned on Wednesday after a 12-hour closed-door interview with two House committees on Tuesday.",
-      "impact": "The next public look at U.S. chip export controls comes Thursday at 9 a.m. Calgary time, when Huang is scheduled to testify.",
-      "detail": "The Senate Banking Committee lists Huang as its witness for a public hearing on how the U.S. oversees chip exports. The closed House interview and the scheduled Senate appearance are separate proceedings.",
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/us/nvidia-ceo-jensen-huang-capitol-hill-again-wednesday-morning-2026-12-02/",
-          "publishedAt": "2026-12-02T14:16:42Z"
-        },
-        {
-          "name": "U.S. Senate Banking Committee",
-          "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/2bce623a6511e031b82aa4da7e511f7e"
-        }
-      ],
-      "updatedAt": "2026-12-02T16:01:00Z"
-    },
     {
       "id": "kharkiv-central-bus-station",
       "topic": "World",
-      "headline": "Russian strike kills six at Kharkiv’s central bus station",
-      "summary": "People were waiting for morning buses when the strike hit on Wednesday, Ukrainian authorities said.",
-      "impact": "The blast damaged the station, buses and nearby homes. It hit a civilian transport hub as Ukraine heads into winter.",
-      "detail": "Kharkiv regional authorities reported damage to 13 buses and 23 other vehicles. Other Russian attacks on Wednesday also hit transport and energy infrastructure elsewhere in Ukraine.",
+      "headline": "Russian strikes hit Kharkiv bus station and damage Kyiv landmarks",
+      "summary": "Russian strikes damaged Kharkiv’s central bus station and killed civilians. In Kyiv, Germany’s embassy and the National Opera were also damaged.",
+      "impact": "Transport, homes and energy infrastructure were hit as Ukraine heads into winter.",
+      "detail": "President Volodymyr Zelenskyy urged allies to strengthen Ukraine’s air defences. Reuters reported that the Kyiv opera company suspended its activities after the damage.",
       "sources": [
         {
           "name": "Reuters",
           "url": "https://www.reuters.com/world/russian-attack-ukraines-kharkiv-bus-station-kills-six-wounds-least-12-mayor-says-2026-12-02/",
           "publishedAt": "2026-12-02T08:39:47Z"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/5f9fcd99992f6305a0a738c6a37637cc"
         }
       ],
-      "updatedAt": "2026-12-02T16:01:00Z"
+      "updatedAt": "2026-12-03T00:00:31Z"
     },
     {
-      "id": "canada-export-permit-breach",
-      "topic": "Canada",
-      "headline": "At least 125,000 files stolen from Canada’s export permit system",
-      "summary": "Canada’s foreign affairs minister said Tuesday that the stolen records contained military and commercial information.",
-      "impact": "Global Affairs Canada says it has notified roughly 4,600 affected people and organizations. Permit services have resumed.",
-      "detail": "The department detected the breach of its online export control system on November 25. It took the system offline while it investigated and restored service on November 28.",
+      "id": "us-epstein-files-bill-senate",
+      "topic": "U.S. Politics",
+      "headline": "U.S. Congress sends Epstein records bill to Trump",
+      "summary": "The Senate passed the Epstein Files Transparency Act II on December 2, a day after the House approved it 419–4.",
+      "impact": "If it becomes law, survivors, state attorneys general and members of Congress could challenge the Justice Department in court over withheld records.",
+      "detail": "The bill does not itself release records. Survivors would be able to seek unredacted records about themselves. The White House did not say whether President Donald Trump would sign the measure.",
+      "sources": [
+        {
+          "name": "Associated Press via ABC News",
+          "url": "https://abcnews.com/amp/US/wireStory/senate-passes-bill-allowing-states-victims-sue-epstein-138605157",
+          "publishedAt": "2026-12-02T11:51-05:00"
+        },
+        {
+          "name": "U.S. Senate Daily Press",
+          "url": "https://www.dailypress.senate.gov/?gsid=53f7396f-374e-4256-9009-31af5ff719d2"
+        },
+        {
+          "name": "U.S. House Clerk",
+          "url": "https://clerk.house.gov/evs/2026/roll333"
+        }
+      ],
+      "updatedAt": "2026-12-03T00:00:31Z"
+    },
+    {
+      "id": "huang-chip-export-hearings",
+      "topic": "Technology",
+      "headline": "House intelligence chair asks Huang to testify in classified session",
+      "summary": "House Intelligence Committee Chair Rick Crawford asked Nvidia CEO Jensen Huang to appear in a classified session on December 9. The request came as separate House panels interviewed Nvidia’s general counsel, Tim Teter.",
+      "impact": "Congress is scrutinizing how Nvidia complies with restrictions on U.S. AI chip exports.",
+      "detail": "Huang is scheduled to testify publicly before the Senate Banking Committee on December 3 at 9 a.m. Calgary time. That hearing is separate from Crawford’s request for a classified appearance.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/legal/litigation/carney-says-hackers-breached-some-canadian-government-data-2026-12-01/",
-          "publishedAt": "2026-12-01T19:44:44Z"
+          "url": "https://www.reuters.com/world/us/house-intelligence-panel-chair-seeks-classified-hearing-with-nvidias-huang-2026-12-02/",
+          "publishedAt": "2026-12-02T22:44:34Z"
         },
-        {
-          "name": "Global Affairs Canada",
-          "url": "https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html",
-          "publishedAt": "2026-11-30"
-        }
-      ],
-      "updatedAt": "2026-12-02T16:01:00Z"
-    },
-    {
-      "id": "warren-buffett-berkshire",
-      "topic": "Business",
-      "headline": "Warren Buffett dies at 96",
-      "summary": "Berkshire Hathaway announced that its longtime leader and chairman emeritus died on Tuesday, December 1.",
-      "impact": "Berkshire had already handed over both leadership roles. Greg Abel is CEO and Howard Buffett chairs the board.",
-      "detail": "Warren Buffett retired as chairman in September. Berkshire and the Buffett family plan to honour him at the company’s next annual meeting.",
-      "sources": [
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/eb3d24dc3a4446eb853d72a21edd84e0",
-          "publishedAt": "2026-12-01T23:14:30Z"
+          "url": "https://apnews.com/article/jensen-huang-nvidia-trump-lutnick-chinese-spy-8772e75cc4e79ade3701c82ce4a9f697",
+          "publishedAt": "2026-12-02T18:19:53Z"
         },
         {
-          "name": "Berkshire Hathaway",
-          "url": "https://www.berkshirehathaway.com/news/dec0126.pdf",
-          "publishedAt": "2026-12-01"
+          "name": "U.S. Senate Banking Committee",
+          "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
         }
       ],
-      "updatedAt": "2026-12-02T16:01:00Z"
+      "updatedAt": "2026-12-03T00:00:31Z"
+    },
+    {
+      "id": "alberta-calgary-edmonton-rail-bids",
+      "topic": "Alberta",
+      "headline": "Alberta opens bids for Calgary–Edmonton high-speed rail",
+      "summary": "On December 2, Alberta invited private-sector proposals for a passenger rail line connecting downtown Calgary and downtown Edmonton via Red Deer.",
+      "impact": "The province is targeting a trip of about 1 hour and 45 minutes between the two downtowns, but the request sets no opening date.",
+      "detail": "The project includes proposed commuter links from downtown Calgary to its airport and Airdrie, and from downtown Edmonton to its airport. Alberta aims to pick a preferred team by April 2027, with a decision on next steps expected in summer 2027.",
+      "sources": [
+        {
+          "name": "Government of Alberta news release",
+          "url": "https://www.alberta.ca/release.cfm?xID=9822928502751-AF02-C511-F24E24D518BC2C34",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "name": "Government of Alberta",
+          "url": "https://www.alberta.ca/passenger-rail"
+        }
+      ],
+      "updatedAt": "2026-12-03T00:00:31Z"
     }
   ]
 }
