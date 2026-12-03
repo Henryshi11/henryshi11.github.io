@@ -1,91 +1,99 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-03T00:00:31Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-03T14:00:00.528Z",
   "stories": [
     {
       "id": "kharkiv-central-bus-station",
       "topic": "World",
-      "headline": "Russian strikes hit Kharkiv bus station and damage Kyiv landmarks",
-      "summary": "Russian strikes damaged Kharkiv’s central bus station and killed civilians. In Kyiv, Germany’s embassy and the National Opera were also damaged.",
-      "impact": "Transport, homes and energy infrastructure were hit as Ukraine heads into winter.",
-      "detail": "President Volodymyr Zelenskyy urged allies to strengthen Ukraine’s air defences. Reuters reported that the Kyiv opera company suspended its activities after the damage.",
+      "headline": "Russian strike on Kyiv shopping centre kills civilians",
+      "summary": "Kyiv Mayor Vitali Klitschko said a Russian strike hit a shopping centre in the capital. Ukrainian officials also reported damage to rail and energy infrastructure elsewhere in the country.",
+      "impact": "The strikes disrupted power and transport as Ukraine heads into winter.",
+      "detail": "Germany summoned Russia’s ambassador after its embassy in Kyiv was damaged in a separate strike.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/russian-attack-ukraines-kharkiv-bus-station-kills-six-wounds-least-12-mayor-says-2026-12-02/",
-          "publishedAt": "2026-12-02T08:39:47Z"
+          "url": "https://www.reuters.com/world/europe/russian-strike-kyiv-shopping-mall-kills-four-after-days-deadly-attacks-2026-12-03/",
+          "publishedAt": "2026-12-03T08:07:20Z"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/russia-ukraine-war-daylight-attacks-c46876006df0b3579938a48d934652c6",
+          "publishedAt": "2026-12-03T08:55:27Z"
         }
       ],
-      "updatedAt": "2026-12-03T00:00:31Z"
+      "updatedAt": "2026-12-03T14:00:00.528Z"
     },
     {
-      "id": "us-epstein-files-bill-senate",
-      "topic": "U.S. Politics",
-      "headline": "U.S. Congress sends Epstein records bill to Trump",
-      "summary": "The Senate passed the Epstein Files Transparency Act II on December 2, a day after the House approved it 419–4.",
-      "impact": "If it becomes law, survivors, state attorneys general and members of Congress could challenge the Justice Department in court over withheld records.",
-      "detail": "The bill does not itself release records. Survivors would be able to seek unredacted records about themselves. The White House did not say whether President Donald Trump would sign the measure.",
+      "id": "post-quantum-encryption-migration",
+      "topic": "Technology",
+      "headline": "Eight tech companies back faster switch to quantum-resistant encryption",
+      "summary": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed faster adoption of U.S. post-quantum standards in a December 2 statement.",
+      "impact": "The shift matters to organizations that need to keep records and communications secure for years.",
+      "detail": "The NSA separately urged U.S. national security systems to accelerate the transition. U.S. agencies said recent AI advances do not pose an immediate, widespread threat to the cryptography in question.",
       "sources": [
         {
-          "name": "Associated Press via ABC News",
-          "url": "https://abcnews.com/amp/US/wireStory/senate-passes-bill-allowing-states-victims-sue-epstein-138605157",
-          "publishedAt": "2026-12-02T11:51-05:00"
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "publishedAt": "2026-12-02"
         },
         {
-          "name": "U.S. Senate Daily Press",
-          "url": "https://www.dailypress.senate.gov/?gsid=53f7396f-374e-4256-9009-31af5ff719d2"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/government/anthropic-others-support-us-post-quantum-encryption-guidance-2026-12-03/",
+          "publishedAt": "2026-12-03T04:07:47Z"
         },
         {
-          "name": "U.S. House Clerk",
-          "url": "https://clerk.house.gov/evs/2026/roll333"
+          "name": "National Security Agency",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "publishedAt": "2026-12-02"
+        },
+        {
+          "name": "White House",
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1",
+          "publishedAt": "2026-12-02"
         }
       ],
-      "updatedAt": "2026-12-03T00:00:31Z"
+      "updatedAt": "2026-12-03T14:00:00.528Z"
     },
     {
       "id": "huang-chip-export-hearings",
       "topic": "Technology",
-      "headline": "House intelligence chair asks Huang to testify in classified session",
-      "summary": "House Intelligence Committee Chair Rick Crawford asked Nvidia CEO Jensen Huang to appear in a classified session on December 9. The request came as separate House panels interviewed Nvidia’s general counsel, Tim Teter.",
-      "impact": "Congress is scrutinizing how Nvidia complies with restrictions on U.S. AI chip exports.",
-      "detail": "Huang is scheduled to testify publicly before the Senate Banking Committee on December 3 at 9 a.m. Calgary time. That hearing is separate from Crawford’s request for a classified appearance.",
+      "headline": "Nvidia CEO Jensen Huang set to testify publicly on chip export controls",
+      "summary": "The Senate Banking Committee lists Huang as its witness for a public hearing on U.S. export controls at 9 a.m. Calgary time on December 3.",
+      "impact": "The hearing puts lawmakers’ debate over access to advanced American AI chips on the public record.",
+      "detail": "The public session follows separate closed-door interviews with Huang and Nvidia general counsel Tim Teter. Huang has told lawmakers that Nvidia complied with U.S. export laws.",
       "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/us/house-intelligence-panel-chair-seeks-classified-hearing-with-nvidias-huang-2026-12-02/",
-          "publishedAt": "2026-12-02T22:44:34Z"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/jensen-huang-nvidia-trump-lutnick-chinese-spy-8772e75cc4e79ade3701c82ce4a9f697",
-          "publishedAt": "2026-12-02T18:19:53Z"
-        },
         {
           "name": "U.S. Senate Banking Committee",
           "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
-        }
-      ],
-      "updatedAt": "2026-12-03T00:00:31Z"
-    },
-    {
-      "id": "alberta-calgary-edmonton-rail-bids",
-      "topic": "Alberta",
-      "headline": "Alberta opens bids for Calgary–Edmonton high-speed rail",
-      "summary": "On December 2, Alberta invited private-sector proposals for a passenger rail line connecting downtown Calgary and downtown Edmonton via Red Deer.",
-      "impact": "The province is targeting a trip of about 1 hour and 45 minutes between the two downtowns, but the request sets no opening date.",
-      "detail": "The project includes proposed commuter links from downtown Calgary to its airport and Airdrie, and from downtown Edmonton to its airport. Alberta aims to pick a preferred team by April 2027, with a decision on next steps expected in summer 2027.",
-      "sources": [
-        {
-          "name": "Government of Alberta news release",
-          "url": "https://www.alberta.ca/release.cfm?xID=9822928502751-AF02-C511-F24E24D518BC2C34",
-          "publishedAt": "2026-12-02"
         },
         {
-          "name": "Government of Alberta",
-          "url": "https://www.alberta.ca/passenger-rail"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/jensen-huang-nvidia-congress-e590c3898a1126c8bdd5f3ecacbaf9df",
+          "publishedAt": "2026-12-03T05:04:35Z"
         }
       ],
-      "updatedAt": "2026-12-03T00:00:31Z"
+      "updatedAt": "2026-12-03T14:00:00.528Z"
+    },
+    {
+      "id": "us-weekly-jobless-claims-nov-28",
+      "topic": "Economy",
+      "headline": "U.S. unemployment claims fall to 181,000",
+      "summary": "The Labor Department reported 181,000 new unemployment benefit claims for the week ending November 28, down from the previous week.",
+      "impact": "The decline points to relatively few layoffs, but the weekly report does not measure how many people employers are hiring.",
+      "detail": "Initial claims count new applications for benefits. Economists use the data as one early signal of labour market conditions.",
+      "sources": [
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/jobs-layoffs-economy-consumers-e4f86442b550736793527887f84f4cbb",
+          "publishedAt": "2026-12-03T13:31:34Z"
+        },
+        {
+          "name": "The Wall Street Journal",
+          "url": "https://www.wsj.com/economy/jobs/u-s-jobless-claims-unexpectedly-keep-falling-4f465774",
+          "publishedAt": "2026-12-03T13:48:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-03T14:00:00.528Z"
     }
   ]
 }
