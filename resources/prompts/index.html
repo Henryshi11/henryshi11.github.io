@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prompt library · Henry Shi</title>
-  <meta name="description" content="Reusable prompts for image making, clear writing, design and software engineering.">
+  <meta name="description" content="Reusable prompts for clear writing, design and software engineering.">
   <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://henryshi11.github.io/resources/prompts/">
   <link rel="stylesheet" href="../guide.css?v=brief1">
@@ -25,22 +25,6 @@
     .prompt-item .template { margin:.45rem 0 0;color:var(--secondary);max-width:66ch }
     .prompt-item .status:not(:empty) { display:block;margin-top:.4rem }
     @media(max-width:700px){.prompt-layout{grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-top:1.2rem}.prompt-index{position:static;display:flex;flex-wrap:wrap;gap:.1rem 1rem}.prompt-index a{font-size:.92rem;padding:.5rem 0;text-decoration:underline;text-underline-offset:.2em}.prompt-list h2{padding-top:0}}
-
-    .miniature-series { padding-top:1.35rem }
-    .miniature-series h3 { font-family:Georgia,serif;font-weight:normal;font-size:clamp(1.7rem,3.2vw,2.5rem);letter-spacing:-.035em }
-    .miniature-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.15rem);margin:1.1rem 0 1.25rem }
-    .miniature-card { margin:0;overflow:hidden;border:1px solid #d9ccb3;border-radius:.55rem;background:#fffaf1;box-shadow:0 .45rem 1.25rem #4130180a }
-    .miniature-card a { display:block;border-bottom:1px solid #e9dece }
-    .miniature-card a:focus-visible { outline:3px solid #8e6739;outline-offset:-4px }
-    .miniature-card img { display:block;width:100%;height:auto }
-    .miniature-card figcaption { display:grid;gap:.2rem;padding:.65rem .75rem .78rem }
-    .miniature-card strong { font:1.12rem/1.2 Georgia,serif }
-    .miniature-card figcaption span { color:var(--secondary);font-size:.76rem;line-height:1.35 }
-    .miniature-prompt { border:1px solid var(--line);padding:.75rem .95rem;border-radius:.4rem }
-    .miniature-prompt summary { cursor:pointer;font-weight:600 }
-    .miniature-copy { margin:.7rem 0 .4rem }
-    #text-miniature-worlds { white-space:pre-line;max-width:76ch }
-    @media(max-width:560px){.miniature-grid{grid-template-columns:minmax(0,1fr)}.miniature-card figcaption{padding:.7rem .85rem}}
   </style>
   <script defer src="../guide.js?v=2"></script>
   <script defer src="/news/brief.js?v=brief1"></script>
@@ -54,49 +38,22 @@
   </header>
   <main id="main">
     <div class="guide-content">
+    <div hidden>
+      <a data-moved-to id="image-prompts" href="../ui-gallery/">UI gallery</a>
+      <a data-moved-to id="miniature-worlds" href="../ui-gallery/">UI gallery</a>
+    </div>
     <div class="heading">
-      <nav class="sections" aria-label="Resource collections"><a href="../benefits/">Benefits</a><a href="../tools/">Tools</a><a href="../prompts/" aria-current="page">Prompts</a></nav>
+      <nav class="sections" aria-label="Resource collections"><a href="../ui-gallery/">UI gallery</a><a href="../benefits/">Benefits</a><a href="../tools/">Tools</a><a href="../prompts/" aria-current="page">Prompts</a></nav>
       <h1>Prompt library</h1>
       <p>Copy a prompt and replace the brackets with your material.</p>
     </div>
     <div class="prompt-layout">
       <nav class="prompt-index" aria-label="Prompt categories">
-        <a href="#image-prompts">Image prompts</a>
         <a href="#universal">General purpose</a>
         <a href="#design">Design &amp; UI</a>
         <a href="#engineering">Engineering</a>
       </nav>
       <div class="prompt-list">
-        <section id="image-prompts" aria-labelledby="heading-image-prompts">
-          <h2 id="heading-image-prompts">Image prompts</h2>
-          <article class="prompt-item miniature-series" id="miniature-worlds" aria-labelledby="heading-miniature-worlds">
-            <header><h3 id="heading-miniature-worlds">Miniature Worlds</h3></header>
-            <p class="template">Three ordinary objects open onto three different landscapes.</p>
-            <div class="miniature-grid">
-            <figure class="miniature-card">
-              <a href="./miniature-worlds/celadon-coast.webp" aria-label="View Celadon Coast at full size"><img src="./miniature-worlds/celadon-coast.webp" width="1086" height="1448" alt="A tipped celadon tea bowl opens onto a blue bay with breaking waves and a small lighthouse." fetchpriority="high" decoding="async"></a>
-              <figcaption><strong>Celadon Coast</strong><span>Celadon bowl · Lighthouse bay · Mist blue</span></figcaption>
-            </figure>
-            <figure class="miniature-card">
-              <a href="./miniature-worlds/borrowed-time.webp" aria-label="View Borrowed Time at full size"><img src="./miniature-worlds/borrowed-time.webp" width="1086" height="1448" alt="A brass pocket watch opens into an alpine valley with a waterfall and a distant snow peak." loading="lazy" decoding="async"></a>
-              <figcaption><strong>Borrowed Time</strong><span>Brass pocket watch · Alpine valley · Slate blue</span></figcaption>
-            </figure>
-            <figure class="miniature-card">
-              <a href="./miniature-worlds/bottled-spring.webp" aria-label="View Bottled Spring at full size"><img src="./miniature-worlds/bottled-spring.webp" width="1086" height="1448" alt="A pink glass perfume bottle spills into a cherry blossom valley with a winding stream." loading="lazy" decoding="async"></a>
-              <figcaption><strong>Bottled Spring</strong><span>Glass perfume bottle · Cherry blossom valley · Dusty pink</span></figcaption>
-            </figure>
-            </div>
-            <details class="miniature-prompt">
-              <summary>See the reusable prompt</summary>
-              <div class="miniature-copy"><button hidden type="button" class="copy" data-template="text-miniature-worlds" aria-label="Copy the Miniature Worlds prompt">Copy prompt</button><span class="status" role="status"></span></div>
-              <p class="template" id="text-miniature-worlds">Create a 3:4 vertical art print that combines impasto oil paint with a three-dimensional miniature landscape. On warm white art paper, place one small [object] slightly above centre. Leave generous unpainted space around the scene.
-
-Treat the object as an opening into [landscape], not the main subject. Let the terrain spill beyond it and fill most of the painted area. Compose three levels: a curved foreground, one path or waterway that pulls the eye deeper, and a single distant focal point such as [tiny landmark]. Keep all other features secondary.
-
-Use a diagonal stroke of [muted paint colour] as the terrain's base. Let palette-knife ridges, soft brush edges and thin patches of paint show against the paper. Use the object's natural colour, warm white and at most one quiet accent. Light the scene softly from above and to one side. Keep the composition tactile and restrained. No lettering, logos, borders or watermarks.</p>
-            </details>
-          </article>
-        </section>
         <section id="universal" aria-labelledby="heading-universal">
           <h2 id="heading-universal">General purpose</h2>
           <article class="prompt-item" id="end-state">

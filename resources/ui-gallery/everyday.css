@@ -1,0 +1,444 @@
+/* Light native surfaces, with the work selector set into its own control. */
+[data-skin="porcelain"] {
+  --paper: #f5f5f3;
+  --surface: #fff;
+  --ink: #1d211f;
+  --muted: #57615c;
+  --line: #dcdfdb;
+  --accent: #245ca9;
+  --on-accent: #fff;
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius: 24px;
+  --control-radius: 12px;
+  --shadow: 0 12px 38px -26px #23302852;
+  --mini-layout: "r r" "v s";
+  --mini-cols: 1.4fr 1fr;
+  --mini-rows: 0.32fr 1fr;
+}
+
+html[data-skin="porcelain"] .bar {
+  border-bottom: 1px solid var(--line);
+  background: #fafaf9;
+}
+
+html[data-skin="porcelain"] #style-name {
+  letter-spacing: -0.065em;
+  font-weight: 620;
+}
+
+html[data-skin="porcelain"] .desk {
+  gap: clamp(16px, 2.8vw, 36px);
+  padding: clamp(12px, 2.7vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+html[data-skin="porcelain"] .desk .rail,
+html[data-skin="porcelain"] .desk .story {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-skin="porcelain"] .desk .visual {
+  overflow: hidden;
+  border-radius: 17px;
+}
+
+html[data-skin="porcelain"] .work-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 12px;
+  background: #ecedea;
+}
+
+html[data-skin="porcelain"] .work-entry {
+  width: auto;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+}
+
+html[data-skin="porcelain"] .work-entry[aria-pressed="true"] {
+  border-color: #d1d5d0;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #2026201b;
+}
+
+html[data-skin="porcelain"] .story .open-work {
+  border-radius: 999px;
+}
+
+/* A web catalogue with a broad image and an easy-to-scan text column. */
+[data-skin="everyday"] {
+  --paper: #fffaf2;
+  --surface: #fffdf8;
+  --ink: #1c2b3c;
+  --muted: #4f5c6a;
+  --line: #b9bdbe;
+  --accent: #064b98;
+  --on-accent: #fff;
+  --display: "Segoe UI", Arial, sans-serif;
+  --font: "Segoe UI", Arial, sans-serif;
+  --radius: 5px;
+  --control-radius: 4px;
+  --shadow: none;
+  --mini-layout: "s v" "r v";
+  --mini-cols: 0.9fr 1.3fr;
+  --mini-rows: 1.3fr 0.8fr;
+}
+
+html[data-skin="everyday"] .bar {
+  border-bottom: 3px solid var(--ink);
+}
+
+html[data-skin="everyday"] .desk {
+  gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+html[data-skin="everyday"] .desk .story,
+html[data-skin="everyday"] .desk .rail {
+  padding: clamp(18px, 3vw, 42px) clamp(16px, 3vw, 40px) clamp(18px, 3vw, 42px) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-skin="everyday"] .desk .visual {
+  border: 0;
+  border-radius: 0;
+}
+
+html[data-skin="everyday"] .desk .rail {
+  border-top: 1px solid var(--line);
+}
+
+html[data-skin="everyday"] .work-list {
+  display: grid;
+  gap: 0;
+}
+
+html[data-skin="everyday"] .work-entry {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #d5d7d4;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  text-align: left;
+}
+
+html[data-skin="everyday"] .work-entry[aria-pressed="true"] {
+  background: #e6eff9;
+  color: var(--ink);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+html[data-skin="everyday"] .open-work {
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* Sidebar navigation stays attached to the document pane. */
+[data-skin="fluent"] {
+  --paper: #e9eff5;
+  --surface: #f9fbfe;
+  --ink: #182832;
+  --muted: #4e616e;
+  --line: #bdcbd5;
+  --accent: #085b91;
+  --on-accent: #fff;
+  --display: "Segoe UI Variable", "Segoe UI", sans-serif;
+  --font: "Segoe UI Variable", "Segoe UI", sans-serif;
+  --radius: 12px;
+  --control-radius: 5px;
+  --shadow: 0 8px 22px -15px #203d5c66;
+  --mini-layout: "r v" "r s";
+  --mini-cols: 0.58fr 1.5fr;
+  --mini-rows: 1.45fr 0.6fr;
+}
+
+html[data-skin="fluent"] .bar {
+  background: #e0e9f1;
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-skin="fluent"] .desk {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #b8c8d3;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+html[data-skin="fluent"] .desk .rail,
+html[data-skin="fluent"] .desk .visual,
+html[data-skin="fluent"] .desk .story {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-skin="fluent"] .desk .rail {
+  padding: clamp(16px, 2vw, 28px);
+  background: #e1eaf0;
+}
+
+html[data-skin="fluent"] .desk .story {
+  padding: clamp(18px, 2.5vw, 32px);
+  background: #f9fbfe;
+}
+
+html[data-skin="fluent"] .work-list {
+  display: grid;
+  gap: 3px;
+}
+
+html[data-skin="fluent"] .work-entry {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+}
+
+html[data-skin="fluent"] .work-entry[aria-pressed="true"] {
+  border-color: #bdcbd5;
+  background: #f5f9fc;
+  color: var(--ink);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+html[data-skin="fluent"] .project-name {
+  letter-spacing: -0.035em;
+}
+
+/* Independently shaped tonal containers and large tactile controls. */
+[data-skin="material"] {
+  --paper: #faf5fc;
+  --surface: #f0e7f4;
+  --ink: #2b2030;
+  --muted: #614e67;
+  --line: #d2bed6;
+  --accent: #703885;
+  --on-accent: #fff;
+  --display: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font: "Segoe UI", Arial, sans-serif;
+  --radius: 30px;
+  --control-radius: 24px;
+  --shadow: none;
+  --mini-layout: "v s" "v r";
+  --mini-cols: 1.12fr 1fr;
+  --mini-rows: 1.3fr 0.8fr;
+}
+
+html[data-skin="material"] .desk {
+  gap: 12px;
+  border: 0;
+  background: transparent;
+}
+
+html[data-skin="material"] .desk .visual {
+  overflow: hidden;
+  border: 0;
+  border-radius: 40px 14px 40px 14px;
+}
+
+html[data-skin="material"] .desk .story,
+html[data-skin="material"] .desk .rail {
+  padding: clamp(22px, 3vw, 44px);
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-skin="material"] .desk .story {
+  border-radius: 18px 42px 18px 30px;
+  background: #e9d9f1;
+}
+
+html[data-skin="material"] .desk .rail {
+  border-radius: 26px;
+  background: #f2e9e4;
+}
+
+html[data-skin="material"] .work-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+html[data-skin="material"] .work-entry {
+  width: auto;
+  border: 1px solid #ac96a6;
+  border-radius: 17px;
+  background: transparent;
+}
+
+html[data-skin="material"] .work-entry[aria-pressed="true"] {
+  border-color: #e5ccef;
+  background: #e5ccef;
+  color: #381943;
+}
+
+html[data-skin="material"] .story .open-work {
+  border-radius: 99px;
+}
+
+/* A full-width landscape opens onto a quiet, ruled reading surface. */
+[data-skin="nord"] {
+  --paper: #f3f4ed;
+  --surface: #fcfcf7;
+  --ink: #243a32;
+  --muted: #526157;
+  --line: #b7c2b5;
+  --accent: #36634c;
+  --on-accent: #fff;
+  --display: Georgia, "Times New Roman", serif;
+  --font: "Segoe UI", Arial, sans-serif;
+  --radius: 3px;
+  --control-radius: 3px;
+  --shadow: none;
+  --mini-layout: "v v" "s r";
+  --mini-cols: 1.35fr 0.8fr;
+  --mini-rows: 1.2fr 0.78fr;
+}
+
+html[data-skin="nord"] #style-name,
+html[data-skin="nord"] .project-name {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+html[data-skin="nord"] .desk {
+  gap: clamp(16px, 2.4vw, 36px);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+html[data-skin="nord"] .desk .visual {
+  border: 0;
+  border-radius: 2px;
+}
+
+html[data-skin="nord"] .desk .story,
+html[data-skin="nord"] .desk .rail {
+  padding: 0 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-skin="nord"] .work-list {
+  display: grid;
+  gap: 0;
+}
+
+html[data-skin="nord"] .work-entry {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+
+html[data-skin="nord"] .work-entry[aria-pressed="true"] {
+  background: #e2eade;
+  color: #243e2f;
+}
+
+@media (min-width: 761px) {
+  html[data-skin="porcelain"] .desk {
+    grid-template-areas: "rail rail" "visual story";
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.85fr);
+  }
+
+  html[data-skin="porcelain"] .desk .rail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  html[data-skin="porcelain"] .rail h2 {
+    margin: 0;
+  }
+
+  html[data-skin="porcelain"] .desk .story {
+    align-self: center;
+    padding-right: clamp(4px, 1.8vw, 26px);
+  }
+
+  html[data-skin="everyday"] .desk {
+    grid-template-areas: "story visual" "rail visual";
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  html[data-skin="fluent"] .desk {
+    grid-template-areas: "rail visual" "rail story";
+    grid-template-columns: minmax(165px, 0.52fr) minmax(0, 1.5fr);
+  }
+
+  html[data-skin="fluent"] .desk .rail {
+    border-right: 1px solid var(--line);
+  }
+
+  html[data-skin="material"] .desk {
+    grid-template-areas: "visual story" "visual rail";
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  html[data-skin="nord"] .desk {
+    grid-template-areas: "visual visual" "story rail";
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr);
+  }
+
+  html[data-skin="nord"] .desk .visual {
+    min-height: 0;
+    height: clamp(190px, 24vw, 310px);
+  }
+}
+
+@media (max-width: 760px) {
+  html[data-skin="porcelain"] .work-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-skin="porcelain"] .work-entry { padding-inline: .2rem; font-size: .82rem; }
+
+  html[data-skin="everyday"] .desk .story,
+  html[data-skin="everyday"] .desk .rail {
+    padding-right: 0;
+  }
+
+  html[data-skin="fluent"] .desk .rail {
+    border-top: 1px solid var(--line);
+  }
+
+  html[data-skin="material"] .desk .visual {
+    border-radius: 27px 11px 27px 11px;
+  }
+
+  html[data-skin="nord"] .desk .rail {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+}

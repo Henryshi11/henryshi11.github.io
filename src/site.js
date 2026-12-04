@@ -11,7 +11,8 @@
     top: "home", work: "projects", plans: "projects", contact: "services",
     software: "projects", tools: "projects", calgary: "projects", pilots: "projects"
   }));
-  const oldPromptRoutes = new Set(["collection", "creative", "prompts", "project/prompt-catalog", "project/retail-photo-brief"]);
+  const oldGalleryRoutes = new Set(["creative", "prompts/scenes", "prompts/comics", "prompts/interactive"]);
+  const oldPromptRoutes = new Set(["collection", "prompts", "project/prompt-catalog", "project/retail-photo-brief"]);
   const oldToolRoutes = new Map([
     ["project/demo-recap", "./demo-recap.html?standalone=1"],
     ["project/invoice-match", "./workbench.html?tool=invoice-match&standalone=1"],
@@ -97,6 +98,10 @@
 
   function route() {
     const raw = location.hash.slice(1) || "home";
+    if (oldGalleryRoutes.has(raw)) {
+      location.replace("./resources/ui-gallery/");
+      return;
+    }
     if (oldPromptRoutes.has(raw) || raw.startsWith("prompts/")) {
       location.replace("./resources/prompts/");
       return;

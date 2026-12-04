@@ -12,6 +12,7 @@
   add("Daily news", "./news/", "Briefing", "headlines today daily brief morning evening latest stories");
   add("Resources", "./resources/", "Directory");
   add("Practical tools", "./resources/tools/", "Directory", "utilities");
+  add("UI gallery", "./resources/ui-gallery/", "Collection", "user interface design styles themes layout switching apple glass technology editorial");
   add("Prompt library", "./resources/prompts/", "Directory", "templates instructions");
   add("Benefits", "./resources/benefits/", "Directory", "perks credits subscriptions");
   add("Canadian student benefits", "./resources/students/", "Directory", "students school university college education discounts grants");

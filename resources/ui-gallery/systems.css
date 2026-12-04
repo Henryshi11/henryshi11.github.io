@@ -1,0 +1,393 @@
+/* Console */
+[data-skin="terminal"] {
+  --paper: #0c110f;
+  --surface: #121a16;
+  --ink: #d9efdf;
+  --muted: #9caf9f;
+  --line: #405147;
+  --accent: #a6f4bc;
+  --on-accent: #0a2113;
+  --font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --display: var(--font);
+  --radius: 0px;
+  --control-radius: 2px;
+  --shadow: none;
+  --mini-layout: "r r" "s v";
+  --mini-cols: 1fr 1.55fr;
+  --mini-rows: 1fr 3.5fr;
+}
+html[data-skin="terminal"] .bar { border-bottom: 1px dashed var(--line); }
+html[data-skin="terminal"] .head h1 {
+  font-weight: 500;
+  letter-spacing: -.075em;
+}
+html[data-skin="terminal"] .head h1::after {
+  content: "";
+  display: inline-block;
+  width: .44em;
+  height: .09em;
+  margin-left: .12em;
+  background: var(--accent);
+}
+html[data-skin="terminal"] .desk {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--surface);
+}
+html[data-skin="terminal"] .rail {
+  padding: .8rem 1rem;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  background: var(--paper);
+}
+html[data-skin="terminal"] .rail h2,
+html[data-skin="terminal"] .kind,
+html[data-skin="terminal"] .family { color: var(--accent); }
+html[data-skin="terminal"] .work-list { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+html[data-skin="terminal"] .work-entry {
+  width: auto;
+  border-radius: 0;
+  padding: .45rem .6rem;
+  font-size: .86rem;
+}
+html[data-skin="terminal"] .work-entry[aria-pressed="true"] { box-shadow: inset 2px 0 var(--accent); }
+html[data-skin="terminal"] .story {
+  padding: clamp(1.2rem, 3vw, 3rem);
+  border: 0;
+  background: transparent;
+}
+html[data-skin="terminal"] .project-name { letter-spacing: -.07em; }
+html[data-skin="terminal"] .visual {
+  align-self: stretch;
+  margin: .85rem;
+  border: 1px solid var(--line);
+  outline: 1px dashed var(--line);
+  outline-offset: 3px;
+}
+html[data-skin="terminal"] .index { border-top: 1px dashed var(--line); }
+
+/* Drafting sheet */
+[data-skin="blueprint"] {
+  --paper: #102c50;
+  --surface: #18395d;
+  --ink: #f2f8fc;
+  --muted: #b5cde0;
+  --line: #567896;
+  --accent: #a5e6ff;
+  --on-accent: #0a2b43;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: "Bahnschrift", "Arial Narrow", var(--font);
+  --radius: 0px;
+  --control-radius: 1px;
+  --shadow: none;
+  --mini-layout: "v r" "v s";
+  --mini-cols: 1.7fr 1fr;
+  --mini-rows: 1fr 2fr;
+}
+html[data-skin="blueprint"] body {
+  background-color: var(--paper);
+  background-image: linear-gradient(#a5e6ff0b 1px, transparent 1px), linear-gradient(90deg, #a5e6ff0b 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+html[data-skin="blueprint"] .head h1 {
+  font-weight: 400;
+  font-stretch: condensed;
+  letter-spacing: .012em;
+}
+html[data-skin="blueprint"] .desk {
+  position: relative;
+  gap: 0;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: #153658;
+}
+html[data-skin="blueprint"] .desk::before,
+html[data-skin="blueprint"] .desk::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  background: var(--accent);
+}
+html[data-skin="blueprint"] .desk::before { left: 0; top: 0; width: 36px; height: 2px; }
+html[data-skin="blueprint"] .desk::after { bottom: 0; right: 0; height: 36px; width: 2px; }
+html[data-skin="blueprint"] .rail,
+html[data-skin="blueprint"] .story {
+  border: 1px solid var(--line);
+  background: #102c50;
+  padding: clamp(1rem, 2.7vw, 2.4rem);
+}
+html[data-skin="blueprint"] .visual {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+}
+html[data-skin="blueprint"] .visual::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 10px;
+  border: 1px solid #eefbff9c;
+}
+html[data-skin="blueprint"] .work-list { gap: .25rem; }
+html[data-skin="blueprint"] .work-entry { border-style: dashed; }
+html[data-skin="blueprint"] .kind,
+html[data-skin="blueprint"] .family {
+  font: 600 .77rem/1.5 ui-monospace, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+/* Telemetry desk */
+[data-skin="telemetry"] {
+  --paper: #101b22;
+  --surface: #192b34;
+  --ink: #eff6f6;
+  --muted: #abc2c5;
+  --line: #496168;
+  --accent: #ffbf69;
+  --on-accent: #272015;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: "Bahnschrift", "Arial Narrow", var(--font);
+  --radius: 5px;
+  --control-radius: 3px;
+  --shadow: none;
+  --mini-layout: "r v" "r s";
+  --mini-cols: 1fr 3fr;
+  --mini-rows: 3fr 1fr;
+}
+html[data-skin="telemetry"] .head h1 { font-weight: 700; letter-spacing: -.055em; }
+html[data-skin="telemetry"] .desk {
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  background: #091317;
+}
+html[data-skin="telemetry"] .visual {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-top: 2px solid #84b6b9;
+}
+html[data-skin="telemetry"] .visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(var(--accent),var(--accent)) 12px 12px / 22px 2px,
+    linear-gradient(var(--accent),var(--accent)) 12px 12px / 2px 12px,
+    linear-gradient(var(--accent),var(--accent)) calc(100% - 12px) calc(100% - 12px) / 22px 2px,
+    linear-gradient(var(--accent),var(--accent)) calc(100% - 12px) calc(100% - 12px) / 2px 12px;
+  background-repeat: no-repeat;
+}
+html[data-skin="telemetry"] .rail,
+html[data-skin="telemetry"] .story {
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 2.4vw, 2rem);
+  background: var(--surface);
+}
+html[data-skin="telemetry"] .rail {
+  border-top: 3px solid var(--accent);
+  background: #16242c;
+}
+html[data-skin="telemetry"] .rail h2,
+html[data-skin="telemetry"] .kind,
+html[data-skin="telemetry"] .family {
+  font: 600 .77rem/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+html[data-skin="telemetry"] .work-entry[aria-pressed="true"] {
+  border-left: 3px solid var(--accent);
+  background: #30414a;
+  color: var(--ink);
+}
+
+/* Machined desktop instrument */
+[data-skin="instrument"] {
+  --paper: #e0ddd1;
+  --surface: #f1ede0;
+  --ink: #2b302a;
+  --muted: #53594e;
+  --line: #8d9080;
+  --accent: #8f331b;
+  --on-accent: #fff8ec;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: "Bahnschrift", "Arial Narrow", var(--font);
+  --radius: 10px;
+  --control-radius: 5px;
+  --shadow: 0 2px 0 #8f8e7d;
+  --mini-layout: "s v" "r r";
+  --mini-cols: 1fr 1.35fr;
+  --mini-rows: 3fr 1fr;
+}
+html[data-skin="instrument"] .head h1 { font-weight: 700; letter-spacing: -.055em; }
+html[data-skin="instrument"] .desk {
+  position: relative;
+  padding: clamp(16px, 2vw, 24px);
+  gap: 8px;
+  background:
+    radial-gradient(circle at 7px 7px, #77776a 1.6px, transparent 2px),
+    radial-gradient(circle at calc(100% - 7px) 7px, #77776a 1.6px, transparent 2px),
+    radial-gradient(circle at 7px calc(100% - 7px), #77776a 1.6px, transparent 2px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #77776a 1.6px, transparent 2px),
+    linear-gradient(145deg, #d0cfc0, #b4b5a4);
+  border: 1px solid #858779;
+  border-radius: 15px;
+  box-shadow: inset 0 2px 0 #f5f3eb, 0 3px 0 #898b7c;
+}
+html[data-skin="instrument"] .visual {
+  margin: 0;
+  border: 6px solid #363d36;
+  border-radius: 12px;
+  box-shadow: 0 1px 0 #f3f2e8;
+}
+html[data-skin="instrument"] .visual img { border-radius: 5px; }
+html[data-skin="instrument"] .story,
+html[data-skin="instrument"] .rail {
+  padding: clamp(1rem, 2.7vw, 2.5rem);
+  border: 1px solid #939688;
+  border-radius: 5px;
+  background: var(--surface);
+}
+html[data-skin="instrument"] .rail { padding: .8rem 1rem; background: #d4d4c7; }
+html[data-skin="instrument"] .work-list { display: flex; flex-wrap: wrap; gap: .6rem; }
+html[data-skin="instrument"] .work-entry {
+  width: auto;
+  min-width: 0;
+  padding: .5rem .8rem;
+  border: 1px solid #838679;
+  border-radius: 4px;
+  background: #ebe9de;
+  color: var(--ink);
+  box-shadow: 0 2px 0 #86897b;
+}
+html[data-skin="instrument"] .work-entry[aria-pressed="true"] {
+  background: #3c4741;
+  color: #fffbee;
+  box-shadow: inset 0 2px 2px #29342e;
+}
+html[data-skin="instrument"] .kind { color: var(--accent); }
+
+/* Observatory */
+[data-skin="orbital"] {
+  --paper: #1a1727;
+  --surface: #262236;
+  --ink: #f6f0fc;
+  --muted: #c9bcd5;
+  --line: #62516f;
+  --accent: #edcef2;
+  --on-accent: #38263e;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+  --radius: 20px;
+  --control-radius: 999px;
+  --shadow: none;
+  --mini-layout: "s v" "r v";
+  --mini-cols: 1.1fr 1.8fr;
+  --mini-rows: 2fr 1fr;
+}
+html[data-skin="orbital"] body {
+  background: radial-gradient(ellipse at 74% 7%, #392c47 0, transparent 46rem), var(--paper);
+}
+html[data-skin="orbital"] .head h1 {
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.05em;
+}
+html[data-skin="orbital"] .desk {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  gap: clamp(1rem, 3.5vw, 4rem);
+}
+html[data-skin="orbital"] .visual {
+  align-self: center;
+  justify-self: center;
+  width: min(85%, 26rem);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  margin: 1rem;
+  border: 1px solid #c6a4ce;
+  border-radius: 50%;
+  outline: 1px solid #685372;
+  outline-offset: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 14px #aa89b00b;
+}
+html[data-skin="orbital"] .visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 50%;
+}
+html[data-skin="orbital"] .story,
+html[data-skin="orbital"] .rail {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+html[data-skin="orbital"] .rail {
+  align-self: start;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+html[data-skin="orbital"] .work-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+html[data-skin="orbital"] .work-entry { width: auto; border-radius: 999px; }
+html[data-skin="orbital"] .kind,
+html[data-skin="orbital"] .family { color: var(--accent); }
+html[data-skin="orbital"] .project-name { font-weight: 400; }
+
+@media (min-width: 761px) {
+  html[data-skin="terminal"] .desk {
+    grid-template: "rail rail" auto "story visual" minmax(16rem, auto) / minmax(0, .84fr) minmax(0, 1.5fr);
+  }
+  html[data-skin="terminal"] .rail,
+  html[data-skin="instrument"] .rail { display: flex; align-items: center; gap: 1.15rem; }
+  html[data-skin="terminal"] .rail h2,
+  html[data-skin="instrument"] .rail h2 { margin: 0; }
+  html[data-skin="blueprint"] .desk {
+    grid-template: "visual rail" auto "visual story" 1fr / minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+  html[data-skin="blueprint"] .rail { padding-block: 1rem; }
+  html[data-skin="blueprint"] .work-list { display: flex; flex-wrap: wrap; }
+  html[data-skin="blueprint"] .work-entry { width: auto; padding: .44rem .6rem; }
+  html[data-skin="telemetry"] .desk {
+    grid-template: "rail visual" auto "rail story" auto / minmax(10rem, .55fr) minmax(0, 2.3fr);
+  }
+  html[data-skin="telemetry"] .visual { min-height: 12rem; max-height: 22rem; }
+  html[data-skin="telemetry"] .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: .35rem 1rem;
+    padding: 1rem 1.4rem;
+  }
+  html[data-skin="telemetry"] .story > :not(.open-work) { grid-column: 1; margin-block: 0; }
+  html[data-skin="telemetry"] .open-work { grid-column: 2; grid-row: 1 / 4; justify-self: end; }
+  html[data-skin="telemetry"] .project-name { font-size: clamp(1.75rem, 3.6vw, 3rem); }
+  html[data-skin="instrument"] .desk {
+    grid-template: "story visual" minmax(16rem, auto) "rail rail" auto / minmax(0, .9fr) minmax(0, 1.3fr);
+  }
+  html[data-skin="orbital"] .desk {
+    grid-template: "story visual" 1fr "rail visual" auto / minmax(0, 1.05fr) minmax(0, 1.25fr);
+    align-items: center;
+  }
+}
+@media (max-width: 760px) {
+  html[data-skin="terminal"] .desk { grid-template-areas: "rail" "visual" "story"; }
+  html[data-skin="terminal"] .rail { padding: .8rem; }
+  html[data-skin="terminal"] .work-list { gap: .3rem; }
+  html[data-skin="blueprint"] .desk { padding: 6px; }
+  html[data-skin="blueprint"] .rail { border-top: 0; }
+  html[data-skin="telemetry"] .desk { gap: 3px; padding: 3px; }
+  html[data-skin="orbital"] .visual { max-width: 19rem; }
+}
