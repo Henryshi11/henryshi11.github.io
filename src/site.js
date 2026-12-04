@@ -99,7 +99,7 @@
   function route() {
     const raw = location.hash.slice(1) || "home";
     if (oldGalleryRoutes.has(raw)) {
-      location.replace("./resources/ui-gallery/");
+      location.replace("/ui-gallery/");
       return;
     }
     if (oldPromptRoutes.has(raw) || raw.startsWith("prompts/")) {

@@ -1,0 +1,279 @@
+[data-skin="porcelain"] {
+  --paper: #f5f5f3;
+  --surface: #fff;
+  --ink: #1d211f;
+  --muted: #57615c;
+  --line: #dcdfdb;
+  --accent: #245ca9;
+  --on-accent: #fff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius: 24px;
+  --control-radius: 12px;
+}
+
+[data-skin="everyday"] {
+  --paper: #fffaf2;
+  --surface: #fffdf8;
+  --ink: #1c2b3c;
+  --muted: #4f5c6a;
+  --line: #b9bdbe;
+  --accent: #064b98;
+  --on-accent: #fff;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: "Segoe UI", Arial, sans-serif;
+  --radius: 5px;
+  --control-radius: 4px;
+}
+
+[data-skin="fluent"] {
+  --paper: #e9eff5;
+  --surface: #f9fbfe;
+  --ink: #182832;
+  --muted: #4e616e;
+  --line: #bdcbd5;
+  --accent: #085b91;
+  --on-accent: #fff;
+  --font: "Segoe UI Variable", "Segoe UI", sans-serif;
+  --display: "Segoe UI Variable", "Segoe UI", sans-serif;
+  --radius: 12px;
+  --control-radius: 5px;
+}
+
+[data-skin="material"] {
+  --paper: #faf5fc;
+  --surface: #f0e7f4;
+  --ink: #2b2030;
+  --muted: #614e67;
+  --line: #d2bed6;
+  --accent: #703885;
+  --on-accent: #fff;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: "Trebuchet MS", "Segoe UI", sans-serif;
+  --radius: 30px;
+  --control-radius: 24px;
+}
+
+[data-skin="nord"] {
+  --paper: #f3f4ed;
+  --surface: #fcfcf7;
+  --ink: #243a32;
+  --muted: #526157;
+  --line: #b7c2b5;
+  --accent: #36634c;
+  --on-accent: #fff;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+  --radius: 3px;
+  --control-radius: 3px;
+}
+
+[data-skin="swiss"] {
+  --paper: #f7f7f2;
+  --surface: #fffefa;
+  --ink: #191a17;
+  --muted: #53554e;
+  --line: #a8a9a0;
+  --accent: #b91e12;
+  --on-accent: #fff;
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --display: var(--font);
+  --radius: 0;
+  --control-radius: 0;
+}
+
+[data-skin="broadsheet"] {
+  --paper: #f3eedf;
+  --surface: #fbf6e8;
+  --ink: #211f19;
+  --muted: #5b584a;
+  --line: #9f9a86;
+  --accent: #843a24;
+  --on-accent: #fffaf0;
+  --font: Georgia, "Times New Roman", serif;
+  --display: "Baskerville", "Palatino Linotype", Georgia, serif;
+  --radius: 0;
+  --control-radius: 1px;
+}
+
+[data-skin="gallery"] {
+  --paper: #e9e5de;
+  --surface: #f9f7f0;
+  --ink: #22231f;
+  --muted: #565750;
+  --line: #b6b3a9;
+  --accent: #34483c;
+  --on-accent: #fff;
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --display: "Baskerville", "Palatino Linotype", Georgia, serif;
+  --radius: 1px;
+  --control-radius: 1px;
+}
+
+[data-skin="paperback"] {
+  --paper: #e5d6bc;
+  --surface: #f7efd9;
+  --ink: #332e23;
+  --muted: #645a46;
+  --line: #a79778;
+  --accent: #284d42;
+  --on-accent: #fff9e8;
+  --font: Georgia, "Times New Roman", serif;
+  --display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --radius: 3px;
+  --control-radius: 2px;
+}
+
+[data-skin="bauhaus"] {
+  --paper: #f4e9ce;
+  --surface: #fff5db;
+  --ink: #222321;
+  --muted: #595546;
+  --line: #827c69;
+  --accent: #963025;
+  --on-accent: #fff;
+  --font: "Inter", Arial, sans-serif;
+  --display: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+  --radius: 0;
+  --control-radius: 0;
+}
+
+[data-skin="terminal"] {
+  --paper: #0c110f;
+  --surface: #121a16;
+  --ink: #d9efdf;
+  --muted: #9caf9f;
+  --line: #405147;
+  --accent: #a6f4bc;
+  --on-accent: #0a2113;
+  --font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --display: var(--font);
+  --radius: 0px;
+  --control-radius: 2px;
+}
+
+[data-skin="blueprint"] {
+  --paper: #102c50;
+  --surface: #18395d;
+  --ink: #f2f8fc;
+  --muted: #b5cde0;
+  --line: #567896;
+  --accent: #a5e6ff;
+  --on-accent: #0a2b43;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: "Bahnschrift", "Arial Narrow", var(--font);
+  --radius: 0px;
+  --control-radius: 1px;
+}
+
+[data-skin="telemetry"] {
+  --paper: #101b22;
+  --surface: #192b34;
+  --ink: #eff6f6;
+  --muted: #abc2c5;
+  --line: #496168;
+  --accent: #ffbf69;
+  --on-accent: #272015;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: "Bahnschrift", "Arial Narrow", var(--font);
+  --radius: 5px;
+  --control-radius: 3px;
+}
+
+[data-skin="instrument"] {
+  --paper: #e0ddd1;
+  --surface: #f1ede0;
+  --ink: #2b302a;
+  --muted: #53594e;
+  --line: #8d9080;
+  --accent: #8f331b;
+  --on-accent: #fff8ec;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: "Bahnschrift", "Arial Narrow", var(--font);
+  --radius: 10px;
+  --control-radius: 5px;
+}
+
+[data-skin="orbital"] {
+  --paper: #1a1727;
+  --surface: #262236;
+  --ink: #f6f0fc;
+  --muted: #c9bcd5;
+  --line: #62516f;
+  --accent: #edcef2;
+  --on-accent: #38263e;
+  --font: "Segoe UI", Arial, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+  --radius: 20px;
+  --control-radius: 999px;
+}
+
+[data-skin="brutalist"] {
+  --paper: #f4f2e7;
+  --surface: #fffef5;
+  --ink: #181813;
+  --muted: #534f45;
+  --line: #282820;
+  --accent: #d4f239;
+  --on-accent: #181813;
+  --font: Arial, Helvetica, sans-serif;
+  --display: "Arial Black", Impact, var(--font);
+  --radius: 0px;
+  --control-radius: 0px;
+}
+
+[data-skin="memphis"] {
+  --paper: #fff7e8;
+  --surface: #fffdf6;
+  --ink: #302744;
+  --muted: #655669;
+  --line: #aa8b99;
+  --accent: #693f9c;
+  --on-accent: #fff;
+  --font: "Trebuchet MS", Arial, sans-serif;
+  --display: var(--font);
+  --radius: 18px;
+  --control-radius: 18px;
+}
+
+[data-skin="arcade"] {
+  --paper: #141125;
+  --surface: #24203a;
+  --ink: #f4efff;
+  --muted: #c9c3da;
+  --line: #685d87;
+  --accent: #ffbd46;
+  --on-accent: #211829;
+  --font: "Lucida Console", Consolas, monospace;
+  --display: var(--font);
+  --radius: 3px;
+  --control-radius: 2px;
+}
+
+[data-skin="deco"] {
+  --paper: #112b2a;
+  --surface: #183835;
+  --ink: #fff0cc;
+  --muted: #d3cbb5;
+  --line: #897e5c;
+  --accent: #ebc882;
+  --on-accent: #1d302b;
+  --font: "Trebuchet MS", Arial, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+  --radius: 0px;
+  --control-radius: 0px;
+}
+
+[data-skin="botanical"] {
+  --paper: #edf0e4;
+  --surface: #faf9ee;
+  --ink: #263929;
+  --muted: #52624f;
+  --line: #a5b29b;
+  --accent: #3a6241;
+  --on-accent: #fffef7;
+  --font: "Trebuchet MS", Arial, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+  --radius: 22px;
+  --control-radius: 18px;
+}

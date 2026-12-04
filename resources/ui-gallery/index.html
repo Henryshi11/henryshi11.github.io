@@ -1,73 +1,12 @@
 <!doctype html>
-<html lang="en" data-skin="porcelain">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f5f3">
   <title>UI Gallery · Henry Shi</title>
-  <meta name="description" content="Explore twenty interface designs. Switch styles to see the same collection of Henry Shi’s work in a different layout.">
-  <link rel="canonical" href="https://henryshi11.github.io/resources/ui-gallery/">
-  <link rel="stylesheet" href="./gallery.css">
-  <link rel="stylesheet" href="./everyday.css">
-  <link rel="stylesheet" href="./editorial.css">
-  <link rel="stylesheet" href="./systems.css">
-  <link rel="stylesheet" href="./expressive.css">
-  <script defer src="../../src/projects.js"></script>
-  <script defer src="./gallery.js"></script>
+  <link rel="canonical" href="https://henryshi11.github.io/ui-gallery/">
+  <script>location.replace("/ui-gallery/" + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/ui-gallery/"></noscript>
 </head>
-<body>
-  <a class="skip" href="#style-index">Skip to style index</a>
-  <header class="bar">
-    <div class="bar-inner">
-      <span class="wordmark"><i class="gallery-mark" aria-hidden="true"></i>UI Gallery</span>
-      <nav class="site-links" aria-label="Portfolio">
-        <a href="../">Resources</a><a href="../../">Henry Shi <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-  <main class="shell">
-    <header class="head">
-      <div class="title-block">
-        <p class="family" id="style-family">Everyday interfaces</p>
-        <h1 id="style-name" tabindex="-1">Cupertino</h1>
-      </div>
-      <nav class="style-nav" aria-label="Change style">
-        <a class="browse" href="#style-index">Choose style <span aria-hidden="true">⌄</span></a>
-        <div class="stepper">
-          <button type="button" id="prev-style" aria-label="Previous style" title="Previous style">←</button>
-          <span id="position" aria-hidden="true">01 / 20</span>
-          <button type="button" id="next-style" aria-label="Next style" title="Next style">→</button>
-        </div>
-      </nav>
-    </header>
-    <section class="desk" aria-label="Project preview">
-      <div class="rail">
-        <h2 id="work-label">Selected work</h2>
-        <div class="work-list" role="group" aria-labelledby="work-label">
-          <button class="work-entry" type="button" data-work="aurelride" aria-pressed="true">AurelRide</button>
-          <button class="work-entry" type="button" data-work="livingpond" aria-pressed="false">LivingPond</button>
-          <button class="work-entry" type="button" data-work="snowboard" aria-pressed="false">Aurel Peak</button>
-        </div>
-      </div>
-      <figure class="visual">
-        <img id="project-art" src="../../assets/covers/aurelride-wide.webp" width="1536" height="1024" alt="A red-scarved cyclist rides under cherry blossoms below a hilltop fortress." fetchpriority="high">
-      </figure>
-      <article class="story" aria-labelledby="project-name">
-        <p class="kind" id="project-kind">Interactive world</p>
-        <h2 class="project-name" id="project-name">AurelRide</h2>
-        <p class="summary" id="project-summary">Cycle through cherry orchards, along riverbeds and around a mountain fortress.</p>
-        <a class="open-work" id="project-link" href="/aurelride/"><span>Play AurelRide</span> <span aria-hidden="true">↗</span></a>
-      </article>
-    </section>
-    <section class="index" id="style-index" aria-labelledby="index-name">
-      <h2 id="index-name" tabindex="-1">Style index</h2>
-      <div id="style-groups"></div>
-      <noscript><p>Enable JavaScript to switch between the 20 styles.</p></noscript>
-    </section>
-    <p class="sr-only" role="status" id="status"></p>
-  </main>
-  <dialog class="picker" id="picker" aria-labelledby="index-name">
-    <button type="button" class="picker-close" aria-label="Close style index">×</button>
-  </dialog>
-</body>
+<body><a href="/ui-gallery/">Open UI Gallery</a></body>
 </html>

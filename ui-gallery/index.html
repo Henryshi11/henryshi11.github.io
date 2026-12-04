@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Explore 20 working interface designs and copy a design prompt for each one.">
+  <title>UI Gallery · Henry Shi</title>
+  <link rel="canonical" href="https://henryshi11.github.io/ui-gallery/">
+  <link rel="stylesheet" href="/src/navigation.css?v=gallery2">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./native.css">
+  <link rel="stylesheet" href="./editorial.css">
+  <link rel="stylesheet" href="./systems.css">
+  <link rel="stylesheet" href="./expressive.css">
+  <script defer src="./native.js"></script>
+  <script defer src="./editorial.js"></script>
+  <script defer src="./systems.js"></script>
+  <script defer src="./expressive.js"></script>
+  <script defer src="./gallery.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to gallery</a>
+  <header class="mast"><div>
+    <a class="signature" href="/" aria-label="Henry Shi home">HS</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="/#projects">Work</a><a href="/news/">News</a><a href="/ui-gallery/" aria-current="page">UI Gallery</a><a href="/resources/tools/">Tools</a><a href="/resources/">Resources</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#services">Contact</a></nav>
+  </div></header>
+  <main class="shell" id="content">
+    <section id="style-index" aria-labelledby="index-name">
+      <header class="index-head"><h1 id="index-name" tabindex="-1">UI Gallery</h1><span class="index-count">20 interfaces</span></header>
+      <div class="filters" role="group" aria-label="Filter by design family"></div>
+      <div class="catalogue" id="style-groups"></div>
+      <noscript><p>Enable JavaScript to try the interfaces and copy their design prompts.</p></noscript>
+    </section>
+    <section id="detail" hidden aria-labelledby="style-name">
+      <div class="detail-tools">
+        <a class="back-gallery" href="./"><span aria-hidden="true">←</span> UI Gallery</a>
+        <div class="stepper"><button type="button" id="prev-style" aria-label="Previous style">←</button><span id="position"></span><button type="button" id="next-style" aria-label="Next style">→</button></div>
+      </div>
+      <div class="composition">
+        <header class="spec-heading">
+          <p class="family" id="style-family"></p>
+          <h1 id="style-name" tabindex="-1"></h1>
+          <p id="demo-title"></p>
+          <div class="actions">
+            <button type="button" class="copy-primary" id="copy-prompt"><span class="copy-glyph" aria-hidden="true"></span><span class="button-text">Copy prompt</span></button>
+            <button type="button" class="browse">Choose style <span aria-hidden="true">⌄</span></button>
+          </div>
+        </header>
+        <div class="stage" id="stage"></div>
+      </div>
+      <details class="prompt-details"><summary>Design prompt</summary><p id="prompt-text"></p></details>
+    </section>
+  </main>
+  <dialog id="picker" class="picker" aria-label="Choose a style"><button type="button" class="picker-close" aria-label="Close style picker">×</button></dialog>
+  <dialog id="manual-copy" aria-labelledby="manual-title">
+    <h2 id="manual-title">Copy design prompt</h2>
+    <label for="manual-text">Select and copy this text.</label><textarea id="manual-text" readonly rows="6"></textarea>
+    <form method="dialog"><button type="submit">Done</button></form>
+  </dialog>
+  <p class="sr-only" role="status" id="status"></p>
+</body>
+</html>
