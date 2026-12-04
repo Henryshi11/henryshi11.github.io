@@ -1,6 +1,8 @@
 (() => {
-  const families = { native: "Everyday", editorial: "Editorial", systems: "Technical", expressive: "Expressive" };
+  const families = { future: "Future Forms", native: "Everyday", editorial: "Editorial", systems: "Technical", expressive: "Expressive" };
   const catalogue = [
+    ["gilded", "Gilded Arcana", "future"], ["lightfield", "Lightfield", "future"],
+    ["interval", "Interval", "future"], ["strata", "Strata", "future"],
     ["porcelain", "Cupertino", "native"], ["blueprint", "Blueprint", "systems"], ["broadsheet", "Broadsheet", "editorial"],
     ["deco", "Art Deco", "expressive"], ["material", "Material", "native"], ["swiss", "Swiss Grid", "editorial"],
     ["orbital", "Observatory", "systems"], ["memphis", "Memphis", "expressive"], ["everyday", "Everyday Web", "native"],
@@ -15,11 +17,12 @@
   const filters = index.querySelector(".filters"), list = by("style-groups");
   const anchor = document.createComment("gallery index");
   index.before(anchor);
-  let active, unmount, filter = "all";
+  let active, unmount, overviewFilter = "all";
 
-  function pageURL(id) {
+  function pageURL(id, family = "all") {
     const url = new URL("./", location.href);
     if (id) url.searchParams.set("style", id);
+    else if (family !== "all") url.searchParams.set("family", family);
     return url;
   }
 
@@ -71,10 +74,13 @@
     observer.observe(frame);
     return card;
   }
-  list.append(...catalogue.map(makeCard));
+  function prepareIndex() {
+    if (!list.childElementCount) list.append(...catalogue.map(makeCard));
+  }
 
   function setFilter(value) {
-    filter = value;
+    prepareIndex();
+    list.dataset.filter = value;
     for (const b of filters.children) b.setAttribute("aria-pressed", String(b.dataset.filter === value));
     for (const card of list.children) card.hidden = value !== "all" && card.dataset.family !== value;
     const count = catalogue.filter(item => value === "all" || item.family === value).length;
@@ -85,10 +91,15 @@
     button.type = "button";
     button.dataset.filter = id;
     button.textContent = name;
-    button.addEventListener("click", () => setFilter(id));
+    button.addEventListener("click", () => {
+      setFilter(id);
+      if (!picker.open) {
+        overviewFilter = id;
+        history.replaceState(null, "", pageURL(null, id));
+      }
+    });
     filters.append(button);
   }
-  setFilter(filter);
 
   function restoreIndex() {
     if (index.parentElement === picker) anchor.after(index);
@@ -100,7 +111,8 @@
   }
   function render(focus = false) {
     dismissPicker();
-    const style = byId.get(new URL(location.href).searchParams.get("style"));
+    const params = new URL(location.href).searchParams;
+    const style = byId.get(params.get("style"));
     if (unmount) unmount();
     unmount = null;
     active = style;
@@ -109,10 +121,14 @@
     by("stage").replaceChildren();
     const root = document.documentElement;
     if (!style) {
+      const requested = params.get("family");
+      overviewFilter = Object.hasOwn(families, requested) ? requested : "all";
+      setFilter(overviewFilter);
       delete root.dataset.skin;
       delete root.dataset.family;
       document.title = "UI Gallery · Henry Shi";
     } else {
+      detail.querySelector(".back-gallery").href = pageURL(null, overviewFilter).href;
       root.dataset.skin = style.id;
       root.dataset.family = style.family;
       document.title = style.name + " · UI Gallery · Henry Shi";
@@ -144,7 +160,7 @@
     if (focus) (style ? by("style-name") : by("index-name")).focus({ preventScroll: true });
   }
   function navigate(id) {
-    const url = pageURL(id);
+    const url = pageURL(id, overviewFilter);
     if (url.href !== location.href) history.pushState(null, "", url);
     render(true);
     window.scrollTo(0, 0);
@@ -168,6 +184,8 @@
   detail.querySelector(".browse").addEventListener("click", () => {
     if (!picker.showModal) { navigate(); return; }
     setFilter("all");
+    const selected = list.querySelector('[data-style="' + active.id + '"]');
+    if (selected) selected.setAttribute("aria-current", "true");
     picker.append(index);
     index.hidden = false;
     picker.showModal();

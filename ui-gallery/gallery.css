@@ -36,6 +36,10 @@ a { color: inherit; }
 .filters button[aria-pressed="true"], .copy-primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .filters button:hover, .browse:hover, .card-copy:hover, .stepper button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .catalogue { display: grid; gap: clamp(18px, 3vw, 42px) clamp(14px, 2.15vw, 28px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 851px) {
+  .catalogue[data-filter="future"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalogue[data-filter="future"] .thumbnail { aspect-ratio: 2; }
+}
 .style-card { isolation: isolate; min-width: 0; position: relative; }
 .thumbnail {
   position: relative; aspect-ratio: 1.82; overflow: hidden; border-radius: 9px;
@@ -88,6 +92,17 @@ html[data-skin="paperback"] #style-name, html[data-skin="orbital"] #style-name {
 html[data-skin="deco"] #style-name { font-weight: 450; letter-spacing: -.035em; }
 html[data-skin="terminal"] #style-name::after { content: "_"; color: var(--accent); }
 html[data-skin="memphis"] .copy-primary { box-shadow: 2px 2px 0 var(--accent); }
+html[data-skin="gilded"] #style-name { font-weight: 450; letter-spacing: -.052em; }
+html[data-skin="gilded"] .spec-heading { padding-bottom: .9rem; border-bottom: 3px double var(--line); }
+html[data-skin="interval"] #style-name { font-weight: 450; letter-spacing: -.085em; }
+html[data-skin="interval"] .spec-heading { border-top: 1px solid var(--ink); padding-top: .85rem; }
+html[data-skin="lightfield"] #style-name { font-weight: 410; letter-spacing: -.07em; }
+@media (min-width: 1000px) {
+  html[data-skin="strata"] .composition { display: grid; grid-template-columns: minmax(180px, .52fr) minmax(0, 2fr); gap: clamp(20px, 3vw, 48px); }
+  html[data-skin="strata"] .spec-heading { display: block; align-self: start; border-top: 2px solid var(--ink); padding-top: 1rem; }
+  html[data-skin="strata"] #style-name { margin-block: .35rem; }
+  html[data-skin="strata"] .actions { margin-top: 1.15rem; }
+}
 @media (min-width: 940px) {
   html[data-family="editorial"] .composition { display: grid; grid-template-columns: minmax(200px,.7fr) minmax(0,2.4fr); gap: clamp(22px,3vw,50px); }
   html[data-family="editorial"] .spec-heading { display: block; align-self: start; margin: 0; }

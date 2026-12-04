@@ -1,0 +1,64 @@
+[data-skin="strata"] {
+  --paper: #dddccf; --surface: #eeece2; --ink: #242721; --muted: #52574e;
+  --line: #a7aa9b; --accent: #9d4022; --on-accent: #fff7e7;
+  --font: "Segoe UI", Arial, sans-serif; --display: "Bahnschrift", "Arial Narrow", Arial, sans-serif;
+  --radius: 4px; --control-radius: 4px;
+}
+.sample[data-example="strata"] { container: strata / inline-size; }
+.str-app {
+  width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(168px, .84fr);
+  border: 1px solid #54584b; background: #cecebf; color: #292d26;
+  font: 500 15px/1.4 "Segoe UI", Arial, sans-serif;
+}
+.str-app *, .str-app *::before, .str-app *::after { box-sizing: border-box; }
+.str-app h2, .str-app h3, .str-app p { margin: 0; }
+.str-scene {
+  min-width: 0; position: relative; display: grid; grid-template-rows: auto 1fr;
+  padding: clamp(12px,2.3cqw,26px);
+  color: #f2eddf; background: radial-gradient(ellipse at 64% 40%, #3b4034 0, #232820 51%, #1b201b 96%);
+}
+.str-scene header { display: flex; gap: 6px; align-items: baseline; justify-content: space-between; padding-bottom: 7px; border-bottom: 1px solid #66705f; }
+.str-scene h2 { font: 600 clamp(1.25rem,3.4cqw,2.6rem)/1.1 "Bahnschrift","Arial Narrow",Arial,sans-serif; letter-spacing: -.06em; }
+.str-scene header span, .str-controls h3, .str-parts small, .str-range { font: 600 .7rem/1.3 Consolas,ui-monospace,monospace; }
+.str-scene header span { color: #d2d4be; }
+.str-drawing { display: block; width: 100%; height: 100%; max-height: 520px; min-height: 0; }
+.str-floor { opacity: .25; stroke-width: .65px; }
+.str-part { cursor: pointer; }
+.str-tag path { stroke: #d0cdb5; stroke-width: .8; }
+.str-tag circle { fill: #242a21; stroke: #bebda5; stroke-width: 1; }
+.str-tag text { fill: #eeecdd; font: 650 9px/1 Consolas, monospace; text-anchor: middle; }
+.str-app[data-active="grille"] [data-piece="grille"] .str-tag circle,
+.str-app[data-active="driver"] [data-piece="driver"] .str-tag circle,
+.str-app[data-active="cabinet"] [data-piece="cabinet"] .str-tag circle { stroke: #ffbe8a; fill: #dc723b; stroke-width: 1.4; }
+.str-app[data-active="grille"] [data-piece="grille"] .str-tag text,
+.str-app[data-active="driver"] [data-piece="driver"] .str-tag text,
+.str-app[data-active="cabinet"] [data-piece="cabinet"] .str-tag text { fill: #211b15; }
+.str-controls { min-width: 0; padding: clamp(15px,2.4cqw,31px); display: flex; flex-direction: column; justify-content: center; border-left: 1px solid #6a6d60; }
+.str-controls h3 { text-transform: uppercase; letter-spacing: .09em; color: #4b5246; }
+.str-parts { margin: 13px 0 0; border-top: 1px solid #8f9585; }
+.str-parts button {
+  width: 100%; min-height: 43px; display: flex; align-items: baseline; gap: .6rem; padding: .65rem .5rem;
+  color: #34392f; background: transparent; border: 0; border-bottom: 1px solid #9a9e8f;
+  font: 600 clamp(.95rem,1.9cqw,1.25rem)/1.12 "Segoe UI", Arial, sans-serif; text-align: left; cursor: pointer;
+}
+.str-parts button[aria-pressed="true"] { color: #fff7e4; background: #363d32; box-shadow: inset 3px 0 #e89157; }
+.str-parts button:hover { box-shadow: inset 3px 0 #a04923; }
+.str-parts small { font-size: .65rem; opacity: .83; }
+.str-info { margin: 16px 0 clamp(16px,3.4cqw,40px); }
+.str-info strong { font-size: clamp(.89rem,1.55cqw,1.05rem); }
+.str-info p { margin-top: 4px; max-width: 28ch; color: #474e42; font-size: .84rem; }
+.str-range { display: block; margin-top: auto; padding-top: 12px; border-top: 1px solid #8d9383; color: #30392c; }
+.str-range span { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; }
+.str-range output { font-variant-numeric: tabular-nums; }
+.str-range input { width: 100%; margin: .45rem 0 0; height: 27px; accent-color: #924323; cursor: ew-resize; }
+.str-app :is(button,input):focus-visible { outline: 3px solid #8c3b20; outline-offset: 2px; position: relative; z-index: 2; }
+@container strata (max-width: 570px) {
+  .str-app { grid-template-columns: minmax(0,1fr); }
+  .str-scene { padding: 12px; }
+  .str-drawing { max-height: 300px; }
+  .str-controls { display: grid; grid-template-columns: minmax(0,1fr); padding: 13px; border-left: none; }
+  .str-parts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 6px; }
+  .str-parts button { gap: 4px; padding-inline: 5px; justify-content: center; align-items: center; font-size: .9rem; }
+  .str-info { margin: 12px 0; }
+  .str-info p { max-width: none; }
+}
