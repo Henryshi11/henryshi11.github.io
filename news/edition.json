@@ -1,14 +1,14 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-03T14:00:00.528Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-04T00:00:50.924Z",
   "stories": [
     {
-      "id": "kharkiv-central-bus-station",
+      "id": "kyiv-shopping-centre-strike",
       "topic": "World",
       "headline": "Russian strike on Kyiv shopping centre kills civilians",
-      "summary": "Kyiv Mayor Vitali Klitschko said a Russian strike hit a shopping centre in the capital. Ukrainian officials also reported damage to rail and energy infrastructure elsewhere in the country.",
-      "impact": "The strikes disrupted power and transport as Ukraine heads into winter.",
-      "detail": "Germany summoned Russia’s ambassador after its embassy in Kyiv was damaged in a separate strike.",
+      "summary": "Kyiv Mayor Vitali Klitschko and the city’s military administration reported civilian deaths after a Russian strike hit a shopping centre in the capital’s Obolon district.",
+      "impact": "Ukrainian officials reported electricity outages across six regions after separate strikes on infrastructure, adding to winter pressure on households and public services.",
+      "detail": "Germany summoned Russia’s ambassador after its embassy in Kyiv was damaged in a separate incident on December 2.",
       "sources": [
         {
           "name": "Reuters",
@@ -21,79 +21,70 @@
           "publishedAt": "2026-12-03T08:55:27Z"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:00.528Z"
+      "updatedAt": "2026-12-04T00:00:50.924Z"
     },
     {
-      "id": "post-quantum-encryption-migration",
-      "topic": "Technology",
-      "headline": "Eight tech companies back faster switch to quantum-resistant encryption",
-      "summary": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed faster adoption of U.S. post-quantum standards in a December 2 statement.",
-      "impact": "The shift matters to organizations that need to keep records and communications secure for years.",
-      "detail": "The NSA separately urged U.S. national security systems to accelerate the transition. U.S. agencies said recent AI advances do not pose an immediate, widespread threat to the cryptography in question.",
+      "id": "canada-net-zero-action-agenda",
+      "topic": "Canada",
+      "headline": "Canada shifts its climate plan toward clean-power investment",
+      "summary": "Prime Minister Mark Carney launched a new Net-Zero Action Agenda and acknowledged that Canada is not on track to meet its 2030 emissions target.",
+      "impact": "Ottawa is putting more weight on expanding electricity supply and encouraging homes and businesses to switch to cleaner energy.",
+      "detail": "The plan aims to double electricity supply by 2050. Ottawa says proposed funding in Budget 2026 would bring total federal investment in expanding the clean grid to more than C$115 billion by fiscal 2041–42.",
       "sources": [
         {
-          "name": "Anthropic",
-          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
-          "publishedAt": "2026-12-02"
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/03/prime-minister-carney-launches-net-zero-action-agenda-cut-emissions",
+          "publishedAt": "2026-12-03"
         },
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/legal/government/anthropic-others-support-us-post-quantum-encryption-guidance-2026-12-03/",
-          "publishedAt": "2026-12-03T04:07:47Z"
-        },
-        {
-          "name": "National Security Agency",
-          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-          "publishedAt": "2026-12-02"
-        },
-        {
-          "name": "White House",
-          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1",
-          "publishedAt": "2026-12-02"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/canada-climate-carney-miss-target-7bc733c2c8a9c164b88ea564fd0f3038",
+          "publishedAt": "2026-12-03T15:15:45Z"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:00.528Z"
+      "updatedAt": "2026-12-04T00:00:50.924Z"
     },
     {
       "id": "huang-chip-export-hearings",
       "topic": "Technology",
-      "headline": "Nvidia CEO Jensen Huang set to testify publicly on chip export controls",
-      "summary": "The Senate Banking Committee lists Huang as its witness for a public hearing on U.S. export controls at 9 a.m. Calgary time on December 3.",
-      "impact": "The hearing puts lawmakers’ debate over access to advanced American AI chips on the public record.",
-      "detail": "The public session follows separate closed-door interviews with Huang and Nvidia general counsel Tim Teter. Huang has told lawmakers that Nvidia complied with U.S. export laws.",
+      "headline": "Senate chair asks Nvidia to preserve records after Huang testifies",
+      "summary": "Nvidia CEO Jensen Huang testified publicly before the U.S. Senate Banking Committee on December 3. Chair Tim Scott then asked the company to preserve records relevant to its review of chip export controls dating back to January 2023.",
+      "impact": "The records could help lawmakers assess whether existing restrictions are keeping advanced U.S. chips from reaching prohibited buyers.",
+      "detail": "Scott asked Nvidia to confirm by December 10 that it had told staff to preserve the records. Nvidia said after the hearing that it complies with export-control laws. The letter does not announce a committee finding.",
       "sources": [
         {
-          "name": "U.S. Senate Banking Committee",
-          "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+          "name": "U.S. Senate Banking Committee chair",
+          "url": "https://www.scott.senate.gov/wp-content/uploads/12.3.2026-Document-Preservation-Letter-NVIDIA.pdf#page=2",
+          "publishedAt": "2026-12-03"
         },
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/jensen-huang-nvidia-congress-e590c3898a1126c8bdd5f3ecacbaf9df",
-          "publishedAt": "2026-12-03T05:04:35Z"
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-senate-hearing-takeaways/?intcid=CNI-00-10aaa3a",
+          "publishedAt": "2026-12-03"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:00.528Z"
+      "updatedAt": "2026-12-04T00:00:50.924Z"
     },
     {
-      "id": "us-weekly-jobless-claims-nov-28",
-      "topic": "Economy",
-      "headline": "U.S. unemployment claims fall to 181,000",
-      "summary": "The Labor Department reported 181,000 new unemployment benefit claims for the week ending November 28, down from the previous week.",
-      "impact": "The decline points to relatively few layoffs, but the weekly report does not measure how many people employers are hiring.",
-      "detail": "Initial claims count new applications for benefits. Economists use the data as one early signal of labour market conditions.",
+      "id": "capital-power-apollo-cpp-buyout",
+      "topic": "Business",
+      "headline": "Capital Power agrees to C$14 billion buyout",
+      "summary": "Edmonton-based Capital Power agreed to sell its common shares to Apollo funds and CPP Investments for C$85 per share in cash.",
+      "impact": "If the deal closes, the power producer’s common shares will stop trading on the Toronto Stock Exchange, while its headquarters will stay in Edmonton.",
+      "detail": "The buyers expect to close the deal in the second half of 2027, subject to shareholder, court and regulatory approvals. The agreement values the shares at about C$14 billion, or the company at about C$21 billion including debt.",
       "sources": [
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/jobs-layoffs-economy-consumers-e4f86442b550736793527887f84f4cbb",
-          "publishedAt": "2026-12-03T13:31:34Z"
+          "name": "Capital Power via GlobeNewswire",
+          "url": "https://www.globenewswire.com/news-release/2026/12/03/3414664/0/en/capital-power-announces-agreement-to-be-acquired-by-apollo-funds-and-cpp-investments-in-14-billion-all-cash-transaction.html",
+          "publishedAt": "2026-12-03T08:00:00-05:00"
         },
         {
-          "name": "The Wall Street Journal",
-          "url": "https://www.wsj.com/economy/jobs/u-s-jobless-claims-unexpectedly-keep-falling-4f465774",
-          "publishedAt": "2026-12-03T13:48:00Z"
+          "name": "The Canadian Press",
+          "url": "https://globalnews.ca/news/12177634/capital-power-private-sale-data-centre-power-demand/",
+          "publishedAt": "2026-12-03T14:51:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:00.528Z"
+      "updatedAt": "2026-12-04T00:00:50.924Z"
     }
   ]
 }
