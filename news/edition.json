@@ -1,83 +1,109 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-05T00:04:47.085Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-05T14:00:23.580Z",
   "stories": [
-    {
-      "id": "canada-november-2026-jobs",
-      "topic": "Canada",
-      "headline": "Canada’s unemployment rate falls to 6.4%",
-      "summary": "Statistics Canada reported that employment edged up by about 24,000 in November. The unemployment rate fell from 6.7% to 6.4% as fewer people looked for work.",
-      "impact": "The report gives the Bank of Canada a mixed picture ahead of its December 9 rate decision: full-time employment rose, but the share of the population working did not.",
-      "detail": "Full-time employment rose by 47,000 while part-time employment fell by about 23,000. Alberta’s unemployment rate fell 0.4 percentage points to 6.9%.",
-      "sources": [
-        {
-          "name": "Statistics Canada",
-          "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
-          "publishedAt": "2026-12-04T08:30:00-05:00"
-        },
-        {
-          "name": "Bank of Canada",
-          "url": "https://www.bankofcanada.ca/2026/12/interest-rate-announcement-december-9-2026/"
-        }
-      ],
-      "updatedAt": "2026-12-05T00:04:47.085Z"
-    },
     {
       "id": "wall-street-ai-selloff-december-4",
       "topic": "Markets",
-      "headline": "Nvidia leads a sell-off in U.S. technology stocks",
-      "summary": "Nvidia closed down 7.8% on Friday, while the Nasdaq Composite fell 2.4% and the S&P 500 lost 1.5%.",
-      "impact": "Losses in a handful of large companies dragged down broad index funds, even though more S&P 500 stocks rose than fell.",
-      "detail": "The PHLX semiconductor index fell 6.4%. Reuters reported that Nvidia shares slid after Semafor said the company was likely to delay its quarterly filing; that was a media report, not a company announcement.",
+      "headline": "Nvidia confirms quarterly filing delay after U.S. tech sell-off",
+      "summary": "Nvidia told the U.S. Securities and Exchange Commission on December 4 that it could not file its quarterly report on time and had found serious weaknesses in its financial reporting controls.",
+      "impact": "The company said those weaknesses did not cause errors in earlier financial statements but could allow a significant error to go undetected.",
+      "detail": "Nvidia shares closed down 7.8% Friday after earlier reporting flagged the expected delay. The Nasdaq Composite fell 2.4% and the S&P 500 fell 1.5%. Nvidia says it intends to file within the five-day extension period. Its board investigation is ongoing.",
       "sources": [
+        {
+          "name": "Nvidia filing with the SEC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+          "publishedAt": "2026-12-04"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/0c915a08f80750566fd90d8086f9e270",
+          "publishedAt": "2026-12-04T23:19:50Z"
+        },
         {
           "name": "Reuters via MarketScreener",
           "url": "https://ca.marketscreener.com/news/wall-street-records-sharp-drop-as-nvidia-sparks-fresh-ai-worries-ce7851d2df8bff22",
           "publishedAt": "2026-12-04T16:01:00-05:00"
+        }
+      ],
+      "updatedAt": "2026-12-05T14:00:23.580Z"
+    },
+    {
+      "id": "kyiv-residential-damage-december-5",
+      "topic": "World",
+      "headline": "Russian attack damages homes in Kyiv",
+      "summary": "Kyiv police reported that a Russian attack killed two people and damaged homes and other buildings across four districts of the Ukrainian capital.",
+      "impact": "Some residents were left with damaged homes, and the city’s health department reported treating people injured in the attack.",
+      "detail": "Ukraine’s State Emergency Service reported damage to six residential buildings in Kyiv’s Dniprovskyi district, according to The Kyiv Independent.",
+      "sources": [
+        {
+          "name": "Ukrinform, citing Kyiv police",
+          "url": "https://www.ukrinform.ua/rubric-regions/4191926-dvoe-zagiblih-i-17-postrazdalih-naslidki-atak-rf-z-vecora-zafiksovani-u-cotiroh-rajonah-kieva.html",
+          "publishedAt": "2026-12-05T09:31:00+02:00"
+        },
+        {
+          "name": "Associated Press via ABC News",
+          "url": "https://abcnews.com/International/wireStory/russia-pummels-kyiv-ballistic-missiles-killing-2-wounding-138686127",
+          "publishedAt": "2026-12-05T03:26:00-05:00"
+        },
+        {
+          "name": "The Kyiv Independent",
+          "url": "https://kyivindependent.com/ballistic-missiles-slam-kyiv-after-air-raid-alarms-sound/",
+          "publishedAt": "2026-12-04T21:37:00+02:00"
+        },
+        {
+          "name": "Kyiv Department of Health",
+          "url": "https://health.kyivcity.gov.ua/news/unaslidok-nichnoi-ataky-rosii-na-kyiv-postrazhdaly-shestero-doroslykh-troie-z-nykh-hospitalizovani",
+          "publishedAt": "2026-12-05T09:00:00+02:00"
+        }
+      ],
+      "updatedAt": "2026-12-05T14:00:23.580Z"
+    },
+    {
+      "id": "tsmc-arizona-fifth-fab-groundbreaking",
+      "topic": "Technology",
+      "headline": "TSMC breaks ground on fifth Arizona chip plant",
+      "summary": "Taiwan Semiconductor Manufacturing Company held a December 4 groundbreaking for its fifth advanced chip factory in Arizona and dedicated its expanded Phoenix campus.",
+      "impact": "The new factory is part of a plan to expand U.S. production of advanced chips.",
+      "detail": "TSMC told the Associated Press its planned U.S. investment remains US$265 billion, the total it had already announced. Friday’s groundbreaking marked a construction milestone, not a new US$100 billion commitment.",
+      "sources": [
+        {
+          "name": "TSMC",
+          "url": "https://pr.tsmc.com/english/news/3358",
+          "publishedAt": "2026-12-04"
         },
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/stocks-dow-nasdaq-wall-street-3bc4ddd96bd53fd0f3b81dafae86ad06",
-          "publishedAt": "2026-12-04T21:18:29Z"
+          "url": "https://apnews.com/article/66ca03be56e2b6c5606e1bb82b4d3b06",
+          "publishedAt": "2026-12-04T05:01:51Z"
         }
       ],
-      "updatedAt": "2026-12-05T00:04:47.085Z"
+      "updatedAt": "2026-12-05T14:00:23.580Z"
     },
     {
-      "id": "us-november-2026-jobs",
-      "topic": "U.S.",
-      "headline": "U.S. payrolls were little changed in November",
-      "summary": "The Bureau of Labor Statistics estimated a net loss of 6,000 jobs outside farming in November. The unemployment rate changed little at 4.0%.",
-      "impact": "Weaker job growth is one factor the Federal Reserve will weigh at its December 8–9 meeting.",
-      "detail": "The bureau revised September and October payroll gains down by a combined 78,000. The unemployment rate comes from a separate household survey and was 4.5% a year earlier.",
+      "id": "alberta-electoral-boundaries-court-challenge",
+      "topic": "Alberta",
+      "headline": "Alberta NDP challenges new riding map in court",
+      "summary": "Alberta’s opposition NDP filed a court challenge on December 4 against the province’s new electoral map. The party argues the boundaries weaken the voting power of urban residents.",
+      "impact": "The case could affect which ridings Albertans vote in at the next provincial election.",
+      "detail": "Bill 40 received royal assent on December 3 and sets out 91 ridings. The NDP requested expedited proceedings. Its Charter challenge has not been decided.",
       "sources": [
         {
-          "name": "U.S. Bureau of Labor Statistics",
-          "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
-          "publishedAt": "2026-12-04T08:30:00-05:00"
+          "name": "Alberta NDP court application",
+          "url": "https://albertandp.ca/documents/8/20261215-2603-26641-Filed-2026-12-04-Originating-Application.pdf",
+          "publishedAt": "2026-12-04"
         },
         {
-          "name": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
-        }
-      ],
-      "updatedAt": "2026-12-05T00:04:47.085Z"
-    },
-    {
-      "id": "edmonton-mikisew-commons-support",
-      "topic": "Alberta",
-      "headline": "Ottawa announces support for 438 Edmonton homes",
-      "summary": "The federal government announced support for Mikisew Commons, an Indigenous-led housing development in northeast Edmonton. The plan includes 180 homes for low-income households, 170 for moderate-income households and 88 for households earning median incomes.",
-      "impact": "The project would add hundreds of homes across those income groups, with affordability protections lasting at least 40 years.",
-      "detail": "The approximately C$155 million project includes about C$46.6 million in support from Build Canada Homes and C$91 million in financing through Canada Mortgage and Housing Corporation. Funding remains subject to due diligence, approvals and final agreements.",
-      "sources": [
+          "name": "The Canadian Press via CityNews",
+          "url": "https://calgary.citynews.ca/2026/12/04/alberta-ndp-takes-government-to-court-argues-new-election-ridings-violate-rights/",
+          "publishedAt": "2026-12-04T13:32:00-06:00"
+        },
         {
-          "name": "Housing, Infrastructure and Communities Canada",
-          "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/build-canada-homes-supports-edmontons-largest-indigenous-led-affordable-housing-developments.html",
-          "publishedAt": "2026-12-04"
+          "name": "Government of Alberta",
+          "url": "https://www.alberta.ca/making-updates-to-albertas-electoral-boundaries"
         }
       ],
-      "updatedAt": "2026-12-05T00:04:47.085Z"
+      "updatedAt": "2026-12-05T14:00:23.580Z"
     }
   ]
 }
