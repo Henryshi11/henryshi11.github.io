@@ -1,6 +1,6 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-04T14:04:48.492Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-05T00:04:47.085Z",
   "stories": [
     {
       "id": "canada-november-2026-jobs",
@@ -16,88 +16,68 @@
           "publishedAt": "2026-12-04T08:30:00-05:00"
         },
         {
-          "name": "The Wall Street Journal",
-          "url": "https://www.wsj.com/economy/jobs/canada-unemployment-rate-drops-to-6-4-in-november-638e253c",
-          "publishedAt": "2026-12-04T14:00:00Z"
-        },
-        {
           "name": "Bank of Canada",
           "url": "https://www.bankofcanada.ca/2026/12/interest-rate-announcement-december-9-2026/"
         }
       ],
-      "updatedAt": "2026-12-04T14:04:48.492Z"
+      "updatedAt": "2026-12-05T00:04:47.085Z"
+    },
+    {
+      "id": "wall-street-ai-selloff-december-4",
+      "topic": "Markets",
+      "headline": "Nvidia leads a sell-off in U.S. technology stocks",
+      "summary": "Nvidia closed down 7.8% on Friday, while the Nasdaq Composite fell 2.4% and the S&P 500 lost 1.5%.",
+      "impact": "Losses in a handful of large companies dragged down broad index funds, even though more S&P 500 stocks rose than fell.",
+      "detail": "The PHLX semiconductor index fell 6.4%. Reuters reported that Nvidia shares slid after Semafor said the company was likely to delay its quarterly filing; that was a media report, not a company announcement.",
+      "sources": [
+        {
+          "name": "Reuters via MarketScreener",
+          "url": "https://ca.marketscreener.com/news/wall-street-records-sharp-drop-as-nvidia-sparks-fresh-ai-worries-ce7851d2df8bff22",
+          "publishedAt": "2026-12-04T16:01:00-05:00"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/stocks-dow-nasdaq-wall-street-3bc4ddd96bd53fd0f3b81dafae86ad06",
+          "publishedAt": "2026-12-04T21:18:29Z"
+        }
+      ],
+      "updatedAt": "2026-12-05T00:04:47.085Z"
     },
     {
       "id": "us-november-2026-jobs",
       "topic": "U.S.",
-      "headline": "U.S. payrolls shrink by 6,000 in November",
-      "summary": "The Bureau of Labor Statistics reported that U.S. employers shed a net 6,000 jobs in November, while the unemployment rate changed little at 4.0%.",
+      "headline": "U.S. payrolls were little changed in November",
+      "summary": "The Bureau of Labor Statistics estimated a net loss of 6,000 jobs outside farming in November. The unemployment rate changed little at 4.0%.",
       "impact": "Weaker job growth is one factor the Federal Reserve will weigh at its December 8–9 meeting.",
       "detail": "The bureau revised September and October payroll gains down by a combined 78,000. The unemployment rate comes from a separate household survey and was 4.5% a year earlier.",
       "sources": [
         {
           "name": "U.S. Bureau of Labor Statistics",
-          "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+          "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
           "publishedAt": "2026-12-04T08:30:00-05:00"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/jobs-unemployment-artificial-intelligence-trump-inflation-960e9cbeb042b9d0ef9607ade6684ae9",
-          "publishedAt": "2026-12-04"
         },
         {
           "name": "Federal Reserve",
           "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
         }
       ],
-      "updatedAt": "2026-12-04T14:04:48.492Z"
+      "updatedAt": "2026-12-05T00:04:47.085Z"
     },
     {
-      "id": "post-quantum-migration-joint-call",
-      "topic": "Technology",
-      "headline": "Tech companies urge a faster shift to quantum-resistant security",
-      "summary": "In a December 2 joint statement, major technology companies including Google, Microsoft, OpenAI and Anthropic urged organizations to adopt U.S. standards designed to protect against future quantum attacks.",
-      "impact": "The push matters for banks, governments and software providers that need time to upgrade systems used to protect sensitive data.",
-      "detail": "U.S. agencies said recent AI research had implications for some cryptography but did not, in their assessment, pose an immediate, widespread threat. The statements did not announce a widespread breach.",
+      "id": "edmonton-mikisew-commons-support",
+      "topic": "Alberta",
+      "headline": "Ottawa announces support for 438 Edmonton homes",
+      "summary": "The federal government announced support for Mikisew Commons, an Indigenous-led housing development in northeast Edmonton. The plan includes 180 homes for low-income households, 170 for moderate-income households and 88 for households earning median incomes.",
+      "impact": "The project would add hundreds of homes across those income groups, with affordability protections lasting at least 40 years.",
+      "detail": "The approximately C$155 million project includes about C$46.6 million in support from Build Canada Homes and C$91 million in financing through Canada Mortgage and Housing Corporation. Funding remains subject to due diligence, approvals and final agreements.",
       "sources": [
         {
-          "name": "Joint statement published by Anthropic",
-          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
-          "publishedAt": "2026-12-02"
-        },
-        {
-          "name": "White House Office of the National Cyber Director",
-          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1",
-          "publishedAt": "2026-12-02"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/business/retail-consumer/us-tech-companies-tell-organizations-migrate-advanced-encryption-as-soon-2026-12-03/",
-          "publishedAt": "2026-12-03T05:28:57Z"
-        }
-      ],
-      "updatedAt": "2026-12-04T14:04:48.492Z"
-    },
-    {
-      "id": "india-december-2026-rate-rise",
-      "topic": "World",
-      "headline": "India raises its benchmark rate by half a point to 6%",
-      "summary": "The Reserve Bank of India raised its policy rate from 5.5% to 6% on December 4, a larger move than economists had expected.",
-      "impact": "Higher borrowing costs can help curb inflation but put pressure on households and businesses with rate-sensitive loans.",
-      "detail": "The central bank said annual inflation rose to 6.1% in October, above its upper tolerance limit, and revised its near-term inflation outlook upward.",
-      "sources": [
-        {
-          "name": "Reserve Bank of India",
-          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "name": "Housing, Infrastructure and Communities Canada",
+          "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/build-canada-homes-supports-edmontons-largest-indigenous-led-affordable-housing-developments.html",
           "publishedAt": "2026-12-04"
-        },
-        {
-          "name": "Financial Times",
-          "url": "https://www.ft.com/content/95fa1e73-acfe-4cb2-aafd-48bea2a665a8",
-          "publishedAt": "2026-12-04T05:37:00Z"
         }
       ],
-      "updatedAt": "2026-12-04T14:04:48.492Z"
+      "updatedAt": "2026-12-05T00:04:47.085Z"
     }
   ]
 }
