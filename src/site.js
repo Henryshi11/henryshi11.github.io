@@ -66,6 +66,8 @@
     const launch = appUrl(project);
     const live = onStore ? "" : '<div class="live"><iframe title="'
       + escape(project.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
+    const alternate = project.alternate ? '<a class="text-link" href="' + escape(project.alternate.link)
+      + '" lang="' + escape(project.alternate.lang) + '" target="_blank" rel="noopener">' + escape(project.alternate.label) + ' ↗</a>' : "";
     const download = project.download ? '<a class="sub-link" href="' + escape(project.download) + '">Download wallpaper source (.zip) ↓</a>' : "";
     const preview = project.video ? '<details class="more"><summary>Watch gameplay</summary><video controls playsinline preload="none" poster="'
       + escape(project.gameplayPoster) + '" src="' + escape(project.video) + '"></video></details>' : "";
@@ -73,7 +75,7 @@
       + section.id + '">' + escape(section.title) + '</a></nav><article><header class="detail-head">' + heading(project.title)
       + '</header><p class="project-lead">' + escape(project.summary) + '</p><div class="actions project-actions"><a class="text-link" href="'
       + escape(launch) + '" target="_blank" rel="noopener">' + escape(project.action)
-      + ' ↗</a>' + download + '</div>' + live + preview + '</article>';
+      + ' ↗</a>' + alternate + download + '</div>' + live + preview + '</article>';
     const frame = view.querySelector("iframe");
     if (frame) frame.src = launch;
     const video = view.querySelector("video");

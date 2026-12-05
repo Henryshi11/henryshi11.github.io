@@ -6,6 +6,12 @@ window.portfolioCatalog = {
   ],
   projects: [
     {
+      id: "qingming-scroll", title: "Along the Bian River", categories: ["games"], stage: "browser",
+      cover: "./games/qingming-scroll/cover.webp", link: "./games/qingming-scroll/?lang=en",
+      action: "Play in English", alternate: {link: "./games/qingming-scroll/?lang=zh", label: "汴河入画 · 中文游览", lang: "zh-CN"},
+      summary: "Walk from the willow-lined banks of the Bian River to the markets of Song-dynasty Bianjing. Compare each district with Zhang Zeduan’s original Qingming scroll."
+    },
+    {
       id: "milkfrog-ai", title: "MilkFrog AI", categories: ["experiments"], stage: "browser",
       cover: "./milkfrog-ai/cover.webp", link: "./milkfrog-ai/",
       action: "Ask MilkFrog",

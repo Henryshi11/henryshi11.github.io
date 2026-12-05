@@ -20,6 +20,7 @@
   add("Get in touch", "#services", "Contact", "hire inquiries contact custom website contact Henry");
 
   const projectAliases = {
+    "qingming-scroll": "清明上河图 汴河入画 张择端 汴京 虹桥 Qingming Scroll Festival Bianjing Rainbow Bridge Song dynasty handscroll",
     aurelride: "bike biking cycling bicycle fantasy Aurel Ride",
     "photon-maze": "light laser optics optical mirror glass puzzle",
     livingpond: "living pond koi fish lily lotus ripples wallpaper desktop",

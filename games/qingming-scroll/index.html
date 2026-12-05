@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#242821"><title>汴河入画</title><style>:root{color-scheme:dark;--ink:#242923;--paper:#eadfc5;--gold:#ddc794;--muted:#c1b59b;font-family:"STSong","Songti SC","Source Han Serif SC","SimSun",Georgia,serif}*{box-sizing:border-box}html,body,#world{margin:0;width:100%;height:100%;overflow:hidden}body{background:#292b21;color:var(--paper)}#world{position:absolute;inset:0}#world canvas{width:100%;height:100%;display:block;touch-action:none;outline:0}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer;background:#373a2f;border:1px solid #8d88735c;color:#f2e8ce;font:inherit;padding:.6em 1em;border-radius:3px}button:hover{border-color:#dbc79c;background:#494b3d}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f1cd7b;outline-offset:3px}button:disabled{cursor:wait;opacity:.66}button.gold{background:#e7d4a7;color:#2e3024;border-color:#ebd6a7;font-weight:bold}button.gold:hover{background:#f5e4be}button.pale{background:#342f24a1;border-color:#d5c8aa9e}button:disabled:not(.gold){opacity:.6}.actions{display:flex;gap:12px;align-items:center}#title-screen,#reference-panel{position:fixed;inset:0}#title-screen{overflow:hidden;background:#3b372d}.title-art,.title-wash{position:absolute;inset:0}.title-art{background-image:var(--cover);background-size:cover;background-position:61% 47%}.title-wash{background:linear-gradient(90deg,#28271ce3 1%,#302d20ad 25%,#302e203f 52%,transparent 83%),linear-gradient(0deg,#30261bbd,transparent 28%)}.title-copy{position:absolute;left:clamp(28px,8vw,150px);bottom:clamp(70px,22vh,210px);text-shadow:0 2px 15px #1f201780}.byline{font-size:13px;letter-spacing:.25em;color:#e7d9ba;display:flex;align-items:center;gap:14px}.byline i{width:40px;height:1px;background:#cfb88a}.title-copy h1{font-weight:500;font-size:clamp(50px,7.4vw,128px);letter-spacing:.1em;line-height:1.15;margin:20px 0 14px;color:#fff5d8}.title-copy p{font-size:clamp(15px,1.35vw,22px);letter-spacing:.18em;margin:0 0 38px}.title-copy button{padding:.83em 1.65em;font-size:16px}.plate-caption{position:absolute;bottom:22px;right:25px;letter-spacing:.09em;color:#f0e1bd;text-shadow:0 1px 4px black}.play-hud{pointer-events:none;position:absolute;inset:0;display:none}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;color:#fff7e0;padding:20px 24px 44px;background:linear-gradient(#22271fc2,transparent)}.wordmark{font-size:22px;letter-spacing:.16em;text-shadow:0 1px 6px #272b1d;white-space:nowrap}.wordmark span{display:block;font-size:12px;letter-spacing:.22em;margin-top:3px}.tools{display:flex;align-items:center;gap:2px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}.tools button{padding:8px 12px;font-size:13px;background:#2d332ad6;border-color:transparent}.tools button:hover,.tools button[aria-pressed=true]{background:#504e3fe6;border-color:#c3ab7b}.journey-line{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:#fff3d7;text-shadow:0 1px 4px #20251a;font-size:11px;letter-spacing:.16em}.journey-line i{width:clamp(80px,17vw,300px);height:2px;background:linear-gradient(to right,#e7c77e var(--travel,0%),#e7dbc36b var(--travel,0%))}#pause-sign{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);padding:15px 26px;background:#292f25db;border:1px solid #cab3848c;letter-spacing:.15em}.sheet{display:none;position:absolute;right:20px;top:20px;bottom:auto;max-height:calc(100% - 40px);overflow:auto;width:min(500px,calc(100% - 40px));border:1px solid #ab9b7555;padding:18px 20px;background:#292e25f7;box-shadow:0 18px 55px #1018106b}.sheet header,.ref-header,.ref-first,.ref-foot,.range{display:flex;align-items:center;justify-content:space-between;gap:14px}.sheet h2,.ref-header h2{font-weight:500;letter-spacing:.13em;margin:0}.sheet header{margin:0 0 16px}.section-jump{display:grid;grid-template-columns:100px 1fr;gap:13px;align-items:center;width:100%;text-align:left;padding:0;border-radius:0;margin:4px 0;background:#3a3b30;overflow:hidden}.section-jump img{width:100px;height:50px;object-fit:cover}.section-jump[aria-current=true]{border-color:#cbad70}.help-copy{line-height:1.75;font-size:14px}.help-copy h3{margin:20px 0 4px;font-size:16px;color:var(--gold)}.help-copy p{margin:3px 0}#reference-panel{display:none;flex-direction:column;background:#21261f}.ref-header{padding:16px clamp(14px,3vw,44px);border-bottom:1px solid #9d927c44}.ref-header h2{font-size:24px}.ref-header h2 span{font-size:13px;color:var(--muted);margin-left:14px}.ref-header .byline{font-size:10px;margin-bottom:4px}.ref-header button{font-size:14px}#ref-window{position:relative;flex:1;min-height:60px;overflow:hidden;touch-action:none;cursor:grab;background:#393a2b;outline:0}#ref-window:active{cursor:grabbing}#ref-belt{position:absolute;left:0;top:0;will-change:transform;background:#c7a877}#ref-belt img{position:absolute;top:0;height:100%;display:block;pointer-events:none}.ref-tray{padding:12px clamp(14px,3vw,44px) 14px;border-top:1px solid #9d927c44}.ref-first{gap:8px}.ref-first b{color:var(--gold);letter-spacing:.1em}.ref-jumps{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.ref-jumps button{font-size:12px;padding:6px 8px;background:transparent;border-color:transparent}.ref-jumps button[aria-pressed=true]{color:#f5d494;border-color:#ba9e63}.zoom{display:flex;align-items:center;gap:7px;font-size:12px}.zoom button{padding:4px 8px}.range{margin:10px 0;font-size:11px;white-space:nowrap}.range input{width:100%;accent-color:#bda272}.ref-foot{font-size:11px;color:#c1b9a5}.ref-foot a{color:#e1d5b9;text-underline-offset:3px}#error{position:fixed;bottom:26px;left:20px;right:20px;background:#5b3d2de6;padding:12px}body:not([data-mode=title]) #title-screen{display:none}body[data-mode=walk] .play-hud{display:block}body[data-mode=original] #reference-panel{display:flex}body[data-mode=regions] #section-drawer,body[data-mode=help] #help-panel{display:block}@media(max-width:700px){.top{padding:10px;gap:5px}.wordmark{font-size:17px}.wordmark span{font-size:10px}.tools{max-width:65%}.tools button{padding:5px 6px;font-size:11px}.sheet{top:9px;right:9px;width:calc(100% - 18px);max-height:calc(100% - 18px)}.ref-jumps{display:none}.ref-header{padding:9px 10px}.ref-header h2{font-size:18px}.ref-header .actions{gap:5px}.ref-header button{font-size:12px;padding:6px}.ref-tray{padding:9px}.ref-foot{font-size:10px;flex-wrap:wrap;gap:4px}.title-wash{background:linear-gradient(0deg,#20261bea 8%,#27281d78 65%,transparent)}.title-copy{bottom:17%;left:7%}.plate-caption{font-size:10px}.title-art{background-position:center}.title-copy p{letter-spacing:.05em}}
+.ref-map{position:relative;flex:1;height:clamp(28px,3.9vw,48px);border:1px solid #a39677;background:#bca379 var(--mini) center/100% 100% no-repeat;overflow:hidden}
+.ref-map input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ref-map:focus-within{outline:2px solid #f5d494;outline-offset:2px}
+#ref-frame{position:absolute;top:0;bottom:0;border:2px solid #fff1bf;box-shadow:0 0 0 2500px #25291f70;min-width:2px;pointer-events:none}
+
+@media(max-width:700px){
+  .ref-first{flex-wrap:wrap}.ref-jumps{display:flex;order:3;width:100%;min-width:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin}
+  .ref-jumps button{white-space:nowrap;flex:none;padding:6px 8px}
+  .ref-first .zoom{margin-left:auto}.range{margin:6px 0}.ref-map{height:25px}
+}
+
+body[data-mode=original] #error{display:none}
+
+/* The same language control follows the reader from one view to the next. */
+#language-title{position:absolute;z-index:2;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top))}
+#language-switch{display:inline-flex;align-items:stretch;border:1px solid #c4b38a9e;border-radius:4px;background:#292e25ed;padding:2px;white-space:nowrap}
+#language-switch button{appearance:none;min-width:38px;min-height:29px;padding:3px 7px;border:0;border-radius:2px;background:transparent;color:#eee5d1;font-family:Georgia,"SimSun",serif;font-size:13px;line-height:1.25}
+#language-switch button[aria-pressed=true]{background:#dfcca0;color:#272b20}
+#language-switch button:hover{box-shadow:inset 0 0 0 1px #efdbac}
+#language-switch button:focus-visible{position:relative;outline-offset:-2px;outline:2px solid #986f22}
+.wordmark>b,.ref-header h2>b{font-weight:inherit}
+.ref-header .actions{margin-left:auto}.ref-header .ref-heading{min-width:0}
+.credit-links{display:inline-flex;align-items:center;gap:13px;flex-wrap:wrap}.credit-links a{color:#e9d8aa;text-underline-offset:3px}.help-copy .credit-links{margin:8px 0 1px}
+.section-jump>span{min-width:0;padding:8px 7px 8px 0}.section-jump strong,.section-jump small{display:block}
+.section-jump strong{font-size:15px;font-weight:500;color:#faebc6}.section-jump small{margin-top:3px;font-size:12px;line-height:1.42;color:#d1c9b5}.section-jump img{height:100%;min-height:58px}
+html[lang=en] .title-copy{max-width:min(620px,71vw)}
+html[lang=en] .title-copy h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(45px,5.4vw,86px);letter-spacing:-.035em;line-height:1.015;max-width:16ch;text-wrap:balance}
+html[lang=en] .title-copy p{letter-spacing:.035em;line-height:1.45}
+html[lang=en] .byline,html[lang=en] .plate-caption{letter-spacing:.065em}
+html[lang=en] .wordmark,html[lang=en] .sheet h2,html[lang=en] .ref-header h2,html[lang=en] .ref-first b,html[lang=en] .wordmark span{letter-spacing:.012em}
+html[lang=en] .tools button{font-size:13px;padding:8px 9px}
+html[lang=en] .sheet h2{line-height:1.12}.sheet header .actions{gap:8px}
+html[lang=en] .ref-jumps button{white-space:nowrap}
+html[lang=en] #ref-where{font-size:13px;flex:0 1 auto}.ref-first .zoom{flex:none}
+@media(max-width:880px){
+  html[lang=en] .top{gap:8px;padding:10px 12px 24px}
+  html[lang=en] .wordmark{font-size:17px}html[lang=en] .tools{max-width:72%}
+  html[lang=en] .tools button{font-size:12px;padding:6px}
+  #language-switch button{min-height:31px}
+}
+@media(max-width:700px){
+  #language-title{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+  #language-switch button{min-width:36px;padding:5px;min-height:32px}
+  html[lang=en] .title-copy{max-width:88vw;bottom:16%}html[lang=en] .title-copy h1{font-size:clamp(40px,9.6vw,62px);max-width:15ch;margin:12px 0 10px;line-height:1.02}
+  html[lang=en] .title-copy p{max-width:32ch;font-size:15px;letter-spacing:0;margin:0 0 22px}html[lang=en] .title-copy .actions{gap:7px;flex-wrap:wrap}html[lang=en] .title-copy button{font-size:14px;padding:.75em 1em}
+  .ref-header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px}
+  .ref-header .actions{justify-self:start;grid-column:1;grid-row:2;margin:0}
+  #language-original{grid-column:2;grid-row:1 / span 2;align-self:start}
+  .ref-header .byline{letter-spacing:.04em}.ref-header h2 span{margin-left:7px}.ref-header h2{line-height:1.16}
+  .sheet header .actions{gap:4px}.sheet header .actions>button{padding:5px 8px;min-height:33px}
+  .ref-first b{max-width:66%;line-height:1.25}.ref-foot .credit-links{gap:9px}
+  html[lang=en] .wordmark{font-size:15px;white-space:normal;max-width:29%}
+  html[lang=en] .wordmark span{font-size:11px}.tools{row-gap:3px}
+}
+@media(max-height:480px) and (min-aspect-ratio:1.4){
+  html[lang=en] .title-copy{bottom:10%;max-width:82vw}
+  html[lang=en] .title-copy h1{font-size:clamp(30px,6.2vh,46px);max-width:25ch;margin:7px 0}
+  html[lang=en] .title-copy p{margin-bottom:12px}.title-copy .byline{font-size:10px}
+  .ref-header{display:flex;padding-top:4px;padding-bottom:4px}.ref-header .byline{display:none}.ref-header .actions{margin-left:auto}.ref-tray{padding-top:3px;padding-bottom:4px}.ref-header h2{font-size:15px}
+}
+@media(max-width:380px){
+  .sheet header{gap:7px}.sheet h2{font-size:20px}.sheet{padding:12px}
+  .title-copy{left:5%}.title-copy p{font-size:14px}
+}
+
+html[lang=en]{font-family:Georgia,"Times New Roman",serif}
+html[lang=en] .plate-caption{left:16px;right:clamp(16px,2.4vw,36px);text-align:right}
+@media(max-width:700px){
+  html[lang=en] .title-copy .byline{font-size:12px;letter-spacing:.025em}
+  html[lang=en] .ref-header h2{max-width:27ch}
+  html[lang=en] .ref-header .byline{font-size:11px}
+  html[lang=en] .ref-foot{font-size:11px}
+}
+
+#ref-belt{background:#c7a877 var(--mini) center/100% 100% no-repeat}
+:root{--cover:url("./assets/bridge-d27becdc96a9.webp");--mini:url("./assets/overview-acac523ec4eb.webp")}</style></head>
+<body data-mode="title">
+<main id="world"></main>
+<section id="title-screen" data-i18n-aria="entry.label" aria-label="入画">
+  <div class="title-art"></div><div class="title-wash"></div>
+  <div class="title-copy"><div class="byline" data-i18n="title.inspired">取意于北宋张择端《清明上河图》</div>
+    <h1 data-i18n="title.work">汴河入画</h1><p data-i18n="title.intro">沿汴河，从郊野走进城中。</p>
+    <div class="actions"><button id="enter" class="gold" disabled>正在铺开画卷…</button><button id="title-original" class="pale" data-i18n="title.original">展阅原卷</button></div>
+  </div>
+  <div id="language-title"><div id="language-switch" role="group" aria-label="界面语言" data-i18n-aria="language.group">
+    <button type="button" data-language="zh" lang="zh-CN" aria-label="中文" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+  </div></div>
+  <small class="plate-caption" data-i18n="title.caption">《清明上河图》虹桥局部 · 北京故宫博物院藏本</small>
+</section>
+<div class="play-hud"><header class="top"><div class="wordmark"><b data-i18n="brand.short">汴河入画</b><span id="place">郊野行旅</span></div>
+  <nav class="tools" aria-label="漫游工具" data-i18n-aria="hud.tools">
+    <button id="original-button" data-i18n="walk.original">对照原画</button><button id="regions" data-i18n="walk.sections">选段</button><button id="overview">俯览</button><button id="sound" aria-pressed="false">声音关</button><button id="weather">晴天</button><button id="pause">歇脚</button><button id="help" data-i18n-aria="help.action" aria-label="操作与作品说明">?</button><span id="language-walk"></span>
+  </nav></header>
+  <div class="journey-line" id="trail"><span data-i18n="range.start">卷首</span><i></i><span data-i18n="range.end">卷尾</span></div><div id="pause-sign" hidden data-i18n="pause.sign">歇脚中</div>
+</div>
+<section id="section-drawer" class="sheet" data-i18n-aria="sections.heading" aria-label="画卷选段"><header><h2 data-i18n="sections.heading">画卷选段</h2><div class="actions"><span id="language-regions"></span><button id="regions-close" data-i18n="button.back">返回</button></div></header><div id="cards"><button class="section-jump"><img alt="" src="./assets/spot-0-b332840bf0b5.webp"><span>郊野行旅</span></button><button class="section-jump"><img alt="" src="./assets/spot-1-b16cb8ad1574.webp"><span>汴河漕运</span></button><button class="section-jump"><img alt="" src="./assets/spot-2-9e1264087785.webp"><span>虹桥</span></button><button class="section-jump"><img alt="" src="./assets/spot-3-0fe574e3d763.webp"><span>城外商街</span></button><button class="section-jump"><img alt="" src="./assets/spot-4-39881dbe7f89.webp"><span>城门往来</span></button><button class="section-jump"><img alt="" src="./assets/spot-5-6d0ec0258617.webp"><span>城内百业</span></button></div></section>
+<section id="help-panel" class="sheet" data-i18n-aria="help.action" aria-label="操作与作品说明">
+  <header><h2 data-i18n="help.heading">漫游与读画</h2><div class="actions"><span id="language-help"></span><button id="help-close" data-i18n="button.back">返回</button></div></header>
+  <div class="help-copy"><h3 data-i18n="help.walk">在画里走</h3><p data-i18n="help.walkText"></p>
+    <h3 data-i18n="help.compare">对照张择端本</h3><p data-i18n="help.compareText"></p>
+    <h3 data-i18n="help.source">作品与底本</h3><p data-i18n="help.sourceText"></p><p data-i18n="help.interpretation"></p>
+    <h3 data-i18n="help.credits">原画与图版</h3><p data-i18n="credit.note"></p>
+    <p class="credit-links"><a href="https://www.dpm.org.cn/collection/paint/228226.html" target="_blank" rel="noopener" data-i18n="credit.catalogue">故宫博物院藏品页</a><a href="https://commons.wikimedia.org/wiki/File:Alongtheriver_QingMing.jpg" target="_blank" rel="noopener" data-i18n="credit.scan">公共领域图版</a></p>
+  </div>
+</section>
+<section id="reference-panel" data-i18n-aria="ref.label" aria-label="清明上河图完整原画">
+  <header class="ref-header"><div class="ref-heading"><div class="byline" data-i18n="title.credit">北宋 · 张择端</div><h2><b data-i18n="ref.heading">清明上河图</b><span data-i18n="ref.original">原卷</span></h2></div>
+    <div class="actions"><button id="ref-go" class="gold" disabled data-i18n="ref.go">从此处入画</button><button id="ref-close" data-i18n="button.back">返回</button></div><span id="language-original"></span>
+  </header>
+  <div id="ref-window" tabindex="0" data-i18n-aria="ref.window" aria-label="可缩放原画"><div id="ref-belt"></div></div>
+  <footer class="ref-tray"><div class="ref-first"><b id="ref-where">郊野行旅</b><nav class="ref-jumps" data-i18n-aria="ref.jumps" aria-label="定位原画"><button data-ref-jump="0">郊野行旅</button><button id="ref-sedan">柳下轿队</button><button data-ref-jump="1">汴河漕运</button><button data-ref-jump="2">虹桥</button><button data-ref-jump="3">城外商街</button><button data-ref-jump="4">城门往来</button><button data-ref-jump="5">城内百业</button></nav><div class="zoom">
+    <button id="ref-minus" data-i18n-aria="ref.minus" aria-label="缩小原画">−</button><span id="ref-zoom" data-i18n-aria="ref.scale">100%</span><button id="ref-plus" data-i18n-aria="ref.plus" aria-label="放大原画">＋</button></div></div>
+    <div class="range"><span data-i18n="range.end">卷尾</span><div class="ref-map"><i id="ref-frame" aria-hidden="true"></i><input id="ref-position" dir="rtl" type="range" min="0" max="1000" value="0" data-i18n-aria="ref.range" aria-label="自卷首至卷尾的展卷进度"></div><span data-i18n="range.start">卷首</span></div>
+    <div class="ref-foot"><span data-i18n="ref.instructions">画心自右向左展读 · 拖动移卷 · 滚轮或双指缩放</span><span class="credit-links">
+      <a href="https://www.dpm.org.cn/collection/paint/228226.html" target="_blank" rel="noopener" data-i18n="credit.catalogue">故宫博物院藏品页</a><a href="https://commons.wikimedia.org/wiki/File:Alongtheriver_QingMing.jpg" target="_blank" rel="noopener" data-i18n="credit.scan">公共领域图版</a></span></div>
+  </footer>
+</section>
+<p id="error" role="alert" hidden></p><script id="scroll-images" type="application/json">[{"src":"./assets/tile-00-b924e02e77fb.webp","left":0,"w":2400},{"src":"./assets/tile-01-78c6ab187a89.webp","left":2400,"w":2401},{"src":"./assets/tile-02-47a5ba5e4781.webp","left":4801,"w":2401},{"src":"./assets/tile-03-f5538700d64c.webp","left":7202,"w":2401},{"src":"./assets/tile-04-251fb89ce467.webp","left":9603,"w":2401},{"src":"./assets/tile-05-0ddf64059018.webp","left":12004,"w":2401},{"src":"./assets/tile-06-b462fae8db2d.webp","left":14405,"w":2401},{"src":"./assets/tile-07-8e8aef26d5e4.webp","left":16806,"w":2401},{"src":"./assets/tile-08-99af71f29e64.webp","left":19207,"w":2400},{"src":"./assets/tile-09-2985dadc770b.webp","left":21607,"w":2401},{"src":"./assets/tile-10-3202bd966d28.webp","left":24008,"w":2401},{"src":"./assets/tile-11-205164e033c4.webp","left":26409,"w":2401},{"src":"./assets/tile-12-69b651f59f7d.webp","left":28810,"w":2401},{"src":"./assets/tile-13-513806d8e6e0.webp","left":31211,"w":2401},{"src":"./assets/tile-14-9e83849027d5.webp","left":33612,"w":2401},{"src":"./assets/tile-15-65529bd45fae.webp","left":36013,"w":2401}]</script>
+<script>/* Text for the walk and the independent painting viewer. */
+(function installLanguages(){
+  const copy={
+    zh:{
+      'document.title':'汴河入画','title.work':'汴河入画','brand.short':'汴河入画','title.inspired':'取意于北宋张择端《清明上河图》',
+      'title.period':'北宋','title.artist':'张择端','title.credit':'北宋 · 张择端',
+      'title.intro':'沿汴河，从郊野走进城中。','title.caption':'《清明上河图》虹桥局部 · 北京故宫博物院藏本',
+      'entry.label':'入画','entry.ready':'入画漫游','entry.loading':'正在铺开画卷…','entry.unavailable':'三维漫游暂不可用',
+      'title.original':'展阅原卷','canvas.walk':'汴河画境，可行走的三维市街','hud.tools':'漫游工具',
+      'walk.original':'对照原画','walk.sections':'选段','view.over':'俯览','view.street':'回到街面',
+      'sound.off':'声音关','sound.on':'声音开','weather.rain':'雨天','weather.sun':'晴天',
+      'pause.stop':'歇脚','pause.resume':'继续','pause.sign':'歇脚中','help.action':'操作与作品说明',
+      'range.start':'卷首','range.end':'卷尾','sections.heading':'画卷选段','button.back':'返回',
+      'help.heading':'漫游与读画','help.walk':'在画里走',
+      'help.walkText':'用 WASD 或方向键行走，按住 Shift 快走。也可以点击或轻触地面，让行客沿路前往。向左拖动向左看，向右拖动向右看，也可按 Q、E 环顾，按 R 转回主街方向。滚轮调整镜头距离，空格歇脚。',
+      'help.compare':'对照张择端本',
+      'help.compareText':'“对照原画”会展开所在路段对应的画面。原卷从右向左读。拖动画面展卷，滚轮或双指缩放。也可用左右方向键移卷，用加号或减号缩放。“从此处入画”带你回到对应的街段。',
+      'help.source':'作品与底本',
+      'help.sourceText':'底本采用北京故宫博物院藏北宋张择端《清明上河图》画心。虹桥的木拱、汴河漕船、城楼、驼队与街市，都从画中可见的形貌取材。',
+      'help.interpretation':'为了让人走进画里，我们设计了街道宽度、建筑背面、人物活动与声音。原卷提供了沿途景物的次序，漫游里的距离和人流也按步行体验重新安排。',
+      'help.credits':'原画与图版','credit.catalogue':'故宫博物院藏品页','credit.scan':'公共领域图版','credit.note':'原作藏于北京故宫博物院。此处展阅的为 Wikimedia Commons 收录的公共领域图版。',
+      'ref.label':'清明上河图完整原画','ref.heading':'清明上河图','ref.original':'原卷','ref.go':'从此处入画',
+      'ref.window':'可缩放原画。左右方向键展卷，加减键或滚轮调整缩放。','ref.jumps':'定位原画',
+      'ref.sedan':'柳下轿队','ref.minus':'缩小原画','ref.plus':'放大原画','ref.scale':'原画缩放比例',
+      'ref.range':'自卷首至卷尾的展卷进度','ref.instructions':'画心自右向左展读 · 拖动移卷 · 滚轮或双指缩放',
+      'ref.credits':'图版来源','language.group':'界面语言','error.walk':'漫游未能启动。仍可选择“展阅原卷”欣赏完整画作。',
+      'error.graphics':'三维画面暂时无法显示。可以展阅原卷，或重新打开页面再试。',
+      'error.webgl':'当前浏览器无法启动 WebGL 三维画面。仍可选择“展阅原卷”，拖动和放大整幅画作。'
+    },
+    en:{
+      'document.title':'Along the Bian River',
+      'title.work':'Along the Bian River','brand.short':'Along the Bian River','title.inspired':'Inspired by Zhang Zeduan’s Qingming handscroll',
+      'title.period':'Northern Song dynasty','title.artist':'Zhang Zeduan','title.credit':'Northern Song dynasty · Zhang Zeduan',
+      'title.intro':'Follow the Bian River from the fields into the city.',
+      'title.caption':'Rainbow Bridge, detail from the original · The Palace Museum, Beijing',
+      'entry.label':'Welcome','entry.ready':'Enter the painting','entry.loading':'Opening the scroll…','entry.unavailable':'3D walk unavailable',
+      'title.original':'View the original','canvas.walk':'Walkable 3D streets along the Bian River','hud.tools':'Walk controls',
+      'walk.original':'Original painting','walk.sections':'Places','view.over':'High view','view.street':'Street view',
+      'sound.off':'Sound off','sound.on':'Sound on','weather.rain':'Rain','weather.sun':'Clear skies',
+      'pause.stop':'Pause','pause.resume':'Resume','pause.sign':'Paused','help.action':'Controls and credits',
+      'range.start':'Beginning','range.end':'End','sections.heading':'Places in the scroll','button.back':'Back',
+      'help.heading':'Walking and reading','help.walk':'Walking through the scene',
+      'help.walkText':'Walk with WASD or the arrow keys. Hold Shift to walk faster. Click or tap the ground to walk there. Drag left to look left and right to look right, or use Q and E. R faces you down the street. Use the wheel to change camera distance and Space to pause.',
+      'help.compare':'Reading the original',
+      'help.compareText':'Original painting opens the part of the handscroll that corresponds to your location. Read from right to left. Drag or use the arrow keys to move along the scroll. Use the wheel, pinch gesture, or plus and minus keys to zoom. Walk from here takes you back into the scene at that spot.',
+      'help.source':'How the painting became a place',
+      'help.sourceText':'The walk draws on Zhang Zeduan’s Northern Song handscroll in the Palace Museum, Beijing. The timber arch of Rainbow Bridge, the river barges, the city gate, the camel train and the markets follow details visible in the painting.',
+      'help.interpretation':'We interpreted the width of streets, the hidden sides of buildings, the movements of people and the sounds around them. Landmarks follow the order of the handscroll. Distances and crowd sizes are arranged for walking.',
+      'help.credits':'The original and the scan','credit.catalogue':'Palace Museum collection','credit.scan':'Public-domain scan',
+      'credit.note':'The original belongs to the Palace Museum, Beijing. The painting viewer uses a public-domain image from Wikimedia Commons.',
+      'ref.label':'The complete original handscroll','ref.heading':'Along the River During the Qingming Festival','ref.original':'Original',
+      'ref.go':'Walk from here','ref.window':'Zoomable handscroll. Use the left and right arrow keys to pan, and the plus and minus keys or wheel to zoom.',
+      'ref.jumps':'Landmarks in the painting','ref.sedan':'Willow procession','ref.minus':'Zoom out','ref.plus':'Zoom in','ref.scale':'Painting magnification',
+      'ref.range':'Position from the beginning to the end of the handscroll','ref.instructions':'Read right to left · Drag to pan · Scroll or pinch to zoom',
+      'ref.credits':'Image credits','language.group':'Interface language',
+      'error.walk':'The walk could not start. Select View the original to explore the complete painting.',
+      'error.graphics':'The 3D scene could not be displayed. You can view the original painting or reopen this page.',
+      'error.webgl':'This browser could not start the WebGL scene. Select View the original to pan and zoom through the complete painting.'
+    }
+  };
+  const places={
+    fields:['郊野行旅','Country road','田埂、疏林和负货的驴队。路从几户茅舍之间穿过。','A pack train passes fields and scattered trees. The road threads between thatched homes.'],
+    quay:['汴河漕运','Bian River wharf','沿河的船、纤路上的人和临水搭起的棚屋。','Freight boats travel the river. Haulers work the towpath beside sheds at the water’s edge.'],
+    bridge:['虹桥','Rainbow Bridge','木构拱桥跨过汴河。船放倒桅杆，桥上的人探身看它穿过桥孔。','A barge lowers its mast for the timber arch. People on the bridge lean over to watch.'],
+    outer:['城外商街','Market outside the walls','过了桥市，货摊、车马与歇脚的行人逐渐挤满道路。','Beyond the bridge market, stalls, carts and travellers taking a break crowd the road.'],
+    gate:['城门往来','City gate','驼队经过城门。楼下的门洞收窄了车马和行人的通道。','A camel train passes the gate. Pedestrians and beasts of burden share the narrow passage beneath the tower.'],
+    shops:['城内百业','City shops and trades','街面铺开。高楼前的彩楼欢门，与路边的小铺、作坊错落相间。','The street opens out. Decorated gateways announce the larger establishments among small shops and workshops.']
+  };
+
+  const storageKey='qingming-scroll-language',ids=Object.keys(places),subscribers=new Set();
+  const normalize=v=>typeof v==='string'&&/^(en|zh)(?:$|[-_])/i.test(v)?v.slice(0,2).toLowerCase():null;
+  let stored=null;
+  try{stored=normalize(localStorage.getItem(storageKey));}catch{}
+  const requested=normalize(new URL(location.href).searchParams.get('lang'));
+  let lang=requested||stored||normalize(navigator.language)||'en',errorKey='';
+  const t=key=>copy[lang][key]??copy.zh[key]??key;
+  const name=id=>places[id]?.[lang==='zh'?0:1]??id;
+  const detail=id=>places[id]?.[lang==='zh'?2:3]??'';
+  const sw=document.getElementById('language-switch');
+  function placeSwitch(){
+    const mode=document.body.dataset.mode||'title';const slot=document.getElementById('language-'+mode);
+    if(slot&&sw.parentNode!==slot)slot.append(sw);
+  }
+  function setError(key){
+    errorKey=key in copy[lang]?key:'error.walk';
+    const p=document.getElementById('error');p.hidden=false;p.textContent=t(errorKey);
+    const entry=document.getElementById('enter');entry.disabled=true;entry.textContent=t('entry.unavailable');
+    const refGo=document.getElementById('ref-go');refGo.disabled=true;refGo.title=t(errorKey);
+  }
+  function render(){
+    document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t('document.title');
+    for(const e of document.querySelectorAll('[data-i18n]'))e.textContent=t(e.dataset.i18n);
+    for(const e of document.querySelectorAll('[data-i18n-aria]'))e.setAttribute('aria-label',t(e.dataset.i18nAria));
+    for(const e of document.querySelectorAll('[data-language]'))e.setAttribute('aria-pressed',String(e.dataset.language===lang));
+    document.querySelectorAll('.section-jump').forEach((e,i)=>{
+      const id=ids[i];if(!id)return;
+      const caption=e.querySelector('span');let head=caption.querySelector('strong'),body=caption.querySelector('small');
+      if(!head||!body){head=document.createElement('strong');body=document.createElement('small');caption.replaceChildren(head,body);}
+      head.textContent=name(id);body.textContent=detail(id);
+    });
+    document.querySelectorAll('[data-ref-jump]').forEach(e=>{e.textContent=name(ids[Number(e.dataset.refJump)]);});
+    const sedan=document.getElementById('ref-sedan');if(sedan)sedan.textContent=t('ref.sedan');
+    const entry=document.getElementById('enter');entry.textContent=t(entry.disabled?'entry.loading':'entry.ready');
+    if(errorKey)setError(errorKey);
+    for(const fn of subscribers)fn(lang);
+    placeSwitch();
+  }
+  function set(value){
+    const next=normalize(value);if(!next)return;
+    lang=next;
+    try{localStorage.setItem(storageKey,next);}catch{}
+    try{const url=new URL(location.href);url.searchParams.set('lang',next);history.replaceState(history.state,'',url.href);}catch{}
+    render();
+  }
+  window.qmLang={get lang(){return lang;},t,name,detail,set,setError,onChange(fn){subscribers.add(fn);return ()=>subscribers.delete(fn);}};
+  for(const btn of sw.querySelectorAll('[data-language]')){
+    btn.addEventListener('click',()=>set(btn.dataset.language));
+    btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation();});
+  }
+  new MutationObserver(placeSwitch).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
+  render();
+})();
+</script>
+<script>/* The scan is partitioned left-to-right to keep every image below GPU limits.
+   Position p is measured in the handscroll's reading direction, from the right. */
+function installReference(stops,go,enter,closed){
+  const host=document.getElementById('ref-window'),belt=document.getElementById('ref-belt'),pos=document.getElementById('ref-position');
+  const raw=JSON.parse(document.getElementById('scroll-images').textContent);
+  const ratio=38414/1800;let p=.05,zoom=1,y=.5,visible=false,width=0,height=0,scale=1;
+  const pointers=new Map;let pin=null;
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const knots=[{x:0,p:.022},...stops,{x:230,p:.977}].sort((a,b)=>a.x-b.x);
+  // The willow procession is a distinct landmark between the village and working wharf.
+  knots.splice(2,0,{x:32,p:.218});
+  function interpolate(value,a,b){
+    for(let i=1;i<knots.length;i++)if(value<=knots[i][a]){const f=clamp((value-knots[i-1][a])/(knots[i][a]-knots[i-1][a]),0,1);return knots[i-1][b]+f*(knots[i][b]-knots[i-1][b])}return knots.at(-1)[b]
+  }
+  for(const [i,tile] of raw.entries()){const im=document.createElement('img');im.decoding='async';im.draggable=false;im.alt='';im.style.left=(tile.left/38414*100)+'%';im.style.width=(tile.w/38414*100)+'%';im.dataset.index=i;belt.append(im)}
+  const all=Array.from(belt.children);
+  function draw(){
+    if(!visible)return;
+    width=host.clientWidth;height=host.clientHeight;
+    const full=Math.max(180,height*.96)*zoom;scale=full/1800;const long=full*ratio;
+    const dx=clamp(width*.5-(1-p)*long,Math.min(0,width-long),Math.max(0,width-long));
+    const dy=full>height?clamp(height*.5-y*full,height-full,0):(height-full)/2;
+    belt.style.width=long+'px';belt.style.height=full+'px';belt.style.transform='translate3d('+dx+'px,'+dy+'px,0)';
+    // Load neighbouring tiles before the reader reaches the seam.
+    for(const [i,tile] of raw.entries()){const l=dx+tile.left*scale,r=l+tile.w*scale;if(r> -width*.85&&l<width*1.85&&!all[i].hasAttribute('src'))all[i].src=tile.src}
+    const inGrove=Math.abs(p-.218)<.034;
+    const nearest=stops.reduce((a,b)=>Math.abs(b.p-p)<Math.abs(a.p-p)?b:a);
+    const frame=document.getElementById('ref-frame');
+    frame.style.left=(Math.max(0,-dx/long)*100)+'%';
+    frame.style.width=(Math.min(1,width/long)*100)+'%';
+    frame.style.top=(Math.max(0,-dy/full)*100)+'%';
+    frame.style.height=(Math.min(1,height/full)*100)+'%';
+    const label=inGrove?window.qmLang.t('ref.sedan'):window.qmLang.name(nearest.id);
+    pos.value=Math.round(p*1000);pos.setAttribute('aria-valuetext',Math.round(p*100)+'% · '+label);
+    document.getElementById('ref-where').textContent=label;
+    document.getElementById('ref-sedan').setAttribute('aria-pressed',String(inGrove));
+    document.getElementById('ref-zoom').textContent=Math.round(zoom*100)+'%';
+    document.querySelectorAll('[data-ref-jump]').forEach((b,i)=>b.setAttribute('aria-pressed',String(!inGrove&&stops[i]===nearest)));
+  }
+  function setZoom(next,cx=.5,cy=.5){
+    const old=scale,h=1800*old,w=38414*old;next=clamp(next,.54,6);if(Math.abs(next-zoom)<.0001)return;
+    const factor=next/zoom;p+=((cx-.5)*width/w)*(1/factor-1);y+=((cy-.5)*height/h)*(1-1/factor);
+    zoom=next;p=clamp(p,0,1);y=clamp(y,0,1);draw()
+  }
+  function close(){if(!visible)return;visible=false;pointers.clear();pin=null;closed()}
+  document.getElementById('ref-close').onclick=close;
+  document.getElementById('ref-go').onclick=()=>{visible=false;pointers.clear();pin=null;go(interpolate(p,'p','x'));enter()};
+  document.getElementById('ref-plus').onclick=()=>setZoom(zoom*1.4);
+  document.getElementById('ref-minus').onclick=()=>setZoom(zoom/1.4);
+  pos.oninput=()=>{p=Number(pos.value)/1000;draw()};
+  document.getElementById('ref-sedan').onclick=()=>{p=.218;y=.8;draw()};
+  document.querySelectorAll('[data-ref-jump]').forEach((b,i)=>b.onclick=()=>{p=stops[i].p;y=[.55,.45,.29,.53,.42,.52][i];draw()});
+  host.addEventListener('wheel',e=>{if(!visible)return;e.preventDefault();const r=host.getBoundingClientRect();if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){p=clamp(p+(e.deltaX||e.deltaY)/(38414*scale),0,1);draw()}else setZoom(zoom*Math.exp(-.0015*e.deltaY),(e.clientX-r.left)/width,(e.clientY-r.top)/height)},{passive:false});
+  host.addEventListener('pointerdown',e=>{if(e.button!==0)return;host.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);pin=null});
+  host.addEventListener('pointermove',e=>{const old=pointers.get(e.pointerId);if(!old)return;
+    pointers.set(e.pointerId,[e.clientX,e.clientY]);const pts=[...pointers.values()];
+    if(pts.length===2){const l=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);if(pin)setZoom(zoom*l/pin);pin=l;return}
+    p=clamp(p+(e.clientX-old[0])/(38414*scale),0,1);y=clamp(y-(e.clientY-old[1])/(1800*scale),0,1);draw()
+  });
+  for(const evt of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(evt,e=>{pointers.delete(e.pointerId);pin=null});
+  host.addEventListener('keydown',e=>{switch(e.key){case 'ArrowLeft':case 'ArrowRight':e.preventDefault();p=clamp(p+(e.key==='ArrowLeft'?1:-1)*width*.59/(38414*scale),0,1);draw();break;case '+':setZoom(zoom*1.4);break;case '-':setZoom(zoom/1.4);break;case 'Home':p=0;draw();break;case 'End':p=1;draw();break}});
+  window.addEventListener('resize',draw);window.qmLang.onChange(draw);
+  return {open(x){visible=true;zoom=1;y=.5;p=interpolate(x,'x','p');draw();host.focus({preventScroll:true})},close}
+}
+
+window.addEventListener('error',ev=>{
+  window.qmLang.setError(/webgl|graphics context/i.test(ev.message||'')?'error.webgl':'error.walk');
+});
+const earlyStops=[{"id": "fields", "name": "郊野行旅", "x": 6, "p": 0.052}, {"id": "quay", "name": "汴河漕运", "x": 64, "p": 0.333}, {"id": "bridge", "name": "虹桥", "x": 108, "p": 0.49}, {"id": "outer", "name": "城外商街", "x": 140, "p": 0.62}, {"id": "gate", "name": "城门往来", "x": 166, "p": 0.817}, {"id": "shops", "name": "城内百业", "x": 211, "p": 0.916}];
+const earlyView=installReference(earlyStops,x=>window.qmJump?.(x),()=>window.qmEnter?.(),()=>{if(window.qmClosed)window.qmClosed();else document.body.dataset.mode='title'});
+window.qmReference=earlyView;
+document.getElementById('title-original').onclick=()=>{document.body.dataset.mode='original';earlyView.open(6)};
+</script><script type="module" src="./assets/journey-36ff96ce761f.js"></script></body></html>
