@@ -132,7 +132,7 @@ html[lang=en] .plate-caption{left:16px;right:clamp(16px,2.4vw,36px);text-align:r
       'pause.stop':'歇脚','pause.resume':'继续','pause.sign':'歇脚中','help.action':'操作与作品说明',
       'range.start':'卷首','range.end':'卷尾','sections.heading':'画卷选段','button.back':'返回',
       'help.heading':'漫游与读画','help.walk':'在画里走',
-      'help.walkText':'用 WASD 或方向键行走，按住 Shift 快走。也可以点击或轻触地面，让行客沿路前往。向左拖动向左看，向右拖动向右看，也可按 Q、E 环顾，按 R 转回主街方向。滚轮调整镜头距离，空格歇脚。',
+      'help.walkText':'用 WASD 或方向键行走，按住 Shift 快走。也可以点击或轻触地面，让行客沿路前往。左右拖动转向同侧，上下拖动可抬头看树冠或低头看路。也可按 Q、E 环顾，按 R 转回主街方向。滚轮调整镜头距离，空格歇脚。',
       'help.compare':'对照张择端本',
       'help.compareText':'“对照原画”会展开所在路段对应的画面。原卷从右向左读。拖动画面展卷，滚轮或双指缩放。也可用左右方向键移卷，用加号或减号缩放。“从此处入画”带你回到对应的街段。',
       'help.source':'作品与底本',
@@ -160,7 +160,7 @@ html[lang=en] .plate-caption{left:16px;right:clamp(16px,2.4vw,36px);text-align:r
       'pause.stop':'Pause','pause.resume':'Resume','pause.sign':'Paused','help.action':'Controls and credits',
       'range.start':'Beginning','range.end':'End','sections.heading':'Places in the scroll','button.back':'Back',
       'help.heading':'Walking and reading','help.walk':'Walking through the scene',
-      'help.walkText':'Walk with WASD or the arrow keys. Hold Shift to walk faster. Click or tap the ground to walk there. Drag left to look left and right to look right, or use Q and E. R faces you down the street. Use the wheel to change camera distance and Space to pause.',
+      'help.walkText':'Walk with WASD or the arrow keys. Hold Shift to walk faster. Click or tap the ground to walk there. Drag left or right to turn that way, and up or down to look into the treetops or at the ground. Q and E also turn the view. R faces you down the street. Use the wheel to change camera distance and Space to pause.',
       'help.compare':'Reading the original',
       'help.compareText':'Original painting opens the part of the handscroll that corresponds to your location. Read from right to left. Drag or use the arrow keys to move along the scroll. Use the wheel, pinch gesture, or plus and minus keys to zoom. Walk from here takes you back into the scene at that spot.',
       'help.source':'How the painting became a place',
@@ -313,4 +313,4 @@ const earlyStops=[{"id": "fields", "name": "郊野行旅", "x": 6, "p": 0.052}, 
 const earlyView=installReference(earlyStops,x=>window.qmJump?.(x),()=>window.qmEnter?.(),()=>{if(window.qmClosed)window.qmClosed();else document.body.dataset.mode='title'});
 window.qmReference=earlyView;
 document.getElementById('title-original').onclick=()=>{document.body.dataset.mode='original';earlyView.open(6)};
-</script><script type="module" src="./assets/journey-36ff96ce761f.js"></script></body></html>
+</script><script type="module" src="./assets/journey-3f3bcddd05c0.js"></script></body></html>

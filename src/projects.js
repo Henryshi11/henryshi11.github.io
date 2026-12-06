@@ -7,9 +7,9 @@ window.portfolioCatalog = {
   projects: [
     {
       id: "qingming-scroll", title: "Along the Bian River", categories: ["games"], stage: "browser",
-      cover: "./games/qingming-scroll/cover.webp", link: "./games/qingming-scroll/?lang=en",
+      cover: "./games/qingming-scroll/cover.webp?v=e9b8f124", link: "./games/qingming-scroll/?lang=en",
       action: "Play in English", alternate: {link: "./games/qingming-scroll/?lang=zh", label: "汴河入画 · 中文游览", lang: "zh-CN"},
-      summary: "Walk from the willow-lined banks of the Bian River to the markets of Song-dynasty Bianjing. Compare each district with Zhang Zeduan’s original Qingming scroll."
+      summary: "Watch a grain barge lower its mast at Rainbow Bridge. Walk on into a dye shop, tea house or pharmacy, or open the original Qingming handscroll to see the same stretch of river."
     },
     {
       id: "milkfrog-ai", title: "MilkFrog AI", categories: ["experiments"], stage: "browser",
