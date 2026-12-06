@@ -1,105 +1,85 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-06T00:01:36.020Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-06T14:05:42.306Z",
   "stories": [
     {
-      "id": "kyiv-residential-damage-december-5",
-      "topic": "World",
-      "headline": "Russian attacks damage Kyiv homes and disrupt power in six regions",
-      "summary": "Russian attacks damaged homes in Kyiv, and Ukraine’s Energy Ministry reported on December 5 that customers in six regions outside the capital lost power.",
-      "impact": "Some Kyiv residents were left with damaged homes while crews elsewhere worked to restore electricity.",
-      "detail": "Ukraine’s State Emergency Service reported damage to six residential buildings in Kyiv’s Dniprovskyi district, according to The Kyiv Independent. The Energy Ministry said air-raid warnings and repeated attacks slowed repair work.",
+      "id": "post-quantum-cryptography-transition-december-2026",
+      "topic": "Technology",
+      "headline": "OpenAI and Anthropic to speed up encryption upgrades",
+      "summary": "On December 5, OpenAI and Anthropic said they had separately found weaknesses in some internet cryptography while testing unreleased AI models. They said the findings do not affect U.S. post-quantum standards or pose an immediate threat to the public.",
+      "impact": "Both companies now aim to move their own systems to newer standards in the first half of 2027, with critical systems moving earlier.",
+      "detail": "The companies reported the findings to the U.S. government and are withholding technical details. U.S. agencies had already urged organisations to speed up the transition on December 2.",
       "sources": [
         {
-          "name": "Ukrainska Pravda, citing Ukraine’s Energy Ministry",
-          "url": "https://www.pravda.com.ua/eng/news/2026/12/05/8066182/",
-          "publishedAt": "2026-12-05T12:20:00+02:00"
+          "name": "OpenAI and Anthropic",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "publishedAt": "2026-12-05"
         },
+        {
+          "name": "U.S. National Security Agency",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+          "publishedAt": "2026-12-02"
+        }
+      ],
+      "updatedAt": "2026-12-06T14:05:42.306Z"
+    },
+    {
+      "id": "russian-attacks-ukraine-december-6",
+      "topic": "World",
+      "headline": "New Russian attacks hit communities across Ukraine",
+      "summary": "Ukrainian authorities reported civilian harm in several regions in their December 6 updates, including Zaporizhzhia, Donetsk and Kharkiv.",
+      "impact": "The strikes injured civilians and damaged property in communities already facing repeated attacks.",
+      "detail": "The Kyiv Independent compiled separate updates from regional authorities and the national police. The reports describe multiple incidents rather than a single strike.",
+      "sources": [
         {
           "name": "The Kyiv Independent",
-          "url": "https://kyivindependent.com/ballistic-missiles-slam-kyiv-after-air-raid-alarms-sound/",
-          "publishedAt": "2026-12-04T21:37:00+02:00"
-        },
-        {
-          "name": "Interfax-Ukraine",
-          "url": "https://en.interfax.com.ua/news/general/1247650.html",
-          "publishedAt": "2026-12-05T12:59:00+02:00"
+          "url": "https://kyivindependent.com/russian-attacks-kill-13-and-injure-62-over-past-day-as-drones-target-crowd-near-christmas-tree/",
+          "publishedAt": "2026-12-06T14:31:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-06T00:01:36.020Z"
+      "updatedAt": "2026-12-06T14:05:42.306Z"
     },
     {
-      "id": "barrick-reko-diq-operations-suspended",
-      "topic": "Business",
-      "headline": "Barrick suspends work at Pakistan’s Reko Diq project after deadly attack",
-      "summary": "Canadian miner Barrick said on December 5 that eight employees and contractors were killed in an attack at its Reko Diq copper and gold project in Pakistan’s Balochistan province.",
-      "impact": "All work at the project is suspended while the company works with Pakistani authorities to secure its remaining staff.",
-      "detail": "Barrick owns half of the project. The company said it notified the families of those killed and that injured colleagues are receiving medical care.",
+      "id": "innu-child-protection-inquiry-final-report",
+      "topic": "Canada",
+      "headline": "Innu child welfare inquiry issues 56 recommendations",
+      "summary": "A public inquiry released its final report in Sheshatshiu on December 4. It recommends 56 changes to improve child and family services for Innu communities in Labrador.",
+      "impact": "Innu Nation and the federal and provincial governments agreed to review the findings together, but have not announced which recommendations they will implement.",
+      "detail": "The inquiry began in 2022 and heard from families, young people and Elders. Its report calls for services that better reflect Innu language, culture and traditions.",
       "sources": [
         {
-          "name": "Barrick Mining",
-          "url": "https://www.barrick.com/English/news/news-details/2026/barrick-confirms-fatalities-following-attack-at-reko-diq/default.aspx",
-          "publishedAt": "2026-12-05"
-        },
-        {
-          "name": "Barrick release via Stockwatch",
-          "url": "https://www.stockwatch.com/News/Item/U-z9890577-U%21B-20261205/U/B",
-          "publishedAt": "2026-12-05T14:37:00-05:00"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/pakistan-mine-attack-balochistan-foreign-hostages-4ff3de6b25722bbe7c1442e28301a68b",
-          "publishedAt": "2026-12-05"
-        }
-      ],
-      "updatedAt": "2026-12-06T00:01:36.020Z"
-    },
-    {
-      "id": "wall-street-ai-selloff-december-4",
-      "topic": "Markets",
-      "headline": "Nvidia confirms quarterly filing delay after U.S. tech sell-off",
-      "summary": "Nvidia told the U.S. Securities and Exchange Commission on December 4 that it could not file its quarterly report on time and had found serious weaknesses in its financial reporting controls.",
-      "impact": "Nvidia said investors should no longer rely on some earlier assessments of its financial and disclosure controls, but said the weaknesses had not caused misstatements in its past financial statements.",
-      "detail": "Nvidia shares closed down 7.8% Friday after earlier reporting flagged the expected delay. The Nasdaq Composite fell 2.4% and the S&P 500 fell 1.5%. Nvidia says it intends to file within the five-day extension period. Its board investigation is ongoing.",
-      "sources": [
-        {
-          "name": "Nvidia filing with the SEC",
-          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+          "name": "Government of Newfoundland and Labrador",
+          "url": "https://www.gov.nl.ca/releases/2026/exec/1204n02/",
           "publishedAt": "2026-12-04"
         },
+        {
+          "name": "NTV News",
+          "url": "https://ntv.ca/news/inquiry-makes-56-recommendations-to-improve-lives-of-innu-in-child-protection-system/",
+          "publishedAt": "2026-12-04"
+        }
+      ],
+      "updatedAt": "2026-12-06T14:05:42.306Z"
+    },
+    {
+      "id": "us-military-aircraft-crash-hormuz",
+      "topic": "World",
+      "headline": "U.S. investigates military aircraft crash near Strait of Hormuz",
+      "summary": "The U.S. military said it rescued a pilot after a military aircraft went down near the Strait of Hormuz on December 4. It said the pilot was in good condition.",
+      "impact": "The crash occurred near a major shipping route during the U.S. conflict with Iran. The cause has not been confirmed.",
+      "detail": "The Wall Street Journal reported on December 5 that U.S. officials were examining possible friendly fire, among other explanations. That is not a finding of the investigation.",
+      "sources": [
         {
           "name": "The Wall Street Journal",
-          "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645",
-          "publishedAt": "2026-12-05T01:19:00Z"
+          "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94",
+          "publishedAt": "2026-12-05T23:17:00Z"
         },
         {
-          "name": "Reuters via MarketScreener",
-          "url": "https://ca.marketscreener.com/news/wall-street-records-sharp-drop-as-nvidia-sparks-fresh-ai-worries-ce7851d2df8bff22",
-          "publishedAt": "2026-12-04T16:01:00-05:00"
+          "name": "Reuters via ThePrint",
+          "url": "https://theprint.in/world/us-f-16-pilot-in-good-condition-after-fighter-downed-near-iran-us-military-says/3118301/",
+          "publishedAt": "2026-12-05T11:00:00+05:30"
         }
       ],
-      "updatedAt": "2026-12-06T00:01:36.020Z"
-    },
-    {
-      "id": "tsmc-arizona-fifth-fab-groundbreaking",
-      "topic": "Technology",
-      "headline": "TSMC breaks ground on fifth Arizona chip plant",
-      "summary": "Taiwan Semiconductor Manufacturing Company held a December 4 groundbreaking for its fifth advanced chip factory in Arizona and dedicated its expanded Phoenix campus.",
-      "impact": "The new factory is part of a plan to expand U.S. production of advanced chips.",
-      "detail": "TSMC told the Associated Press its planned U.S. investment remains US$265 billion, the total it had already announced. Friday’s groundbreaking marked a construction milestone, not a new US$100 billion commitment.",
-      "sources": [
-        {
-          "name": "TSMC",
-          "url": "https://pr.tsmc.com/english/news/3358",
-          "publishedAt": "2026-12-04"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/trump-tsmc-arizona-jensen-huang-nvidia-66ca03be56e2b6c5606e1bb82b4d3b06",
-          "publishedAt": "2026-12-04T05:01:51Z"
-        }
-      ],
-      "updatedAt": "2026-12-06T00:01:36.020Z"
+      "updatedAt": "2026-12-06T14:05:42.306Z"
     }
   ]
 }
