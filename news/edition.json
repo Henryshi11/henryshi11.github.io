@@ -1,13 +1,65 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-05T14:00:23.580Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-06T00:01:36.020Z",
   "stories": [
+    {
+      "id": "kyiv-residential-damage-december-5",
+      "topic": "World",
+      "headline": "Russian attacks damage Kyiv homes and disrupt power in six regions",
+      "summary": "Russian attacks damaged homes in Kyiv, and Ukraine’s Energy Ministry reported on December 5 that customers in six regions outside the capital lost power.",
+      "impact": "Some Kyiv residents were left with damaged homes while crews elsewhere worked to restore electricity.",
+      "detail": "Ukraine’s State Emergency Service reported damage to six residential buildings in Kyiv’s Dniprovskyi district, according to The Kyiv Independent. The Energy Ministry said air-raid warnings and repeated attacks slowed repair work.",
+      "sources": [
+        {
+          "name": "Ukrainska Pravda, citing Ukraine’s Energy Ministry",
+          "url": "https://www.pravda.com.ua/eng/news/2026/12/05/8066182/",
+          "publishedAt": "2026-12-05T12:20:00+02:00"
+        },
+        {
+          "name": "The Kyiv Independent",
+          "url": "https://kyivindependent.com/ballistic-missiles-slam-kyiv-after-air-raid-alarms-sound/",
+          "publishedAt": "2026-12-04T21:37:00+02:00"
+        },
+        {
+          "name": "Interfax-Ukraine",
+          "url": "https://en.interfax.com.ua/news/general/1247650.html",
+          "publishedAt": "2026-12-05T12:59:00+02:00"
+        }
+      ],
+      "updatedAt": "2026-12-06T00:01:36.020Z"
+    },
+    {
+      "id": "barrick-reko-diq-operations-suspended",
+      "topic": "Business",
+      "headline": "Barrick suspends work at Pakistan’s Reko Diq project after deadly attack",
+      "summary": "Canadian miner Barrick said on December 5 that eight employees and contractors were killed in an attack at its Reko Diq copper and gold project in Pakistan’s Balochistan province.",
+      "impact": "All work at the project is suspended while the company works with Pakistani authorities to secure its remaining staff.",
+      "detail": "Barrick owns half of the project. The company said it notified the families of those killed and that injured colleagues are receiving medical care.",
+      "sources": [
+        {
+          "name": "Barrick Mining",
+          "url": "https://www.barrick.com/English/news/news-details/2026/barrick-confirms-fatalities-following-attack-at-reko-diq/default.aspx",
+          "publishedAt": "2026-12-05"
+        },
+        {
+          "name": "Barrick release via Stockwatch",
+          "url": "https://www.stockwatch.com/News/Item/U-z9890577-U%21B-20261205/U/B",
+          "publishedAt": "2026-12-05T14:37:00-05:00"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/pakistan-mine-attack-balochistan-foreign-hostages-4ff3de6b25722bbe7c1442e28301a68b",
+          "publishedAt": "2026-12-05"
+        }
+      ],
+      "updatedAt": "2026-12-06T00:01:36.020Z"
+    },
     {
       "id": "wall-street-ai-selloff-december-4",
       "topic": "Markets",
       "headline": "Nvidia confirms quarterly filing delay after U.S. tech sell-off",
       "summary": "Nvidia told the U.S. Securities and Exchange Commission on December 4 that it could not file its quarterly report on time and had found serious weaknesses in its financial reporting controls.",
-      "impact": "The company said those weaknesses did not cause errors in earlier financial statements but could allow a significant error to go undetected.",
+      "impact": "Nvidia said investors should no longer rely on some earlier assessments of its financial and disclosure controls, but said the weaknesses had not caused misstatements in its past financial statements.",
       "detail": "Nvidia shares closed down 7.8% Friday after earlier reporting flagged the expected delay. The Nasdaq Composite fell 2.4% and the S&P 500 fell 1.5%. Nvidia says it intends to file within the five-day extension period. Its board investigation is ongoing.",
       "sources": [
         {
@@ -16,9 +68,9 @@
           "publishedAt": "2026-12-04"
         },
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/0c915a08f80750566fd90d8086f9e270",
-          "publishedAt": "2026-12-04T23:19:50Z"
+          "name": "The Wall Street Journal",
+          "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645",
+          "publishedAt": "2026-12-05T01:19:00Z"
         },
         {
           "name": "Reuters via MarketScreener",
@@ -26,38 +78,7 @@
           "publishedAt": "2026-12-04T16:01:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-05T14:00:23.580Z"
-    },
-    {
-      "id": "kyiv-residential-damage-december-5",
-      "topic": "World",
-      "headline": "Russian attack damages homes in Kyiv",
-      "summary": "Kyiv police reported that a Russian attack killed two people and damaged homes and other buildings across four districts of the Ukrainian capital.",
-      "impact": "Some residents were left with damaged homes, and the city’s health department reported treating people injured in the attack.",
-      "detail": "Ukraine’s State Emergency Service reported damage to six residential buildings in Kyiv’s Dniprovskyi district, according to The Kyiv Independent.",
-      "sources": [
-        {
-          "name": "Ukrinform, citing Kyiv police",
-          "url": "https://www.ukrinform.ua/rubric-regions/4191926-dvoe-zagiblih-i-17-postrazdalih-naslidki-atak-rf-z-vecora-zafiksovani-u-cotiroh-rajonah-kieva.html",
-          "publishedAt": "2026-12-05T09:31:00+02:00"
-        },
-        {
-          "name": "Associated Press via ABC News",
-          "url": "https://abcnews.com/International/wireStory/russia-pummels-kyiv-ballistic-missiles-killing-2-wounding-138686127",
-          "publishedAt": "2026-12-05T03:26:00-05:00"
-        },
-        {
-          "name": "The Kyiv Independent",
-          "url": "https://kyivindependent.com/ballistic-missiles-slam-kyiv-after-air-raid-alarms-sound/",
-          "publishedAt": "2026-12-04T21:37:00+02:00"
-        },
-        {
-          "name": "Kyiv Department of Health",
-          "url": "https://health.kyivcity.gov.ua/news/unaslidok-nichnoi-ataky-rosii-na-kyiv-postrazhdaly-shestero-doroslykh-troie-z-nykh-hospitalizovani",
-          "publishedAt": "2026-12-05T09:00:00+02:00"
-        }
-      ],
-      "updatedAt": "2026-12-05T14:00:23.580Z"
+      "updatedAt": "2026-12-06T00:01:36.020Z"
     },
     {
       "id": "tsmc-arizona-fifth-fab-groundbreaking",
@@ -74,36 +95,11 @@
         },
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/66ca03be56e2b6c5606e1bb82b4d3b06",
+          "url": "https://apnews.com/article/trump-tsmc-arizona-jensen-huang-nvidia-66ca03be56e2b6c5606e1bb82b4d3b06",
           "publishedAt": "2026-12-04T05:01:51Z"
         }
       ],
-      "updatedAt": "2026-12-05T14:00:23.580Z"
-    },
-    {
-      "id": "alberta-electoral-boundaries-court-challenge",
-      "topic": "Alberta",
-      "headline": "Alberta NDP challenges new riding map in court",
-      "summary": "Alberta’s opposition NDP filed a court challenge on December 4 against the province’s new electoral map. The party argues the boundaries weaken the voting power of urban residents.",
-      "impact": "The case could affect which ridings Albertans vote in at the next provincial election.",
-      "detail": "Bill 40 received royal assent on December 3 and sets out 91 ridings. The NDP requested expedited proceedings. Its Charter challenge has not been decided.",
-      "sources": [
-        {
-          "name": "Alberta NDP court application",
-          "url": "https://albertandp.ca/documents/8/20261215-2603-26641-Filed-2026-12-04-Originating-Application.pdf",
-          "publishedAt": "2026-12-04"
-        },
-        {
-          "name": "The Canadian Press via CityNews",
-          "url": "https://calgary.citynews.ca/2026/12/04/alberta-ndp-takes-government-to-court-argues-new-election-ridings-violate-rights/",
-          "publishedAt": "2026-12-04T13:32:00-06:00"
-        },
-        {
-          "name": "Government of Alberta",
-          "url": "https://www.alberta.ca/making-updates-to-albertas-electoral-boundaries"
-        }
-      ],
-      "updatedAt": "2026-12-05T14:00:23.580Z"
+      "updatedAt": "2026-12-06T00:01:36.020Z"
     }
   ]
 }
