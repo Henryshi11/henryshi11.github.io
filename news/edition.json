@@ -1,95 +1,89 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-07T00:02:36.380Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-07T14:02:57.647Z",
   "stories": [
+    {
+      "id": "canada-six-federal-byelections-december-2026",
+      "topic": "Canada",
+      "headline": "Six federal ridings vote in Canadian byelections",
+      "summary": "Voters in two Ontario ridings, three Quebec ridings and one Saskatchewan riding are choosing new members of Parliament on December 7. Results are not yet available.",
+      "impact": "The winners will fill six vacant seats in the House of Commons, and the results will provide a local test of support for the federal parties.",
+      "detail": "Voting takes place in Brantford–Brant South, Scarborough North, Laurier–Sainte-Marie, Rosemont–La Petite-Patrie, Saint-Hyacinthe–Bagot–Acton and Yorkton–Melville. Elections Canada lists voter information for each riding.",
+      "sources": [
+        {
+          "name": "Elections Canada",
+          "url": "https://www.elections.ca/content.aspx?dir=2026&document=index&lang=e&section=ele"
+        },
+        {
+          "name": "The Canadian Press via CityNews",
+          "url": "https://toronto.citynews.ca/2026/12/07/federal-byelections-ontario-quebec-saskatchewan/",
+          "publishedAt": "2026-12-07T04:00:00-05:00"
+        }
+      ],
+      "updatedAt": "2026-12-07T14:02:57.647Z"
+    },
     {
       "id": "israel-eisenkot-coalition-december-2026",
       "topic": "World",
-      "headline": "Eisenkot tells Israel’s president he can form a government",
-      "summary": "On December 6, opposition leader Gadi Eisenkot told President Isaac Herzog that four parties had agreed to form the basis of a new government. He said he would seek more support in the coming days.",
-      "impact": "A successful vote in parliament could end Benjamin Netanyahu’s tenure as prime minister. No vote or transfer of power has taken place.",
-      "detail": "Eisenkot notified Herzog before his mandate expired. The Associated Press reported that parliament must vote on the proposed government within seven days of the notification.",
+      "headline": "Israel’s parliament sets a deadline for Eisenkot confidence vote",
+      "summary": "Israel’s parliament says it will schedule a vote on Gadi Eisenkot’s proposed government by December 14. The speaker formally informed lawmakers of the proposal on December 7.",
+      "impact": "If Eisenkot wins the vote, he can replace Benjamin Netanyahu as prime minister. No change of government has taken place.",
+      "detail": "The parliamentary session cannot take place until at least 24 hours after lawmakers receive the coalition agreements. No exact vote date had been announced when this edition was verified.",
       "sources": [
         {
           "name": "The Times of Israel",
-          "url": "https://www.timesofisrael.com/liveblog_entry/full-text-eisenkot-phone-call-to-herzog-announcing-he-has-a-coalition-based-on-the-4-parties-in-his-bloc/",
-          "publishedAt": "2026-12-06T23:46:00+02:00"
+          "url": "https://www.timesofisrael.com/liveblog_entry/knesset-speaker-says-vote-on-eisenkot-government-to-take-place-within-week/",
+          "publishedAt": "2026-12-07T13:46:00+02:00"
         },
         {
-          "name": "Associated Press via ABC News",
-          "url": "https://abcnews.com/International/wireStory/israeli-opposition-leader-gadi-eisenkot-formed-new-government-138700480",
-          "publishedAt": "2026-12-06"
+          "name": "Reuters via MarketScreener",
+          "url": "https://www.marketscreener.com/news/israel-s-netanyahu-closer-to-losing-power-but-rival-eisenkot-still-faces-hurdles-ce7851d3db81f221",
+          "publishedAt": "2026-12-07T07:06:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-07T00:02:36.380Z"
+      "updatedAt": "2026-12-07T14:02:57.647Z"
     },
     {
-      "id": "zaporizhzhia-nuclear-plant-power-restored-december-2026",
-      "topic": "World",
-      "headline": "Zaporizhzhia nuclear plant reconnects to Ukraine’s grid",
-      "summary": "Ukraine’s nuclear operator, Energoatom, reported that a repaired connection to the Ukrainian grid was restored on December 5 after a local ceasefire allowed crews to work.",
-      "impact": "External electricity helps run essential safety systems at Europe’s largest nuclear power plant, which had been relying on emergency generators.",
-      "detail": "The International Atomic Energy Agency brokered the local ceasefire and sent a team to observe the repair work. The agency said the plant had lost its remaining external power connection on November 25. The restored connection is for the plant’s own needs, not a restart of electricity generation.",
+      "id": "lilly-retatrutide-triumph-five-december-2026",
+      "topic": "Health",
+      "headline": "Lilly’s experimental obesity drug beats Zepbound in company-reported trial",
+      "summary": "Eli Lilly said participants with obesity lost an average of 25.7% of their body weight with retatrutide after 80 weeks, compared with 20.3% on Zepbound, in a late-stage head-to-head trial.",
+      "impact": "The experimental drug could offer another option for people with obesity if regulators approve it, but more participants stopped taking it because of side effects.",
+      "detail": "In the company’s initial results, 7.9% stopped retatrutide because of adverse events, versus 3.9% with Zepbound. Lilly said it plans a U.S. regulatory submission in the first quarter of 2027. Retatrutide remains investigational.",
       "sources": [
         {
-          "name": "Energoatom",
-          "url": "https://energoatom.com.ua/news/zaes-vidnovila-zivlennia-vlasnix-potreb-vid-objednanoyi-energosistemi-ukrayini",
-          "publishedAt": "2026-12-05"
+          "name": "Eli Lilly and Company",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs",
+          "publishedAt": "2026-12-07"
         },
         {
-          "name": "The New Voice of Ukraine",
-          "url": "https://english.nv.ua/russian-war/zaporizhzhia-nuclear-plant-restores-power-from-ukraine-s-grid-50665567.html",
-          "publishedAt": "2026-12-06T13:04:00+02:00"
-        },
-        {
-          "name": "International Atomic Energy Agency",
-          "url": "https://www.iaea.org/newscenter/pressreleases/update-378-iaea-director-general-statement-on-situation-in-ukraine",
-          "publishedAt": "2026-12-05"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/lillys-next-generation-obesity-drug-tops-its-current-best-seller-head-to-head-2026-12-07/",
+          "publishedAt": "2026-12-07T11:41:45Z"
         }
       ],
-      "updatedAt": "2026-12-07T00:02:36.380Z"
+      "updatedAt": "2026-12-07T14:02:57.647Z"
     },
     {
-      "id": "post-quantum-cryptography-transition-december-2026",
-      "topic": "Technology",
-      "headline": "OpenAI and Anthropic to speed up encryption upgrades",
-      "summary": "On December 5, OpenAI and Anthropic said they had separately found weaknesses in some internet cryptography while testing unreleased AI models. They said the findings do not affect U.S. post-quantum standards or pose an immediate threat to the public.",
-      "impact": "Both companies now aim to move their own systems to newer standards in the first half of 2027, with critical systems moving earlier.",
-      "detail": "The companies reported the findings to the U.S. government and are withholding technical details. U.S. agencies had already urged organisations to speed up the transition on December 2.",
+      "id": "lg-energy-solution-battery-plant-restarts-december-2026",
+      "topic": "Business",
+      "headline": "LG Energy Solution restarts seven battery plants after cyberattack",
+      "summary": "South Korean battery maker LG Energy Solution said seven of its 15 production facilities were running again on December 7. The company had halted production worldwide after detecting a cyberattack the day before.",
+      "impact": "Production has only partly recovered at a supplier to major automakers, and a full restart date has not been announced.",
+      "detail": "LG Energy Solution said the other plants would restart in stages following safety checks. It did not identify which sites remained idle or provide a financial estimate for the interruption.",
       "sources": [
         {
-          "name": "OpenAI and Anthropic",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
-          "publishedAt": "2026-12-05"
+          "name": "Yonhap News Agency",
+          "url": "https://m-en.yna.co.kr/view/AEN20261207004054320?section=economy-finance/economy",
+          "publishedAt": "2026-12-07T16:38:00+09:00"
         },
-        {
-          "name": "U.S. National Security Agency",
-          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
-          "publishedAt": "2026-12-02"
-        }
-      ],
-      "updatedAt": "2026-12-06T14:05:42.306Z"
-    },
-    {
-      "id": "us-military-aircraft-crash-hormuz",
-      "topic": "World",
-      "headline": "U.S. military says friendly fire likely caused Hormuz aircraft loss",
-      "summary": "On December 6, U.S. Central Command said its preliminary review indicated another U.S. aircraft mistakenly targeted the aircraft that went down near the Strait of Hormuz on December 4.",
-      "impact": "The preliminary finding shifts the investigation toward a U.S. error, but the military has not issued a final conclusion.",
-      "detail": "The pilot was rescued and remained in good condition, according to the military. A full investigation is ongoing.",
-      "sources": [
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c",
-          "publishedAt": "2026-12-06T20:44:15Z"
-        },
-        {
-          "name": "CNN via KESQ",
-          "url": "https://kesq.com/news/national-politics/cnn-us-politics/2026/12/06/us-military-says-friendly-fire-likely-downed-fighter-jet-near-strait-of-hormuz/",
-          "publishedAt": "2026-12-06T14:07:00-08:00"
+          "url": "https://apnews.com/article/korea-lg-battery-cyberattack-hack-ec86433b2652a0286e93b670fc0fda2b",
+          "publishedAt": "2026-12-07"
         }
       ],
-      "updatedAt": "2026-12-07T00:02:36.380Z"
+      "updatedAt": "2026-12-07T14:02:57.647Z"
     }
   ]
 }
