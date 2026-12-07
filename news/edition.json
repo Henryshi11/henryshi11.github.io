@@ -1,7 +1,54 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-06T14:05:42.306Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-07T00:02:36.380Z",
   "stories": [
+    {
+      "id": "israel-eisenkot-coalition-december-2026",
+      "topic": "World",
+      "headline": "Eisenkot tells Israel’s president he can form a government",
+      "summary": "On December 6, opposition leader Gadi Eisenkot told President Isaac Herzog that four parties had agreed to form the basis of a new government. He said he would seek more support in the coming days.",
+      "impact": "A successful vote in parliament could end Benjamin Netanyahu’s tenure as prime minister. No vote or transfer of power has taken place.",
+      "detail": "Eisenkot notified Herzog before his mandate expired. The Associated Press reported that parliament must vote on the proposed government within seven days of the notification.",
+      "sources": [
+        {
+          "name": "The Times of Israel",
+          "url": "https://www.timesofisrael.com/liveblog_entry/full-text-eisenkot-phone-call-to-herzog-announcing-he-has-a-coalition-based-on-the-4-parties-in-his-bloc/",
+          "publishedAt": "2026-12-06T23:46:00+02:00"
+        },
+        {
+          "name": "Associated Press via ABC News",
+          "url": "https://abcnews.com/International/wireStory/israeli-opposition-leader-gadi-eisenkot-formed-new-government-138700480",
+          "publishedAt": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-07T00:02:36.380Z"
+    },
+    {
+      "id": "zaporizhzhia-nuclear-plant-power-restored-december-2026",
+      "topic": "World",
+      "headline": "Zaporizhzhia nuclear plant reconnects to Ukraine’s grid",
+      "summary": "Ukraine’s nuclear operator, Energoatom, reported that a repaired connection to the Ukrainian grid was restored on December 5 after a local ceasefire allowed crews to work.",
+      "impact": "External electricity helps run essential safety systems at Europe’s largest nuclear power plant, which had been relying on emergency generators.",
+      "detail": "The International Atomic Energy Agency brokered the local ceasefire and sent a team to observe the repair work. The agency said the plant had lost its remaining external power connection on November 25. The restored connection is for the plant’s own needs, not a restart of electricity generation.",
+      "sources": [
+        {
+          "name": "Energoatom",
+          "url": "https://energoatom.com.ua/news/zaes-vidnovila-zivlennia-vlasnix-potreb-vid-objednanoyi-energosistemi-ukrayini",
+          "publishedAt": "2026-12-05"
+        },
+        {
+          "name": "The New Voice of Ukraine",
+          "url": "https://english.nv.ua/russian-war/zaporizhzhia-nuclear-plant-restores-power-from-ukraine-s-grid-50665567.html",
+          "publishedAt": "2026-12-06T13:04:00+02:00"
+        },
+        {
+          "name": "International Atomic Energy Agency",
+          "url": "https://www.iaea.org/newscenter/pressreleases/update-378-iaea-director-general-statement-on-situation-in-ukraine",
+          "publishedAt": "2026-12-05"
+        }
+      ],
+      "updatedAt": "2026-12-07T00:02:36.380Z"
+    },
     {
       "id": "post-quantum-cryptography-transition-december-2026",
       "topic": "Technology",
@@ -24,62 +71,25 @@
       "updatedAt": "2026-12-06T14:05:42.306Z"
     },
     {
-      "id": "russian-attacks-ukraine-december-6",
-      "topic": "World",
-      "headline": "New Russian attacks hit communities across Ukraine",
-      "summary": "Ukrainian authorities reported civilian harm in several regions in their December 6 updates, including Zaporizhzhia, Donetsk and Kharkiv.",
-      "impact": "The strikes injured civilians and damaged property in communities already facing repeated attacks.",
-      "detail": "The Kyiv Independent compiled separate updates from regional authorities and the national police. The reports describe multiple incidents rather than a single strike.",
-      "sources": [
-        {
-          "name": "The Kyiv Independent",
-          "url": "https://kyivindependent.com/russian-attacks-kill-13-and-injure-62-over-past-day-as-drones-target-crowd-near-christmas-tree/",
-          "publishedAt": "2026-12-06T14:31:00+02:00"
-        }
-      ],
-      "updatedAt": "2026-12-06T14:05:42.306Z"
-    },
-    {
-      "id": "innu-child-protection-inquiry-final-report",
-      "topic": "Canada",
-      "headline": "Innu child welfare inquiry issues 56 recommendations",
-      "summary": "A public inquiry released its final report in Sheshatshiu on December 4. It recommends 56 changes to improve child and family services for Innu communities in Labrador.",
-      "impact": "Innu Nation and the federal and provincial governments agreed to review the findings together, but have not announced which recommendations they will implement.",
-      "detail": "The inquiry began in 2022 and heard from families, young people and Elders. Its report calls for services that better reflect Innu language, culture and traditions.",
-      "sources": [
-        {
-          "name": "Government of Newfoundland and Labrador",
-          "url": "https://www.gov.nl.ca/releases/2026/exec/1204n02/",
-          "publishedAt": "2026-12-04"
-        },
-        {
-          "name": "NTV News",
-          "url": "https://ntv.ca/news/inquiry-makes-56-recommendations-to-improve-lives-of-innu-in-child-protection-system/",
-          "publishedAt": "2026-12-04"
-        }
-      ],
-      "updatedAt": "2026-12-06T14:05:42.306Z"
-    },
-    {
       "id": "us-military-aircraft-crash-hormuz",
       "topic": "World",
-      "headline": "U.S. investigates military aircraft crash near Strait of Hormuz",
-      "summary": "The U.S. military said it rescued a pilot after a military aircraft went down near the Strait of Hormuz on December 4. It said the pilot was in good condition.",
-      "impact": "The crash occurred near a major shipping route during the U.S. conflict with Iran. The cause has not been confirmed.",
-      "detail": "The Wall Street Journal reported on December 5 that U.S. officials were examining possible friendly fire, among other explanations. That is not a finding of the investigation.",
+      "headline": "U.S. military says friendly fire likely caused Hormuz aircraft loss",
+      "summary": "On December 6, U.S. Central Command said its preliminary review indicated another U.S. aircraft mistakenly targeted the aircraft that went down near the Strait of Hormuz on December 4.",
+      "impact": "The preliminary finding shifts the investigation toward a U.S. error, but the military has not issued a final conclusion.",
+      "detail": "The pilot was rescued and remained in good condition, according to the military. A full investigation is ongoing.",
       "sources": [
         {
-          "name": "The Wall Street Journal",
-          "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94",
-          "publishedAt": "2026-12-05T23:17:00Z"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c",
+          "publishedAt": "2026-12-06T20:44:15Z"
         },
         {
-          "name": "Reuters via ThePrint",
-          "url": "https://theprint.in/world/us-f-16-pilot-in-good-condition-after-fighter-downed-near-iran-us-military-says/3118301/",
-          "publishedAt": "2026-12-05T11:00:00+05:30"
+          "name": "CNN via KESQ",
+          "url": "https://kesq.com/news/national-politics/cnn-us-politics/2026/12/06/us-military-says-friendly-fire-likely-downed-fighter-jet-near-strait-of-hormuz/",
+          "publishedAt": "2026-12-06T14:07:00-08:00"
         }
       ],
-      "updatedAt": "2026-12-06T14:05:42.306Z"
+      "updatedAt": "2026-12-07T00:02:36.380Z"
     }
   ]
 }
