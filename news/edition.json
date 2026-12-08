@@ -1,84 +1,89 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-08T00:01:11.290Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-08T14:05:52Z",
   "stories": [
     {
       "id": "canada-six-federal-byelections-december-2026",
       "topic": "Canada",
-      "headline": "Canada’s six federal byelections await first results",
-      "summary": "Voters in two Ontario ridings, three Quebec ridings and one Saskatchewan riding are choosing new members of Parliament. Elections Canada expects the first preliminary results shortly after 8:30 p.m. Calgary time on December 7.",
-      "impact": "The results will determine who fills six vacant seats in the House of Commons.",
-      "detail": "The races are in Brantford–Brant South, Scarborough North, Laurier–Sainte-Marie, Rosemont–La Petite-Patrie, Saint-Hyacinthe–Bagot–Acton and Yorkton–Melville. The results portal warns that early totals are preliminary.",
+      "headline": "Liberals win three of six federal byelections",
+      "summary": "Preliminary results from the December 7 votes show the Liberals won three seats, the New Democrats two and the Conservatives one. The Liberals picked up seats in Ontario and Quebec but lost a Montreal riding to the NDP.",
+      "impact": "The results widen Prime Minister Mark Carney’s existing majority to a projected 176 seats in the House of Commons.",
+      "detail": "The Liberals gained Brantford–Brant South from the Conservatives and Saint-Hyacinthe–Bagot–Acton from the Bloc Québécois, and held Scarborough North. The NDP gained Laurier–Sainte-Marie and held Rosemont–La Petite-Patrie. The Conservatives held Yorkton–Melville.",
       "sources": [
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/canada-special-elections-carney-c67b0f5c7f57d684450e4b6405d2aaab",
+          "publishedAt": "2026-12-08T06:13:59Z"
+        },
         {
           "name": "Elections Canada",
           "url": "https://enr.elections.ca/ElectoralDistricts.aspx"
         }
       ],
-      "updatedAt": "2026-12-08T00:01:11.290Z"
+      "updatedAt": "2026-12-08T14:05:52Z"
     },
     {
       "id": "israel-eisenkot-coalition-december-2026",
       "topic": "World",
-      "headline": "Eisenkot seeks votes for proposed Israeli government",
-      "summary": "Gadi Eisenkot is trying to shore up support for his proposed minority government. The Times of Israel reported that he met with a lawmaker from his own party who is weighing whether to oppose it.",
-      "impact": "Eisenkot can replace Benjamin Netanyahu only if he wins a confidence vote in parliament.",
-      "detail": "The Knesset speaker says the vote must take place by December 14. No exact date had been announced when this edition was checked, and Netanyahu was still prime minister.",
+      "headline": "Israel’s parliament has until December 14 to vote on Eisenkot government",
+      "summary": "Knesset Speaker Matan Kahana formally notified parliament on December 7 that Gadi Eisenkot was ready to present a government. That started the seven-day window for a confidence vote; an exact date was not announced.",
+      "impact": "Eisenkot can replace caretaker Prime Minister Benjamin Netanyahu only if he wins the vote.",
+      "detail": "The proposal needs a simple majority of votes cast, not necessarily 61 of the Knesset’s 120 members. Eisenkot was still seeking support from United Torah Judaism; without that deal, he could rely on votes or abstentions from outside his proposed government.",
       "sources": [
         {
           "name": "The Times of Israel",
-          "url": "https://www.timesofisrael.com/liveblog_entry/eisenkot-meets-mk-weighing-vote-against-government-as-netanyahu-urges-lawmakers-opposition/",
-          "publishedAt": "2026-12-07T20:22:00+02:00"
+          "url": "https://www.timesofisrael.com/vote-on-new-government-not-expected-before-thursday-as-eisenkot-said-to-be-holding-out-for-utj-deal/",
+          "publishedAt": "2026-12-07T17:21:00+02:00"
         },
         {
-          "name": "The Times of Israel",
-          "url": "https://www.timesofisrael.com/liveblog_entry/knesset-speaker-says-vote-on-eisenkot-government-to-take-place-within-week/",
-          "publishedAt": "2026-12-07T13:46:00+02:00"
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2026/dec/07/israel-government-reactions-eisenkot-netanyahu-confidence-vote-latest-news-updates?page=with:block-6b16ac0c8f08000492cefbfd",
+          "publishedAt": "2026-12-07T15:43:00+01:00"
+        }
+      ],
+      "updatedAt": "2026-12-08T14:05:52Z"
+    },
+    {
+      "id": "eu-cloud-gatekeepers-december-2026",
+      "topic": "Technology",
+      "headline": "EU brings AWS and Azure under its digital gatekeeper rules",
+      "summary": "The European Commission designated Amazon Web Services and Microsoft Azure as the first cloud computing gatekeepers under the Digital Markets Act. The companies have six months to bring those services into compliance.",
+      "impact": "The rules aim to make it easier for European businesses to use multiple cloud providers or switch providers.",
+      "detail": "The Commission cited the companies’ longstanding market positions and proprietary features that make switching difficult. A separate inquiry into whether existing rules adequately address barriers to cloud competition remains open.",
+      "sources": [
+        {
+          "name": "European Commission",
+          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en?prefLang=pt",
+          "publishedAt": "2026-12-08"
         },
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/israels-netanyahu-closer-losing-power-rival-eisenkot-still-faces-hurdles-2026-12-07/",
-          "publishedAt": "2026-12-07T12:04:23Z"
+          "url": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+          "publishedAt": "2026-12-08T08:05:29Z"
         }
       ],
-      "updatedAt": "2026-12-08T00:01:11.290Z"
+      "updatedAt": "2026-12-08T14:05:52Z"
     },
     {
-      "id": "us-aviation-safety-agreement-december-2026",
-      "topic": "U.S.",
-      "headline": "U.S. lawmakers reach deal on aircraft safety bill",
-      "summary": "House and Senate committee leaders agreed on a bipartisan aviation safety bill. It would require aircraft already mandated to broadcast their positions to also receive nearby traffic signals by the end of 2031.",
-      "impact": "If Congress passes the bill and it becomes law, pilots on covered flights would have better information about nearby aircraft.",
-      "detail": "The agreement follows a 2025 midair collision near Reagan National Airport. It also calls for updated air traffic controller training and reporting procedures. The agreement itself does not create a new legal requirement.",
+      "id": "canada-october-2026-goods-trade",
+      "topic": "Economy",
+      "headline": "Canada’s goods trade surplus narrows as U.S. exports fall",
+      "summary": "Canada’s merchandise trade surplus fell to about C$4.5 billion in October. Statistics Canada data released December 8 showed exports fell 1.6% from September while imports fell 0.2%.",
+      "impact": "Sales to the United States fell 5.4%; increased shipments to other countries only partly offset the decline.",
+      "detail": "Lower gold and aircraft shipments drove much of the decline in exports to the U.S. Shipments to other markets rose 7.3%, aided by gold exports to the United Kingdom and Hong Kong. The merchandise figures cover goods, not services.",
       "sources": [
         {
-          "name": "U.S. House Committee on Transportation and Infrastructure",
-          "url": "https://transportation.house.gov/news/documentsingle.aspx?DocumentID=410366",
-          "publishedAt": "2026-12-07"
-        }
-      ],
-      "updatedAt": "2026-12-08T00:01:11.290Z"
-    },
-    {
-      "id": "uk-ukraine-support-burnham-zelenskyy-december-2026",
-      "topic": "World",
-      "headline": "Britain pledges more military aid as Zelenskyy visits London",
-      "summary": "British Prime Minister Andy Burnham pledged further military support for Ukraine on December 7 and met President Volodymyr Zelenskyy in London. The two leaders urged Russia to engage in negotiations.",
-      "impact": "Britain’s support comes as Ukraine seeks more help protecting its energy infrastructure this winter.",
-      "detail": "Downing Street said both leaders wanted clear security guarantees for Ukraine in any peace agreement. Burnham also said Britain would keep working with European partners on ways to use frozen Russian assets.",
-      "sources": [
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/2f0247d2509be9571da8c6d4e2fa473c",
-          "publishedAt": "2026-12-07T09:25:16Z"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/canadas-trade-surplus-narrows-october-stays-strong-energy-prices-2026-12-08/",
+          "publishedAt": "2026-12-08"
         },
         {
-          "name": "UK Prime Minister’s Office",
-          "url": "https://www.gov.uk/government/news/pm-meeting-with-president-zelenskyy-of-ukraine-7-december-2026",
-          "publishedAt": "2026-12-07"
+          "name": "The Wall Street Journal",
+          "url": "https://www.wsj.com/economy/trade/canada-goods-trade-surplus-narrows-in-october-bd3f1685",
+          "publishedAt": "2026-12-08"
         }
       ],
-      "updatedAt": "2026-12-08T00:01:11.290Z"
+      "updatedAt": "2026-12-08T14:05:52Z"
     }
   ]
 }
