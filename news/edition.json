@@ -1,89 +1,84 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-07T14:02:57.647Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-08T00:01:11.290Z",
   "stories": [
     {
       "id": "canada-six-federal-byelections-december-2026",
       "topic": "Canada",
-      "headline": "Six federal ridings vote in Canadian byelections",
-      "summary": "Voters in two Ontario ridings, three Quebec ridings and one Saskatchewan riding are choosing new members of Parliament on December 7. Results are not yet available.",
-      "impact": "The winners will fill six vacant seats in the House of Commons, and the results will provide a local test of support for the federal parties.",
-      "detail": "Voting takes place in Brantford–Brant South, Scarborough North, Laurier–Sainte-Marie, Rosemont–La Petite-Patrie, Saint-Hyacinthe–Bagot–Acton and Yorkton–Melville. Elections Canada lists voter information for each riding.",
+      "headline": "Canada’s six federal byelections await first results",
+      "summary": "Voters in two Ontario ridings, three Quebec ridings and one Saskatchewan riding are choosing new members of Parliament. Elections Canada expects the first preliminary results shortly after 8:30 p.m. Calgary time on December 7.",
+      "impact": "The results will determine who fills six vacant seats in the House of Commons.",
+      "detail": "The races are in Brantford–Brant South, Scarborough North, Laurier–Sainte-Marie, Rosemont–La Petite-Patrie, Saint-Hyacinthe–Bagot–Acton and Yorkton–Melville. The results portal warns that early totals are preliminary.",
       "sources": [
         {
           "name": "Elections Canada",
-          "url": "https://www.elections.ca/content.aspx?dir=2026&document=index&lang=e&section=ele"
-        },
-        {
-          "name": "The Canadian Press via CityNews",
-          "url": "https://toronto.citynews.ca/2026/12/07/federal-byelections-ontario-quebec-saskatchewan/",
-          "publishedAt": "2026-12-07T04:00:00-05:00"
+          "url": "https://enr.elections.ca/ElectoralDistricts.aspx"
         }
       ],
-      "updatedAt": "2026-12-07T14:02:57.647Z"
+      "updatedAt": "2026-12-08T00:01:11.290Z"
     },
     {
       "id": "israel-eisenkot-coalition-december-2026",
       "topic": "World",
-      "headline": "Israel’s parliament sets a deadline for Eisenkot confidence vote",
-      "summary": "Israel’s parliament says it will schedule a vote on Gadi Eisenkot’s proposed government by December 14. The speaker formally informed lawmakers of the proposal on December 7.",
-      "impact": "If Eisenkot wins the vote, he can replace Benjamin Netanyahu as prime minister. No change of government has taken place.",
-      "detail": "The parliamentary session cannot take place until at least 24 hours after lawmakers receive the coalition agreements. No exact vote date had been announced when this edition was verified.",
+      "headline": "Eisenkot seeks votes for proposed Israeli government",
+      "summary": "Gadi Eisenkot is trying to shore up support for his proposed minority government. The Times of Israel reported that he met with a lawmaker from his own party who is weighing whether to oppose it.",
+      "impact": "Eisenkot can replace Benjamin Netanyahu only if he wins a confidence vote in parliament.",
+      "detail": "The Knesset speaker says the vote must take place by December 14. No exact date had been announced when this edition was checked, and Netanyahu was still prime minister.",
       "sources": [
+        {
+          "name": "The Times of Israel",
+          "url": "https://www.timesofisrael.com/liveblog_entry/eisenkot-meets-mk-weighing-vote-against-government-as-netanyahu-urges-lawmakers-opposition/",
+          "publishedAt": "2026-12-07T20:22:00+02:00"
+        },
         {
           "name": "The Times of Israel",
           "url": "https://www.timesofisrael.com/liveblog_entry/knesset-speaker-says-vote-on-eisenkot-government-to-take-place-within-week/",
           "publishedAt": "2026-12-07T13:46:00+02:00"
         },
         {
-          "name": "Reuters via MarketScreener",
-          "url": "https://www.marketscreener.com/news/israel-s-netanyahu-closer-to-losing-power-but-rival-eisenkot-still-faces-hurdles-ce7851d3db81f221",
-          "publishedAt": "2026-12-07T07:06:00-05:00"
-        }
-      ],
-      "updatedAt": "2026-12-07T14:02:57.647Z"
-    },
-    {
-      "id": "lilly-retatrutide-triumph-five-december-2026",
-      "topic": "Health",
-      "headline": "Lilly’s experimental obesity drug beats Zepbound in company-reported trial",
-      "summary": "Eli Lilly said participants with obesity lost an average of 25.7% of their body weight with retatrutide after 80 weeks, compared with 20.3% on Zepbound, in a late-stage head-to-head trial.",
-      "impact": "The experimental drug could offer another option for people with obesity if regulators approve it, but more participants stopped taking it because of side effects.",
-      "detail": "In the company’s initial results, 7.9% stopped retatrutide because of adverse events, versus 3.9% with Zepbound. Lilly said it plans a U.S. regulatory submission in the first quarter of 2027. Retatrutide remains investigational.",
-      "sources": [
-        {
-          "name": "Eli Lilly and Company",
-          "url": "https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs",
-          "publishedAt": "2026-12-07"
-        },
-        {
           "name": "Reuters",
-          "url": "https://www.reuters.com/legal/litigation/lillys-next-generation-obesity-drug-tops-its-current-best-seller-head-to-head-2026-12-07/",
-          "publishedAt": "2026-12-07T11:41:45Z"
+          "url": "https://www.reuters.com/world/israels-netanyahu-closer-losing-power-rival-eisenkot-still-faces-hurdles-2026-12-07/",
+          "publishedAt": "2026-12-07T12:04:23Z"
         }
       ],
-      "updatedAt": "2026-12-07T14:02:57.647Z"
+      "updatedAt": "2026-12-08T00:01:11.290Z"
     },
     {
-      "id": "lg-energy-solution-battery-plant-restarts-december-2026",
-      "topic": "Business",
-      "headline": "LG Energy Solution restarts seven battery plants after cyberattack",
-      "summary": "South Korean battery maker LG Energy Solution said seven of its 15 production facilities were running again on December 7. The company had halted production worldwide after detecting a cyberattack the day before.",
-      "impact": "Production has only partly recovered at a supplier to major automakers, and a full restart date has not been announced.",
-      "detail": "LG Energy Solution said the other plants would restart in stages following safety checks. It did not identify which sites remained idle or provide a financial estimate for the interruption.",
+      "id": "us-aviation-safety-agreement-december-2026",
+      "topic": "U.S.",
+      "headline": "U.S. lawmakers reach deal on aircraft safety bill",
+      "summary": "House and Senate committee leaders agreed on a bipartisan aviation safety bill. It would require aircraft already mandated to broadcast their positions to also receive nearby traffic signals by the end of 2031.",
+      "impact": "If Congress passes the bill and it becomes law, pilots on covered flights would have better information about nearby aircraft.",
+      "detail": "The agreement follows a 2025 midair collision near Reagan National Airport. It also calls for updated air traffic controller training and reporting procedures. The agreement itself does not create a new legal requirement.",
       "sources": [
         {
-          "name": "Yonhap News Agency",
-          "url": "https://m-en.yna.co.kr/view/AEN20261207004054320?section=economy-finance/economy",
-          "publishedAt": "2026-12-07T16:38:00+09:00"
-        },
+          "name": "U.S. House Committee on Transportation and Infrastructure",
+          "url": "https://transportation.house.gov/news/documentsingle.aspx?DocumentID=410366",
+          "publishedAt": "2026-12-07"
+        }
+      ],
+      "updatedAt": "2026-12-08T00:01:11.290Z"
+    },
+    {
+      "id": "uk-ukraine-support-burnham-zelenskyy-december-2026",
+      "topic": "World",
+      "headline": "Britain pledges more military aid as Zelenskyy visits London",
+      "summary": "British Prime Minister Andy Burnham pledged further military support for Ukraine on December 7 and met President Volodymyr Zelenskyy in London. The two leaders urged Russia to engage in negotiations.",
+      "impact": "Britain’s support comes as Ukraine seeks more help protecting its energy infrastructure this winter.",
+      "detail": "Downing Street said both leaders wanted clear security guarantees for Ukraine in any peace agreement. Burnham also said Britain would keep working with European partners on ways to use frozen Russian assets.",
+      "sources": [
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/korea-lg-battery-cyberattack-hack-ec86433b2652a0286e93b670fc0fda2b",
+          "url": "https://apnews.com/article/2f0247d2509be9571da8c6d4e2fa473c",
+          "publishedAt": "2026-12-07T09:25:16Z"
+        },
+        {
+          "name": "UK Prime Minister’s Office",
+          "url": "https://www.gov.uk/government/news/pm-meeting-with-president-zelenskyy-of-ukraine-7-december-2026",
           "publishedAt": "2026-12-07"
         }
       ],
-      "updatedAt": "2026-12-07T14:02:57.647Z"
+      "updatedAt": "2026-12-08T00:01:11.290Z"
     }
   ]
 }
