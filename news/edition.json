@@ -1,99 +1,95 @@
 {
-  "edition": "evening",
+  "edition": "morning",
+  "updatedAt": "2026-12-09T14:05:08Z",
   "stories": [
     {
-      "id": "canada-six-federal-byelections-december-2026",
-      "topic": "Canada",
-      "headline": "Liberals win three of six federal byelections",
-      "summary": "Preliminary results from the December 7 votes show the Liberals won three seats, the New Democrats two and the Conservatives one. The Liberals picked up seats in Ontario and Quebec but lost a Montreal riding to the NDP.",
-      "impact": "The results widen Prime Minister Mark Carney’s existing majority to a projected 176 seats in the House of Commons.",
-      "detail": "The Liberals gained Brantford–Brant South from the Conservatives and Saint-Hyacinthe–Bagot–Acton from the Bloc Québécois, and held Scarborough North. The NDP gained Laurier–Sainte-Marie and held Rosemont–La Petite-Patrie. The Conservatives held Yorkton–Melville. On December 8, Carney congratulated the winners.",
+      "id": "bank-of-canada-rate-decision-december-2026",
+      "topic": "Economy",
+      "headline": "Bank of Canada due to announce its final rate decision of 2026",
+      "summary": "The Bank of Canada is scheduled to announce its decision at 8:45 a.m. Calgary time on December 9. The policy rate was 2.50% ahead of the announcement.",
+      "impact": "A hike could raise borrowing costs for Canadians with variable-rate loans and lines of credit.",
+      "detail": "In a Reuters poll published December 4, 24 of 30 economists expected a quarter-point increase to 2.75%. That was a forecast, not the Bank’s decision. The Bank last raised its policy rate on October 28.",
       "sources": [
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/canada-special-elections-carney-c67b0f5c7f57d684450e4b6405d2aaab",
-          "publishedAt": "2026-12-08T06:13:59Z"
+          "name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+          "publishedAt": "2026-12-09"
         },
         {
-          "name": "Elections Canada",
-          "url": "https://enr.elections.ca/ElectoralDistricts.aspx"
+          "name": "Reuters via MarketScreener",
+          "url": "https://ca.marketscreener.com/news/bank-of-canada-to-raise-interest-rates-on-december-9-and-again-next-year-ce7851d2dd8af523",
+          "publishedAt": "2026-12-04T09:03:00-05:00"
         },
         {
-          "name": "The Canadian Press via Global News",
-          "url": "https://globalnews.ca/news/12183250/byelections-2026-results/",
-          "publishedAt": "2026-12-07T23:39:00-05:00"
+          "name": "Bank of Canada October decision",
+          "url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+          "publishedAt": "2026-10-28"
         }
       ],
-      "updatedAt": "2026-12-09T00:01:23Z"
-    },
-    {
-      "id": "germany-afd-saxony-anhalt-premier-december-2026",
-      "topic": "Europe",
-      "headline": "AfD takes power in Germany’s Saxony-Anhalt",
-      "summary": "Saxony-Anhalt’s parliament elected Alternative for Germany lawmaker Ulrich Siegmund as state premier on December 8. He won 44 votes in the 83-seat assembly on the second ballot and was sworn in.",
-      "impact": "It is the first time since World War II that a far-right party has taken control of a German state government.",
-      "detail": "The AfD won nearly 44% of the vote in September’s state election but did not have a majority in the assembly. Siegmund subsequently needed votes from outside his own party in the secret ballot.",
-      "sources": [
-        {
-          "name": "Saxony-Anhalt State Parliament",
-          "url": "https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident",
-          "publishedAt": "2026-12-08"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/germanys-far-right-afd-party-bids-win-power-saxony-anhalt-2026-12-08/",
-          "publishedAt": "2026-12-08T06:08:45Z"
-        }
-      ],
-      "updatedAt": "2026-12-09T00:01:23Z"
+      "updatedAt": "2026-12-09T14:05:08Z"
     },
     {
       "id": "israel-eisenkot-coalition-december-2026",
       "topic": "World",
-      "headline": "United Torah Judaism advances talks with Israel’s Eisenkot",
-      "summary": "United Torah Judaism said Rabbi Dov Lando had authorized its lawmakers to advance coalition talks with Gadi Eisenkot’s Yashar party on December 8. An agreement and a parliamentary confidence vote were still pending.",
-      "impact": "A deal could make it easier for Eisenkot to secure the votes he needs to replace caretaker Prime Minister Benjamin Netanyahu.",
-      "detail": "The talks include terms for military service for ultra-Orthodox Israelis. The Knesset has until December 14 to vote. Thursday was a possibility, not a confirmed date.",
+      "headline": "Eisenkot signs coalition deal ahead of Israeli confidence vote",
+      "summary": "Gadi Eisenkot’s Yashar party and United Torah Judaism said on December 9 that they had signed a coalition agreement. Israel’s parliament is scheduled to vote on the proposed government on December 10.",
+      "impact": "The agreement gives Eisenkot more support in his bid to replace Benjamin Netanyahu, but he still needs to win the vote.",
+      "detail": "United Torah Judaism had been a longtime Netanyahu ally. It holds seven seats in the 120-member Knesset. The deal does not by itself install a new government.",
       "sources": [
         {
-          "name": "The Jerusalem Post",
-          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917476",
-          "publishedAt": "2026-12-08T10:15:00+02:00"
+          "name": "The Times of Israel",
+          "url": "https://www.timesofisrael.com/liveblog_entry/in-major-breakthrough-eisenkots-yashar-inks-coalition-deal-with-utj-breaking-netanyahus-long-standing-political-bloc/",
+          "publishedAt": "2026-12-09T15:02:00+02:00"
         },
         {
-          "name": "The Times of Israel",
-          "url": "https://www.timesofisrael.com/top-utj-rabbi-tells-party-to-advance-talks-with-eisenkot-paving-way-into-coalition/",
-          "publishedAt": "2026-12-08T14:23:00+02:00"
-        },
-        {
-          "name": "The Times of Israel",
-          "url": "https://www.timesofisrael.com/vote-on-new-government-not-expected-before-thursday-as-eisenkot-said-to-be-holding-out-for-utj-deal/",
-          "publishedAt": "2026-12-07T17:21:00+02:00"
+          "name": "Reuters via Investing.com",
+          "url": "https://www.investing.com/news/stock-market-news/israels-eisenkot-seals-coalition-deal-with-ultraorthodox-party-in-major-step-toward-ousting-netanyahu-5076431",
+          "publishedAt": "2026-12-09T07:59:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-09T00:01:23Z"
+      "updatedAt": "2026-12-09T14:05:08Z"
     },
     {
-      "id": "eu-cloud-gatekeepers-december-2026",
-      "topic": "Technology",
-      "headline": "EU brings AWS and Azure under its digital gatekeeper rules",
-      "summary": "The European Commission designated Amazon Web Services and Microsoft Azure as the first cloud computing gatekeepers under the Digital Markets Act. The companies have six months to bring those services into compliance.",
-      "impact": "The rules aim to make it easier for European businesses to use multiple cloud providers or switch providers.",
-      "detail": "The Commission cited technical barriers that can make switching cloud providers difficult. Amazon told Reuters it would challenge the decision in court. Microsoft objected that the designation did not include Google Cloud. A separate EU inquiry into barriers to cloud competition remains open.",
+      "id": "canada-india-trade-investment-talks-december-2026",
+      "topic": "Trade",
+      "headline": "India seeks Canadian investment pledge in trade talks",
+      "summary": "India’s high commissioner to Canada told Reuters on December 8 that India wants a long-term investment commitment as part of a trade agreement. In return, India is considering duty-free quotas for Canadian crops such as lentils and yellow peas.",
+      "impact": "A deal could give Canadian farmers better access to India, but the size of the quotas and investment commitments is still under negotiation.",
+      "detail": "The envoy said India wants Canada to match or exceed the US$100 billion investment pledge made by a European trade bloc over 15 to 20 years. Ottawa confirmed Prime Minister Narendra Modi is due in Toronto on December 11 and Ottawa on December 12. Canada has not announced an agreement.",
       "sources": [
         {
-          "name": "European Commission",
-          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en?prefLang=hu",
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/india/india-seeks-canada-investment-pledge-return-market-access-trade-deal-envoy-says-2026-12-08/",
+          "publishedAt": "2026-12-08T23:49:19Z"
+        },
+        {
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/04/prime-minister-carney-welcome-prime-minister-india-narendra-modi",
+          "publishedAt": "2026-12-04"
+        }
+      ],
+      "updatedAt": "2026-12-09T14:05:08Z"
+    },
+    {
+      "id": "us-nvidia-server-export-indictment-december-2026",
+      "topic": "Technology",
+      "headline": "U.S. adds defendant in Nvidia server export case",
+      "summary": "The U.S. Justice Department unsealed an indictment on December 8 charging executive Shuwei Shao with conspiring to divert servers containing Nvidia technology to China in violation of U.S. export controls.",
+      "impact": "The new charge broadens an existing case about how restricted AI hardware reached buyers in China, according to prosecutors.",
+      "detail": "Prosecutors allege Shao worked on behalf of Singapore-based Megaspeed and its customers, alongside two men charged in March. The indictment is an accusation; the defendants are presumed innocent.",
+      "sources": [
+        {
+          "name": "U.S. Department of Justice",
+          "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
           "publishedAt": "2026-12-08"
         },
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
-          "publishedAt": "2026-12-08T08:05:29Z"
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/chinese-executive-indictment-megaspeed-diverting-chips-china/",
+          "publishedAt": "2026-12-08T13:41:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-09T00:01:23Z"
+      "updatedAt": "2026-12-09T14:05:08Z"
     }
-  ],
-  "updatedAt": "2026-12-09T00:01:23Z"
+  ]
 }
