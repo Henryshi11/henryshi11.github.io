@@ -1,6 +1,5 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-08T14:05:52Z",
+  "edition": "evening",
   "stories": [
     {
       "id": "canada-six-federal-byelections-december-2026",
@@ -8,7 +7,7 @@
       "headline": "Liberals win three of six federal byelections",
       "summary": "Preliminary results from the December 7 votes show the Liberals won three seats, the New Democrats two and the Conservatives one. The Liberals picked up seats in Ontario and Quebec but lost a Montreal riding to the NDP.",
       "impact": "The results widen Prime Minister Mark Carney’s existing majority to a projected 176 seats in the House of Commons.",
-      "detail": "The Liberals gained Brantford–Brant South from the Conservatives and Saint-Hyacinthe–Bagot–Acton from the Bloc Québécois, and held Scarborough North. The NDP gained Laurier–Sainte-Marie and held Rosemont–La Petite-Patrie. The Conservatives held Yorkton–Melville.",
+      "detail": "The Liberals gained Brantford–Brant South from the Conservatives and Saint-Hyacinthe–Bagot–Acton from the Bloc Québécois, and held Scarborough North. The NDP gained Laurier–Sainte-Marie and held Rosemont–La Petite-Patrie. The Conservatives held Yorkton–Melville. On December 8, Carney congratulated the winners.",
       "sources": [
         {
           "name": "Associated Press",
@@ -18,30 +17,61 @@
         {
           "name": "Elections Canada",
           "url": "https://enr.elections.ca/ElectoralDistricts.aspx"
+        },
+        {
+          "name": "The Canadian Press via Global News",
+          "url": "https://globalnews.ca/news/12183250/byelections-2026-results/",
+          "publishedAt": "2026-12-07T23:39:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-08T14:05:52Z"
+      "updatedAt": "2026-12-09T00:01:23Z"
+    },
+    {
+      "id": "germany-afd-saxony-anhalt-premier-december-2026",
+      "topic": "Europe",
+      "headline": "AfD takes power in Germany’s Saxony-Anhalt",
+      "summary": "Saxony-Anhalt’s parliament elected Alternative for Germany lawmaker Ulrich Siegmund as state premier on December 8. He won 44 votes in the 83-seat assembly on the second ballot and was sworn in.",
+      "impact": "It is the first time since World War II that a far-right party has taken control of a German state government.",
+      "detail": "The AfD won nearly 44% of the vote in September’s state election but did not have a majority in the assembly. Siegmund subsequently needed votes from outside his own party in the secret ballot.",
+      "sources": [
+        {
+          "name": "Saxony-Anhalt State Parliament",
+          "url": "https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/germanys-far-right-afd-party-bids-win-power-saxony-anhalt-2026-12-08/",
+          "publishedAt": "2026-12-08T06:08:45Z"
+        }
+      ],
+      "updatedAt": "2026-12-09T00:01:23Z"
     },
     {
       "id": "israel-eisenkot-coalition-december-2026",
       "topic": "World",
-      "headline": "Israel’s parliament has until December 14 to vote on Eisenkot government",
-      "summary": "Knesset Speaker Matan Kahana formally notified parliament on December 7 that Gadi Eisenkot was ready to present a government. That started the seven-day window for a confidence vote; an exact date was not announced.",
-      "impact": "Eisenkot can replace caretaker Prime Minister Benjamin Netanyahu only if he wins the vote.",
-      "detail": "The proposal needs a simple majority of votes cast, not necessarily 61 of the Knesset’s 120 members. Eisenkot was still seeking support from United Torah Judaism; without that deal, he could rely on votes or abstentions from outside his proposed government.",
+      "headline": "United Torah Judaism advances talks with Israel’s Eisenkot",
+      "summary": "United Torah Judaism said Rabbi Dov Lando had authorized its lawmakers to advance coalition talks with Gadi Eisenkot’s Yashar party on December 8. An agreement and a parliamentary confidence vote were still pending.",
+      "impact": "A deal could make it easier for Eisenkot to secure the votes he needs to replace caretaker Prime Minister Benjamin Netanyahu.",
+      "detail": "The talks include terms for military service for ultra-Orthodox Israelis. The Knesset has until December 14 to vote. Thursday was a possibility, not a confirmed date.",
       "sources": [
+        {
+          "name": "The Jerusalem Post",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917476",
+          "publishedAt": "2026-12-08T10:15:00+02:00"
+        },
+        {
+          "name": "The Times of Israel",
+          "url": "https://www.timesofisrael.com/top-utj-rabbi-tells-party-to-advance-talks-with-eisenkot-paving-way-into-coalition/",
+          "publishedAt": "2026-12-08T14:23:00+02:00"
+        },
         {
           "name": "The Times of Israel",
           "url": "https://www.timesofisrael.com/vote-on-new-government-not-expected-before-thursday-as-eisenkot-said-to-be-holding-out-for-utj-deal/",
           "publishedAt": "2026-12-07T17:21:00+02:00"
-        },
-        {
-          "name": "The Guardian",
-          "url": "https://www.theguardian.com/world/live/2026/dec/07/israel-government-reactions-eisenkot-netanyahu-confidence-vote-latest-news-updates?page=with:block-6b16ac0c8f08000492cefbfd",
-          "publishedAt": "2026-12-07T15:43:00+01:00"
         }
       ],
-      "updatedAt": "2026-12-08T14:05:52Z"
+      "updatedAt": "2026-12-09T00:01:23Z"
     },
     {
       "id": "eu-cloud-gatekeepers-december-2026",
@@ -49,11 +79,11 @@
       "headline": "EU brings AWS and Azure under its digital gatekeeper rules",
       "summary": "The European Commission designated Amazon Web Services and Microsoft Azure as the first cloud computing gatekeepers under the Digital Markets Act. The companies have six months to bring those services into compliance.",
       "impact": "The rules aim to make it easier for European businesses to use multiple cloud providers or switch providers.",
-      "detail": "The Commission cited the companies’ longstanding market positions and proprietary features that make switching difficult. A separate inquiry into whether existing rules adequately address barriers to cloud competition remains open.",
+      "detail": "The Commission cited technical barriers that can make switching cloud providers difficult. Amazon told Reuters it would challenge the decision in court. Microsoft objected that the designation did not include Google Cloud. A separate EU inquiry into barriers to cloud competition remains open.",
       "sources": [
         {
           "name": "European Commission",
-          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en?prefLang=pt",
+          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en?prefLang=hu",
           "publishedAt": "2026-12-08"
         },
         {
@@ -62,28 +92,8 @@
           "publishedAt": "2026-12-08T08:05:29Z"
         }
       ],
-      "updatedAt": "2026-12-08T14:05:52Z"
-    },
-    {
-      "id": "canada-october-2026-goods-trade",
-      "topic": "Economy",
-      "headline": "Canada’s goods trade surplus narrows as U.S. exports fall",
-      "summary": "Canada’s merchandise trade surplus fell to about C$4.5 billion in October. Statistics Canada data released December 8 showed exports fell 1.6% from September while imports fell 0.2%.",
-      "impact": "Sales to the United States fell 5.4%; increased shipments to other countries only partly offset the decline.",
-      "detail": "Lower gold and aircraft shipments drove much of the decline in exports to the U.S. Shipments to other markets rose 7.3%, aided by gold exports to the United Kingdom and Hong Kong. The merchandise figures cover goods, not services.",
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/americas/canadas-trade-surplus-narrows-october-stays-strong-energy-prices-2026-12-08/",
-          "publishedAt": "2026-12-08"
-        },
-        {
-          "name": "The Wall Street Journal",
-          "url": "https://www.wsj.com/economy/trade/canada-goods-trade-surplus-narrows-in-october-bd3f1685",
-          "publishedAt": "2026-12-08"
-        }
-      ],
-      "updatedAt": "2026-12-08T14:05:52Z"
+      "updatedAt": "2026-12-09T00:01:23Z"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-09T00:01:23Z"
 }
