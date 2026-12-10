@@ -1,7 +1,33 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-10T00:05:07Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-10T14:00:29Z",
   "stories": [
+    {
+      "id": "us-federal-funding-deadline-december-2026",
+      "topic": "U.S.",
+      "headline": "U.S. Congress faces Friday deadline to avoid a partial shutdown",
+      "summary": "The House passed a bill on December 9 to extend federal funding through March 19, but the Senate failed to advance a separate, broader package that day. Current funding expires at midnight Friday, December 11.",
+      "impact": "Federal agencies that rely on the expiring funds could interrupt some services this weekend if no extension becomes law.",
+      "detail": "The House measure passed 344–74. After the vote on the broader package failed, Senate Majority Leader John Thune took a procedural step toward a Senate vote on the House measure. That step did not pass the bill.",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/government/divided-us-congress-lurches-toward-weekend-government-shutdown-2026-12-10/",
+          "publishedAt": "2026-12-10T11:11:50Z"
+        },
+        {
+          "name": "U.S. Senate Daily Press Gallery",
+          "url": "https://www.dailypress.senate.gov/wednesday-december-9-2026/",
+          "publishedAt": "2026-12-09"
+        },
+        {
+          "name": "U.S. House of Representatives Clerk",
+          "url": "https://clerk.house.gov/Votes/2026343",
+          "publishedAt": "2026-12-09"
+        }
+      ],
+      "updatedAt": "2026-12-10T14:00:29Z"
+    },
     {
       "id": "bank-of-canada-rate-decision-december-2026",
       "topic": "Economy",
@@ -28,67 +54,46 @@
       "updatedAt": "2026-12-10T00:05:07Z"
     },
     {
-      "id": "canada-north-star-foreign-policy-december-2026",
-      "topic": "Canada",
-      "headline": "Canada unveils strategy to reduce reliance on the U.S.",
-      "summary": "Foreign Affairs Minister Anita Anand released the North Star strategy on December 9. It calls for widening Canada’s trade and security partnerships while continuing to work with Washington.",
-      "impact": "The strategy directs Ottawa to help Canadian businesses reach more markets, reducing their exposure to disruptions in U.S. trade over time.",
-      "detail": "Ottawa aims to double non-U.S. exports over the next decade and deepen cooperation with trusted partners in areas including critical minerals, energy and technology. The strategy identifies closer cooperation with the U.S. on continental defence and border security as a goal.",
-      "sources": [
-        {
-          "name": "Global Affairs Canada",
-          "url": "https://www.canada.ca/en/global-affairs/news/2026/12/minister-anand-launches-north-star-canadas-foreign-policy-to-strengthen-canadian-strategic-autonomy-and-national-resilience.html",
-          "publishedAt": "2026-12-09"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/canada-foreign-policy-carney-trump-davos-anand-19c5f4b44bedcc568ab3fa7093ba4fa8",
-          "publishedAt": "2026-12-09T16:30:43Z"
-        }
-      ],
-      "updatedAt": "2026-12-10T00:05:07Z"
-    },
-    {
       "id": "israel-eisenkot-coalition-december-2026",
       "topic": "World",
-      "headline": "Israel sets Thursday confidence vote on Eisenkot’s government",
-      "summary": "Israel’s parliament scheduled a confidence vote for 5:30 p.m. local time on December 10 after Gadi Eisenkot’s Yashar party reached a coalition deal with United Torah Judaism on December 9.",
-      "impact": "A win would make Eisenkot prime minister in place of Benjamin Netanyahu, but the coalition deal does not guarantee enough votes.",
-      "detail": "Yashar published its written coalition agreements on December 9. Two of United Torah Judaism’s seven lawmakers did not sign their party’s agreement, and Eisenkot needs a simple majority in the confidence vote.",
+      "headline": "Israel’s parliament to debate Eisenkot’s proposed government",
+      "summary": "The Knesset is scheduled to open its session on Gadi Eisenkot’s proposed government at 5:30 p.m. local time on December 10. The confidence vote is expected later, after speeches and debate.",
+      "impact": "If lawmakers approve the government, Eisenkot and his ministers will be sworn in, ending Benjamin Netanyahu’s tenure as caretaker prime minister.",
+      "detail": "The Times of Israel reported that the vote is expected no earlier than 8 p.m. local time. Eisenkot’s Yashar party reached a coalition deal with United Torah Judaism on December 9, but not all of that party’s lawmakers signed it.",
       "sources": [
+        {
+          "name": "The Times of Israel",
+          "url": "https://www.timesofisrael.com/liveblog_entry/knesset-session-to-approve-new-government-set-to-last-late-into-the-night/",
+          "publishedAt": "2026-12-10T12:05:00+02:00"
+        },
         {
           "name": "The Times of Israel",
           "url": "https://www.timesofisrael.com/pivotal-knesset-vote-on-eisenkot-government-set-for-2-p-m-thursday-with-much-up-in-the-air/",
           "publishedAt": "2026-12-09T13:36:00+02:00"
-        },
-        {
-          "name": "Reuters via Investing.com",
-          "url": "https://www.investing.com/news/stock-market-news/israels-eisenkot-set-to-oust-netanyahu-after-sealing-deal-with-religious-party-5076620",
-          "publishedAt": "2026-12-09T08:51:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-10T00:05:07Z"
+      "updatedAt": "2026-12-10T14:00:29Z"
     },
     {
-      "id": "us-nvidia-server-export-indictment-december-2026",
-      "topic": "Technology",
-      "headline": "Megaspeed denies authorizing executive charged in Nvidia export case",
-      "summary": "Megaspeed said on December 9 that it never employed or authorized Shuwei Shao to act on its behalf. U.S. prosecutors charged Shao with helping divert servers containing restricted Nvidia technology to China and allege he acted on behalf of the Singapore company and its customers.",
-      "impact": "The company’s denial disputes a key part of the U.S. case over the alleged diversion of restricted AI hardware.",
-      "detail": "The Justice Department unsealed the indictment on December 8. Megaspeed, which was not charged in it, said it was conducting its own investigation and would cooperate with U.S. authorities. The charges against Shao and his co-defendants are allegations; they are presumed innocent.",
+      "id": "canada-india-intelligence-pact-december-2026",
+      "topic": "Canada",
+      "headline": "Canada and India seek information-sharing safeguards before Modi’s visit",
+      "summary": "Canada and India are seeking an agreement to protect sensitive information exchanged by their governments, Reuters reported on December 10, citing three Indian sources familiar with the talks. Ottawa confirmed that Prime Minister Narendra Modi will visit Toronto on December 11 and Ottawa on December 12.",
+      "impact": "An agreement could make it easier for the two governments to cooperate on security, defence and advanced technology after their 2023 diplomatic dispute.",
+      "detail": "This will be the first bilateral visit to Canada by an Indian prime minister since 2015, according to Ottawa. The proposed safeguards are still under discussion; the visit announcement did not say an agreement had been reached.",
       "sources": [
         {
-          "name": "Reuters via The Straits Times",
-          "url": "https://www.straitstimes.com/business/megaspeed-says-it-never-authorised-chinese-businessman-shuwei-shao-to-act-on-its-behalf",
-          "publishedAt": "2026-12-09T22:25:00+08:00"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/india-canada-seek-safeguards-intelligence-sharing-after-2023-rupture-2026-12-10/",
+          "publishedAt": "2026-12-10T09:09:38Z"
         },
         {
-          "name": "U.S. Department of Justice",
-          "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
-          "publishedAt": "2026-12-08"
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/04/prime-minister-carney-welcome-prime-minister-india-narendra-modi",
+          "publishedAt": "2026-12-04"
         }
       ],
-      "updatedAt": "2026-12-10T00:05:07Z"
+      "updatedAt": "2026-12-10T14:00:29Z"
     }
   ]
 }
