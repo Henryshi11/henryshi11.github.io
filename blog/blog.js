@@ -35,3 +35,22 @@
   document.querySelectorAll("[data-controls]").forEach(node => { node.hidden = false; });
   render();
 })();
+
+document.querySelectorAll("[data-copy-prompt]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const source = document.getElementById(button.dataset.copyPrompt);
+    const status = document.querySelector("[data-bear-copy-status]");
+    const zh = document.documentElement.lang === "zh-Hans";
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent = zh ? "已复制。" : "Copied.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = zh ? "已选中提示词，请手动复制。" : "Prompt selected. Copy it manually.";
+    }
+  });
+});

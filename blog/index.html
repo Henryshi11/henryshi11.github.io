@@ -8,8 +8,8 @@
   <title>Blog · Henry Shi</title>
   <link rel="canonical" href="https://henryshi11.github.io/blog/">
   <link rel="stylesheet" href="../src/navigation.css?v=gallery2">
-  <link rel="stylesheet" href="./blog.css">
-  <script defer src="./blog.js"></script>
+  <link rel="stylesheet" href="./blog.css?v=whitebear">
+  <script defer src="./blog.js?v=whitebear"></script>
 </head>
 <body>
   <a class="skip" href="#entries"><span data-en>Skip to entries</span><span data-zh lang="zh-Hans" hidden>跳到文章</span></a>
@@ -42,6 +42,31 @@
         </div>
       </div>
       <div class="timeline" id="entries" tabindex="-1">
+        <article class="entry" id="little-white-bear" data-tags="ai" aria-labelledby="entry-title-bear">
+          <div class="stamp">
+            <time datetime="2026-12-09"><span data-en lang="en">Dec 9, 2026</span><span data-zh lang="zh-Hans" hidden>2026 年 12 月 9 日</span></time>
+            <span class="entry-type"><span data-en lang="en">Art Style Archive</span><span data-zh lang="zh-Hans" hidden>画风收藏</span></span>
+          </div>
+          <div class="entry-body">
+            <h3 id="entry-title-bear"><span data-en lang="en">Art Style Archive: Little White Bear</span><span data-zh lang="zh-Hans" hidden>画风收藏｜小白熊 · 手绘水粉插画</span></h3>
+            <div class="prose">
+              <span data-en lang="en">Layered gouache over soft watercolor tones, broken black sketch lines, dry-brush edges and patches of open space. Broad strokes give light, wind and water their shape. Keep the subject simple and let the setting carry the color.</span><span data-zh lang="zh-Hans" hidden>水粉厚涂叠加淡水彩底色，配断续的黑色速写线、干刷毛边和局部留白。用大笔触画光、风和水，主体保持简洁，色彩随场景变化。</span>
+            </div>
+            <div class="bear-gallery" aria-label="Little White Bear illustrations / 小白熊插画">
+              <figure><a href="./media/little-white-bear-pond.webp"><img src="./media/little-white-bear-pond.webp" alt="White bear beside a moonlit pond, looking up at a butterfly" width="1086" height="1448" loading="lazy" decoding="async"></a><figcaption><span data-en lang="en">By the pond</span><span data-zh lang="zh-Hans" hidden>池塘边</span></figcaption></figure>
+              <figure><a href="./media/little-white-bear-tea-under-a-tree.webp"><img src="./media/little-white-bear-tea-under-a-tree.webp" alt="White bear holding a steaming mug under a sunlit tree" width="1086" height="1448" loading="lazy" decoding="async"></a><figcaption><span data-en lang="en">Tea under a tree</span><span data-zh lang="zh-Hans" hidden>树下喝茶</span></figcaption></figure>
+              <figure><a href="./media/little-white-bear-windy-meadow.webp"><img src="./media/little-white-bear-windy-meadow.webp" alt="White bear walking through a meadow with a windblown scarf" width="1086" height="1448" loading="lazy" decoding="async"></a><figcaption><span data-en lang="en">Across a windy meadow</span><span data-zh lang="zh-Hans" hidden>迎风走过草坡</span></figcaption></figure>
+            </div>
+            <div class="prose bear-recipe">
+              <p><span data-en lang="en"><strong>Use:</strong> Style prompt + subject + action and expression + setting. Swap the bear for any character. Vary the pose, expression, viewpoint, props and palette with the scene. The scarf, butterflies and upward gaze are not part of the style.</span><span data-zh lang="zh-Hans" hidden><strong>用法：</strong>通用画风＋角色＋动作表情＋场景。小白熊可以换成任意角色。姿势、表情、视角、道具和配色随场景变，围巾、蝴蝶和抬头姿势都不用照搬。</span></p>
+            </div>
+            <div class="bear-prompt"><div class="bear-tools"><h4><span data-en lang="en">Reusable style prompt</span><span data-zh lang="zh-Hans" hidden>通用画风提示词</span></h4><button type="button" data-copy-prompt="bear-style-prompt" data-controls hidden><span data-en lang="en">Copy</span><span data-zh lang="zh-Hans" hidden>复制</span></button></div><pre lang="en"><code id="bear-style-prompt">Hand-painted storybook illustration, expressive gouache painting with soft watercolor undertones, impressionistic brushwork, organic broken black ink outlines, natural line-weight variation, loose expressive sketch lines, irregular painterly edges, visible dry-brush textures, layered opaque color blocks, delicate color variations, soft harmonious colors, warm ivory highlights, luminous natural lighting, expressive sweeping paint strokes, subtle paint splashes, simplified yet expressive subject design, richly painted atmospheric environments, natural balance between figurative and abstract elements, poetic visual storytelling, sophisticated picture book aesthetic, authentic handmade painting texture, organic composition, visual breathing room.</code></pre></div>
+            <div class="bear-prompt"><div class="bear-tools"><h4><span data-en lang="en">White bear character (replaceable)</span><span data-zh lang="zh-Hans" hidden>小白熊角色提示词（可替换）</span></h4><button type="button" data-copy-prompt="bear-character-prompt" data-controls hidden><span data-en lang="en">Copy</span><span data-zh lang="zh-Hans" hidden>复制</span></button></div><pre lang="en"><code id="bear-character-prompt">A small adorable white bear, soft rounded body, short rounded limbs, small round ears, warm ivory-white fur, tiny black nose, minimalist expressive facial features, soft peach-pink cheeks, subtle hand-drawn fur strokes, simple and recognizable silhouette.</code></pre></div>
+            <div class="bear-prompt"><div class="bear-tools"><h4><span data-en lang="en">Negative prompt</span><span data-zh lang="zh-Hans" hidden>负面提示词</span></h4><button type="button" data-copy-prompt="bear-negative-prompt" data-controls hidden><span data-en lang="en">Copy</span><span data-zh lang="zh-Hans" hidden>复制</span></button></div><pre lang="en"><code id="bear-negative-prompt">3D render, CGI, plastic texture, glossy surfaces, photorealism, vector art, sterile digital painting, mechanical outlines, overly smooth gradients, excessive details, artificial glow, excessive bloom, excessive particles, oversaturated colors, cluttered composition, generic AI aesthetic, repetitive poses, identical facial expressions, fixed upward gaze, repetitive accessories, repetitive decorative elements, anatomical errors, extra limbs, text, watermark.</code></pre></div>
+            <p class="source" data-bear-copy-status aria-live="polite"></p>
+            <footer class="entry-footer"><div class="entry-tags" aria-label="Entry tags / 文章标签" data-controls hidden><button type="button" data-filter="ai">#AI</button></div></footer>
+          </div>
+        </article>
         <article class="entry" id="technological-containment" data-tags="ai reflections" aria-labelledby="entry-title-containment">
           <div class="stamp">
             <time datetime="2026-12-05"><span data-en>Dec 5, 2026</span><span data-zh lang="zh-Hans" hidden>2026 年 12 月 5 日</span></time>
