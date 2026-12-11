@@ -327,9 +327,9 @@
   function makeBikes({T,V,batch,lean,forkGroup,crank,rear,front,seatTube,headTop,headBase}){
     const alloy=0xb9c2bc,bronze=0xa87b48,dark=0x33424a,cream=0xf0dfb9,hide=0x684436;
     const spec=[
-      {tube:0x324883,trim:0x6687ad,grip:[0,0,0],width:1},
-      {tube:0x79a99b,trim:0xaed3b3,grip:[.028,.035,.092],width:1.24},
-      {tube:0xb15e42,trim:0xd88f5b,grip:[.054,.013,.040],width:1.62}
+      {tube:0x324883,trim:0x6687ad,grip:[0,.055,.043],width:1},
+      {tube:0x79a99b,trim:0xaed3b3,grip:[.028,.092,.116],width:1.24},
+      {tube:0xb15e42,trim:0xd88f5b,grip:[.054,.066,.068],width:1.62}
     ];
     const origin=V(0,0,0),at=(x,y,z)=>V(x,y,z);
     const detail=new T.SphereGeometry(1,9,6);
@@ -485,7 +485,7 @@
       for(const s of [-1,1]){
         const grip=(x,y,z)=>at(s*(x+width),y+lift,z+back);
         if(isStep){
-          fork.cable([stem,at(s*.100,1.058,-.499),at(s*.185,1.058,-.482),grip(.197,1.006,-.549),grip(.197,1.003,-.502)],.013,alloy);
+          fork.cable([stem,at(s*.100,1.012+lift,-.499+back*.6),at(s*.185,1.012+lift,-.482+back*.8),grip(.197,1.006,-.549),grip(.197,1.003,-.502)],.013,alloy);
           fork.rod(grip(.197,1.004,-.563),grip(.197,1.004,-.489),.015,hide);
         }else{
           fork.cable([stem,grip(.097,1.012,-.482),grip(.194,1.007,-.504),grip(.197,.995,-.574)],.013,alloy);

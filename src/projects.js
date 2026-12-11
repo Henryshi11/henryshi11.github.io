@@ -20,8 +20,8 @@ window.portfolioCatalog = {
     {
       id: "aurelride", title: "AurelRide", categories: ["worlds"], stage: "browser",
       cover: "./assets/covers/aurelride.webp", link: "./aurelride/",
-      gameplayPoster: "./assets/work/aurelride.webp",
-      action: "Play AurelRide", video: "./aurelride/preview.mp4",
+      gameplayPoster: "./assets/work/aurelride.webp?v=silk4",
+      action: "Play AurelRide", video: "./aurelride/silk-in-motion.mp4", originalRide: "./aurelride/preview.mp4",
       summary: "Choose a rider and bike, lean into the orchard bends and play a melody on eight wind chime trails."
     },
     {

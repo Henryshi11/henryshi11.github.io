@@ -586,33 +586,33 @@
           float facing=clamp(abs(nv),0.,1.);
           float nap=pow(1.-facing,3.);
           float flash=pow(max(0.,dot(normalize(eye+sun),N)),26.);
-          float ridge=.5+.5*cos(23.562*(u-.5)+.26*sin(5.1*v+u*7.4));
+          float ridge=.5+.5*cos(20.797*(u-.5)+.26*sin(5.1*v+u*7.4));
           float valley=smoothstep(.12,.97,1.-ridge)*smoothstep(.03,.33,v);
-          float fade=clamp(.14+.32*valley+.16*(1.-wrap)+.12*v,0.,1.);
+          float fade=clamp(.08+.15*valley+.13*(1.-wrap)+.12*v,0.,1.);
           vec3 outer=mix(silk,silkShade,fade);
           if(vesper>.5)outer=mix(outer,lining,.76*smoothstep(.35,1.,v));
           vec3 fabric=gl_FrontFacing?outer:mix(lining,silkShade,.22);
           float trans=pow(clamp(dot(-sun,eye)*.5+.5,0.,1.),2.)*smoothstep(-.42,.8,-key)*(.44+.56*v);
           vec3 light=mix(vec3(.35,.35,.57),vec3(1.16,1.07,1.),wrap);
-          vec3 c=fabric*light*(.87+.23*side+.17*ridge);
-          c+=sunVisibility*(trans*.41*mix(silk,gold,.46)+flash*.28*mix(fabric,gold,.53));
-          c+=nap*(.12+.11*wrap)*mix(gold,vec3(1.),.47);
+          vec3 c=fabric*light*(.94+.18*side+.085*ridge);
+          c+=sunVisibility*(trans*.38*mix(silk,gold,.45)+flash*.092*mix(fabric,gold,.42));
+          c+=nap*(.068+.065*wrap)*mix(gold,vec3(1.),.35);
           // Woven twill is filtered away at riding distance.
           vec2 threads=cut*vec2(122.,162.);
           float grain=1.-smoothstep(.18,.87,max(fwidth(threads.x),fwidth(threads.y)));
           c*=1.+grain*(.032*cos(6.28318*(threads.y+.42*threads.x))+.018*sin(threads.x*6.28318));
           float edge=min(u,1.-u);
           edge=min(edge,mix(1.,abs(.5-u),separate*smoothstep(split,split+.09,v)));
-          float binding=band(edge,.012),piping=band(abs(edge-.027),.002);
+          float binding=band(edge,.008),piping=band(abs(edge-.023),.0015);
           float hemLine=1.-v;
           float arch=.090+.048*(.5+.5*cos(25.13274*u));
           float hem=band(hemLine,.011)+.86*band(abs(hemLine-.027),.0034);
           vec3 thread=gold*mix(vec3(.54,.40,.41),vec3(1.23,1.13,1.03),wrap)+vec3(.33,.27,.14)*flash;
-          c=mix(c,silkShade*light,.53*(1.-smoothstep(arch-.008,arch+.008,hemLine)));
-          c=mix(c,thread,clamp(binding+.67*piping+hem+.78*band(abs(arch-hemLine),.0045),0.,1.));
+          c=mix(c,silkShade*light,.34*(1.-smoothstep(arch-.008,arch+.008,hemLine)));
+          c=mix(c,thread,.86*clamp(binding+.55*piping+hem+.56*band(abs(arch-hemLine),.003),0.,1.));
           float repeatX=abs(fract(8.*u)-.5);
           float diamonds=1.-smoothstep(.014,.024+min(.012,fwidth(v)),abs(hemLine-.062)+repeatX*.113);
-          c=mix(c,thread,.88*diamonds);
+          c=mix(c,thread,.69*diamonds);
           // Scalloped shoulder seam and a character-specific navigator's crest.
           float yoke=.133+.10*(1.-abs(2.*u-1.));
           float yokeD=v-yoke;
@@ -624,7 +624,7 @@
           float details=max(brooch,annulus*.85);
           float scarf=1.-smoothstep(.17,.33,split);
           if(scarf>.5)details=crest((cut-vec2(.24,.43))*vec2(5.4,8.));
-          c=mix(c,thread,details*.96);
+          c=mix(c,thread,details*.82);
           if(vesper>.5){
             vec2 p=vec2(abs(u-.5),v);
             float scallop=.82+.06*cos(p.x*25.1327);
@@ -747,7 +747,7 @@
     function cloth(time,shoulderWind,turnLag,hemWind,crossWind,gust,drag,planted,fallLift,dtStep,speedNow) {
       const cut=looks[lookIndex].cut,scarf=cut==="scarf",traveler=cut==="traveler";
       const full=cut==="full"||traveler,slit=scarf?.13:.42;
-      const baseLen=traveler?1.29:scarf?1.24:full?1.33:1.27;
+      const baseLen=traveler?1.405:scarf?1.39:full?1.43:1.37;
       const topHalfW=scarf?.114:.202,hemHalfW=scarf?.202:full?.507:.466;
       const smooth=T.MathUtils.smoothstep;
       const init=clothCut!==cut||lastClock>time;
@@ -766,30 +766,39 @@
       clothUp.set(0,1,0).applyQuaternion(clothWorld.invert());
       const bodyPitch=Math.atan2(-clothUp.z,clothUp.y);
       const sideGravity=clamp(clothUp.x,-.7,.7);
-      const flow=clamp((speedNow+1.3*gust)/12,0,1.3),flex=scarf?1.19:full?.94:1;
-      const energy=clamp(.055+.54*flow+.39*hemWind+.12*gust,0,1.1);
+      // Separate the slow change in the wind from the wave travelling
+      // down the silk. Smoothing the wave itself flattens the free end.
+      const flow=smooth(speedNow,0,11),flex=scarf?1.12:full?.97:1.02;
+      const air=clamp(.49*flow+.93*hemWind+.18*gust,0,1);
+      const energy=clamp(.30+.68*air+.12*gust,0,1.12)*flex;
+      const breeze=time*4.78+.30*Math.sin(time*1.47)+.14*Math.sin(time*2.56);
+      const swell=.86+.16*Math.cos(time*1.64)+.07*Math.sin(time*2.53);
       const seg=baseLen/capeV;
-      // Bending stiffness falls from the yoke to the free edge. Integrate
-      // rotations instead of stretching vertices when air loads change.
+      // The first quarter lies over the shoulder blades. Past the yoke
+      // the wind carries a broad crest, followed by a smaller curling wave.
       for(let j=0;j<=capeV;j++){
-        const row=rows[j],v=j/capeV,mobile=smooth(v,.04,.82);
-        const lift=clamp(1.5*(shoulderWind*(1-v)+hemWind*v)+.42*flow+.14*drag+.28*fallLift,0,1);
-        const flutter=time*4.5-v*6.6;
-        const heave=(.19*Math.sin(flutter)+.078*Math.sin(1.79*flutter+v*2.3))*energy*mobile*flex;
-        const slope=.85-.61*lift+.45*v*(1-lift)-.11*drag+.06*planted;
-        const pitch=(slope+heave-bodyPitch)*smooth(v,.04,.64)+(.59-.34*lift)*(1-smooth(v,.04,.64));
-        const lateral=(crossWind*(.53-.28*lift)+clamp(turnLag,-1.2,1.2)*.26-.34*sideGravity)*mobile;
-        const yaw=lateral+mobile*energy*.115*Math.sin(time*3.66-v*4.8);
-        const twist=mobile*(-.51*sideGravity+.17*turnLag+.13*crossWind+.17*energy*Math.cos(time*4.05-v*5.7));
+        const row=rows[j],v=j/capeV,mobile=smooth(v,.01,.69);
+        const lift=clamp(.36*flow+.96*(shoulderWind*(1-v)+hemWind*v)+.12*drag+.24*fallLift,0,1);
+        const flutter=breeze-v*3.78;
+        const wake=Math.sin(flutter)*(.18+.36*mobile)*swell
+          +Math.sin(1.65*breeze-v*7.95+.45)*(.10+.19*mobile)
+          +Math.sin(2.18*breeze-v*12.3-.52)*(.124*v*v);
+        // Lag the wind direction, independently of the rider leaning over
+        // the bars. The alternating curves keep a constant seam length.
+        const slope=.39-.27*lift+(.46-.34*lift)*smooth(v,.22,.90)
+          -.075*drag+.05*planted-.12*Math.sin(v*Math.PI);
+        const lateral=(crossWind*(.44-.21*lift)+clamp(turnLag,-1.2,1.2)*.32-.34*sideGravity)*mobile;
+        const yaw=lateral+mobile*energy*.18*Math.sin(time*3.37-v*4.5);
+        const twist=mobile*(-.55*sideGravity+.16*turnLag+.19*crossWind+.28*energy*Math.cos(time*4.35-v*5.5));
         if(init){
-          row.angle.value=pitch;row.yaw.value=yaw;row.twist.value=twist;
+          row.angle.value=slope;row.yaw.value=yaw;row.twist.value=twist;
           row.angle.rate=row.yaw.rate=row.twist.rate=0;
         }else{
-          spring(row.angle,pitch,25-15*v,dtStep);
-          spring(row.yaw,yaw,19-12*v,dtStep);
-          spring(row.twist,twist,21-12*v,dtStep);
+          spring(row.angle,slope,22-12*v,dtStep);
+          spring(row.yaw,yaw,19-11*v,dtStep);
+          spring(row.twist,twist,21-11*v,dtStep);
         }
-        const a=row.angle.value,b=row.yaw.value;
+        const a=row.angle.value-bodyPitch+energy*wake*smooth(v,0,.18),b=row.yaw.value;
         row.normalY=Math.cos(a);row.normalZ=Math.sin(a);
         if(j===0)row.center.set(0,scarf?1.519:1.51,scarf?-.035:-.004);
         else {
@@ -797,6 +806,7 @@
           row.center.set(p.x+seg*Math.sin(b),p.y-seg*row.normalZ*Math.cos(b),p.z+seg*row.normalY*Math.cos(b));
         }
         row.width=topHalfW+(hemHalfW-topHalfW)*Math.pow(v,.81)*(.85+.15*lift);
+        row.wave=flutter;row.wind=energy*(.6+.4*lift);
       }
       for(let k=0;k<windSheet.length;k++){
         const {v,s,local,side,outer,arch}=windSheet[k],row=rows[Math.round(v*capeV)];
@@ -804,15 +814,16 @@
         const mobile=smooth(v,.01,.52),hem=v*v*v;
         const cross=s*row.width,twist=row.twist.value;
         // Long bias-cut folds stay sewn into the collar and travel rearwards.
-        const phase=3.75*Math.PI*s+.28*Math.sin(s*5.3+v*3.7)+mobile*(.44*Math.sin(time*3.1-v*4.6)+.7*crossWind);
-        const pleats=(.026*Math.cos(phase)+.008*Math.cos(phase*1.94+.17)+.010*Math.cos(s*6.4-v*2))*smooth(v,0,.24);
-        const billow=.068*arch*(1-s*s)*(.64+.36*energy);
-        const loose=(.065*Math.sin(time*6.4-v*8.4+s*3.3)+.026*Math.cos(time*9.6-v*11.4-s*4.5))*energy*hem*flex;
-        const drape=s*s*(.045+.074*mobile+.041*v*(1-energy));
-        const relief=pleats*(.8+.6*v)+billow+loose-drape;
+        const phase=3.31*Math.PI*s+.26*Math.sin(s*5.3+v*3.7)+mobile*(.65*Math.sin(time*3.1-v*4.6)+.7*crossWind);
+        const pleats=(.023*Math.cos(phase)+.005*Math.cos(phase*1.94+.17)+.008*Math.cos(s*6.4-v*2))*smooth(v,0,.24);
+        const billow=.061*arch*(1-s*s)*(.64+.36*energy);
+        const stream=Math.sin(row.wave*1.47-v*1.2+s*2.75);
+        const loose=(.071*stream+.033*Math.sin(breeze*2.14-v*11.5-s*4.2))*row.wind*hem;
+        const drape=s*s*(.044+.094*mobile+.024*v*(1-energy));
+        const relief=pleats*(.84+.44*v)+billow+loose-drape;
         const panel=split*Math.sin(local*Math.PI);
-        const inset=hem*(.012+.075*outer**4+.024*(1-panel));
-        let x=row.center.x+cross*Math.cos(twist)+side*(scarf?.088:.061)*split;
+        const inset=hem*(.024+.095*outer**4+.026*(1-panel)+.021*row.wind*stream);
+        let x=row.center.x+cross*Math.cos(twist)+side*(scarf?.088:.061)*split+.071*row.wind*hem*Math.sin(breeze*.89-v*4.9+s*1.27);
         let y=row.center.y+cross*Math.sin(twist)+relief*row.normalY+inset*row.normalZ+panel*.035;
         let z=row.center.z+relief*row.normalZ-inset*row.normalY-.07*s*s*(1-mobile)-cross*row.yaw.value*.53;
         if(y>1.08&&v<.51)z=upperBackDepth(x,y,z);
@@ -1136,7 +1147,10 @@
       spring(airTuck,airborne?.28+.72*fallSpeed:0,airborne?8.2:6.0,h);
       spring(landingSettle,clamp(dynamics.landingCompression||0,0,1),18,h);
       const parked=!airborne&&!!dynamics.parked&&v<.14;
-      if(parked&&!wasParked){supportSide=chooseSupport();parkX=root.position.x;parkZ=root.position.z;}
+      if(parked&&!wasParked){
+        supportSide=chooseSupport();parkX=root.position.x;parkZ=root.position.z;
+        restPhase=Math.round(phase/Math.PI)*Math.PI;
+      }
       if(!parked&&footDown.value>.001&&Math.hypot(root.position.x-parkX,root.position.z-parkZ)>2)
         footDown.value=footDown.rate=0;
       spring(footDown,parked?1:0,parked?7.5:13,h);
@@ -1145,7 +1159,7 @@
       const drive=!airborne&&!parked&&wanted>.04&&(v>.14||wanted>.16),prevCoast=coasting;
       coasting=!drive;
       if(!coasting)outsideFoot=0;
-      if(coasting&&!prevCoast)restPhase=Math.floor((phase+.009)/Math.PI)*Math.PI;
+      if(!parked&&coasting&&!prevCoast)restPhase=Math.floor((phase+.009)/Math.PI)*Math.PI;
       if(coasting&&v>3&&Math.abs(roll.value)>.21&&Math.abs(steer)>.3){
         // Towards the apex the outside foot carries the rider's weight. Keep
         // it there on exit until a new stroke or an opposite corner begins.
@@ -1167,6 +1181,7 @@
       cadence=ease(cadence,drive?rpm*tau/60:0,drive?(sprinting?6.1:4.6):4.1,h);
       const previousPhase=phase;
       if(drive)phase-=h*cadence*(1+(.043+.12*Math.max(0,grade))*effort*Math.sin(2*phase+.42));
+      else if(parked)phase=ease(phase,restPhase,6.7,h);
       else if(v>.18){
         phase+=clamp((restPhase-phase)*(1-Math.exp(-4.3*h)),-Math.max(4.2,cadence)*h,.1*h);
         if(Math.abs(phase-restPhase)<.002)phase=restPhase;
@@ -1183,7 +1198,7 @@
       // The frame pivots under a comparatively steady head when the
       // rider stands. Steering and the cyclic rock have different time scales.
       const climbHint=T.MathUtils.smoothstep(grade,.035,.27)*effort;
-      const bikeRock=-load*(.011+.055*sprintAmt+.028*climbHint);
+      const bikeRock=-load*(.008+.030*sprintAmt+.016*climbHint);
       spring(roll,bank-supportSide*.104*planted,10.1,h);
       spring(tailTurn,(bank*1.58+clamp(roll.rate*.28,-.45,.45)),5.7,h);
       spring(bodyLoad,clamp(accel*.08+grade*.6,-.37,.36),5.4,h);
@@ -1204,7 +1219,7 @@
       spring(sideAir,clamp(crossWind*breeze/(5+v*.19),-1,1),5.1,h);
       spring(capeDrag,clamp(.075*accel-.45*brakeLoad.value,-.8,.45),4.5,h);
       const clothStep=h||clamp(clock-Math.max(0,lastTime),0,.06);
-      fabricClock+=clothStep*(1.64+.95*wind+.32*gust);
+      fabricClock+=clothStep*(1.51+.88*wind+.23*gust);
       const blossomOcclusion=scope.RideOrchard?.shadeAt?.(x,z)||0;
       sunVisibility.value=1-.93*Math.max(dynamics.archShade||0,.60*blossomOcclusion);
       lean.rotation.set(0,0,roll.value+bikeRock,"YXZ");
@@ -1226,7 +1241,7 @@
       const sprintBlend=sprintAmt;
       const weight=(pressure.value*.72+load*.28)*(1+.31*climbing+.48*sprintBlend);
       const roadReach=clamp((v-1)/10,0,1);
-      const rise=clamp(.90*sprintBlend+.62*climbing,0,1)*(1-brakeLoad.value);
+      const rise=clamp(.49*sprintBlend+.35*climbing,0,.68)*(1-brakeLoad.value);
       // Compute the pedal contacts before the spine so that neither knee
       // ever needs to lock or stretch to reach the bottom of its stroke.
       for(const leg of legs){
@@ -1242,12 +1257,17 @@
         leg.shoe.position.copy(leg.pedal.position).sub(ankle);
       }
       hipNow.set(.012*weight-.022*roll.value+.014*rise*load,
-        hub.y+(.006+.012*rise)*pedalWeight*Math.sin(2*phase-.4)
-        +.074*rise-.015*brakeLoad.value-.007*dropping+.003*road+.034*airTuck.value-.038*landingSettle.value,
-        hub.z-.024*roadReach-.078*rise+.058*brakeLoad.value+.020*dropping+.009*stroke+.026*airTuck.value);
-      hipNow.x+=supportSide*.052*planted;hipNow.y-=.158*planted;hipNow.z-=.210*planted;
-      pelvis.rotation.set(-.035-.073*climbing-.055*sprintBlend+.054*brakeLoad.value,
-        -.045*stroke,.048*weight-.055*roll.value,"YXZ");
+        hub.y+(.004+.008*rise)*pedalWeight*Math.sin(2*phase-.4)
+        +.047*rise-.012*brakeLoad.value-.004*dropping+.002*road+.021*airTuck.value-.029*landingSettle.value,
+        hub.z-.013*roadReach-.052*rise+.026*brakeLoad.value+.013*dropping+.006*stroke+.017*airTuck.value);
+      // The stop is a relaxed one-foot straddle just ahead of the saddle.
+      // Let the pelvis follow the spine instead of folding at the belt.
+      hipNow.x+=supportSide*.047*planted;hipNow.y-=.158*planted;hipNow.z-=.185*planted;
+      const reach=.159+.125*touring-.072*roadReach-.025*effort-.033*climbing-.084*sprintBlend-.039*dropping
+        +.032*brakeLoad.value+.42*shoulderSettle.value-.013*stroke-.044*airTuck.value-.068*landingSettle.value;
+      const spine=reach*(1-planted)+(.465+.094*touring)*planted-.007*breath;
+      pelvis.rotation.set(.48*spine-.014-.020*rise,
+        -.029*stroke,.033*weight-.055*roll.value,"YXZ");
       for(const leg of legs){
         if(leg.s===supportSide&&planted>.001)continue;
         target.copy(leg.neutralHip).sub(hub).applyQuaternion(pelvis.quaternion).add(hipNow).sub(leg.shoe.position);
@@ -1256,18 +1276,17 @@
       }
       transformAt(pelvis,hub,hipNow);
       bodyGroup.rotation.order="YXZ";
-      bodyGroup.rotation.set(-.070+.095*touring-.197*roadReach-.069*effort-.064*climbing-.093*sprintBlend-.091*dropping
-        +.124*brakeLoad.value+shoulderSettle.value-.022*stroke-.007*breath-.067*airTuck.value-.100*landingSettle.value,
-        (.066+.039*rise)*stroke+balance.value*.061,-.078*weight-.21*roll.value-.8*bikeRock,"YXZ");
+      bodyGroup.rotation.set(spine,
+        (.043+.025*rise)*stroke+balance.value*.050,-.054*weight-.20*roll.value-.75*bikeRock,"YXZ");
       transformAt(bodyGroup,hub,hipNow);
       bendWaist();
       gaze=ease(gaze,(.48*turn+.52*intent)*(.19+.19*speedTurn)+.105*idleSurvey,7.6,h);
-      spring(headPitch,-bodyGroup.rotation.x*.71-.52*roadPitch-.066*groundTilt.value,12,h);
+      spring(headPitch,-spine*.88-.52*roadPitch-.055*groundTilt.value,15,h);
       spring(headRoll,-bodyGroup.rotation.z*.74-roll.value*.45,11,h);
       headGroup.rotation.set(headPitch.value+.006*breath,
         gaze-bodyGroup.rotation.y*.67,headRoll.value,"YXZ");
       neckNow.copy(neck);
-      neckNow.z-=roadReach*.036;neckNow.y+=roadReach*.021;
+      neckNow.z-=roadReach*.014;neckNow.y+=roadReach*.008;
       transformAt(headGroup,neck,neckNow);
       motion.gripError=motion.shoulderReach=0;
       for(const arm of armRig){

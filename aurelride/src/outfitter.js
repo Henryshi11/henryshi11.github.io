@@ -80,12 +80,12 @@ globalThis.RideOutfitter=function(T,renderer,liveRider,onClose){
     detail+=((closeView?1:0)-detail)*blend;
     // Keep both wheels above the controls. The tighter frame centres on the
     // rider's shoulders so that the fabric can be inspected while turning.
-    const roomier=h<320?5.04:4.62;
-    const full=Math.max(roomier,4.24/eye.aspect);
+    const roomier=h<320?5.22:4.78;
+    const full=Math.max(roomier,4.88/eye.aspect);
     const close=Math.max(2.29,2.13/eye.aspect);
     const distance=full+(close-full)*detail;
-    const aimZ=.14-.16*detail;
-    const aimY=.9-.06*Math.min(1,320/h)+.40*detail;
+    const aimZ=.23-.16*detail;
+    const aimY=.91-.06*Math.min(1,320/h)+.43*detail;
     eye.position.set(Math.sin(angle)*distance,aimY+distance*(.146+.090*detail),aimZ-Math.cos(angle)*distance);
     eye.lookAt(0,aimY,aimZ);
     pose.parked=mode===0;pose.sprint=mode===2;pose.effort=[0,.36,1][mode];

@@ -69,8 +69,10 @@
     const alternate = project.alternate ? '<a class="text-link" href="' + escape(project.alternate.link)
       + '" lang="' + escape(project.alternate.lang) + '" target="_blank" rel="noopener">' + escape(project.alternate.label) + ' ↗</a>' : "";
     const download = project.download ? '<a class="sub-link" href="' + escape(project.download) + '">Download wallpaper source (.zip) ↓</a>' : "";
-    const preview = project.video ? '<details class="more"><summary>Watch the original ride</summary><video controls playsinline preload="none" poster="'
-      + escape(project.gameplayPoster) + '" src="' + escape(project.video) + '"></video></details>' : "";
+    const preview = project.video ? '<details class="more"><summary>Watch the cape in motion</summary><video controls muted loop playsinline preload="none" aria-label="AurelRide cycling preview" poster="'
+      + escape(project.gameplayPoster) + '" src="' + escape(project.video) + '"></video>'
+      + (project.originalRide ? '<a class="sub-link" href="' + escape(project.originalRide) + '" target="_blank" rel="noopener">Watch the original ride ↗</a>' : "")
+      + '</details>' : "";
     view.innerHTML = '<nav class="crumb" aria-label="Breadcrumb"><a href="#projects">Work</a> / <a href="#'
       + section.id + '">' + escape(section.title) + '</a></nav><article><header class="detail-head">' + heading(project.title)
       + '</header><p class="project-lead">' + escape(project.summary) + '</p><div class="actions project-actions"><a class="text-link" href="'
@@ -83,6 +85,7 @@
     const video = view.querySelector("video");
     if (video) video.closest("details").addEventListener("toggle", event => {
       if (!event.currentTarget.open) video.pause();
+      else if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(() => {});
     });
     const i = projects.indexOf(project);
     const next = projects[(i + 1) % projects.length];

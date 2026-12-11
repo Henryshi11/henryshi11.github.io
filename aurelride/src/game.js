@@ -115,9 +115,9 @@
       routeDistance:0,guided:false,pace:true,paceTarget:13.5,parked:false,mode:'intro',sound:true,atBarrier:false};
     const dynamics={effort:0,grade:0,acceleration:0,braking:false,barTurn:0,cruise:true,gust:0,crosswind:0,tailwind:0};
     const cameraPresets=[
-      {name:'Wide Vista',az:-.16,pitch:.145,distance:6.50,height:1.56,fov:52},
-      {name:'Close Cape',az:-.48,pitch:.17,distance:3.75,height:.92,fov:43},
-      {name:'Low Grass',az:-.22,pitch:.22,distance:4.85,height:.72,fov:56},
+      {name:'Wide Vista',az:-.27,pitch:.137,distance:6.50,height:1.64,fov:52},
+      {name:'Close Cape',az:-.88,pitch:-.015,distance:3.72,height:1.46,fov:43},
+      {name:'Low Grass',az:-.56,pitch:.198,distance:4.85,height:.83,fov:56},
       {name:'Front Cinema',az:2.42,pitch:.14,distance:4.9,height:1.18,fov:48}
     ];
     const wideLens=cameraPresets[0],closeLens=cameraPresets[1];
@@ -181,7 +181,8 @@
     let noticeTimer,quietTimer,drag=null,clockLast=0;
     let displayedFov=53,changePitch=wideLens.pitch,changeYaw=wideLens.az,changeDist=wideLens.distance;
     let deckCameraLift=0,chaseHeading=0,cameraHeight=height(0,0),cameraRoll=0,chaseLateral=0,cameraGrade=0,fallLook=0,boomLimit=1,titleSpace=0;
-    const lensVelocity={yaw:0,pitch:0,distance:0,ground:0,side:0,grade:0,roll:0,lead:0,surge:0};
+    let lensPitch=wideLens.pitch,lensHeight=wideLens.height,framing=.042;
+    const lensVelocity={yaw:0,pitch:0,distance:0,ground:0,side:0,grade:0,roll:0,lead:0,surge:0,rest:0,height:0,framing:0};
     let cornerLead=0,surge=0;
     let fogPass=null, previousFrameReady=false;
     const riderTrackMask={value:1};
@@ -660,7 +661,7 @@
         view.targetPitch=damp(view.targetPitch,activePreset.pitch,.65,dt);
       }
       const portrait=1-T.MathUtils.smoothstep(camera.aspect,.53,1.04);
-      const effectiveDistance=view.targetDistance+portrait*(view.base===1?1.85:0);
+      const effectiveDistance=view.targetDistance+portrait*(view.base===1?1.85:view.base===2?.98:0);
       const az=view.targetAz;
       const pitch=view.targetPitch;
       const moving=reduced?0:T.MathUtils.smoothstep(state.speed,3,28);
@@ -700,14 +701,18 @@
         cameraRoll=spring(cameraRoll,-tracking*.046*state.steer,'roll',7.3,dt);
       }
       const small=clamp((wideLens.distance-changeDist)/(wideLens.distance-closeLens.distance),0,1);
-      const baseBodyHeight=activePreset.height??lerp(1.68,.92,small);
+      // Blend the pivot and framing along with the orbit. Switching to the
+      // cape shot should not pop the horizon or throw the rider off centre.
+      lensPitch=snap?activePreset.pitch:spring(lensPitch,activePreset.pitch,'rest',14,dt);
+      lensHeight=snap?activePreset.height:spring(lensHeight,activePreset.height,'height',14,dt);
+      const baseBodyHeight=lensHeight;
       const bodyHeight=baseBodyHeight-moving*lerp(.10,.08,small);
       const lookingBack=held.has('KeyQ')&&state.mode==='ride';
       const orbit=(lookingBack?Math.PI-.45:changeYaw)-chaseHeading;
       backPos.set(Math.sin(orbit),0,Math.cos(orbit));
       const lensScale=clamp(Math.tan(28*Math.PI/180)/Math.tan(displayedFov*Math.PI/360),.88,1.52);
       const distance=lookingBack?5.0:(changeDist+surge)*lensScale;
-      const vOffset=clamp((activePreset.pitch-changePitch)*.65,-.75,.85);
+      const vOffset=clamp((lensPitch-changePitch)*.65,-.75,.85);
       const settle=follow?.080*state.landingCompression:0;
       const desiredEye=lookingBack?2.55:bodyHeight+vOffset*distance+.58*fallLook+.24*surge-settle;
       aimPos.set(state.x,state.y+1.16,state.z);
@@ -755,7 +760,10 @@
       const behindWeight=Math.max(0,Math.cos(changeYaw));
       const openingOffset=state.mode==='intro'?portrait*.17:0;
       titleSpace=snap||reduced?openingOffset:damp(titleSpace,openingOffset,5,dt);
-      const bias=clamp(horizontalFov,.55,1.76)*(lerp(.042,.125,small)+titleSpace)*behindWeight;
+      // Let the cape fill the trailing side of the close shot, even in portrait.
+      const offset=view.base===2?.014-.092*portrait:lerp(.042,.081,small);
+      framing=snap?offset:spring(framing,offset,'framing',12,dt);
+      const bias=clamp(horizontalFov,.55,1.76)*(framing+titleSpace)*behindWeight;
       const direction=-orbit-bias+cornerLead*.27*clamp(horizontalFov,.36,1.3);
       const eyePitch=clamp(Math.atan(Math.tan(changePitch)/lensScale)-vOffset*.14+cameraGrade*.12*(1-hillFollow)
         -Math.atan2(relief+deckCameraLift,distance)-moving*.006-fallLook*(reduced?.10:.22),-.85,.78);
