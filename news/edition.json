@@ -1,24 +1,50 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-10T14:00:29Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-11T00:03:55Z",
   "stories": [
+    {
+      "id": "israel-eisenkot-coalition-december-2026",
+      "topic": "World",
+      "headline": "Gadi Eisenkot becomes Israel’s prime minister",
+      "summary": "Israel’s parliament approved Gadi Eisenkot’s government 58–50 on December 10. The former military chief was sworn in that night, replacing Benjamin Netanyahu.",
+      "impact": "The vote ends weeks of uncertainty after the October election, but Eisenkot’s coalition does not hold a majority of the Knesset’s 120 seats on its own.",
+      "detail": "Eight lawmakers from the Arab-led Ra’am party backed the government without having signed a formal coalition agreement. The Joint List abstained.",
+      "sources": [
+        {
+          "name": "Israel Prime Minister’s Office",
+          "url": "https://www.gov.il/he/pages/gov38",
+          "publishedAt": "2026-12-10"
+        },
+        {
+          "name": "The Times of Israel",
+          "url": "https://www.timesofisrael.com/liveblog_entry/gadi-eisenkot-voted-in-as-israels-15th-prime-minister-ousting-benjamin-netanyahu/",
+          "publishedAt": "2026-12-10T22:17:00+02:00"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/israel-eisenkot-government-knesset-vote-netanyahu-3660bfb5a382129737304048e7d66a1b",
+          "publishedAt": "2026-12-10"
+        }
+      ],
+      "updatedAt": "2026-12-11T00:03:55Z"
+    },
     {
       "id": "us-federal-funding-deadline-december-2026",
       "topic": "U.S.",
-      "headline": "U.S. Congress faces Friday deadline to avoid a partial shutdown",
-      "summary": "The House passed a bill on December 9 to extend federal funding through March 19, but the Senate failed to advance a separate, broader package that day. Current funding expires at midnight Friday, December 11.",
-      "impact": "Federal agencies that rely on the expiring funds could interrupt some services this weekend if no extension becomes law.",
-      "detail": "The House measure passed 344–74. After the vote on the broader package failed, Senate Majority Leader John Thune took a procedural step toward a Senate vote on the House measure. That step did not pass the bill.",
+      "headline": "U.S. Senate turns to House funding bill as shutdown deadline nears",
+      "summary": "Senate Majority Leader John Thune said on December 10 that he would seek a Friday vote on a House-passed bill that would keep most federal agencies funded through March 19, 2027. Current funding expires at the end of Friday, December 11.",
+      "impact": "Federal agencies that depend on the expiring funds could interrupt some services if the bill does not become law in time.",
+      "detail": "The House passed the narrower measure 344–74 on December 9. The Senate failed to advance a separate, broader package that day.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/legal/government/divided-us-congress-lurches-toward-weekend-government-shutdown-2026-12-10/",
-          "publishedAt": "2026-12-10T11:11:50Z"
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/government-shutdown-thune-senate-house-bill/?intcid=CNR-02-0623",
+          "publishedAt": "2026-12-10T11:48:00-05:00"
         },
         {
           "name": "U.S. Senate Daily Press Gallery",
-          "url": "https://www.dailypress.senate.gov/wednesday-december-9-2026/",
-          "publishedAt": "2026-12-09"
+          "url": "https://www.dailypress.senate.gov/thursday-december-10-2026/",
+          "publishedAt": "2026-12-10"
         },
         {
           "name": "U.S. House of Representatives Clerk",
@@ -26,53 +52,28 @@
           "publishedAt": "2026-12-09"
         }
       ],
-      "updatedAt": "2026-12-10T14:00:29Z"
+      "updatedAt": "2026-12-11T00:03:55Z"
     },
     {
-      "id": "bank-of-canada-rate-decision-december-2026",
+      "id": "us-consumer-prices-november-2026",
       "topic": "Economy",
-      "headline": "Bank of Canada and U.S. Federal Reserve raise rates",
-      "summary": "Both central banks announced quarter-point increases on December 9. The Bank of Canada lifted its overnight-rate target to 2.75%, and the Federal Reserve raised its target range to 4.00%–4.25%.",
-      "impact": "The increases can raise borrowing costs for households and businesses with loans tied to variable rates.",
-      "detail": "Canada’s rate was previously 2.50%. The Fed decision was unanimous, with all 12 voting members in favour. The Fed said inflation remained above its goal.",
+      "headline": "U.S. consumer prices dip in November but remain 3.7% higher than a year ago",
+      "summary": "U.S. consumer prices fell 0.1% in November from October, adjusted for seasonal patterns, according to the December 10 release. Gasoline prices fell 8.6%, the largest contributor to the monthly decline.",
+      "impact": "Drivers got some relief at the pump, but grocery prices rose 0.6% for the month.",
+      "detail": "Prices excluding food and energy rose 0.2% from October and 2.9% from a year earlier. The report came one day after the Federal Reserve raised its benchmark rate by a quarter point to 4.00%–4.25%.",
       "sources": [
         {
-          "name": "Bank of Canada",
-          "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
-          "publishedAt": "2026-12-09T09:45:00-05:00"
+          "name": "U.S. Bureau of Labor Statistics",
+          "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+          "publishedAt": "2026-12-10T08:30:00-05:00"
         },
         {
           "name": "Federal Reserve",
           "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
           "publishedAt": "2026-12-09T14:00:00-05:00"
-        },
-        {
-          "name": "Bank of Canada rate history",
-          "url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
         }
       ],
-      "updatedAt": "2026-12-10T00:05:07Z"
-    },
-    {
-      "id": "israel-eisenkot-coalition-december-2026",
-      "topic": "World",
-      "headline": "Israel’s parliament to debate Eisenkot’s proposed government",
-      "summary": "The Knesset is scheduled to open its session on Gadi Eisenkot’s proposed government at 5:30 p.m. local time on December 10. The confidence vote is expected later, after speeches and debate.",
-      "impact": "If lawmakers approve the government, Eisenkot and his ministers will be sworn in, ending Benjamin Netanyahu’s tenure as caretaker prime minister.",
-      "detail": "The Times of Israel reported that the vote is expected no earlier than 8 p.m. local time. Eisenkot’s Yashar party reached a coalition deal with United Torah Judaism on December 9, but not all of that party’s lawmakers signed it.",
-      "sources": [
-        {
-          "name": "The Times of Israel",
-          "url": "https://www.timesofisrael.com/liveblog_entry/knesset-session-to-approve-new-government-set-to-last-late-into-the-night/",
-          "publishedAt": "2026-12-10T12:05:00+02:00"
-        },
-        {
-          "name": "The Times of Israel",
-          "url": "https://www.timesofisrael.com/pivotal-knesset-vote-on-eisenkot-government-set-for-2-p-m-thursday-with-much-up-in-the-air/",
-          "publishedAt": "2026-12-09T13:36:00+02:00"
-        }
-      ],
-      "updatedAt": "2026-12-10T14:00:29Z"
+      "updatedAt": "2026-12-11T00:03:55Z"
     },
     {
       "id": "canada-india-intelligence-pact-december-2026",
