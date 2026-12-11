@@ -143,3 +143,5 @@ body:has(dialog[open]) { overflow: hidden; }
   .picker .card-subject { font-size: .75rem; }
   .picker .card-caption { grid-template-columns: 1fr; }
 }
+
+.style-query{display:block;width:min(100%,35rem);background:var(--paper);border:1px solid currentColor;border-radius:6px;color:var(--ink);font:inherit;padding:.75rem 1rem;margin:.45rem 0 1rem;box-sizing:border-box}.style-card .card-caption{grid-template-columns:minmax(0,1fr) auto auto;column-gap:.15rem}.style-card .card-copy{grid-column:3}.style-save{grid-row:1/3;grid-column:2;align-self:center;font-size:1.45rem;position:relative;z-index:2;cursor:pointer;color:inherit;border:0;background:none;padding:.25rem;min-height:40px;min-width:36px}.style-save[aria-pressed=true]{color:#a17427}.gallery-note{margin:1rem 0 4rem}.style-card[hidden]{display:none!important}

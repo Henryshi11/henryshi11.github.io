@@ -524,7 +524,7 @@
     capeGeometry.setAttribute("uv",new T.BufferAttribute(garmentUV,2));capeGeometry.setIndex(ci);
     const capePaint=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{sunVisibility,
       silk:{value:new T.Color()},silkShade:{value:new T.Color()},lining:{value:new T.Color()},
-      gold:{value:new T.Color()},split:{value:.42},separate:{value:1},emblem:{value:0}},
+      gold:{value:new T.Color()},split:{value:.42},separate:{value:1},emblem:{value:0},vesper:{value:0}},
       vertexShader:`
         varying vec2 cut;varying vec3 clothNormal,toEye;
         void main(){
@@ -535,7 +535,7 @@
         }`,
       fragmentShader:`
         uniform vec3 silk,silkShade,lining,gold;
-        uniform float sunVisibility,split,separate,emblem;
+        uniform float sunVisibility,split,separate,emblem,vesper;
         varying vec2 cut;varying vec3 clothNormal,toEye;
         float band(float d,float w){
           float aa=max(.001,.70*fwidth(d));
@@ -575,6 +575,7 @@
           float along=.5+.5*cos(13.*u-2.4*v+1.2*sin(v*3.8+u*3.2));
           float fold=.08*along+.13*smoothstep(.04,.98,v)+.22*(1.-abs(nv));
           vec3 face=mix(silk,silkShade,fold);
+          if(vesper>.5)face=mix(face,lining,.75*smoothstep(.3,1.,v));
           float light=dot(N,sun);
           float silkFlash=pow(max(0.,dot(normalize(eye+sun),N)),8.5);
           vec3 c=gl_FrontFacing?face:mix(lining,silk,.36);
@@ -591,6 +592,14 @@
           c=mix(c,gold,.74*clamp(binding+.69*piping+hem,0.,1.));
           vec2 badge=(cut-vec2(.27,.32))*vec2(9.8,11.3);
           c=mix(c,gold,.80*crest(badge));
+          if(vesper>.5){
+            vec2 p=vec2(abs(u-.5),v);
+            float scallop=.82+.06*cos(p.x*25.1327);
+            float edgework=band(abs(p.y-scallop),.006)+band(abs(p.y-scallop-.045),.003);
+            vec2 star=vec2(fract(p.x*8.)-.5,(p.y-.675+.045*cos(p.x*25.1327))*6.);
+            float bells=1.-smoothstep(.19,.21+fwidth(star.x),abs(star.x)+abs(star.y)*.57);
+            c=mix(c,gold,.96*clamp(bells+edgework,0.,1.));
+          }
           gl_FragColor=vec4(c*mix(vec3(.38,.48,.74),vec3(1.),sunVisibility),1.);
           #include <colorspace_fragment>
         }`});
@@ -664,6 +673,7 @@
       if(index<0||index>=looks.length||!Number.isInteger(index))return looks[lookIndex];
       lookIndex=index;
       const look=looks[index],u=capePaint.uniforms;
+      u.vesper.value=look.id==="vesper"?1:0;
       u.silk.value.setHex(look.face);u.silkShade.value.setHex(look.shade);
       u.lining.value.setHex(look.lining);u.gold.value.setHex(look.thread);
       u.split.value=look.cut==="scarf"?.13:.42;
@@ -1363,5 +1373,11 @@
     return {root,update,motion,axles,looks,setLook,cycleLook,characters,bikes,setCharacter,setBike,setSunVisibility,
       get look(){return looks[lookIndex];},get character(){return characters[characterIndex];},get bike(){return bikes[bikeIndex];}};
   }
-  scope.RideRider={create};
+  function unlockVesper(){
+    if(looks.some(look=>look.id==="vesper"))return false;
+    looks.push({id:"vesper",name:"Vesper",cut:"traveler",face:0x151d6b,shade:0x301147,
+      lining:0x179fa7,thread:0xffde83,collar:0x15437b,belt:0x995827});
+    return true;
+  }
+  scope.RideRider={create,unlockVesper};
 })(typeof globalThis!=="undefined"?globalThis:window);

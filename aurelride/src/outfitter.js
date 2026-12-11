@@ -28,7 +28,11 @@ globalThis.RideOutfitter=function(T,renderer,liveRider,onClose){
     const sun=new T.DirectionalLight(0xffedd1,2.7);sun.position.set(3.5,5,-2);room.add(sun);
     eye=new T.PerspectiveCamera(31,1,.035,40);
     model=RideRider.create(T,()=>0,{preview:true});room.add(model.root);
+  }
+  function ensureOptions(){
     for(const g of groups){
+      if(get(g.host).children.length===liveRider[g.list].length)continue;
+      get(g.host).replaceChildren();
       for(const item of liveRider[g.list]){
         const b=document.createElement('button');
         b.type='button';b.dataset.equipment=g.key;b.dataset.choice=item.id;
@@ -51,6 +55,7 @@ globalThis.RideOutfitter=function(T,renderer,liveRider,onClose){
   function open(opener){
     if(dialog.open)return;
     if(!room)initialize();
+    ensureOptions();
     for(const g of groups)model[g.set](liveRider[g.key].id);
     syncOptions();returnTo=opener||document.activeElement;
     angle=targetAngle=-.99;drag=null;width=height=0;clock=0;

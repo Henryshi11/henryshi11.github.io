@@ -18,7 +18,7 @@ export class WaterPass {
   spec = 6.0;
   simGain = 1.0;
   kc = 1.5;
-  fishDepth = 0.40;
+  fishDepth = 0.29;
   constructor(private gl: GL, private fs: FullScreen) {
     this.prog = new Program(gl, FULLSCREEN_VS, WATER_FS, 'water');
   }

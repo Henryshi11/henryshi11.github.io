@@ -1,16 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#304e64"><title>Aurel Peak · Halo Run</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#234253">
+  <meta name="description" content="Snowboard Crown Ridge in 3D. Chase a personal best through twelve golden arches or explore endless snow in Freeride.">
+  <title>Aurel Peak · Halo Run</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173143'/%3E%3Cpath d='M3 23L13 7L23 23ZM18 15L22 9L30 23H23' stroke='%23ffd084' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=halo2">
+</head>
 <body data-mode="intro">
-<main><canvas id="world" tabindex="0" aria-label="Snowboard on Crown Ridge"></canvas>
-<header class="top"><div class="brand"><i aria-hidden="true"></i>AUREL PEAK</div><div class="tools"><button id="sound" title="Toggle sound (M)" aria-pressed="true">Sound on</button><button id="help" title="Controls (H)" aria-expanded="false">Controls</button><button id="restart" title="Restart run (R)">Restart</button></div></header>
-<section id="intro"><div class="eyebrow">CROWN RIDGE <span></span> ENDLESS FREERIDE</div><h1>Halo Run</h1><button class="primary" id="start" disabled>Loading ridge…</button><p class="keys">A / D to carve <b>·</b> Hold and release Space to jump</p></section>
-<div id="rideHud"><div class="eyebrow" id="sector">CROWN RIDGE</div><div class="speed"><strong id="speed">0</strong> km/h</div><div id="charge"><i></i></div></div>
-<div id="trick" role="status" aria-live="polite"><strong></strong><small></small></div>
-<div id="profile"><div><span id="dist">0 m</span><span>Ahead</span></div><canvas width="364" height="50" aria-label="Upcoming snow profile"></canvas></div>
-<aside id="guide" hidden><div class="guide-head"><h2>Controls</h2><button id="close" aria-label="Close controls">×</button></div>
-<dl><dt>A / D or ← →</dt><dd>Carve</dd><dt>W / S or ↑ ↓</dt><dd>Tuck / brake</dd><dt>Space</dt><dd>Hold to load, release to jump</dd><dt>Z</dt><dd>Hold for Method grab, add W before grabbing for Nose grab</dd><dt>X / C</dt><dd>Spin / backflip in the air</dd><dt>Drag</dt><dd>Look around</dd><dt>R</dt><dd>Return to the summit</dd></dl>
-<p class="guide-note">Carve up a bank and release Jump to transfer. Paired flags mark a downhill takeoff.</p><button id="captions" aria-pressed="true" title="Toggle trick captions (V)">Trick captions on</button></aside>
-<div id="touch"><div class="pad" id="pad" aria-label="Drag to steer, tuck or brake"><i></i></div><div class="actions"><button id="tgrab">Grab</button><button id="tspin">Spin</button><button id="tflip">Flip</button><button id="tjump">Jump</button></div></div>
-<p id="error" hidden role="alert"></p></main>
-<script src="vendor/three.min.js"></script><script src="course.js"></script><script src="toon.js"></script><script src="mountain.js"></script><script src="sky.js"></script><script src="outfit.js"></script><script src="garment.js"></script><script src="rider-shadow.js"></script><script src="boarder.js"></script><script src="effects.js"></script><script src="sound.js"></script><script src="ride.js"></script><script src="game.js"></script>
-</body></html>
+<main>
+  <canvas id="world" tabindex="0" aria-label="Snowboard on Crown Ridge"></canvas>
+  <header class="top">
+    <div class="brand"><svg width="31" height="24" viewBox="0 0 31 24" aria-hidden="true"><path d="M2 20 13 3l11 17H2ZM17 10l4-5 9 15H19l-5-8-4 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Aurel Peak</div>
+    <div class="tools">
+      <button id="sound" title="Toggle sound (M)" aria-label="Sound" aria-pressed="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mute" d="m17 10 5 5m0-5-5 5"/></svg>
+      </button>
+      <button id="help" title="Controls and pause (H)" aria-expanded="false" aria-controls="guide">Controls</button>
+      <button id="restart" title="Restart run (R)" aria-label="Restart run"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+    </div>
+  </header>
+  <section id="intro">
+    <div class="eyebrow">Crown Ridge <span></span> 1,152 m</div>
+    <h1>Halo <em>Run</em></h1>
+    <p id="objective">Ride through 12 golden arches.<br>Chain tricks to beat your best.</p>
+    <div class="choices">
+      <button class="primary" id="start" disabled>Loading ridge…</button>
+      <button class="alt" id="free" disabled>Endless freeride</button>
+    </div>
+    <p id="best" hidden></p>
+    <p class="keys"><kbd>A</kbd><kbd>D</kbd> Carve <span></span> Hold and release <kbd>Space</kbd> to jump</p>
+  </section>
+  <div id="rideHud">
+    <div class="eyebrow" id="sector">Crown Ridge</div>
+    <div class="speed"><strong id="speed">0</strong> km/h</div>
+    <div id="charge"><i></i></div>
+  </div>
+  <div id="scoreboard" hidden>
+    <div><span id="runLabel">Halo Run</span><b id="multiplier"></b></div>
+    <strong id="points">0</strong><span id="clock"></span>
+    <div id="ringBar"></div>
+    <p id="gateHint"></p>
+  </div>
+  <div id="trick" role="status" aria-live="polite"><strong></strong><small></small></div>
+  <div id="profile"><div><span id="dist">0 m</span><span>Ahead</span></div><canvas width="364" height="50" aria-label="Upcoming snow profile"></canvas></div>
+  <aside id="guide" hidden aria-labelledby="guideTitle">
+    <div class="guide-head"><h2 id="guideTitle">Controls</h2><button id="close" aria-label="Close controls">×</button></div>
+    <dl>
+      <dt>A / D or ← →</dt><dd>Carve left or right</dd>
+      <dt>W / S or ↑ ↓</dt><dd>Tuck or brake</dd>
+      <dt>Space</dt><dd>Hold to load, release to jump</dd>
+      <dt>Z</dt><dd>Hold for a Method grab. Tuck first for a Nose grab.</dd>
+      <dt>X / C</dt><dd>Spin or flip in the air. Link both on big jumps.</dd>
+      <dt>Drag</dt><dd>Look around</dd>
+      <dt>H / R</dt><dd>Pause or restart</dd>
+    </dl>
+    <p class="touch-note">Drag the pad to steer. Push up to tuck or pull down to brake. Hold Jump, then release.</p>
+    <p class="guide-note">Aim for the centre of each arch. Every three in a row boosts your multiplier, up to ×3. A miss, rough landing or fall breaks the chain. Only your best landing between arches counts. Finish under 55 seconds for a time bonus.</p>
+    <p class="guide-note">Paired flags mark automatic jumps. In freeride, chain clean landings for extra points.</p>
+    <div class="settings">
+      <button id="captions" aria-pressed="true" title="Toggle trick captions (V)">Captions on</button>
+      <button id="path" aria-pressed="true" title="Follow your highest scoring run">Best line on</button>
+    </div>
+    <button id="summit" hidden>Back to summit</button>
+  </aside>
+  <section id="result" hidden aria-labelledby="resultTitle" role="dialog" aria-modal="true">
+    <div class="finish-card">
+      <div class="eyebrow" id="award"></div>
+      <h2 id="resultTitle">Run complete</h2>
+      <div id="finalPoints"></div>
+      <div id="breakdown"></div>
+      <dl id="stats"></dl>
+      <p id="personal"></p>
+      <div class="choices"><button id="retry" class="primary">Ride again ↗</button><button id="finishHome" class="alt">Summit</button></div>
+    </div>
+  </section>
+  <div id="touch">
+    <div class="pad" id="pad" aria-label="Drag to steer, tuck or brake"><i></i></div>
+    <div class="actions"><button id="tgrab">Grab</button><button id="tspin">Spin</button><button id="tflip">Flip</button><button id="tjump">Jump</button></div>
+  </div>
+  <p id="error" hidden role="alert"></p>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="course.js?v=halo2"></script>
+<script src="toon.js"></script>
+<script src="mountain.js?v=halo2"></script>
+<script src="sky.js?v=halo2"></script>
+<script src="outfit.js"></script>
+<script src="garment.js"></script>
+<script src="rider-shadow.js"></script>
+<script src="boarder.js"></script>
+<script src="effects.js"></script>
+<script src="sound.js?v=halo2"></script>
+<script src="ride.js?v=halo2"></script>
+<script src="halo.js?v=halo2"></script>
+<script src="halo-art.js?v=halo2"></script>
+<script src="game.js?v=halo2"></script>
+</body>
+</html>

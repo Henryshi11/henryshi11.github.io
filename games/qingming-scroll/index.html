@@ -75,7 +75,7 @@ html[lang=en] .plate-caption{left:16px;right:clamp(16px,2.4vw,36px);text-align:r
 }
 
 #ref-belt{background:#c7a877 var(--mini) center/100% 100% no-repeat}
-:root{--cover:url("./assets/bridge-d27becdc96a9.webp");--mini:url("./assets/overview-acac523ec4eb.webp")}</style></head>
+:root{--cover:url("./assets/bridge-d27becdc96a9.webp");--mini:url("./assets/overview-acac523ec4eb.webp")}</style><style>#stroll-note{position:absolute;bottom:max(54px,8%);left:50%;transform:translateX(-50%);width:max-content;max-width:min(88%,42rem);background:#22291fe8;color:#f6ead4;line-height:1.55;font-size:clamp(13px,1.3vw,17px);text-wrap:balance;border:1px solid #d5bc82ab;box-shadow:0 4px 26px #31271430;text-align:center;padding:.6rem 1.15rem;border-radius:4px}#stroll[aria-pressed=true],#afternoon[aria-pressed=true]{color:#281d12;background:#edce94}body[data-mode=walk] .top{background:linear-gradient(#151d16c9,#17271c61 62%,transparent)}@media(max-width:720px){body[data-mode=walk] .top{display:block;padding:8px 10px 16px}.top .wordmark{display:flex;align-items:center;justify-content:space-between}.top .wordmark span{margin:0}.top nav.tools{max-width:none!important;margin-top:5px;justify-content:flex-start;gap:4px}.top nav.tools button{min-height:32px;font-size:12px!important;padding:4px 6px!important;background-color:#141d16ab}}@media(max-height:470px){#stroll-note{bottom:30px;padding:.3rem .75rem;font-size:12px}}</style></head>
 <body data-mode="title">
 <main id="world"></main>
 <section id="title-screen" data-i18n-aria="entry.label" aria-label="入画">
@@ -91,9 +91,9 @@ html[lang=en] .plate-caption{left:16px;right:clamp(16px,2.4vw,36px);text-align:r
 </section>
 <div class="play-hud"><header class="top"><div class="wordmark"><b data-i18n="brand.short">汴河入画</b><span id="place">郊野行旅</span></div>
   <nav class="tools" aria-label="漫游工具" data-i18n-aria="hud.tools">
-    <button id="original-button" data-i18n="walk.original">对照原画</button><button id="regions" data-i18n="walk.sections">选段</button><button id="overview">俯览</button><button id="sound" aria-pressed="false">声音关</button><button id="weather">晴天</button><button id="pause">歇脚</button><button id="help" data-i18n-aria="help.action" aria-label="操作与作品说明">?</button><span id="language-walk"></span>
+    <button id="original-button" data-i18n="walk.original">对照原画</button><button id="regions" data-i18n="walk.sections">选段</button><button id="stroll">自动漫游</button><button id="afternoon">日照</button><button id="keepsake">留影</button><button id="overview">俯览</button><button id="sound" aria-pressed="false">声音关</button><button id="weather">晴天</button><button id="pause">歇脚</button><button id="help" data-i18n-aria="help.action" aria-label="操作与作品说明">?</button><span id="language-walk"></span>
   </nav></header>
-  <div class="journey-line" id="trail"><span data-i18n="range.start">卷首</span><i></i><span data-i18n="range.end">卷尾</span></div><div id="pause-sign" hidden data-i18n="pause.sign">歇脚中</div>
+  <div id="stroll-note" role="status" hidden></div><div class="journey-line" id="trail"><span data-i18n="range.start">卷首</span><i></i><span data-i18n="range.end">卷尾</span></div><div id="pause-sign" hidden data-i18n="pause.sign">歇脚中</div>
 </div>
 <section id="section-drawer" class="sheet" data-i18n-aria="sections.heading" aria-label="画卷选段"><header><h2 data-i18n="sections.heading">画卷选段</h2><div class="actions"><span id="language-regions"></span><button id="regions-close" data-i18n="button.back">返回</button></div></header><div id="cards"><button class="section-jump"><img alt="" src="./assets/spot-0-b332840bf0b5.webp"><span>郊野行旅</span></button><button class="section-jump"><img alt="" src="./assets/spot-1-b16cb8ad1574.webp"><span>汴河漕运</span></button><button class="section-jump"><img alt="" src="./assets/spot-2-9e1264087785.webp"><span>虹桥</span></button><button class="section-jump"><img alt="" src="./assets/spot-3-0fe574e3d763.webp"><span>城外商街</span></button><button class="section-jump"><img alt="" src="./assets/spot-4-39881dbe7f89.webp"><span>城门往来</span></button><button class="section-jump"><img alt="" src="./assets/spot-5-6d0ec0258617.webp"><span>城内百业</span></button></div></section>
 <section id="help-panel" class="sheet" data-i18n-aria="help.action" aria-label="操作与作品说明">
@@ -313,4 +313,4 @@ const earlyStops=[{"id": "fields", "name": "郊野行旅", "x": 6, "p": 0.052}, 
 const earlyView=installReference(earlyStops,x=>window.qmJump?.(x),()=>window.qmEnter?.(),()=>{if(window.qmClosed)window.qmClosed();else document.body.dataset.mode='title'});
 window.qmReference=earlyView;
 document.getElementById('title-original').onclick=()=>{document.body.dataset.mode='original';earlyView.open(6)};
-</script><script type="module" src="./assets/journey-3f3bcddd05c0.js"></script></body></html>
+</script><script type="module" src="./assets/journey-3f3bcddd05c0.js?v=stroll1"></script></body></html>

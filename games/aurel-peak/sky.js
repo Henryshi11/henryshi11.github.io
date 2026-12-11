@@ -2,18 +2,18 @@
   function create(T, scene) {
     const root=new T.Group(), plates=new T.Group();
     scene.add(root);root.add(plates);
-    const time={value:0};
+    const time={value:0},dusk={value:0};
     const noiseData=new Uint8Array(128*128),rng=Course.random(9081);
     for(let i=0;i<noiseData.length;i++)noiseData[i]=Math.floor(rng()*256);
     const noiseMap=new T.DataTexture(noiseData,128,128,T.RedFormat);
     noiseMap.wrapS=noiseMap.wrapT=T.RepeatWrapping;noiseMap.magFilter=noiseMap.minFilter=T.LinearFilter;noiseMap.needsUpdate=true;
     const grad = new T.ShaderMaterial({
       side:T.BackSide,depthWrite:false,
-      uniforms:{clock:time,noiseMap:{value:noiseMap}},vertexShader:`
+      uniforms:{clock:time,dusk,noiseMap:{value:noiseMap}},vertexShader:`
         varying vec3 ray;
         void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
       `,fragmentShader:`
-        varying vec3 ray;uniform float clock;
+        varying vec3 ray;uniform float clock,dusk;
         uniform sampler2D noiseMap;
         float noise(vec2 p){return texture2D(noiseMap,(p+.5)/128.).r;}
         float fb(vec2 p){return noise(p)*.57+noise(p*2.07)*.28+noise(p*4.15)*.15;}
@@ -32,6 +32,15 @@
           float n=fb(sea*vec2(1.4,2.7)+vec2(clock*.005,0));
           vec3 bank=mix(vec3(.61,.72,.88),vec3(.985,.96,.91),smoothstep(.27,.76,n));
           c=mix(c,bank,smoothstep(.012,.17,-h));
+          vec3 sunset=mix(vec3(.99,.64,.47),vec3(.43,.38,.64),smoothstep(.02,.32,h));
+          sunset=mix(sunset,vec3(.12,.17,.39),smoothstep(.28,.85,h));
+          sunset+=vec3(.15,.095,.09)*smoothstep(.49,.78,wisps)*smoothstep(.01,.2,h);
+          vec3 light=normalize(vec3(.37,.24,-1.));
+          float halo=clamp(dot(d,light),0.,1.);
+          sunset+=vec3(.36,.21,.04)*pow(halo,11.)+vec3(.34,.32,.20)*pow(halo,105.);
+          sunset=mix(sunset,vec3(1.,.976,.84),smoothstep(.99928,.9995,halo));
+          sunset=mix(sunset,bank*vec3(1.,.78,.82),smoothstep(.01,.17,-h));
+          c=mix(c,sunset,dusk);
           gl_FragColor=vec4(c,1.);
         }`});
     const sky=new T.Mesh(new T.SphereGeometry(4900,44,20),grad); sky.renderOrder=-100;root.add(sky);
@@ -52,16 +61,18 @@
       }
       geo.computeBoundingSphere();
       const mat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,
-        uniforms:{map:{value:texture(path)},haze:{value:haze},alpha:{value:opacity},clock:time,wind:{value:drift}},
+        uniforms:{map:{value:texture(path)},dusk,haze:{value:haze},alpha:{value:opacity},clock:time,wind:{value:drift}},
         vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
         fragmentShader:`
-        varying vec2 v; uniform sampler2D map; uniform float haze,alpha,clock,wind;
+        varying vec2 v; uniform sampler2D map; uniform float haze,alpha,clock,wind,dusk;
         void main(){vec2 p=v;p.x+=sin(clock*.055+v.y*5.)*.009*wind;
           vec4 t=texture2D(map,clamp(p,.001,.999));float edge=smoothstep(.001,.055,min(v.x,1.-v.x));
           float foot=smoothstep(.003,.15,v.y);float a=t.a*alpha*edge*foot;if(a<.003)discard;
           vec3 c=mix(t.rgb,vec3(.72,.83,.93),haze+(.09*(1.-v.y)));
           c+=vec3(.045,.018,-.007)*smoothstep(.55,.94,max(c.r,c.b));
-          gl_FragColor=vec4(c,a);}`});
+          float lit=smoothstep(.49,.96,c.r);
+          vec3 duskC=c*mix(vec3(.63,.56,.77),vec3(1.09,.81,.69),lit);
+          gl_FragColor=vec4(mix(c,duskC,dusk),a);}`});
       const mesh=new T.Mesh(geo,mat);mesh.renderOrder=order;plates.add(mesh);
     }
     const far='art/strip-1-far-snow.webp',cloud='art/vista-cloud-bank.webp',wisps='art/trans-clouds.webp';
@@ -79,7 +90,8 @@
       const a=i*22.5+rand()*7; const h=3+rand()*4;
       plate(cloud,a,25+rand()*26,-10-rand()*3,-6+h,1180+rand()*260,-41+i*.01,.15,.82,i%2===0,1);
     }
-    return {ready:Promise.all(loads),update(pos,t,distance){
+    return {ready:Promise.all(loads),update(pos,t,distance,strength=0){
+      dusk.value=strength;
       root.position.copy(pos);time.value=t;
       plates.position.set(-pos.x*.53+35*Math.sin(distance/1200),42*Math.sin(distance/960),176*Math.sin(distance/750));
       plates.rotation.y=.065*Math.sin(distance/1330);

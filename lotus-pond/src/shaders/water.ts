@@ -162,11 +162,11 @@ void main(){
   // fish layer (rendered in screen space at a nominal depth)
   vec2 Pf = P0 + rxy * uFishDepth;
   vec2 fuv = (Pf / (uCamH + uFishDepth) * uCamH / uHalf) * 0.5 + 0.5;
-  vec2 fpx = vec2(1.25) / vec2(textureSize(uFish, 0));
-  vec4 fish = texture(uFish, fuv) * 0.4 + (texture(uFish, fuv + vec2(fpx.x, 0.0)) + texture(uFish, fuv - vec2(fpx.x, 0.0)) + texture(uFish, fuv + vec2(0.0, fpx.y)) + texture(uFish, fuv - vec2(0.0, fpx.y))) * 0.15;
+  // Bilinear resampling preserves the fins and eyes on small screens.
+  vec4 fish = texture(uFish, fuv);
   if (fish.a > 0.001){
     float fl = 0.62 + 0.38 * mix(1.0, cI, uCaustic * 0.7);
-    vec3 fcol = fish.rgb * fl * (0.55 + 0.45 * dapple);
+    vec3 fcol = fish.rgb * fl * (0.55 + 0.45 * dapple) * (1.0 + .48 * (1.0-smoothstep(.11,.32,uSkyAmb.g)));
     vec3 fscat = scat * (1.0 - exp(-uSigma * uFishDepth));
     under = under * (1.0 - fish.a) + fcol + fscat * 0.95 * fish.a;
   }
@@ -189,7 +189,7 @@ void main(){
   float dd = nh * nh * (a2 - 1.0) + 1.0;
   float Dg = a2 / (PI * dd * dd);
   float Fs = 0.02 + 0.98 * pow(1.0 - max(dot(V, Hh), 0.0), 5.0);
-  col += uSunCol * Dg * Fs * uSpecI * dapple;
+  col += uSunCol * Dg * Fs * uSpecI * dapple * (1.0 - .65 * fish.a);
 
   // --- leaf contact: soft halo + thin meniscus line --------------------------------
   vec2 duv = dynUV(P0);

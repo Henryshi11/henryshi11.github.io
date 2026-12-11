@@ -1,16 +1,26 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>荷塘 · Lotus Pond</title>
-<style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#0b2a2a;cursor:default}
-  canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LivingPond · Henry Shi</title>
+  <style>
+    html,body{margin:0;height:100%;overflow:hidden;background:#0b2a2a url(preview.jpg) center/cover;cursor:default}
+    canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .75s}
+    canvas[data-ready],body.test canvas{opacity:1}
+    @media(prefers-reduced-motion:reduce){canvas{transition:none}}
+  </style>
 </head>
 <body>
-<canvas id="pond"></canvas>
-<script src="app.js"></script>
+  <canvas id="pond" aria-label="Interactive koi pond"></canvas>
+  <script>if(new URLSearchParams(location.search).has('test'))document.body.className='test'</script>
+  <script src="app.js"></script>
+  <script>
+    const canvas = document.getElementById('pond');
+    canvas.addEventListener('webglcontextlost', () => {
+      if (window.__pond) window.__pond.hostPaused = true;
+      canvas.style.display = 'none';
+    });
+  </script>
 </body>
 </html>

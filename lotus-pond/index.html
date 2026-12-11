@@ -2,53 +2,81 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10352e">
-  <title>Lotus Pond · Henry Shi</title>
-  <style>
-    * { box-sizing: border-box }
-    html, body { height: 100%; margin: 0; overflow: hidden; background: #10352e; color: #fff; font: 14px/1.4 "Segoe UI", sans-serif }
-    canvas, #still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-    canvas { display: block; touch-action: none }
-    [hidden] { display: none !important }
-    .controls { position: absolute; right: 12px; bottom: max(12px,env(safe-area-inset-bottom)) }
-    .controls label { display: flex; align-items: center; gap: 6px; background: #102823e8; border-radius: 5px; padding: 6px 9px }
-    select { font: inherit; color: #fff; background: #132f29; border: 1px solid #a3b7a8; border-radius: 3px; padding: 4px }
-    #fallback { position: absolute; bottom: 0; margin: 12px; max-width: 34rem; padding: 8px 12px; background: #102823ed; border-radius: 5px }
-    a { color: #fff1be }
-    @media (max-width: 420px) { .controls { font-size: 12px } }
-  </style>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102f31">
+  <title>LivingPond · Henry Shi</title>
+  <meta name="description" content="Feed the koi, trace ripples through the lilies and watch fireflies at dusk in a living WebGL pond. Available as a desktop wallpaper.">
+  <link rel="stylesheet" href="shore.css">
 </head>
 <body>
-  <canvas id="pond" tabindex="0" aria-label="Interactive koi pond. Click or tap the water for ripples. Press W to change the weather."></canvas>
-  <img id="still" hidden src="release/LotusPond/preview.jpg" alt="Koi and lotus leaves in the sunlit pond">
-  <div class="controls" hidden>
-    <label>Weather <select id="weather"><option value="auto">Auto</option><option value="sunny">Sunny</option><option value="rain">Rain</option></select></label>
+  <canvas id="pond" tabindex="0" aria-label="Koi pond. Touch the water to scatter or feed the fish. Enter interacts in the center."></canvas>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="lotus" viewBox="0 0 32 32"><path d="M16 4Q5 16 16 26Q27 16 16 4ZM11 15Q7 10 2 10Q2 25 16 26Q30 25 30 10Q25 10 21 15M2 23Q5 28 12 28M30 23Q27 28 20 28"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M12 2Q6 9 12 10.4Q18 9 12 2ZM8 11.5C-1 16 25 16 16 11.5M5 13C-10 22 34 22 19 13"/></symbol>
+    <symbol id="koi" viewBox="0 0 24 24"><path d="M3 14Q6 4 17 9Q22 12 17 15Q6 20 3 10ZM17 9L22 6L21 12L22 18L17 15M9 8L11 5L14 8M8 11.2h.5"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7H13M17 7H21M3 17H7M11 17H21"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="2.3" d="M9 5V19M15 5V19"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></symbol>
+    <symbol id="hide" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3V15M7 10L12 15L17 10M4 16V20H20V16"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
+  </svg>
+  <header>
+    <a href="../#projects" class="home" aria-label="Back to Henry Shi's work"><svg><use href="#back"/></svg></a>
+    <h1><svg><use href="#lotus"/></svg>LivingPond</h1>
+    <nav id="actions" aria-label="View controls" hidden>
+      <button id="save" aria-label="Save snapshot" title="Save snapshot" disabled><svg><use href="#camera"/></svg></button>
+      <button id="pause" aria-label="Pause" title="Pause (Space)"><svg><use href="#stop"/></svg></button>
+      <button id="quiet" aria-label="Hide controls" title="Hide controls (H)"><svg><use href="#hide"/></svg></button>
+    </nav>
+  </header>
+  <div id="dock" hidden>
+    <p id="notice" role="status"></p>
+    <div class="tray" role="group" aria-label="Pond interaction">
+      <button aria-pressed="true" id="ripple" title="Make ripples (F)"><svg><use href="#wave"/></svg>Ripple</button>
+      <button aria-pressed="false" id="food" title="Feed koi (F)"><svg><use href="#koi"/></svg>Feed koi</button>
+      <i></i>
+      <button id="tuning" aria-expanded="false" aria-controls="panel"><svg><use href="#tune"/></svg>Scene</button>
+    </div>
+    <section id="panel" aria-labelledby="panelname" hidden>
+      <div class="heading">
+        <h2 id="panelname">Pond settings</h2>
+        <button id="close" aria-label="Close settings"><svg><use href="#cross"/></svg></button>
+      </div>
+      <fieldset>
+        <legend>Light</legend>
+        <div class="choices">
+          <label><input type="radio" name="light" value="0"><span>Cycle</span></label>
+          <label><input type="radio" name="light" value="1"><span>Day</span></label>
+          <label><input type="radio" name="light" value="2"><span>Dusk</span></label>
+          <label><input type="radio" name="light" value="3"><span>Night</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Weather</legend>
+        <div class="choices">
+          <label><input type="radio" name="weather" value="0"><span>Auto</span></label>
+          <label><input type="radio" name="weather" value="1"><span>Clear</span></label>
+          <label><input type="radio" name="weather" value="2"><span>Rain</span></label>
+        </div>
+      </fieldset>
+      <label class="range" id="amount"><span>Rain intensity</span><input type="range" name="rainAmount" min="20" max="160" step="5" value="100"><output>100%</output></label>
+      <label class="range"><span>Koi</span><input type="range" name="fishCount" min="8" max="18" value="15"><output>15</output></label>
+      <label class="range"><span>Motion</span><select name="fps"><option value="0">30 fps</option><option value="1" selected>60 fps</option></select></label>
+      <label class="range"><span>Detail</span><select name="quality"><option value="0">Low</option><option value="1">Medium</option><option value="2" selected>High</option></select></label>
+      <a class="get" download href="livingpond-wallpaper.zip"><svg><use href="#download"/></svg>Desktop wallpaper <small>ZIP</small></a>
+      <p class="formats">Lively Wallpaper &amp; Wallpaper Engine</p>
+    </section>
   </div>
-  <p id="fallback" hidden>This is a still from the pond. The live scene needs WebGL 2 with floating-point rendering. <a href="release/LotusPond/preview.jpg">View the full image</a></p>
-  <script src="release/LotusPond/app.js"></script>
-  <script>
-    const controls = document.querySelector('.controls');
-    const weather = document.getElementById('weather');
-    function showStill() {
-      controls.hidden = true;
-      document.getElementById('pond').hidden = true;
-      document.getElementById('still').hidden = false;
-      document.getElementById('fallback').hidden = false;
-    }
-    if (window.__pond && window.livelyPropertyListener) {
-      controls.hidden = false;
-      weather.value = window.__pond.settings.weather;
-      weather.addEventListener('change', () => window.livelyPropertyListener('weather', weather.selectedIndex));
-      window.addEventListener('keydown', () => { weather.value = window.__pond.settings.weather; });
-      for (const event of ['mousedown', 'mousemove', 'pointerdown']) {
-        controls.addEventListener(event, e => e.stopPropagation());
-      }
-      document.getElementById('pond').addEventListener('webglcontextlost', showStill);
-    } else {
-      showStill();
-    }
-  </script>
-  <noscript><style>#still[hidden], #fallback[hidden] {display:block!important}</style></noscript>
+  <button id="restore" hidden aria-label="Show controls" title="Show controls (H)"><svg><use href="#lotus"/></svg></button>
+  <div id="fallback" hidden>
+    <p>The pond is still. For live water, open this page in a browser with WebGL 2 and floating-point rendering enabled.</p>
+    <a href="release/LotusPond/preview.jpg">Full image</a> · <a href="livingpond-wallpaper.zip" download>Wallpaper</a>
+  </div>
+  <noscript><p class="noscript">Turn on JavaScript to visit the live pond. <a href="release/LotusPond/preview.jpg">View the still image</a></p></noscript>
+  <script src="release/LotusPond/app.js?v=2"></script>
+  <script src="shore.js"></script>
 </body>
 </html>

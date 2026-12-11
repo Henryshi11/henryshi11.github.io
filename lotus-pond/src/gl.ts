@@ -166,6 +166,10 @@ export class MSAATarget {
   depth: WebGLRenderbuffer;
   resolve: RT;
   constructor(public gl: GL, public w: number, public h: number, public samples: number) {
+    // Some mobile GPUs support float targets without supporting float MSAA.
+    const supported = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES) as Int32Array;
+    const depthModes = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, gl.SAMPLES) as Int32Array;
+    samples = this.samples = supported.find(n => n <= samples && depthModes.includes(n)) ?? 0;
     this.resolve = new RT(gl, w, h, { internal: gl.RGBA16F, filter: gl.LINEAR });
     this.fbo = gl.createFramebuffer()!;
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);

@@ -31,3 +31,5 @@
   .site-nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; }
   .site-nav > a { padding-inline: .15rem; font-size: .82rem; white-space: nowrap; }
 }
+
+.site-nav{background:transparent;border:0;gap:.25rem}.site-nav>a{border-radius:3px}.site-nav>a[aria-current]{background:#173e32;color:#fffdf2}.site-header .signature,.mast .signature,.brief-mast .brief-signature{display:inline-flex;gap:.6rem;align-items:center}.site-header .signature:before,.mast .signature:before,.brief-mast .brief-signature:before{content:"";display:block;width:34px;aspect-ratio:1;background:url("../assets/ui/hs.svg") center/contain no-repeat}@media(max-width:535px){.site-nav{gap:0}}

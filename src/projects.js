@@ -6,41 +6,41 @@ window.portfolioCatalog = {
   ],
   projects: [
     {
-      id: "qingming-scroll", title: "Along the Bian River", categories: ["games"], stage: "browser",
+      id: "qingming-scroll", title: "Along the Bian River", categories: ["worlds"], stage: "browser",
       cover: "./games/qingming-scroll/cover.webp?v=e9b8f124", link: "./games/qingming-scroll/?lang=en",
-      action: "Play in English", alternate: {link: "./games/qingming-scroll/?lang=zh", label: "汴河入画 · 中文游览", lang: "zh-CN"},
-      summary: "Watch a grain barge lower its mast at Rainbow Bridge. Walk on into a dye shop, tea house or pharmacy, or open the original Qingming handscroll to see the same stretch of river."
+      action: "Walk in English", alternate: {link: "./games/qingming-scroll/?lang=zh", label: "汴河入画 · 中文游览", lang: "zh-CN"},
+      summary: "Watch a grain barge lower its mast at Rainbow Bridge. Walk through six districts in the late sun, save a postcard or compare the view with the original handscroll."
     },
     {
       id: "milkfrog-ai", title: "MilkFrog AI", categories: ["experiments"], stage: "browser",
       cover: "./milkfrog-ai/cover.webp", link: "./milkfrog-ai/",
       action: "Ask MilkFrog",
-      summary: "Ask Naiwa a question in English or Chinese. Open its thinking log if you catch it laughing."
+      summary: "Chat with Naiwa in English or Chinese. Turn the funniest replies into a three-panel comic and save it as a PNG."
     },
     {
       id: "aurelride", title: "AurelRide", categories: ["worlds"], stage: "browser",
-      cover: "./assets/covers/aurelride.webp", link: "https://henryshi11.github.io/aurelride/",
+      cover: "./assets/covers/aurelride.webp", link: "./aurelride/",
       gameplayPoster: "./assets/work/aurelride.webp",
-      action: "Play AurelRide", video: "https://henryshi11.github.io/aurelride/preview.mp4",
-      summary: "Cycle through cherry orchards, along riverbeds and around a mountain fortress."
+      action: "Play AurelRide", video: "./aurelride/preview.mp4",
+      summary: "Ride through cherry orchards, follow the wind chimes or stop for a postcard in the valley."
     },
     {
       id: "photon-maze", title: "Photon Maze", categories: ["games"], stage: "browser",
-      cover: "./assets/covers/photon-maze.webp", link: "https://henryshi11.github.io/photon-maze/",
+      cover: "./assets/covers/photon-maze.webp", link: "./photon-maze/",
       action: "Play Photon Maze",
-      summary: "Guide a beam through mirrors and glass prisms in six puzzle chambers or an endless maze."
+      summary: "Bend light through glass and rotate mirrors across 12 chambers, a daily puzzle and endless mazes."
     },
     {
       id: "livingpond", title: "LivingPond", categories: ["worlds"], stage: "wallpaper",
-      cover: "./assets/covers/livingpond.webp", link: "https://henryshi11.github.io/lotus-pond/",
-      action: "Open the pond", download: "https://henryshi11.github.io/lotus-pond/lotus-pond-github-repo.zip",
-      summary: "Touch the water to scatter the koi. The desktop download supports Lively Wallpaper and Wallpaper Engine."
+      cover: "./assets/covers/livingpond.webp", link: "./lotus-pond/",
+      action: "Open the pond", download: "./lotus-pond/lotus-pond-github-repo.zip",
+      summary: "Feed the koi, change the rain and watch fireflies gather at dusk. The desktop download supports Lively Wallpaper and Wallpaper Engine."
     },
     {
-      id: "snowboard", title: "Aurel Peak · Halo Run", categories: ["games"], stage: "browser",
+      id: "snowboard", title: "Aurel Peak", categories: ["games"], stage: "browser",
       cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/index.html",
       action: "Ride Crown Ridge",
-      summary: "Carve an endless alpine ridge, pick a jump and line up your landing."
+      summary: "Ride through twelve golden arches, chase your best line at sunset, or carve an endless ridge."
     },
     {
       id: "teris", title: "Teris Tower Defense", categories: ["games"], stage: "ios",

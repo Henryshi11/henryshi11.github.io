@@ -70,6 +70,8 @@
       return h;
     };
     const land = RideLand.build(T,scene);
+    // Apply the Eco budget to the initial meshes as well as live quality changes.
+    if(initialEco)perfState.applyDensity(.68);
     const meadowLife=RideMeadowLife(T,scene,RideLand.height);
     const vistas=RideVistas.build(T,scene,RideWorld,RideLand);
     const orchard=RideOrchard.build(T,scene,RideLand);
@@ -96,6 +98,7 @@
       skylineReady=true;
       try{renderer.compile(scene,camera);}catch{}
       byId('start').textContent='Start Ride';byId('start').disabled=false;
+      byId('chimes-start').disabled=false;
       window.RideView.ready=true;
     });
     const audio = RideAudio.create();
@@ -140,14 +143,19 @@
     let route=routes.get('grand'),region=RideWorld.zones(0,0),hudAt=-10;
     const phases={sunny:'Sunny',cloud:'Cloudy',shower:'Sunshower',clearing:'Clearing'};
     const places=[...RideWorld.landmarks,RideTrails.landmark,RideVale.landmark,RideVale.bloomLandmark,stoneBridge.landmark].filter(Boolean);
-    const map=RideMap(RideWorld,RideLand.height,routes,places);
+    const chimes=RideChimes(T,scene,routes,places,height,audio,reduced,finishTrail);
+    function checkVesper(){
+      if(places.every(p=>chimes.completed(p.id)))RideRider.unlockVesper();
+    }
+    checkVesper();
+    const map=RideMap(RideWorld,RideLand.height,routes,places,chimes);
     const temp=new T.Vector3(), nearWall=new T.Vector3();
     const aimPos=new T.Vector3(), backPos=new T.Vector3(), ahead=new T.Vector3();
     const cameraFoot = new T.Vector3();
     const card=byId('controls');
     let noticeTimer,quietTimer,drag=null,clockLast=0;
     let displayedFov=53,changePitch=wideLens.pitch,changeYaw=wideLens.az,changeDist=wideLens.distance;
-    let deckCameraLift=0,chaseHeading=0,cameraHeight=height(0,0),cameraRoll=0,chaseLateral=0,cameraGrade=0,fallLook=0,boomLimit=1;
+    let deckCameraLift=0,chaseHeading=0,cameraHeight=height(0,0),cameraRoll=0,chaseLateral=0,cameraGrade=0,fallLook=0,boomLimit=1,titleSpace=0;
     const lensVelocity={yaw:0,pitch:0,distance:0,ground:0,side:0,grade:0,roll:0};
     let fogPass=null, previousFrameReady=false;
     const riderTrackMask={value:1};
@@ -393,7 +401,7 @@
         state.parked=false;
         setPace(false);
         let nearest=nearestRoute(route);
-        if(rejoin&&nearest.gap>35){
+        if(rejoin&&!chimes.current&&nearest.gap>35){
           for(const candidate of routes.values()){
             const option=nearestRoute(candidate);
             if(option.gap<nearest.gap){route=candidate;nearest=option;}
@@ -424,7 +432,7 @@
     function nearFork(){
       const dx=state.x-fork.x,dz=state.z-fork.z;
       const along=dx*forkEast-dz*forkNorth,across=dx*forkNorth+dz*forkEast;
-      return state.mode==='ride'&&!forkLocked&&along>=-51&&along<=14&&Math.abs(across)<13&&
+      return state.mode==='ride'&&!chimes.current&&!forkLocked&&along>=-51&&along<=14&&Math.abs(across)<13&&
         Math.cos(state.heading-fork.heading)>.55;
     }
     function updateFork(){
@@ -612,7 +620,8 @@
         view.targetAz+=angleDelta(activePreset.az-view.targetAz)*(1-Math.exp(-dt*(activelyTurning?1.15:.55)));
         view.targetPitch=damp(view.targetPitch,activePreset.pitch,.65,dt);
       }
-      const effectiveDistance=view.targetDistance;
+      const portrait=1-T.MathUtils.smoothstep(camera.aspect,.53,1.04);
+      const effectiveDistance=view.targetDistance+portrait*(view.base===1?1.85:0);
       const az=view.targetAz;
       const pitch=view.targetPitch;
       const moving=reduced?0:T.MathUtils.smoothstep(state.speed,3,28);
@@ -695,7 +704,9 @@
       camera.position.y=Math.max(receivingHeight(camera.position.x,camera.position.z)+.31,camera.position.y);
       const horizontalFov=2*Math.atan(Math.tan(T.MathUtils.degToRad(displayedFov*.5))*camera.aspect);
       const behindWeight=Math.max(0,Math.cos(changeYaw));
-      const bias=clamp(horizontalFov,.55,1.76)*lerp(.042,.125,small)*behindWeight;
+      const openingOffset=state.mode==='intro'?portrait*.17:0;
+      titleSpace=snap||reduced?openingOffset:damp(titleSpace,openingOffset,5,dt);
+      const bias=clamp(horizontalFov,.55,1.76)*(lerp(.042,.125,small)+titleSpace)*behindWeight;
       const direction=-orbit-bias;
       const eyePitch=clamp(Math.atan(Math.tan(changePitch)/lensScale)-vOffset*.14+cameraGrade*.12*(1-hillFollow)
         -Math.atan2(relief+deckCameraLift,distance)-moving*.006-fallLook*(reduced?.10:.22),-.85,.78);
@@ -718,7 +729,7 @@
     }
     function showUI(){
       document.body.classList.remove('quiet');clearTimeout(quietTimer);
-      quietTimer=setTimeout(()=>{if(card.hidden)document.body.classList.add('quiet');},2200);
+      quietTimer=setTimeout(()=>{if(card.hidden)document.body.classList.add('quiet');},3200);
     }
     function tell(message){
       byId('notice').textContent=message;byId('notice').classList.add('show');clearTimeout(noticeTimer);
@@ -735,16 +746,25 @@
       if(joyKnob){joyKnob.style.setProperty('--jx','0px');joyKnob.style.setProperty('--jy','0px');}
     }
     function mode(next){
+      if(!skylineReady&&next==='ride')return;
       if(next==='ride'&&state.mode==='intro'&&state.travel===0){
         state.speed=5.4;state.drive=true;state.effort=.32;
       }
       state.mode=next;document.body.dataset.mode=next;held.clear();drag=null;camPointers.clear();resetJoy();updateFork();
+      if(next!=='ride'&&document.pointerLockElement===canvas)document.exitPointerLock?.();
+      if(next==='pause'){
+        byId('ride-stats').textContent=(state.travel/1000).toFixed(2)+' km   ·   '+Math.round(state.speed*3.6)+' km/h   ·   Drag to frame your shot';
+        byId('chimes-leave').hidden=!chimes.current;
+        byId('recover').hidden=!chimes.current||chimes.current.index===8;
+      }
       byId('pause').textContent=next==='ride'?'Ⅱ':'▷';byId('pause').setAttribute('aria-label',next==='ride'?'Pause':'Resume');
       if(next==='ride'){audio.setEnabled(state.sound);canvas.focus({preventScroll:true});showUI();}
       else{byId('start').textContent=next==='intro'?'Start Ride':'Resume Ride';byId('where').textContent=next==='intro'?'AURELRIDE':'PAUSED';}
       audio.update(state.speed,false,next==='ride');previousFrameReady=false;
     }
-    function relocate(place,path){
+    function relocate(place,path,preserve=false){
+      if(!preserve)chimes.stop();
+      joy.used=false;state.parked=false;
       land.resetTrail?.();
       audio.resetPosition();
       route=path;forkLocked=false;
@@ -753,11 +773,67 @@
         deckId:null,airborne:false,verticalSpeed:0,airHeight:0,airCourse:place.heading,
         landingAge:1,landingImpulse:0,landingCompression:0,landingCount:0,
         handle:0,yawRate:0,grade:0,effort:0,acceleration:0,coastHold:0,drive:true,throttle:false,atBarrier:false});
+      if(preserve&&place.id==='skybridge'){
+        const top=stoneBridge.deckAt(state.x,state.z);
+        if(top!=null){state.deckId=stoneBridge.surfaceId(state.x,state.z);state.y=top;}
+      }
       setGuided(true);preset(1,false);cameraPose(0,true);previousFrameReady=false;hudAt=-10;
     }
     function reset(){
+      if(chimes.current){startTrail(chimes.current.place);return;}
       relocate(RideWorld.landmarks[0],routes.get('grand'));state.speed=0;tell('Returned to Sunlit Meadow');
     }
+    const result=byId('trail-end');
+    function startTrail(place){
+      if(!skylineReady)return;
+      if(map.visible)map.close();
+      if(result.open)result.close();
+      relocate(place,routes.get(place.id));
+      setPace(true);state.paceTarget=12.5;
+      chimes.start(place,state.time);
+      mode('ride');
+      tell(coarse?'Steer through the arches · Auto for a tour':'Steer with A / D · Shift to sprint · C for a tour');
+    }
+    function finishTrail(){
+      checkVesper();
+      mode('pause');result.showModal();
+    }
+    function recover(guide=false){
+      const run=chimes.current;
+      if(!run||run.index===8)return;
+      const route=routes.get(run.id),at=run.checkpoint/route.length;
+      const point=route.curve.getPointAt(at),dir=route.curve.getTangentAt(at);
+      const previousTravel=state.travel;
+      run.sample=null;
+      relocate({id:run.id,x:point.x,z:point.z,heading:Math.atan2(dir.x,-dir.z)},route,true);
+      state.travel=previousTravel;
+      if(!guide){setPace(true);state.paceTarget=12.5;}
+      mode('ride');
+      tell(guide?'Tour from last arch':'Back on the trail');
+    }
+    byId('recover').onclick=()=>recover();
+    function leaveTrail(){
+      if(result.open)result.close();
+      chimes.stop();setGuided(false);
+      joy.used=false;setPace(true);
+      mode('ride');tell('Free ride');
+    }
+    byId('trail-next').onclick=()=>startTrail(chimes.next());
+    byId('trail-again').onclick=()=>startTrail(chimes.current.place);
+    byId('trail-continue').onclick=byId('chimes-leave').onclick=leaveTrail;
+    result.addEventListener('cancel',e=>{e.preventDefault();leaveTrail();});
+    byId('chimes-start').onclick=()=>startTrail(places[0]);
+    byId('map-chime').onclick=()=>startTrail(map.selected);
+    function saveView(){
+      if(!skylineReady||state.mode==='intro')return;
+      // WebGL releases its drawing buffer after compositing. Capture the
+      // frame synchronously so ordinary riding keeps that optimisation.
+      try{
+        render();
+        RidePostcard(canvas,byId('place').textContent,state.travel,state.y,tell);
+      }catch{tell('Could not save this view');}
+    }
+    byId('postcard').onclick=saveView;
     let beforeMap='intro';
     function openMap(){
       if(!skylineReady||map.visible||outfitter?.visible)return;
@@ -845,7 +921,13 @@
     syncQualityUI();
     if(qualityBtn)qualityBtn.onclick=toggleQuality;
     const togglePause=()=>mode(state.mode==='ride'?'pause':'ride');
-    const toggleGuide=()=>{setGuided(!state.guided,true);tell(state.guided?route.name:'Free Ride');};
+    const toggleGuide=()=>{
+      if(chimes.current&&!state.guided){
+        const {at,gap}=nearestRoute(route);
+        if(at>chimes.current.goal||gap>10||state.atBarrier)return recover(true);
+      }
+      setGuided(!state.guided,true);tell(state.guided?route.name:'Free Ride');
+    };
     byId('start').onclick=()=>mode('ride');byId('pause').onclick=togglePause;
     byId('mute').onclick=toggleSound;byId('guide').onclick=toggleGuide;
     byId('pace').onclick=togglePace;
@@ -900,7 +982,10 @@
       });
       for(const type of ['pointerup','pointercancel','lostpointercapture']){
         joyZone.addEventListener(type,e=>{
-          if(joy.active&&e.pointerId===joy.id)resetJoy();
+          if(joy.active&&e.pointerId===joy.id){
+            resetJoy();
+            if(chimes.current&&state.pace)joy.used=false;
+          }
         });
       }
     }
@@ -913,6 +998,7 @@
       if(view.pointerLook)tell('Mouse Look Locked · Esc to exit');
     });
     window.addEventListener('keydown',e=>{
+      if(result.open)return;
       if(outfitter.visible){
         if(e.code==='KeyB'&&!e.repeat){e.preventDefault();outfitter.close(false);}
         return;
@@ -920,9 +1006,11 @@
       if(e.code==='KeyB'&&!e.repeat&&!map.visible){e.preventDefault();openOutfit(document.activeElement);return;}
       if(e.code==='KeyG'&&!e.repeat){e.preventDefault();if(map.visible)closeMap();else openMap();return;}
       if(map.visible||!skylineReady)return;
-      if(['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
+      if(e.code==='Space'&&e.target instanceof HTMLButtonElement)return;
+      if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
       if(e.repeat)return;
-      if(e.code==='Tab'&&state.mode==='ride'){togglePointerLook();return;}
+      if(e.code==='KeyP'){saveView();return;}
+      if(e.code==='KeyX'){recover();return;}
       if(e.code==='KeyL'){view.locked=!view.locked;tell(view.locked?'Camera angle locked':'Gentle camera recenter on');return;}
       if(e.code==='Space'){togglePause();return;}
       if(e.code==='KeyN'){switchAtFork();return;}
@@ -997,6 +1085,7 @@
       camPointers.delete(e.pointerId);
       drag=camPointers.size===1?[...camPointers.values()][0]:null;
       if(tap&&skylineReady&&state.mode==='intro'&&e.type==='pointerup')mode('ride');
+      else if(tap&&state.mode==='ride')showUI();
     };
     canvas.addEventListener('pointerup',endCamPointer);
     canvas.addEventListener('pointercancel',endCamPointer);
@@ -1016,10 +1105,11 @@
     const draw=now=>{
       const realDt=clockLast?Math.min(.3,(now-clockLast)/1000):1/60;clockLast=now;
       const dt=Math.min(.10,realDt),active=state.mode==='ride';
+      if(document.hidden||map.visible||result.open){requestAnimationFrame(draw);return;}
       if(outfitter.visible){outfitter.draw(dt);requestAnimationFrame(draw);return;}
       // Adaptive performance guard: smoothly step down resolution / postFX / grass density if sustained FPS drops on low-end GPUs
-      if(active && !document.hidden && realDt<.20){
-        perfAvgDt=lerp(perfAvgDt,realDt,.06);
+      if(active && realDt>0){
+        perfAvgDt=lerp(perfAvgDt,Math.min(.1,realDt),.06);
         perfSampleTime+=realDt;
         if(perfCooldown>0)perfCooldown-=realDt;
         if(perfSampleTime>1.4 && perfCooldown<=0){
@@ -1037,6 +1127,8 @@
           }else if(perfAvgDt<.0185 && !perfState.isEco && perfState.dynScale<1.0){
             perfState.dynScale=Math.min(1.0,perfState.dynScale+.08);
             resize();perfCooldown=3.5;
+          }else if(perfAvgDt<.0185 && !perfState.isEco && perfState.density<1){
+            perfState.applyDensity(perfState.density+.10);perfCooldown=3;
           }
         }
       }
@@ -1047,6 +1139,7 @@
           state.time+=FIXED_DT;
           physAcc-=FIXED_DT;
         }
+        chimes.tick(state);
       }
       if(state.mode!=='pause')foliageTime.value+=dt;
       const w=weather.update(state.x,state.z,state.time,camera,{speed:state.speed,heading:state.heading,axles:state.airborne?null:rider.axles});
@@ -1083,7 +1176,7 @@
       const windPan=-(w.windX*camera.matrix.elements[0]+w.windZ*camera.matrix.elements[2]);
       const ambience=RideAudio.environment(state.x,state.z,state.travel,rider.axles,camera,{airborne:state.airborne,stone:!!state.deckId,impact:state.landingImpulse});
       const turningCranks=!rider.motion.coasting&&Math.abs(rider.motion.cadenceRPM)>4;
-      audio.update(state.speed,turningCranks,active,dynamics.gust,clamp(windPan,-1,1),w,ambience);
+      audio.update(state.speed,turningCranks,state.mode==='ride',dynamics.gust,clamp(windPan,-1,1),w,ambience);
       if(state.time-hudAt>.4){
         region=RideWorld.zones(state.x,state.z);hudAt=state.time;
         const closeToCreek=Math.hypot(state.x-RideTrails.bridge.x,state.z-RideTrails.bridge.z)<75;
@@ -1093,12 +1186,13 @@
           RideOrchard.coverage(state.x,state.z)>.20?'Cherry Orchard':RideVale.bloomNear(state.x,state.z)?RideVale.bloomLandmark.name:
           RideVale.near(state.x,state.z)?RideVale.landmark.name:region.name;
         updateFork();
-        byId('conditions').textContent=(phases[w.phase]||'Sunny')+' · Wind '+w.windSpeed.toFixed(1)+' m/s';
+        byId('conditions').textContent=(phases[w.phase]||'Sunny')+' · '+Math.round(state.speed*3.6)+' km/h · '+(state.travel/1000).toFixed(2)+' km';
       }
       render(realDt);requestAnimationFrame(draw);
     };
     render(1/60);
     window.RideView.diagnostics=()=>({x:state.x,z:state.z,speed:state.speed,mode:state.mode,guided:state.guided,skylineReady,
+      chimes:chimes.current?{id:chimes.current.id,count:chimes.current.index,assisted:chimes.current.assisted}:null,
       distance:state.travel,elevation:state.y,cameraDistance:changeDist,orbit:changeYaw,lookPitch:changePitch,heading:state.heading,
       effort:state.effort,grade:state.grade,steer:state.steer,yawRate:state.yawRate,acceleration:state.acceleration,
       simTime:state.time,region:region.id,route:route.id,pace:state.pace,parked:state.parked,field:RideWildfields.sample(state.x,state.z),

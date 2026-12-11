@@ -6,7 +6,12 @@
   const wrapped=(v,period)=>v-period*Math.round(v/period);
   function makeRide(contact,emit,clearance){
     const state={},input={side:0,tuck:false,brake:false,held:false,grab:false};
-    const totals={};let rotation=null,grip=0,lock=null,exitSide=0,contactUntil=-Infinity,buffer=0;
+    const totals={},sequence=[];let rotation=null,grip=0,lock=null,exitSide=0,contactUntil=-Infinity,buffer=0;
+    let queued=null;
+    function title(parts){
+      const spins=parts.filter(p=>p==='spin').length,flips=parts.length-spins;
+      return [spins?'Spin '+(spins*360)+'°':'',flips?(flips>1?flips+' flips':'Backflip'):''].filter(Boolean).join(' + ');
+    }
     function reset(){
       Object.assign(state,{mode:'intro',phase:'carve',x:0,z:0,y:height(0,0),groundY:height(0,0),heading:0,speed:0,vy:0,
         time:0,steer:0,lean:0,crouch:0,tucking:false,braking:false,brakeSlide:0,landingSquash:0,
@@ -14,13 +19,13 @@
         tumblePhase:0,tumblePitch:0,tumbleRoll:0,tumbleSpin:0,recoverProgress:0,impact:0,landingPulse:0,airName:''});
       Object.assign(totals,{jumps:0,bestAir:0,clean:0,score:0,runTime:0});
       Object.assign(input,{side:0,tuck:false,brake:false,held:false,grab:false});
-      rotation=null;grip=0;lock=null;exitSide=0;contactUntil=-Infinity;buffer=0;
+      rotation=null;grip=0;lock=null;exitSide=0;contactUntil=-Infinity;buffer=0;queued=null;sequence.length=0;
     }
     function start(){if(state.mode==='intro'){state.mode='ride';state.speed=14;}}
     function launch(vertical,lip){
       state.phase='air';state.bankSide=0;state.wallCarry=0;state.airTime=0;state.peakDrop=0;state.yaw=0;state.pitch=0;
       state.airName='';state.landedTrick='';state.scoredGrab='';state.grabStyle='method';state.grabbed=false;state.grabBlend=0;state.vy=vertical;state.y+=.04;
-      state.crouch=0;rotation=null;grip=0;buffer=0;totals.jumps++;
+      state.crouch=0;rotation=null;grip=0;buffer=0;queued=null;sequence.length=0;totals.jumps++;
       emit('pop',lip?lip.name:'Ollie');
     }
     function slopeAt(x,z,head){const dx=-Math.sin(head)*.55,dz=-Math.cos(head)*.55;
@@ -38,9 +43,11 @@
       else if(state.phase==='air'&&state.vy<0&&state.y-state.groundY<.8)buffer=.14;
     }
     function trick(kind){
-      if(state.phase!=='air'||state.mode!=='ride'||rotation)return;
+      if(state.phase!=='air'||state.mode!=='ride')return;
+      // Accept a second trick during the last quarter of the first rotation.
+      if(rotation){if(rotation.t>rotation.length*.75)queued=kind;return;}
       rotation={kind,t:0,length:kind==='spin'?1.03:1.23,from:kind==='spin'?state.yaw:state.pitch,sign:kind==='spin'&&input.side<0?-1:1};
-      state.airName=kind==='spin'?'Frontside 360':'Layout flip';
+      state.airName=title([...sequence,kind]);
       emit('trick',state.airName);
     }
     function tumble(strength,label){
@@ -59,9 +66,10 @@
       }
       const sketch=tilt>.51||twist>.58;state.phase='carve';state.landingSquash=clamp(.26+normalSpeed*.034,.32,1);
       state.landingPulse=state.landingSquash;state.speed=clamp(state.speed*(sketch?.89:1)+(sketch?0:1.45),5,40);
-      const credited=rotation && rotation.t/rotation.length>.83 ? state.airName : state.landedTrick;
-      const style=[credited,state.grabbed?state.scoredGrab:''].filter(Boolean).join(' + ');
-      const points=sketch?0:Math.round((state.airTime*45+(credited?230:0)+(state.grabbed?140:0))/5)*5;
+      const completed=rotation&&rotation.t/rotation.length>.83?[...sequence,rotation.kind]:sequence;
+      const style=[title(completed),state.grabbed?state.scoredGrab:''].filter(Boolean).join(' + ');
+      const variety=(completed.includes('spin')&&completed.includes('flip'))?150:0;
+      const points=sketch?0:Math.round((state.airTime*45+completed.length*230+variety+(state.grabbed?140:0))/5)*5;
       totals.score+=points;if(!sketch)totals.clean++;
       emit('land',{label:sketch?'Slid it out':style||'Clean landing',air:state.airTime,points});
       state.yaw=0;state.pitch=0;state.grabBlend=0;state.wallCarry=0;state.bankSide=0;rotation=null;
@@ -143,7 +151,10 @@
         if(rotation){const r=rotation;r.t+=dt;const t=clamp(r.t/r.length,0,1);
           const angle=r.from+r.sign*tau*smooth(0,1,t);
           if(r.kind==='spin')state.yaw=angle;else state.pitch=angle;
-          if(t>=1){state.landedTrick=state.airName;rotation=null;}
+          if(t>=1){
+            sequence.push(r.kind);rotation=null;
+            if(queued){const next=queued;queued=null;trick(next);}
+          }
         }
         state.vy-=gravity*dt;state.y+=state.vy*dt;
       }else{

@@ -1,48 +1,25 @@
-# 荷塘 · Lotus Pond — 交互式动态桌面壁纸
+# LivingPond
 
-俯视的清透池塘。整张桌面就是水面：实时波动方程水面、水下焦散与阴影、锦鲤、荷叶/荷花/花苞、水草，晴天与雨天自动循环。
-纯 WebGL2，完全离线，无任何外部资源。
+An interactive pond by Henry Shi. The water, rock bed, vegetation and koi are rendered locally in WebGL 2. No internet connection or account is required to run the wallpaper.
 
-## 导入
+## Web version
 
-**Lively Wallpaper**
-1. 解压或直接使用 `lotus-pond-wallpaper.zip`。
-2. Lively → 右上角 `+` → 把 zip 拖进窗口（或选择 `index.html`）。
-3. 在壁纸的「自定义」里可调天气、雨量、鱼数、画质、帧率。鼠标交互需在 Lively 设置中开启"壁纸交互/输入"。
+Open the top-level `index.html` to use the toolbar. Select **Ripple** to scatter fish or **Feed koi** to drop a pinch of food. Drag a finger across the surface to leave a wake. Enter interacts at the center of the view. The camera saves a PNG without the controls.
 
-**Wallpaper Engine**
-1. 打开 Wallpaper Engine 编辑器 → 打开 → 选择解压后目录里的 `project.json`；
-   或把整个文件夹复制到 `Wallpaper Engine/projects/myprojects/lotus-pond/`，在"已安装"里刷新。
-2. 属性面板与 Lively 相同。鼠标交互需在 WE 中启用该壁纸的鼠标输入。
+**Scene** changes the light, sky, rain intensity, population, detail and frame cap. These preferences are saved in this browser if local storage is available. The twelve-minute light cycle runs independently of the weather. Night and dusk bring out fireflies in clear weather. Use **Hide controls** for uninterrupted viewing. Tap the lotus at bottom right to return.
 
-## 交互
-- 鼠标划过：很轻的尾迹波。
-- 点击：清晰的同心波向外扩散并衰减，附近的鱼迅速逃开，几秒后恢复游动。
-- 雨天：大量细小雨滴波纹，荷叶上挂水珠。
-- 键盘 `W`（调试用）：循环切换 自动 / 常晴 / 常雨。
+Use F for feeding, L for light and W for weather. H toggles the controls. Space pauses the web view when the pond has focus. The web view starts paused if reduced motion is enabled.
 
-## 性能
-- 默认 60 FPS 上限、100% 渲染分辨率（内部像素上限约 320 万，4K 也只渲染约 1080p 的 1.5 倍）。
-- 核显或想省电：质量选"中/低"，帧率选 30。
-- 内置保护：持续低于约 18 FPS 数秒时自动降一档渲染分辨率（不会因宿主限制的 30 FPS 误触发）。
-- 启动时水底纹理分帧烘焙（约一两秒淡入），不会卡住桌面。
+## Wallpaper
 
-## 从源码构建
-```
-npm install        # 仅需 esbuild 与 typescript
-npm run build      # 产物在 dist/（index.html + app.js，单文件脚本，file:// 可直接打开）
-npm run typecheck
-```
-源码结构：`src/sim.ts`（GPU 波动方程）、`src/shaders/water.ts`（水面/折射/焦散/阴影合成）、`src/shaders/bed.ts`（程序化水底）、
-`src/fish.ts`（蒙皮锦鲤 + 游动 AI）、`src/plants.ts`（荷叶、花瓣、水草）、`src/env.ts`（天气与光色）。
+For Lively Wallpaper, import `livingpond-wallpaper.zip` or choose the extracted `index.html`. For Wallpaper Engine, extract the archive and open its `project.json` in the editor. Enable mouse input in your wallpaper host to interact with the fish. In the full source package these files are in `release/LotusPond`.
 
-## 验证状态（如实）
-已在无头 Chromium（SwiftShader 软件 WebGL2）里实际渲染并检查：晴天、雨天、横屏 16:9、超宽、竖屏、鼠标划动与点击（真实鼠标事件）、
-点击后鱼群逃离、相隔数秒的帧中水底光斑/焦散确实变化、48 帧短片中同心波扩散与鱼身形变连续；
-鱼群行为用 600 秒模拟统计过（最低速度、屏外时间、贴边比例、最近邻距离、覆盖格数）。
+The wallpaper hides the web toolbar and uses the host’s property controls. The F, W and L keys also work in a browser when the wallpaper page has keyboard focus. If WebGL 2 with floating-point targets is unavailable, the poster remains in place. Use a lower detail setting or 30 fps for a quieter desktop.
 
-**未验证**：
-- 没有在真实的 Lively / Wallpaper Engine 里导入运行过；`LivelyProperties.json` / `project.json` 的属性面板为按官方格式编写，未实机确认。
-- 没有在真实 GPU 上测过帧率与功耗（软件渲染无法代表）。
-- 没有收到参考附图，青绿水色/斜贯浅沙/苔石是按文字描述做的。
-- 多显示器、不同 DPI 缩放下的表现未测。
+The separate Windows launcher is included only in the full source package. On Windows with Microsoft Edge or Chrome, use `release/start.bat` to start the wallpaper behind the icons and `release/stop.bat` to stop it. The optional launcher forwards pointer movements through a loopback connection. The regular web and wallpaper views do not require it.
+
+## Development
+
+With Node.js and npm installed, run `npm install`, then `npm run release` to type-check, bundle the two versions and rebuild both ZIPs. The website reads the same script as the standalone wallpaper in `release/LotusPond/app.js`. Keep that script and the metadata in sync when publishing.
+
+The GPU solver lives in `src/sim.ts`, the optical pass in `src/shaders/water.ts`, the day and weather model in `src/env.ts`, fish behaviour in `src/fish.ts`, and grains and lights in `src/surface.ts`. The desktop background has no remote dependencies.

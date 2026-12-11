@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#101018">
+  <meta name="theme-color" content="#111d2c">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
   <title>MilkFrog AI</title>
   <meta name="description" content="Ask MilkFrog a question. An interactive, bilingual AI parody by Henry Shi.">
   <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./matinee.css">
   <link rel="icon" type="image/webp" href="./cover.webp">
 </head>
 <body>
@@ -22,6 +23,7 @@
       <nav class="side-nav" aria-label="MilkFrog">
         <button id="newChat" class="quiet side-source new-chat" type="button"><span data-icon="compose"></span><span data-i="newChat"></span></button>
         <button class="quiet side-source" id="imageView" type="button" data-view="image"><span data-icon="image"></span><span data-i="image"></span></button>
+        <button class="quiet side-source" id="openStrip" type="button"><span data-icon="strip"></span><span data-i="studio"></span></button>
       </nav>
       <section class="history" aria-labelledby="historyLabel">
         <h2 id="historyLabel" class="side-label" data-i="history"></h2>
@@ -45,14 +47,21 @@
       <div id="scrollArea" class="scroll-area">
         <div id="landing" class="landing">
           <section class="hero" aria-labelledby="heroTitle">
-            <img src="./cover.webp" width="90" height="90" id="heroPhoto" class="hero-avatar" alt="">
-            <h1 id="heroTitle"></h1>
-            <p id="heroText"></p>
+            <div class="hero-copy">
+              <span class="imprint">MILKFROG <i>AI</i></span>
+              <h1 id="heroTitle"></h1>
+              <p id="heroText"></p>
+            </div>
+            <img src="./media/starry.webp" width="310" height="204" id="heroPhoto" class="hero-avatar" alt="">
           </section>
           <div id="homeComposer"></div>
           <section class="example-section" aria-labelledby="exampleTitle">
             <h2 id="exampleTitle" data-i="examples"></h2>
             <div class="examples" id="examples"></div>
+          </section>
+          <section class="shelf" aria-labelledby="shelfTitle">
+            <h2 id="shelfTitle" data-i="shelf"></h2>
+            <div id="stripCovers"></div>
           </section>
         </div>
         <section id="messages" class="messages" data-label="messages" hidden></section>
@@ -94,10 +103,29 @@
     </div>
     <p id="shareFeedback" class="share-feedback" role="status" hidden></p>
   </dialog>
+  <dialog id="stripDialog" class="dialog" aria-labelledby="stripTitle">
+    <div class="dialog-head">
+      <h2 id="stripTitle" data-i="studio"></h2>
+      <button type="button" class="icon-button" data-close data-icon="close" data-label="close"></button>
+    </div>
+    <div class="strip-layout">
+      <div class="proof"><canvas id="stripProof" role="img"></canvas></div>
+      <section class="edit">
+        <div id="turnCounts"></div>
+        <div id="panelTabs"></div>
+        <label><span data-i="lineOne"></span><textarea id="lead" rows="2" maxlength="140"></textarea></label>
+        <label><span data-i="lineTwo"></span><textarea id="punch" rows="3" maxlength="200"></textarea></label>
+        <p id="trimNotice" data-i="trim" hidden></p>
+        <div class="art-options" id="artOptions"></div>
+        <button id="stripSave" type="button" class="action"><span data-icon="download"></span><span data-i="saveCard"></span></button>
+        <p id="stripNote" role="status" data-i="local"></p>
+      </section>
+    </div>
+  </dialog>
   <!-- Naiwa Hub avatar references from the community archive:
        Idle: https://naiwahub.com/zh/memes/dot-naiwa-0243
        Thinking: https://naiwahub.com/zh/memes/ghn-naiwa-wallpaper-6a040e71f9b2
        Laughing: https://naiwahub.com/zh/memes/dot-naiwa-0325 -->
-  <script type="module" src="./app.js?v=mix1"></script>
+  <script type="module" src="./app.js?v=matinee1"></script>
 </body>
 </html>

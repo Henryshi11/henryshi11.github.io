@@ -106,6 +106,10 @@ export class Bed {
     gl.readPixels(0, 0, N, N, gl.RGBA, gl.FLOAT, this.lowres);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     small.dispose();
+    gl.deleteProgram(blit.prog);
+    gl.deleteProgram(this.progA.prog);
+    gl.deleteProgram(this.progB.prog);
+    gl.deleteProgram(this.progD.prog);
     this.rtA.dispose();
     this.done = true;
   }

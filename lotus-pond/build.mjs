@@ -7,13 +7,12 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-let esbuild;
-try { esbuild = require('esbuild'); }
-catch { esbuild = require('/opt/npm-tools/node_modules/esbuild'); }
+const esbuild = require('esbuild');
 
 const dev = process.argv.includes('--dev');
-const out = path.join(here, 'dist');
+const out = path.join(here, dev ? 'dist' : 'release/LotusPond');
 fs.mkdirSync(out, { recursive: true });
+if (dev) fs.copyFileSync(path.join(here, 'release/LotusPond/preview.jpg'), path.join(out, 'preview.jpg'));
 
 await esbuild.build({
   entryPoints: [path.join(here, 'src/main.ts')],
@@ -28,4 +27,7 @@ await esbuild.build({
   logLevel: 'info',
 });
 fs.copyFileSync(path.join(here, 'src/index.html'), path.join(out, 'index.html'));
+for (const f of ['LivelyInfo.json','LivelyProperties.json','project.json']) {
+  fs.copyFileSync(path.join(here, 'pack', f), path.join(out, f));
+}
 console.log('built ->', out);

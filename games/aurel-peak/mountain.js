@@ -3,7 +3,7 @@
   function snowMaterial(T){
     return new T.ShaderMaterial({
       vertexShader:`attribute float frost;varying vec3 p,n;varying float rim;void main(){p=(modelMatrix*vec4(position,1.)).xyz;n=normal;rim=frost;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      uniforms:{origin:{value:0}},fragmentShader:`uniform float origin;varying vec3 p,n;varying float rim;
+      uniforms:{origin:{value:0},dusk:{value:0}},fragmentShader:`uniform float origin,dusk;varying vec3 p,n;varying float rim;
       float hash(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
       float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
       void main(){
@@ -30,6 +30,8 @@
         float rock=(1.-smoothstep(.52,.81,N.y))*smoothstep(.18,.69,wide+.13*drifts);
         col=mix(col,mix(vec3(.26,.38,.50),vec3(.54,.64,.71),wide+.16*drifts),rock);
         col=mix(col,vec3(.79,.86,.94),smoothstep(185.,615.,d)*.95);
+        vec3 alpenglow=col*mix(vec3(.67,.61,.84),vec3(1.04,.78,.70),direct);
+        col=mix(col,alpenglow,dusk*.83);
         gl_FragColor=vec4(col,1.);}`
     });
   }
@@ -317,7 +319,8 @@
     for(let i=0;i<COUNT;i++)slots.push(slot());
     const index=id=>((id%COUNT)+COUNT)%COUNT;
     let previous=NaN;
-    function updateGround(z,origin){
+    function updateGround(z,origin,dusk=0){
+      snow.uniforms.dusk.value=dusk;
       const focus=Math.floor(-z/LENGTH);
       if(focus!==previous){
         for(let id=focus-BEHIND;id<=focus+AHEAD;id++){

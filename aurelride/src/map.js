@@ -1,5 +1,5 @@
 /* The map samples the same height field, shorelines and riding splines as the game. */
-globalThis.RideMap = function(world,height,paths,places) {
+globalThis.RideMap = function(world,height,paths,places,chimes) {
   'use strict';
   places=places||world.landmarks;
   const get=id=>document.getElementById(id);
@@ -116,7 +116,11 @@ globalThis.RideMap = function(world,height,paths,places) {
   }
   function select(place){
     selected=place;
-    buttons.forEach((button,id)=>button.setAttribute('aria-pressed',String(id===place.id)));
+    buttons.forEach((button,id)=>{
+      button.setAttribute('aria-pressed',String(id===place.id));
+      button.classList.toggle('stamped',chimes.completed(id));
+    });
+    chimes.preview(place);
     get('map-place').textContent=place.name;
     get('map-detail').textContent=descriptions[place.id]+' · '+(paths.get(place.id).length/1000).toFixed(1)+' km loop';
     draw();
@@ -146,7 +150,7 @@ globalThis.RideMap = function(world,height,paths,places) {
     const highBridge=RideWhiteBridge.landmark;
     if(routeId===highBridge.id && Math.hypot(state.x-highBridge.x,state.z-highBridge.z)<135)region=highBridge.id;
     if(state.deckId==='aqueduct')region='skybridge';
-    select(places.find(p=>p.id===region)||places[0]);
+    select(places.find(p=>p.id===(chimes.current?.id||region))||places[0]);
     dialog.showModal();layoutPins();buttons.get(selected.id).focus({preventScroll:true});
   }
   function close(){dialog.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});}

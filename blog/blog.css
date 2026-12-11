@@ -51,3 +51,5 @@ h3{margin:0;font-size:clamp(1.8rem,4.8vw,3.11rem);line-height:1.05;letter-spacin
 #little-white-bear .bear-tools button{padding:.28rem .65rem;min-height:42px;border:1px solid var(--line);border-radius:.35rem;background:#fffdf8;color:var(--ink);cursor:pointer}
 #little-white-bear pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .82rem/1.6 ui-monospace,monospace;margin:0;padding:.7rem}
 @media(max-width:600px){#little-white-bear .bear-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#little-white-bear figure:first-child{grid-column:1/-1}}
+
+.plates{border:0;padding:0;background:#14261f;color:white;margin:auto;max-width:94vw;max-height:95svh;border-radius:.45rem}.plates::backdrop{background:#10251de0}.plates>img{display:block;max-width:94vw;max-height:80svh;margin:auto;touch-action:pan-y;object-fit:contain}.plates footer{display:flex;justify-content:center;align-items:center;gap:.7rem;padding:.4rem}.plates footer button{background:none;color:inherit;font:1.45rem Georgia,serif;cursor:pointer;border:1px solid #f9f1d850;border-radius:50%;width:44px;height:44px}.plates footer button:last-child{margin-left:1.2rem}.entry figure a img{cursor:zoom-in}

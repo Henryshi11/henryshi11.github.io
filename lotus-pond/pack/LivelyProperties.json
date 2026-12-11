@@ -1,11 +1,84 @@
 {
-  "weatherHeader": { "type": "label", "text": "天气与交互" },
-  "weather": { "type": "dropdown", "text": "天气", "value": 0, "items": ["自动循环（晴→雨→晴）", "常晴", "常雨"] },
-  "rainAmount": { "type": "slider", "text": "雨量 (%)", "value": 100, "min": 20, "max": 160, "step": 5 },
-  "interactive": { "type": "checkbox", "text": "鼠标交互（划动 / 点击）", "value": true },
-  "ripple": { "type": "slider", "text": "波纹强度 (%)", "value": 100, "min": 0, "max": 200, "step": 10 },
-  "sceneHeader": { "type": "label", "text": "场景与性能" },
-  "fishCount": { "type": "slider", "text": "鱼的数量", "value": 15, "min": 8, "max": 18, "step": 1 },
-  "quality": { "type": "dropdown", "text": "渲染质量", "value": 2, "items": ["低 (60%)", "中 (80%)", "高 (100%)"] },
-  "fps": { "type": "dropdown", "text": "帧率上限", "value": 1, "items": ["30 FPS（省电）", "60 FPS"] }
+  "weatherHeader": {
+    "type": "label",
+    "text": "Water and light"
+  },
+  "light": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Light",
+    "items": [
+      "Twelve-minute cycle",
+      "Day",
+      "Dusk",
+      "Night"
+    ]
+  },
+  "weather": {
+    "type": "dropdown",
+    "text": "Weather",
+    "value": 0,
+    "items": [
+      "Auto",
+      "Clear",
+      "Rain"
+    ]
+  },
+  "rainAmount": {
+    "type": "slider",
+    "text": "Rain intensity (%)",
+    "value": 100,
+    "min": 20,
+    "max": 160,
+    "step": 5
+  },
+  "interactive": {
+    "type": "checkbox",
+    "text": "Pointer interaction",
+    "value": true
+  },
+  "feed": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Feed koi"
+  },
+  "ripple": {
+    "type": "slider",
+    "text": "Ripple strength (%)",
+    "value": 100,
+    "min": 0,
+    "max": 200,
+    "step": 10
+  },
+  "sceneHeader": {
+    "type": "label",
+    "text": "Scene"
+  },
+  "fishCount": {
+    "type": "slider",
+    "text": "Number of koi",
+    "value": 15,
+    "min": 8,
+    "max": 18,
+    "step": 1
+  },
+  "quality": {
+    "type": "dropdown",
+    "text": "Detail",
+    "value": 2,
+    "items": [
+      "Low (60%)",
+      "Medium (80%)",
+      "High (100%)"
+    ]
+  },
+  "fps": {
+    "type": "dropdown",
+    "text": "Frame cap",
+    "value": 1,
+    "items": [
+      "30 fps",
+      "60 fps"
+    ]
+  }
 }

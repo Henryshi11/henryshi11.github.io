@@ -5,70 +5,233 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf8f3">
   <meta name="description" content="Henry Shi, software developer in Calgary. Selected work, practical tools, prompt and benefit guides, and the daily news brief.">
+  <link rel="canonical" href="https://henryshi11.github.io/">
+  <meta property="og:image" content="https://henryshi11.github.io/assets/covers/aurelride-wide.webp">
   <meta property="og:title" content="Henry Shi · Software developer">
   <meta property="og:description" content="Selected work, tools and the daily brief from Calgary-based software developer Henry Shi.">
   <title>Henry Shi · Software developer</title>
-  <link rel="stylesheet" href="./src/site.css?v=home-chat2">
-  <link rel="stylesheet" href="./src/find.css?v=brief1">
-  <link rel="stylesheet" href="./news/brief.css?v=brief1">
-  <link rel="stylesheet" href="src/navigation.css?v=gallery2">
-  <script src="./src/projects.js?v=qingming1" defer></script>
-  <script src="./src/cards.js?v=button-shapes" defer></script>
-  <script src="./src/site.js?v=qingming1" defer></script>
-  <script src="./src/find.js?v=qingming1" defer></script>
-  <script type="module" src="./src/home-chat.js?v=mix1"></script>
-  <script src="./news/brief.js?v=brief1" defer></script>
+  <link rel="stylesheet" href="./src/site.css?v=dec11r4">
+  <link rel="stylesheet" href="./src/find.css?v=dec11r4">
+  <link rel="stylesheet" href="./news/brief.css?v=dec11r4">
+  <link rel="stylesheet" href="src/navigation.css?v=dec11r4">
+  <script src="./src/projects.js?v=dec11r4" defer>
+</script>
+  <script src="./src/cards.js?v=dec11r4" defer>
+</script>
+  <script src="./src/site.js?v=dec11r4" defer>
+</script>
+  <script src="./src/find.js?v=dec11r4" defer>
+</script>
+  <script type="module" src="./src/home-chat.js?v=dec11r4">
+</script>
+  <script src="./news/brief.js?v=dec11r4" defer>
+</script>
+<link rel="stylesheet" href="./src/folio.css?v=dec11r4">
+  <link rel="icon" href="./assets/ui/hs.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./assets/covers/aurelride-wide.webp">
+  <script defer src="./src/folio.js?v=dec11r4">
+</script>
 </head>
 <body class="at-home">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <a class="signature" href="#home" aria-label="Henry Shi home"><span class="signature-home" aria-hidden="true">HS</span><span class="signature-away">Henry Shi</span></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#projects">Work</a><a href="./news/">News</a><a href="/ui-gallery/">UI Gallery</a><a href="./resources/tools/">Tools</a><a href="./resources/">Resources</a><a href="./blog/">Blog</a><a href="#about">About</a><a href="#services">Contact</a>
-    </nav>
-  </header>
-  <main id="main" tabindex="-1">
-    <div id="home" class="folio">
-      <div class="home-intro">
-        <section class="home-profile" aria-labelledby="home-name">
-          <h1 id="home-name" tabindex="-1">Henry Shi</h1>
-          <p>Software developer <span aria-hidden="true">&middot;</span> Calgary, Canada</p>
-          <section class="home-chat" id="home-chat" aria-labelledby="home-chat-title">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+<a class="wordmark" href="#home" aria-label="Henry Shi home">
+<img src="./assets/ui/hs.svg" alt="" width="42" height="42">Henry Shi</a>
+<nav id="primary" class="site-nav" aria-label="Main navigation">
+<a href="#projects">Work</a>
+<a href="./ui-gallery/">UI Gallery</a>
+<a href="./resources/tools/">Tools</a>
+<a href="./resources/">Resources</a>
+<a href="./blog/">Blog</a>
+<a href="./news/">News</a>
+<a href="#about">About</a>
+</nav>
+<div class="utilities">
+<button id="show-search" aria-label="Search this site" title="Search (/)">
+<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0Zm-2 5 5.2 5.2"/>
+</svg>
+</button>
+<a href="#services" class="contact-link">Contact <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+<button id="menu-button" aria-controls="primary" aria-expanded="false" aria-label="Menu">
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg>
+</button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div id="home">
+<section class="panorama" aria-labelledby="home-name">
+<div class="scenery">
+<img id="scene-art" fetchpriority="high" src="./assets/covers/aurelride-wide.webp" alt="">
+</div>
+<div class="folio hero-body">
+<div class="identity">
+<p class="place">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Zm-4.5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+</svg> Calgary, Canada</p>
+<h1 id="home-name" tabindex="-1">Henry Shi</h1>
+<p class="intro">I’m a software developer who builds games, interactive worlds and tools for everyday use.</p>
+<div class="hero-actions">
+<a class="action explore" href="#projects">Explore work <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12H20M14 6l6 6-6 6"/>
+</svg>
+</a>
+<a class="about" href="#about">About me <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+</div>
+</div>
+<div class="scene-controls" role="group" aria-label="Featured projects">
+<a id="scene-link" href="./aurelride/" aria-live="polite">
+<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true">
+<path d="M2 1 13 8 2 15Z" fill="currentColor"/>
+</svg>
+<span>AurelRide</span>
+</a>
+<button id="scene-prev" aria-label="Previous feature">
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 12H4M10 6l-6 6 6 6"/>
+</svg>
+</button>
+<button id="scene-next" aria-label="Next feature">
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12H20M14 6l6 6-6 6"/>
+</svg>
+</button>
+</div>
+</div>
+</section>
+<div class="folio">
+<section class="shelf" aria-labelledby="selected-heading">
+<div class="shelf-top">
+<h2 id="selected-heading">Selected work</h2>
+<div class="rule">
+</div>
+<div class="shelf-controls">
+<button id="prev-card" aria-label="Previous projects">
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 12H4M10 6l-6 6 6 6"/>
+</svg>
+</button>
+<button id="next-card" aria-label="Next projects">
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12H20M14 6l6 6-6 6"/>
+</svg>
+</button>
+</div>
+<a href="#projects" class="more-work">View all <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12H20M14 6l6 6-6 6"/>
+</svg>
+</a>
+</div>
+<div class="rail" id="home-rail">
+</div>
+</section>
+<div class="further">
+<section class="reading">
+<h2>From the blog</h2>
+<a class="post" href="./blog/#little-white-bear">
+<img loading="lazy" src="./blog/media/little-white-bear-pond.webp" alt="">
+<span>
+<small>Art & prompts</small>Little White Bear</span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+<a class="post" href="./blog/education-and-freedom/">
+<span>
+<small>Reflections</small>Freedom Is the Ability to Say No</span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+</section>
+<div class="home-profile">
+<section class="home-chat" id="home-chat" aria-labelledby="home-chat-title">
             <header class="home-chat-head">
-              <span class="home-chat-face"><img src="./milkfrog-ai/cover.webp" width="48" height="48" alt=""></span>
+              <span class="home-chat-face">
+<img src="./milkfrog-ai/cover.webp" width="48" height="48" alt="">
+</span>
               <h2 id="home-chat-title">MilkFrog AI</h2>
               <a class="home-chat-full" href="./milkfrog-ai/">Full chat</a>
             </header>
-            <div id="home-chat-history" role="log" aria-label="Conversation with MilkFrog" aria-live="polite" hidden></div>
+            <div id="home-chat-history" role="log" aria-label="Conversation with MilkFrog" aria-live="polite" hidden>
+</div>
             <form id="home-chat-form" hidden>
               <label class="sr" for="home-chat-prompt">Message MilkFrog AI</label>
               <input id="home-chat-prompt" type="text" maxlength="1000" placeholder="Ask the frog anything…" autocomplete="off" enterkeyhint="send" dir="auto" required>
               <button type="submit">Ask</button>
             </form>
-            <div id="home-chat-status" role="status" aria-live="polite"></div>
+            <div id="home-chat-status" role="status" aria-live="polite">
+</div>
           </section>
-          <div class="quick-find" data-quick-find></div>
-          <nav class="resource-shortcuts" aria-label="Resource shortcuts">
-            <a href="./resources/tools/">Practical tools</a>
-            <a href="./resources/prompts/">Prompt library</a>
-            <a href="./resources/benefits/">Benefit guides</a>
-          </nav>
-        </section>
-        <a class="work-preview" href="#projects">
-          <span class="work-stack" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-          <span class="work-open">Explore work <span aria-hidden="true">&rarr;</span></span>
-        </a>
+          <nav class="resource-shortcuts" aria-label="Resources">
+<a href="./resources/tools/">Practical tools</a>
+<a href="./resources/prompts/">Prompt library</a>
+<a href="./resources/benefits/">Benefits</a>
+</nav>
+</div>
+</div>
+<noscript>
+<div class="noscript">
+        <section id="projects">
+<h2>Selected work</h2>
+<p>
+<a href="./games/qingming-scroll/?lang=en">Along the Bian River</a> &middot; <a href="./aurelride/">AurelRide</a> &middot; <a href="./lotus-pond/">LivingPond</a> &middot; <a href="./photon-maze/">Photon Maze</a> &middot; <a href="./games/aurel-peak/">Aurel Peak</a> &middot; <a href="https://apps.apple.com/ca/app/teris-tower-defense/id6814631623">Teris Tower Defense</a> &middot; <a href="./milkfrog-ai/">MilkFrog AI</a>
+</p>
+</section>
+        <section id="about">
+<h2>About</h2>
+<p>I studied computer science at the University of Lethbridge.</p>
+</section>
+        <section id="services">
+<h2>Contact</h2>
+<p>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform">Send a project or work inquiry</a>
+</p>
+</section>
       </div>
-      <noscript><div class="noscript">
-        <section id="projects"><h2>Selected work</h2><p><a href="./games/qingming-scroll/?lang=en">Along the Bian River</a> &middot; <a href="./aurelride/">AurelRide</a> &middot; <a href="./lotus-pond/">LivingPond</a> &middot; <a href="./photon-maze/">Photon Maze</a> &middot; <a href="./games/aurel-peak/">Aurel Peak</a> &middot; <a href="https://apps.apple.com/ca/app/teris-tower-defense/id6814631623">Teris Tower Defense</a> &middot; <a href="./milkfrog-ai/">MilkFrog AI</a></p></section>
-        <section id="about"><h2>About</h2><p>I studied computer science at the University of Lethbridge.</p></section>
-        <section id="services"><h2>Contact</h2><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf6fE7ewIV0V7RTPpSQfI7HcpCGQrVLHRB1SHDPEezyTbsoKw/viewform">Send a project or work inquiry</a></p></section>
-      </div></noscript>
-    </div>
-    <div id="route-view" class="page" hidden></div>
-    <div class="brief-shell"><section data-news-brief></section></div>
-  </main>
+</noscript>
+</div>
+</div>
+<div id="route-view" class="page" hidden>
+</div>
+<div class="brief-shell">
+<section data-news-brief>
+</section>
+</div>
+</main>
+<footer class="foot">
+<a class="wordmark" href="#home">
+<img src="./assets/ui/hs.svg" alt="" width="32" height="32">Henry Shi</a>
+<a href="https://github.com/Henryshi11">GitHub <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+<a href="#services">Contact <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+</a>
+</footer>
+<dialog id="search-dialog" aria-labelledby="find-label">
+<header>
+<h2 id="find-label">Find on this site</h2>
+<button aria-label="Close search">
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 6l12 12M6 18 18 6"/>
+</svg>
+</button>
+</header>
+<div class="quick-find" data-quick-find>
+</div>
+<p>Search games, articles, tools and prompts.</p>
+</dialog>
 </body>
 </html>

@@ -54,3 +54,16 @@ document.querySelectorAll("[data-copy-prompt]").forEach(button => {
     }
   });
 });
+
+(() => {
+  const items=[...document.querySelectorAll(".entry figure a img")];if(!items.length)return;
+  const viewer=document.createElement("dialog");viewer.className="plates";viewer.setAttribute("aria-label","Illustrations");
+  viewer.innerHTML='<img alt=""><footer><button aria-label="Previous">←</button><span aria-live="polite"></span><button aria-label="Next">→</button><button aria-label="Close">×</button></footer>';
+  document.body.append(viewer);const img=viewer.querySelector("img"),buttons=viewer.querySelectorAll("button");let selected=0;
+  function show(n){selected=(n+items.length)%items.length;img.src=items[selected].src;img.alt=items[selected].alt;viewer.querySelector("span").textContent=(selected+1)+" / "+items.length}
+  items.forEach((item,i)=>item.closest("a").addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(i);viewer.showModal()}));
+  buttons[0].onclick=()=>show(selected-1);buttons[1].onclick=()=>show(selected+1);buttons[2].onclick=()=>viewer.close();
+  viewer.onkeydown=e=>{if(e.key==="ArrowRight")show(selected+1);if(e.key==="ArrowLeft")show(selected-1)};
+  viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+  let x=null;img.onpointerdown=e=>{x=e.clientX};img.onpointercancel=()=>x=null;img.onpointerup=e=>{if(x!==null&&Math.abs(e.clientX-x)>45)show(selected+(x>e.clientX?1:-1));x=null};
+})();

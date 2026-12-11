@@ -622,6 +622,26 @@
 
     return {
       resetPosition,
+      chime(notes) {
+        if (!enabled || !active || !context || disposed) return;
+        // Ring the same partials on the existing ambient bus. The manual
+        // mute switch and page visibility policy govern the bells too.
+        const now=context.currentTime;
+        notes.forEach((semitones, index) => {
+          const at=now+.16*index, root=329.63*2**(semitones/12);
+          for (const [ratio, volume, decay] of [[1,.105,1.28],[2.011,.035,.61],[3.86,.014,.22]]) {
+            const source=context.createOscillator(), out=gain(0,master);
+            source.frequency.value=root*ratio;
+            const env=out.gain;
+            env.setValueAtTime(0,at);
+            env.linearRampToValueAtTime(volume,at+.009);
+            env.exponentialRampToValueAtTime(.0001,at+decay);
+            source.connect(out);impacts.add(source);
+            source.onended=()=>{impacts.delete(source);source.disconnect();out.disconnect();};
+            source.start(at);source.stop(at+decay+.02);
+          }
+        });
+      },
       setEnabled(value) {
         if (disposed) return;
         enabled = Boolean(value);

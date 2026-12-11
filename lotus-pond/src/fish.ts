@@ -191,8 +191,13 @@ function buildGrid(nu: number, nv: number): { g: Float32Array; idx: Uint16Array 
   return { g, idx: new Uint16Array(idx) };
 }
 
+export interface Grain { x: number; y: number; vx: number; vy: number; age: number; life: number }
+
 export class FishSystem {
   fish: FishState[] = [];
+  readonly grains: Grain[] = [];
+  private feedRng = mulberry32(14821);
+  private wakes: { x: number; y: number; k: number }[] = [];
   private prog: Program;
   private body: Mesh; private tail: Mesh; private fin: Mesh;
   halfW = 1.78; halfH = 1;
@@ -315,6 +320,17 @@ export class FishSystem {
     f.wx = (r() - 0.5) * rx; f.wy = (r() - 0.5) * ry; f.wpT = 8;
   }
 
+  feed(x: number, y: number): void {
+    const rnd = this.feedRng;
+    // Cap the flock's search cost even if the pointer stays down.
+    if (this.grains.length > 25) this.grains.splice(0, this.grains.length - 25);
+    for (let i = 0; i < 7; i++) {
+      const angle = (i + rnd()) * TAU / 7, r = .018 + .084 * rnd();
+      const vx = Math.cos(angle) * r, vy = Math.sin(angle) * r;
+      this.grains.push({ x: x + vx, y: y + vy, vx, vy, age: 0, life: 10 + rnd() * 5 });
+    }
+  }
+
   /** a click: nearby fish bolt away */
   scare(x: number, y: number, radius = 0.95): void {
     for (const f of this.fish) {
@@ -322,8 +338,8 @@ export class FishSystem {
       const d = Math.hypot(dx, dy);
       if (d < radius) {
         const k = 1 - d / radius;
+        if (f.panic < .3 && this.wakes.length < 12) this.wakes.push({x: f.x, y: f.y, k});
         f.panic = Math.max(f.panic, 0.55 + 0.45 * k);
-        f.th = f.th; // heading eases toward flight direction inside update()
         f.wx = f.x + (dx / (d + 1e-3)) * (1.1 + this.rng() * 0.8) + (this.rng() - 0.5) * 0.4;
         f.wy = f.y + (dy / (d + 1e-3)) * (1.1 + this.rng() * 0.8) + (this.rng() - 0.5) * 0.4;
         f.wpT = 3.5 + this.rng() * 2;
@@ -334,7 +350,16 @@ export class FishSystem {
   /** returns positions of fish that just started a dash (for wake ripples) */
   update(dt: number): { x: number; y: number; k: number }[] {
     this.time += dt;
-    const wakes: { x: number; y: number; k: number }[] = [];
+    const wakes = this.wakes;
+    this.wakes = [];
+    for (let i = this.grains.length - 1; i >= 0; --i) {
+      const g = this.grains[i];
+      g.age += dt;
+      if (g.age >= g.life) { this.grains.splice(i, 1); continue; }
+      const speed = 1.5 * Math.exp(-1.7 * g.age);
+      g.x += dt * (g.vx * speed + .006 * Math.cos(g.y * 5 + this.time * .8));
+      g.y += dt * (g.vy * speed + .008 * Math.sin(g.x * 7 - this.time * .81));
+    }
     const rx = this.regionX, ry = this.regionY;
     for (const f of this.fish) {
       f.t += dt;
@@ -346,6 +371,23 @@ export class FishSystem {
 
       // desired heading: waypoint + wander
       let des = Math.atan2(f.wy - f.y, f.wx - f.x) + f.nz.fbm(f.t * 0.23) * 0.7;
+      // Target a single morsel. Use the tip of the head for the bite,
+      // allowing the rest of the body and the tail to follow in an arc.
+      let morsel = -1, distance = 1.06 + f.rank * .92;
+      if (f.panic < .02) for (let i = 0; i < this.grains.length; i++) {
+        const g = this.grains[i];
+        const d = Math.hypot(g.x - f.x, g.y - f.y);
+        if (d < distance) { distance = d; morsel = i; }
+      }
+      if (morsel !== -1) {
+        const g = this.grains[morsel];
+        des = Math.atan2(g.y - f.y, g.x - f.x);
+        const tip = f.L * .30;
+        if (g.age > .38 && Math.hypot(f.x + Math.cos(f.th) * tip - g.x, f.y + Math.sin(f.th) * tip - g.y) < .061) {
+          wakes.push({x: g.x, y: g.y, k: 1.5});
+          this.grains.splice(morsel, 1);
+        }
+      }
       // separation from neighbours
       let sx = 0, sy = 0;
       for (const o of this.fish) {
@@ -360,7 +402,8 @@ export class FishSystem {
       let wCont = 0;
       if (ex2 > 0.92) wCont = clamp((ex2 - 0.92) / 0.2, 0, 1);
       let vx = Math.cos(des), vy = Math.sin(des);
-      vx += sx * 1.6; vy += sy * 1.6;
+      const separation = morsel === -1 ? 1.6 : .43;
+      vx += sx * separation; vy += sy * separation;
       if (wCont > 0) {
         const ca = Math.atan2(-f.y * 0.8, -f.x);
         vx = vx * (1 - wCont) + Math.cos(ca) * wCont * 1.5; vy = vy * (1 - wCont) + Math.sin(ca) * wCont * 1.5;
@@ -371,9 +414,10 @@ export class FishSystem {
       }
       const target = Math.atan2(vy, vx);
       const diff = wrapAngle(target - f.th);
-      const maxTurn = lerp(1.25, 7.5, clamp(f.panic * 1.4, 0, 1)) * (0.55 + 0.45 * clamp(f.speed / 0.12, 0, 1));
-      let tr = clamp(diff * lerp(1.6, 6, f.panic), -maxTurn, maxTurn);
-      f.turn += (tr - f.turn) * (1 - Math.exp(-dt * lerp(2.2, 9, f.panic)));
+      const intent = morsel === -1 ? f.panic : .46;
+      const maxTurn = lerp(1.25, 7.5, clamp(intent * 1.4, 0, 1)) * (0.55 + 0.45 * clamp(f.speed / 0.12, 0, 1));
+      let tr = clamp(diff * lerp(1.6, 6, intent), -maxTurn, maxTurn);
+      f.turn += (tr - f.turn) * (1 - Math.exp(-dt * lerp(2.2, 9, intent)));
       f.th += f.turn * dt;
 
       // speed: slow cruising with glides, quick darts when scared
@@ -386,8 +430,9 @@ export class FishSystem {
         ts = lerp(l.speed, ts, 0.3) * (0.85 + 0.35 * clamp(dl / 0.8, 0, 1));
       }
       ts = Math.max(ts, 0.04);
+      if (morsel !== -1) ts = clamp(distance * .95, .06, .28 + .16 * f.rank) * (1 - .68 * clamp(Math.abs(diff), 0, 1));
       f.tSpeed = lerp(ts, 0.95 + 0.4 * f.panic, clamp(f.panic * 1.5, 0, 1));
-      const ac = f.tSpeed > f.speed ? (f.panic > 0.3 ? 6.5 : 1.1) : 1.0;
+      const ac = morsel !== -1 ? 4.6 : f.tSpeed > f.speed ? (f.panic > 0.3 ? 6.5 : 1.1) : 1.0;
       f.speed += (f.tSpeed - f.speed) * (1 - Math.exp(-dt * ac));
       f.x += Math.cos(f.th) * f.speed * dt;
       f.y += Math.sin(f.th) * f.speed * dt;
@@ -398,7 +443,6 @@ export class FishSystem {
       f.finPh += dt * TAU * (0.9 + 0.9 * clamp(f.speed / 0.3, 0, 1.4));
       const kap = clamp(f.turn / Math.max(f.speed, 0.06), -3.2, 3.2);
       f.kappa += (kap - f.kappa) * (1 - Math.exp(-dt * 4));
-      if (wasPanic < 0.3 && f.panic > 0.5) wakes.push({ x: f.x, y: f.y, k: f.panic });
     }
     return wakes;
   }

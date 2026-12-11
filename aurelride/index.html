@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#2847ba">
   <title>AurelRide — Open-World Stylized 3D Cycling</title>
-  <meta name="description" content="AurelRide is a stylized open-world 3D WebGL cycling experience built with Three.js and custom GLSL shaders. Play instantly in your browser.">
+  <meta name="description" content="Roam the alpine valleys by bike. Ride through chimes on eight musical trails, follow a scenic tour or send home a postcard.">
   <meta property="og:title" content="AurelRide — Open-World Stylized 3D Cycling">
   <meta property="og:description" content="Ride across windswept meadows, lavender valleys, eastern snowfields, and a white-stone fortress wall beneath a 360° living skyline. Instant browser play.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://henryshi11.github.io/aurelride/">
   <meta property="og:image" content="https://henryshi11.github.io/aurelride/preview.webp">
   <link rel="preload" href="vendor/three.min.js" as="script">
-  <link rel="preload" href="aurelride.min.js" as="script">
-  <link rel="preload" href="art/city-matte.webp" as="image">
-  <link rel="stylesheet" href="style.min.css">
+  <link rel="preload" href="aurelride.min.js?v=chimes2" as="script">
+  <link rel="preload" href="art/city-matte.webp" as="image" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.min.css?v=chimes2">
 </head>
 <body data-mode="intro">
   <main id="ride" aria-label="AurelRide 3D Cycling">
@@ -35,17 +35,31 @@
     </div>
     <div id="prompt">
       <p id="where">AURELRIDE</p>
-      <button id="start" type="button" disabled>Loading world…</button>
+      <h1>AurelRide</h1>
+      <div class="launch">
+        <button id="start" type="button" disabled>Loading world…</button>
+        <button id="chimes-start" type="button" title="Ride through eight arches to play a melody" disabled>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19V10a9 9 0 0 1 18 0v9M7 10v5m5-10v12m5-7v5"/><path d="m12 16 2 3-2 3-2-3Z" fill="currentColor"/></svg>
+          Wind Chimes
+        </button>
+        <button id="postcard" type="button" title="Download the current view (P)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h6l1.6-2h4.8L16 6h6v14H2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          Save postcard
+        </button>
+        <button id="chimes-leave" type="button" hidden>End trail</button>
+        <button id="recover" type="button" hidden>Last arch</button>
+      </div>
       <p id="hint">
         <svg class="drag-icon" viewBox="0 0 24 14" width="22" height="13" aria-hidden="true">
           <path d="M5.5 2L1.5 7l4 5M18.5 2l4 5-4 5M2 7h20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>Drag left or right to look around</span>
+        <span>Drag to look around</span>
       </p>
+      <p id="ride-stats"></p>
     </div>
     <section id="controls" aria-label="Controls" hidden>
       <strong>Controls</strong>
-      <p><kbd>Mouse</kbd> Drag to orbit 360° · Middle-click / <kbd>Tab</kbd> lock look</p>
+      <p><kbd>Mouse</kbd> Drag to orbit 360° · Middle-click to lock look</p>
       <p><kbd>Scroll</kbd> Zoom in close or pull back wide</p>
       <p><kbd>1 – 4</kbd> Wide Vista / Close Cape / Low Grass / Front Cinema</p>
       <p><kbd>L</kbd> Lock or unlock custom camera angle</p>
@@ -59,8 +73,11 @@
       <p><kbd>F</kbd> Effortless cruise (brake to exit)</p>
       <p><kbd>N</kbd> Switch trail at meadow fork</p>
       <p><kbd>G</kbd> Open world map</p>
+      <p><kbd>P</kbd> Save a postcard of this view</p>
+      <p><kbd>Trail</kbd> Ride through the gold arches. Steer yourself to set a time.</p>
+      <p><kbd>X</kbd> Return to your last chime</p>
       <p><kbd>Space</kbd> Pause or resume</p>
-      <p><kbd>R</kbd> Return to start</p>
+      <p><kbd>R</kbd> Return to start or retry a chime trail</p>
       <button id="close-help" type="button">Close</button>
     </section>
     <div id="touch-controls" aria-label="Touch steering and brake">
@@ -78,7 +95,22 @@
       </div>
     </div>
     <button id="fork" type="button" hidden><span id="fork-label"></span><kbd>N</kbd></button>
+    <div id="trail" hidden>
+      <span id="arrow-shell"><svg id="trail-arrow" width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 1 29 29l-13-6-13 6Z"/></svg></span>
+      <div><strong id="trail-title"></strong><div id="trail-bars" aria-hidden="true"></div></div>
+      <div id="trail-meters"></div>
+    </div>
     <div id="notice" role="status" aria-live="polite"></div>
+    <dialog id="trail-end" aria-labelledby="trail-result">
+      <p id="trail-count"></p><h2 id="trail-result"></h2>
+      <p id="trail-record"></p>
+      <p id="trail-reward" hidden>Vesper cape unlocked. Find it under Rider → Attire.</p>
+      <div class="launch">
+        <button type="button" id="trail-next">Next trail</button>
+        <button type="button" id="trail-again">Ride again</button>
+        <button type="button" id="trail-continue">Free ride</button>
+      </div>
+    </dialog>
     <dialog id="world-map" aria-labelledby="map-title">
       <header class="map-header"><h2 id="map-title">World Map</h2><button type="button" id="map-close" aria-label="Close map">×</button></header>
       <div id="map-field">
@@ -89,6 +121,9 @@
       </div>
       <div class="map-bottom"><div><strong id="map-place"></strong><p id="map-detail"></p></div>
         <div class="map-actions"><button type="button" id="map-tour">Grand Tour</button><button type="button" id="map-roam">Free Roam</button><button type="button" id="map-depart">Ride Loop</button></div>
+      </div>
+      <div id="trail-info"><div><strong id="map-chime-name"></strong><p id="map-chime-detail"></p></div>
+        <button type="button" id="map-chime">Wind Chimes</button>
       </div>
     </dialog>
     <dialog id="ride-atelier" aria-labelledby="atelier-title">
@@ -112,6 +147,6 @@
     <div id="error" role="alert" hidden></div>
   </main>
   <script src="vendor/three.min.js"></script>
-  <script src="aurelride.min.js"></script>
+  <script src="aurelride.min.js?v=chimes2"></script>
 </body>
 </html>

@@ -191,6 +191,13 @@
       const editionDay = dayKey(new Date(edition.updatedAt));
       for (const story of stories) grid.append(storyCard(story, full, editionDay));
       section.append(grid);
+      if(full){
+        const btn=element("button","nb-all","Show all sources");btn.type="button";
+        const buttons=()=>[...grid.querySelectorAll("button.nb-trigger")];
+        const sync=()=>{const all=buttons().every(b=>b.getAttribute("aria-expanded")==="true");btn.textContent=all?"Hide all sources":"Show all sources";btn.setAttribute("aria-expanded",String(all))};
+        btn.addEventListener("click",()=>{const show=btn.getAttribute("aria-expanded")!=="true";for(const b of buttons())setOpen(b,document.getElementById(b.getAttribute("aria-controls")),show);if(!show&&location.hash.startsWith("#story-"))history.replaceState(history.state,"",location.pathname+location.search);sync()});
+        section.querySelector(".nb-header").append(btn);grid.addEventListener("click",sync);window.addEventListener("hashchange",sync);sync();
+      }
     }
     if (mounts.some(node => node.dataset.newsBrief === "full")) openFromHash();
   }

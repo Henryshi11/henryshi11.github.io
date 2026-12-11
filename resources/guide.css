@@ -139,3 +139,5 @@ details[open] .disclose::after { display: none; }
   .shelf section, .tool-list article { grid-template-columns: 1fr; gap: .55rem; }
   .tool-pick { display: flex; align-items: center; gap: .7rem; }
 }
+
+.resource-find{display:flex;gap:.8rem;align-items:center;margin:1rem 0 1.5rem}.resource-find input{background:#fffdf8;border:1px solid #a89875;border-radius:5px;color:inherit;min-width:0;width:min(100%,31rem);padding:.75rem 1rem;font:inherit}.resource-find output{white-space:nowrap;font-size:.88rem}

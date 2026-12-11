@@ -1,4 +1,5 @@
 import { buildReply, detectLanguage, examplePrompts, pick, topicFor } from './dialogue.js?v=mix1';
+import { createStudio } from './matinee.js';
 
 const copy = {
   zh: {
@@ -6,8 +7,9 @@ const copy = {
     chat:'对话', image:'生成蛙图', language:'回复语言', auto:'自动', openMenu:'打开侧栏', closeMenu:'关闭侧栏', tools:'对话工具', history:'本页对话', emptyHistory:'发送第一条消息后，这里会显示对话。',
     examples:'试试这些开场', messages:'对话记录', promptLabel:'输入提示词', keyHint:'Enter 发送', send:'发送', stop:'停止', close:'关闭',
     disclaimer:'娱乐模拟 · 浏览器本地运行 · 无需登录', chatPlaceholder:'问奶蛙任何事…', imagePlaceholder:'描述你的理想画面…',
-    chatHero:['今天想蛙考什么？','本模型由一只蛙负责。'],
-    imageHero:['你说场景，奶蛙配图。','从中文圈奶蛙梗图里挑一张，再配一句名梗。'],
+    chatHero:['奶蛙开麦了','你出题，奶蛙接梗。聊完还能做成三格漫画。'],
+    imageHero:['奶蛙画廊','说个场景，奶蛙从收藏里挑一张图配上梗。'],
+    strip:'做成漫画', studio:'奶蛙漫画社', shelf:'挑一篇三格漫画，改个结局', lineOne:'你的台词', lineTwo:'奶蛙的回答', local:'只在你的浏览器里制作。', trim:'长对话已节选，原聊天不变。',
     imageMode:'Frog Image', replyName:'MilkFrog AI', retry:'重试', share:'分享', download:'保存大图', done:'蛙考完成', preview:'已停止', ready:'蛙图已选好',
     thinking:['正在分析问题…','发现重大逻辑漏洞，继续蛙考…','正在复核结论…'], imageThinking:['正在读取画面描述…','正在挑奶蛙梗图…','正在配梗…'],
     shareTitle:'分享这一轮', shareIntro:'复制对话文字，或保存一张带提问和回答的 PNG 分享卡。', shareTextLabel:'可分享的对话文字', copyText:'复制文字', saveCard:'保存 PNG', deviceShare:'系统分享', copied:'已复制对话', selectText:'文字已选中，可手动复制。', saving:'已发起 PNG 下载', exportError:'图片导出失败，可以复制文字。',
@@ -20,8 +22,9 @@ const copy = {
     chat:'Chat', image:'Create frog image', language:'Reply language', auto:'Auto', openMenu:'Open sidebar', closeMenu:'Close sidebar', tools:'Chat tools', history:'Chats in this tab', emptyHistory:'A chat appears here after its first message.',
     examples:'Try a prompt', messages:'Conversation', promptLabel:'Enter a prompt', keyHint:'Enter to send', send:'Send', stop:'Stop', close:'Close',
     disclaimer:'Entertainment simulation · Runs in your browser · No login', chatPlaceholder:'Ask MilkFrog anything…', imagePlaceholder:'Describe the image you want…',
-    chatHero:['What shall we croak about?','A single frog runs this model.'],
-    imageHero:['Name a scene. Get a Naiwa meme.','Pick a prompt and get a Chinese Naiwa meme with a caption from internet culture.'],
+    chatHero:['The frog is in.','Ask a question. Get a punchline. Turn the chat into a comic.'],
+    imageHero:['Frog gallery','Name a scene for a captioned pick from the Naiwa collection.'],
+    strip:'Make comic', studio:'Comic studio', shelf:'Pick a comic. Rewrite the ending.', lineOne:'Your line', lineTwo:'MilkFrog’s reply', local:'Made locally in this browser.', trim:'Long lines are excerpted. Your chat stays intact.',
     imageMode:'Frog Image', replyName:'MilkFrog AI', retry:'Retry', share:'Share', download:'Save full image', done:'Deep Frog Thinking complete', preview:'Stopped', ready:'Meme selected',
     thinking:['Analyzing the question…','Critical logic error. Thinking continues…','Checking the conclusion…'], imageThinking:['Reading the image prompt…','Picking a Naiwa image…','Writing a meme caption…'],
     shareTitle:'Share this exchange', shareIntro:'Copy the conversation or save the prompt and reply together as a PNG card.', shareTextLabel:'Shareable conversation text', copyText:'Copy text', saveCard:'Save PNG', deviceShare:'Device share', copied:'Conversation copied', selectText:'Text selected. You can copy it manually.', saving:'PNG download started', exportError:'Image export failed. You can still copy the text.',
@@ -171,6 +174,7 @@ function makeShareCard(turn) {
 
 
 const icons = {
+  strip:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16m0-8h11"/>',
   frog:'<path d="M4.5 10C3 6 5.2 3.8 8 4.4c1.1.2 2.1 1 2.6 2.2a12 12 0 0 1 2.8 0c.5-1.2 1.5-2 2.6-2.2 2.8-.6 5 1.6 3.5 5.6 1.2 1.2 1.9 2.6 1.9 4.4 0 3.5-4.2 5.3-9.4 5.3S2.6 17.9 2.6 14.4c0-1.8.7-3.2 1.9-4.4Z"/><path d="M7.8 9.1h.1m8.2 0h.1m-7.8 5.1c1.8 2 5.4 2 7.2 0"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', bolt:'<path d="m13 2-8 12h6l-1 8 9-12h-6l1-8Z"/>',
   spark:'<path d="M12 2.8 14.4 9.6 21.2 12l-6.8 2.4-2.4 6.8-2.4-6.8L2.8 12l6.8-2.4 2.4-6.8Z"/>',
@@ -280,6 +284,8 @@ function renderLanding() {
   const [title,description] = t(state.view === 'chat' ? 'chatHero' : 'imageHero');
   $('heroTitle').textContent = title;
   $('heroText').textContent = description;
+  $('heroPhoto').src = state.view === 'chat' ? './media/starry.webp' : './media/wave.webp';
+  studio.refresh();
   const examples = state.view === 'image'
     ? t('imageExamples')
     : examplePrompts(uiLang()).map((prompt, i) => [['chat','spark','case','orbit'][i],prompt]);
@@ -486,6 +492,7 @@ function renderActions(turn) {
   });
   retry.dataset.retry = '';
   turn.actions.replaceChildren(retry,action('share','share',() => openShare(turn)));
+  if (turn.status === 'complete') turn.actions.append(action('strip','strip',() => studio.fromChat(turn)));
   if (turn.media) turn.actions.append(action('download','download',() => {
     downloadLink(turn.media.full, turn.media.filename);
     notify(t('imageSaved'));
@@ -757,8 +764,14 @@ $('nativeShare').addEventListener('click',async () => {
   catch (error) { if (error.name !== 'AbortError') await copyShare(); }
 });
 
+const studio = createStudio({ $, uiLang, t, gallery:memeGallery, state, chooseMeme, downloadBlob });
+$('openStrip').addEventListener('click',() => {
+  if (document.body.classList.contains('menu-open')) setMenu(false);
+  const latest = state.turns.findLast(turn => turn.status === 'complete');
+  if (latest) studio.fromChat(latest);
+  else studio.openStory(0);
+});
 $('menu').setAttribute('aria-expanded',String(!mobileLayout.matches));
-setAvatar($('heroPhoto'),'idle');
 mountChat();
 renderChrome();
 fitPrompt();

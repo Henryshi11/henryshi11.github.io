@@ -26,6 +26,13 @@
     return url;
   }
 
+  const query=document.createElement("input");
+  query.type="search"; query.className="style-query"; query.placeholder="Search styles or examples"; query.setAttribute("aria-label",query.placeholder);
+  const savedKey="hs.ui.saved.1";let saved=new Set();
+  try{saved=new Set(JSON.parse(localStorage.getItem(savedKey)||"[]").filter(id=>byId.has(id)))}catch{}
+  filters.before(query);
+  query.addEventListener("input",()=>setFilter(list.dataset.filter||"all"));
+  const noResults=document.createElement("p");noResults.className="gallery-note";noResults.hidden=true;list.after(noResults);
   const previewWidth = 720;
   function sizePreview(frame) {
     if (!frame.clientWidth) return;
@@ -69,7 +76,14 @@
     copy.setAttribute("aria-label", "Copy " + style.name + " design prompt");
     copy.title = "Copy prompt";
     copy.innerHTML = '<span class="copy-glyph" aria-hidden="true"></span>';
-    caption.append(link, subject, copy);
+    const pin=document.createElement("button");pin.type="button";pin.className="style-save";
+    function label(){const on=saved.has(style.id);pin.setAttribute("aria-pressed",String(on));pin.title=(on?"Remove from saved":"Save style");pin.setAttribute("aria-label",pin.title+" · "+style.name);pin.textContent=on?"★":"☆"}
+    label();pin.addEventListener("click",()=>{
+      if(saved.has(style.id))saved.delete(style.id);else saved.add(style.id);
+      try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{}
+      label();setFilter(list.dataset.filter||"all");
+    });
+    caption.append(link, subject, pin, copy);
     card.append(frame, caption);
     observer.observe(frame);
     return card;
@@ -82,11 +96,18 @@
     prepareIndex();
     list.dataset.filter = value;
     for (const b of filters.children) b.setAttribute("aria-pressed", String(b.dataset.filter === value));
-    for (const card of list.children) card.hidden = value !== "all" && card.dataset.family !== value;
-    const count = catalogue.filter(item => value === "all" || item.family === value).length;
-    index.querySelector(".index-count").textContent = count + " interfaces";
+    let count=0;
+    const terms=query.value.trim().toLowerCase().split(/\s+/);
+    for(const card of list.children){
+      const style=byId.get(card.querySelector(".style-tile").dataset.style);
+      const include=value==="all"||value===style.family||(value==="saved"&&saved.has(style.id));
+      const words=[style.name,style.title,style.family,families[style.family],style.prompt].join(" ").toLowerCase();
+      card.hidden=!include||!terms.every(t=>words.includes(t));if(!card.hidden)count++;
+    }
+    noResults.hidden=!!count;noResults.textContent=value==="saved"&&!saved.size?"Select a star to save a style on this device.":"No results. Try another category or search term.";
+    index.querySelector(".index-count").textContent=count+(count===1?" interface":" interfaces");
   }
-  for (const [id, name] of Object.entries({ all: "All styles", ...families })) {
+  for (const [id, name] of Object.entries({ all: "All styles", ...families, saved:"Saved" })) {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.filter = id;
@@ -122,7 +143,7 @@
     const root = document.documentElement;
     if (!style) {
       const requested = params.get("family");
-      overviewFilter = Object.hasOwn(families, requested) ? requested : "all";
+      overviewFilter = requested==="saved" || Object.hasOwn(families, requested) ? requested : "all";
       setFilter(overviewFilter);
       delete root.dataset.skin;
       delete root.dataset.family;
@@ -183,7 +204,7 @@
   by("next-style").addEventListener("click", () => step(1));
   detail.querySelector(".browse").addEventListener("click", () => {
     if (!picker.showModal) { navigate(); return; }
-    setFilter("all");
+    query.value="";setFilter("all");
     const selected = list.querySelector('[data-style="' + active.id + '"]');
     if (selected) selected.setAttribute("aria-current", "true");
     picker.append(index);

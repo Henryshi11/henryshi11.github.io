@@ -19,13 +19,20 @@
   add("About Henry", "#about", "Page", "background biography Calgary");
   add("Get in touch", "#services", "Contact", "hire inquiries contact custom website contact Henry");
 
+  add("Blog", "./blog/", "Journal", "writing stories notes 博客");
+  add("Little White Bear", "./blog/#little-white-bear", "Art", "prompts illustration art styles 小白熊 画风");
+  add("Freedom Is the Ability to Say No", "./blog/education-and-freedom/", "Essay", "education 教育 自由");
+  add("The Paradox of Technological Containment", "./blog/technological-containment/", "Essay", "technology supply chains 科技 通信");
+  add("The paperwork I’d save before the year ends", "./blog/#year-end-paperwork", "Blog", "receipts Canada taxes documents");
+  add("AI Did Something Dumb Again", "./blog/#ai-did-something-dumb", "Blog", "reflections");
   const projectAliases = {
+    "milkfrog-ai":"奶蛙 奶蛙AI frog chat memes",
     "qingming-scroll": "清明上河图 汴河入画 张择端 汴京 虹桥 Qingming Scroll Festival Bianjing Rainbow Bridge Song dynasty handscroll",
-    aurelride: "bike biking cycling bicycle fantasy Aurel Ride",
-    "photon-maze": "light laser optics optical mirror glass puzzle",
-    livingpond: "living pond koi fish lily lotus ripples wallpaper desktop",
-    snowboard: "snowboarding snowboard alpine mountain",
-    teris: "tower defence block balance iOS iPhone"
+    aurelride: "骑行 自行车 bike biking cycling bicycle fantasy Aurel Ride",
+    "photon-maze": "光学 迷宫 light laser optics optical mirror glass puzzle",
+    livingpond: "荷塘 锦鲤 living pond koi fish lily lotus ripples wallpaper desktop",
+    snowboard: "滑雪 snowboarding snowboard alpine mountain",
+    teris: "塔防 方块 塔防游戏 tower defence block balance iOS iPhone"
   };
   for (const project of window.portfolioCatalog?.projects || []) {
     add(project.title, "#project/" + project.id, "Project", projectAliases[project.id]);
@@ -66,7 +73,7 @@
     ["calgary-upass", "Calgary Transit UPass", "campus bus train transit pass"]
   ]);
 
-  const clean = value => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const clean = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const singular = word => word.replace(/ies$/, "y").replace(/([^s])s$/, "$1");
   const ignored = new Set(["a", "an", "and", "for", "in", "of", "the", "to", "my"]);
   for (const e of entries) {

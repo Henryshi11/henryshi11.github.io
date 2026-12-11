@@ -106,6 +106,20 @@
       });
     }
 
+    function playGate(chain, perfect) {
+      if (!enabled || !ctx) return;
+      const notes = [392,440,523.25,587.33,659.25,783.99];
+      const pitch = notes[Math.max(0,chain-1)%notes.length];
+      for (let i=0; i<(perfect?3:2); i++) {
+        const osc=ctx.createOscillator(), gain=ctx.createGain(), t=ctx.currentTime+i*.044;
+        osc.type='sine';osc.frequency.value=pitch*[1,1.5,2][i];
+        gain.gain.setValueAtTime(0,t);
+        gain.gain.linearRampToValueAtTime(.077/(i+1),t+.01);
+        gain.gain.exponentialRampToValueAtTime(.0001,t+.44);
+        osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.45);
+      }
+    }
+
     function playWhump(intensity = 1) {
       if (!enabled || !ctx) return;
       const t = ctx.currentTime;
@@ -155,6 +169,7 @@
       setEnabled,
       get enabled() { return enabled; },
       playPop,
+      playGate,
       playStomp,
       playWhump,
       update

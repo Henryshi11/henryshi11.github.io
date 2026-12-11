@@ -99,3 +99,16 @@
     });
   });
 })();
+
+(() => {
+ const items=[...document.querySelectorAll("article.prompt-item, .group details[id]")];
+ if(!items.length || document.querySelector("#benefit-search"))return;
+ const search=document.createElement("input"), status=document.createElement("output"),bar=document.createElement("div");
+ bar.className="resource-find";search.type="search";search.placeholder=items[0].matches("article")?"Search prompts":"Search benefits";search.setAttribute("aria-label",search.placeholder);bar.append(search,status);document.querySelector(".heading").after(bar);
+ function filter(){const q=search.value.trim().toLowerCase().split(/\s+/);let n=0;
+  for(const item of items){const text=item.textContent.toLowerCase();item.hidden=!q.every(term=>text.includes(term));if(!item.hidden)n++}
+  for(const section of new Set(items.map(e=>e.closest("section")).filter(Boolean)))section.hidden=!section.querySelector(".prompt-item:not([hidden]), details[id]:not([hidden])");
+  status.textContent=!search.value?"":n===1?"1 match":n+" matches";
+ }
+ search.oninput=filter; window.addEventListener("hashchange",()=>{search.value="";filter();document.getElementById(location.hash.slice(1))?.scrollIntoView()});
+})();

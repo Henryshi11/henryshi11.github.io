@@ -53,6 +53,7 @@ export class WaterSim {
   }
 
   addClick(x: number, y: number, amp: number, sigma: number): void {
+    if (this.clicks.length >= 16) this.clicks.shift();
     this.clicks.push({ x, y, amp, sigma });
   }
   /** Pointer segment for this frame (consumed by the next step). */
@@ -105,6 +106,8 @@ export class WaterSim {
   }
 
   dispose(): void {
+    this.gl.deleteProgram(this.step.prog);
+    this.gl.deleteProgram(this.derive.prog);
     this.a.dispose(); this.b.dispose(); this.d1.dispose();
   }
 }

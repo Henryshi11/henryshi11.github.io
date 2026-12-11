@@ -5,7 +5,8 @@ import { WaterPass, Dyn } from './water';
 import { Post } from './post';
 import { FishSystem } from './fish';
 import { Plants, SurfCtx } from './plants';
-import { Weather, WeatherMode, Env } from './env';
+import { Weather, WeatherMode, Env, LightMode } from './env';
+import { Surface } from './surface';
 import { clamp } from './math';
 
 const params = new URLSearchParams(location.search);
@@ -13,6 +14,8 @@ const TEST = params.has('test');
 
 export interface Settings {
   weather: WeatherMode;
+  light: LightMode;
+  feed: boolean;
   rainAmount: number;      // 0..1.5
   fishCount: number;       // 8..18
   renderScale: number;     // 0.5..1
@@ -23,7 +26,7 @@ export interface Settings {
 }
 
 const defaultSettings = (): Settings => ({
-  weather: 'auto', rainAmount: 1, fishCount: 15, renderScale: 1, fpsCap: 60, interactive: true, ripple: 1, bloom: 0.35,
+  weather: 'auto', light: 'cycle', feed: false, rainAmount: 1, fishCount: 15, renderScale: 1, fpsCap: 60, interactive: true, ripple: 1, bloom: 0.35,
 });
 
 export class Pond {
@@ -49,6 +52,11 @@ export class Pond {
   env!: Env;
   fish!: FishSystem;
   plants!: Plants;
+  surface!: Surface;
+  private compact = matchMedia('(pointer: coarse)').matches;
+  private adaptiveScale = 1;
+  private dirty = true;
+  private userPaused = false;
   private laidOut = false;
   ready = false;
   private bedRes: number;
@@ -68,40 +76,60 @@ export class Pond {
     this.fs = new FullScreen(gl);
     this.post = new Post(gl, this.fs);
     this.water = new WaterPass(gl, this.fs);
-    this.bedRes = Number(params.get('bed') || (TEST ? 1024 : 2048));
-    this.dxTarget = Number(params.get('dx') || (TEST ? 0.011 : 0.0085));
+    this.bedRes = clamp(Number(params.get('bed')) || (TEST || this.compact ? 1024 : 2048), 128, 2048);
+    this.dxTarget = clamp(Number(params.get('dx')) || (TEST || this.compact ? 0.011 : 0.0085), .008, .025);
     this.bed = new Bed(gl, this.fs, this.bedRes);
-    this.fish = new FishSystem(gl, Number(params.get('fish') || 15));
+    this.settings.fishCount = clamp(Math.floor(Number(params.get('fish')) || 15), 8, 18);
+    this.fish = new FishSystem(gl, this.settings.fishCount);
     this.plants = new Plants(gl);
-    this.resize(canvas.clientWidth || 1280, canvas.clientHeight || 720, 1);
+    this.surface = new Surface(gl);
+    this.resize(canvas.clientWidth || 1280, canvas.clientHeight || 720, Math.min(devicePixelRatio || 1, 2));
     if (TEST) {
       while (!this.bed.bakeStep(1)) { /* synchronous in tests */ }
       this.ready = true;
       this.fade = 1;
     }
-    // wallpaper hosts (Lively / Wallpaper Engine) forward classic mouse events; pointer events would double-fire clicks
-    window.addEventListener('mousemove', (e) => this.onMove(e));
-    window.addEventListener('mousedown', (e) => this.onDown(e));
-    window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') this.onDown(e); });
+    // Hosts forward mouse events. Suppress compatibility mouse events on touch,
+    // and scope desktop input to the pond so UI clicks cannot scare the koi.
+    const pondTarget = (e: MouseEvent) => e.target === canvas || e.target === window;
+    window.addEventListener('mousemove', e => { if (pondTarget(e)) this.onMove(e); });
+    window.addEventListener('mousedown', e => { if (e.button === 0 && pondTarget(e)) this.onDown(e); });
+    canvas.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || !e.isPrimary) return;
+      e.preventDefault();
+      this.pointer.has = false;
+      this.onDown(e);
+    });
+    canvas.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && e.isPrimary) this.onMove(e); });
+    canvas.addEventListener('pointerleave', () => { this.pointer.has = false; });
   }
 
   // ---------------------------------------------------------------- sizing
   resize(cssW: number, cssH: number, dpr: number): void {
     const gl = this.gl;
-    const s = this.settings.renderScale;
-    let w = Math.max(64, Math.round(cssW * dpr * s));
-    let h = Math.max(64, Math.round(cssH * dpr * s));
+    const s = this.settings.renderScale * this.adaptiveScale;
+    let w = Math.max(64, Math.round(cssW * dpr));
+    let h = Math.max(64, Math.round(cssH * dpr));
     if (TEST && params.has('w')) { w = Number(params.get('w')); h = Number(params.get('h')); }
     // cap the internal resolution (the water is soft; 4K desktops do not need 4K shading)
-    const maxPix = 3.2e6;
+    const maxPix = this.compact ? 1.25e6 : 3.2e6;
     if (w * h > maxPix) { const k = Math.sqrt(maxPix / (w * h)); w = Math.round(w * k); h = Math.round(h * k); }
+    w = Math.max(64, Math.round(w * s)); h = Math.max(64, Math.round(h * s));
+    if (w === this.W && h === this.H) return;
+    const reframe = !this.W || Math.abs(w / h - this.W / this.H) > .005;
+    this.dirty = true;
     this.W = w; this.H = h;
     this.canvas.width = w; this.canvas.height = h;
     const aspect = w / h;
     if (aspect >= 1) { this.halfH = 1; this.halfW = aspect; } else { this.halfW = 1; this.halfH = 1 / aspect; }
 
-    this.sim?.dispose();
-    this.sim = new WaterSim(gl, this.fs, this.halfW, this.halfH, this.dxTarget, 0.30);
+    if (reframe) {
+      this.sim?.dispose();
+      this.sim = new WaterSim(gl, this.fs, this.halfW, this.halfH, this.dxTarget, 0.30);
+      this.fish.setBounds(this.halfW, this.halfH);
+      this.laidOut = false;
+      this.pointer.has = false;
+    }
 
     // dynamic world-space layers (leaf shadows, fish shadows, plants)
     this.dyn?.occ.dispose();
@@ -114,13 +142,11 @@ export class Pond {
     this.dyn = { rect, res, occ: new RT(gl, dw, dh, o), weed: new RT(gl, dw, dh, o) };
 
     this.fishRT?.dispose();
-    this.fishRT = new RT(gl, Math.round(w * 0.85), Math.round(h * 0.85), { internal: gl.RGBA8, type: gl.UNSIGNED_BYTE, filter: gl.LINEAR, depth: true });
+    this.fishRT = new RT(gl, w, h, { internal: gl.RGBA8, type: gl.UNSIGNED_BYTE, filter: gl.LINEAR });
 
     this.scene?.dispose();
-    this.scene = new MSAATarget(gl, w, h, w * h > 2.6e6 ? 2 : 4);
+    this.scene = new MSAATarget(gl, w, h, this.compact || s < .72 ? 0 : w * h > 2.6e6 ? 2 : 4);
     this.post.resize(w, h);
-    this.fish.setBounds(this.halfW, this.halfH);
-    this.laidOut = false;
     this.ensureLayout();
   }
 
@@ -138,7 +164,7 @@ export class Pond {
     return [(nx * 2 - 1) * this.halfW, (1 - ny * 2) * this.halfH];
   }
   private onMove(e: MouseEvent): void {
-    if (!this.settings.interactive) return;
+    if (!this.settings.interactive || this.userPaused) return;
     const [x, y] = this.toWorld(e);
     this.pointer.x = x; this.pointer.y = y;
     if (!this.pointer.has) { this.pointer.px = x; this.pointer.py = y; this.pointer.has = true; }
@@ -159,6 +185,12 @@ export class Pond {
     this.click((u * 2 - 1) * this.halfW, (1 - v * 2) * this.halfH);
   }
   click(x: number, y: number): void {
+    if (this.userPaused) return;
+    if (this.settings.feed) {
+      this.fish.feed(x, y);
+      this.sim.addClick(x, y, 0.0031 * this.settings.ripple, .052);
+      return;
+    }
     this.sim.addClick(x, y, 0.0055 * this.settings.ripple, 0.085);
     this.fish.scare(x, y);
   }
@@ -177,6 +209,7 @@ export class Pond {
     const dt = clamp(dtReal, 0, 0.1);
     this.time += dt;
     this.weather.rainStrength = this.settings.rainAmount;
+    this.weather.light = this.settings.light;
     this.weather.setMode(this.settings.weather);
     this.weather.update(dt);
     const env = this.env = this.weather.compute(this.time);
@@ -241,7 +274,9 @@ export class Pond {
       halfW: this.halfW, halfH: this.halfH, camH: this.camH, time: this.time, fade: this.fade,
       sim: this.sim, bed: this.bed, dyn: this.dyn, fish: this.fishRT.tex[0], env,
     });
+    this.surface.grains(this.halfW, this.halfH, this.fish.grains, this.fade);
     this.plants.drawSurface(ctx);
+    this.surface.fireflies(this.halfW, this.halfH, env, this.fade);
     this.scene.blit();
     this.post.run(this.scene.resolve.tex[0], this.W, this.H, env, this.time, this.W, this.H, this.settings.bloom);
   }
@@ -252,9 +287,14 @@ export class Pond {
   private acc = 0;
   private slowT = 0;
   private slowN = 0;
+  pause(value: boolean): void {
+    this.userPaused = value;
+    this.pointer.has = false;
+  }
   /** user-selected render scale ceiling; the auto-governor may only go below it */
   applyScale(scale: number): void {
     this.settings.renderScale = scale;
+    this.adaptiveScale = 1;
     this.resize(this.canvas.clientWidth || window.innerWidth, this.canvas.clientHeight || window.innerHeight, Math.min(window.devicePixelRatio || 1, 2));
   }
   start(): void {
@@ -267,7 +307,8 @@ export class Pond {
         if (this.bed.done) this.ready = true;
         return;
       }
-      const dt = (now - this.last) / 1000;
+      if (this.userPaused && !this.dirty) { this.last = now; return; }
+      const dt = Math.min(.25, (now - this.last) / 1000);
       this.last = now;
       const cap = this.settings.fpsCap;
       this.acc += dt;
@@ -276,10 +317,16 @@ export class Pond {
       this.acc = 0;
       // governor: only reacts to genuine overload (< ~18 fps for a few seconds), never to a host-imposed 30 fps cap
       if (step > 0.055) { this.slowT += step; this.slowN++; } else { this.slowT = Math.max(0, this.slowT - step * 2); this.slowN = 0; }
-      if (this.slowT > 3 && this.settings.renderScale > 0.5) { this.slowT = 0; this.applyScale(Math.max(0.5, this.settings.renderScale - 0.1)); }
-      this.fade = Math.min(1, this.fade + step / 2.5);
-      this.step(step);
+      if (this.slowT > 3 && this.slowN >= 5 && this.adaptiveScale > .55) {
+        this.slowT = 0;
+        this.adaptiveScale = Math.max(.55, this.adaptiveScale - .15);
+        this.resize(this.canvas.clientWidth, this.canvas.clientHeight, Math.min(devicePixelRatio || 1, 2));
+      }
+      this.fade = 1;
+      if (!this.userPaused || !this.env) this.step(step);
       this.render();
+      if (this.dirty) this.canvas.dataset.ready = 'true';
+      this.dirty = false;
     };
     requestAnimationFrame((t) => { this.last = t; tick(t); });
   }
@@ -289,10 +336,13 @@ export class Pond {
 function installHostProperties(pond: Pond): void {
   const S = pond.settings;
   const modes: WeatherMode[] = ['auto', 'sunny', 'rain'];
+  const skies: LightMode[] = ['cycle', 'day', 'gold', 'moon'];
   const scales = [0.6, 0.8, 1.0];
   const apply = (name: string, v: unknown) => {
     switch (name) {
       case 'weather': S.weather = modes[Math.max(0, Math.min(2, Number(v) | 0))]; break;
+      case 'light': S.light = skies[clamp(Number(v) | 0, 0, 3)]; break;
+      case 'feed': S.feed = !!v; break;
       case 'rainAmount': S.rainAmount = Math.max(0.2, Math.min(1.6, Number(v) / 100)); break;
       case 'fishCount': S.fishCount = Math.round(Math.max(8, Math.min(18, Number(v)))); pond.fish.setCount(S.fishCount); break;
       case 'quality': pond.applyScale(scales[Math.max(0, Math.min(2, Number(v) | 0))]); break;
@@ -317,7 +367,7 @@ function installHostProperties(pond: Pond): void {
 // so the launcher serves the cursor state on a localhost port and the page polls it.
 function installLauncherBridge(pond: Pond): void {
   const port = params.get('host');
-  if (!port) return;
+  if (!port || location.protocol !== 'file:' || !/^\d{1,5}$/.test(port) || Number(port) > 65535) return;
   const url = `http://127.0.0.1:${port}/`;
   let prevDown = false, busy = false, fails = 0;
   const poll = async () => {
@@ -346,8 +396,8 @@ function boot(): void {
   try {
     pond = new Pond(canvas);
   } catch (e) {
-    document.body.style.background = '#0e3b3a';
-    console.error(e);
+    // Keep the bundled poster visible on machines without a floating-point GPU.
+    console.warn('LivingPond is showing the still image.', e);
     return;
   }
   (window as unknown as { __pond: Pond }).__pond = pond;
@@ -361,6 +411,12 @@ function boot(): void {
   installHostProperties(pond);
   installLauncherBridge(pond);
   window.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || (e.target as Element)?.matches?.('input, select, textarea')) return;
+    if (e.key === 'f' || e.key === 'F') pond.settings.feed = !pond.settings.feed;
+    if (e.key === 'l' || e.key === 'L') {
+      const order: LightMode[] = ['cycle', 'day', 'gold', 'moon'];
+      pond.settings.light = order[(order.indexOf(pond.settings.light) + 1) % order.length];
+    }
     if (e.key === 'w' || e.key === 'W') {
       const order: WeatherMode[] = ['auto', 'sunny', 'rain'];
       pond.settings.weather = order[(order.indexOf(pond.settings.weather) + 1) % order.length];
