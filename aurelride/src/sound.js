@@ -14,7 +14,9 @@
     const env={travel,material:material||'grass',gravel:material==='gravel'?weight:0,
       dirt:material==='earth'?weight:0,planks:material==='timber'?weight:0,
       river:0,riverPan:0,stone:contact.stone,airborne:contact.airborne,landingImpulse:contact.impact||0,wetTrack:0,frontBoard:NaN,rearBoard:NaN,
-      tallGrass:0,lavender:0,canola:0,snow:0,silvergrass:0,petals:0};
+      tallGrass:0,lavender:0,canola:0,snow:0,silvergrass:0,petals:0,
+      brake:contact.brake||0,corner:contact.corner||0,cadence:contact.cadence||0,
+      phase:contact.phase||0,effort:contact.effort||0,tailwind:contact.tailwind||0};
     if(!world)return env;
     const eye=camera?.position,axis=camera?.matrix?.elements;
     function bearing(sx,sz) {
@@ -73,7 +75,7 @@
 
   function create() {
     let context, master, wind, airPressure, leaves, tires, gravel, wood, river, hub, rain, nextBird, lastMix = -1;
-    let snowBed, foliageBed;
+    let snowBed, foliageBed, chain, scrub;
     let enabled = false, active = true, disposed = false, suspendTimer;
     let lastSpeed = 0, lastPedaling = false, localGust = .42, sourceSide=0;
     let localRain=0,windStrength=.54;
@@ -138,6 +140,27 @@
         }
       }
       return buffer;
+    }
+
+    // Each link produces a short, soft contact. One loop is one turn of a
+    // 42-tooth chainring at 80 rpm. Its playback rate follows the rider.
+    function makeChain() {
+      const hz=Math.min(context.sampleRate,24000);
+      const loop=context.createBuffer(1,Math.round(hz*.75),hz);
+      const data=loop.getChannelData(0);
+      for(let tooth=0;tooth<42;tooth++){
+        const first=Math.round((tooth+.07*Math.random())*data.length/42);
+        const amp=.36+.28*Math.random();
+        let previous=0;
+        for(let i=0;i<hz*.013;i++){
+          const t=i/hz;
+          const noise=.61*previous+.39*(2*Math.random()-1);
+          previous=noise;
+          data[first+i]=amp*Math.min(1,i/9)*Math.exp(-440*t)*
+            (noise+.18*Math.sin(2*Math.PI*1260*t)+.11*Math.sin(2*Math.PI*1910*t));
+        }
+      }
+      return loop;
     }
 
     function makeHub() {
@@ -383,6 +406,11 @@
       const hubGain = gain(0, master);
       const hubLoop = loop(makeHub(), filter("lowpass", 2400, 0.55, hubGain));
       hub = { level: hubGain.gain, rate: hubLoop.playbackRate };
+      const chainGain=gain(0,master),linkLoop=loop(makeChain(),filter('lowpass',3240,.46,chainGain));
+      chain={level:chainGain.gain,rate:linkLoop.playbackRate};
+      const scrubGain=gain(0,master),contact=filter('bandpass',840,.84,scrubGain);
+      const drag=loop(grass,contact,1.86);
+      scrub={level:scrubGain.gain,rate:drag.playbackRate,frequency:contact.frequency};
       const rainGain=gain(0,master),patina=filter('lowpass',5700,.48,rainGain);
       loop(makeRain(),filter('highpass',750,.52,patina));
       rain={level:rainGain.gain,cutoff:patina.frequency};
@@ -461,7 +489,7 @@
       if(!context)return;
       const now=context.currentTime;
       for(const source of impacts)source.stop(now);
-      for(const node of [river,tires,gravel,wood,hub,snowBed,foliageBed]){
+      for(const node of [river,tires,gravel,wood,hub,chain,scrub,snowBed,foliageBed]){
         if(!node)continue;
         node.level.cancelScheduledValues(now);node.level.setTargetAtTime(0,now,.022);
       }
@@ -483,9 +511,10 @@
       const rollingSpeed=tracked&&!(moved>.0001)?0:lastSpeed;
       const speed=clamp(rollingSpeed/28,0,1.2),road=terrain||{};
       const gust = localGust, ripple=.97+.03*Math.sin(now*5.3+2.1*Math.sin(now*.73));
-      wind.level.setTargetAtTime((.041+.196*speed)*(.59+.67*gust)*(.76+.45*windStrength)*ripple,now,.16);
-      wind.cutoff.setTargetAtTime(820+2300*speed+770*gust,now,.19);
-      airPressure.level.setTargetAtTime((.018+.15*Math.min(1,speed)**1.3)*(.65+.45*gust),now,.18);
+      const airflow=clamp(speed-(road.tailwind||0)*Math.min(1,2*speed)/28,0,1.26);
+      wind.level.setTargetAtTime((.041+.196*airflow)*(.59+.67*gust)*(.76+.45*windStrength)*ripple,now,.16);
+      wind.cutoff.setTargetAtTime(820+2300*airflow+770*gust,now,.19);
+      airPressure.level.setTargetAtTime((.018+.15*Math.min(1,airflow)**1.3)*(.65+.45*gust),now,.18);
       airPressure.cutoff.setTargetAtTime(280+380*Math.min(1,speed)+95*gust,now,.26);
       if(airPressure.pan)airPressure.pan.setTargetAtTime(.42*sourceSide*(.3+.7*gust)/(1+.53*speed),now,.22);
       const gravelMix=road.gravel||0,earth=road.dirt||0,planks=road.planks||0;
@@ -536,8 +565,18 @@
       previousTravel=road.travel;previousFront=road.frontBoard;previousRear=road.rearBoard;
       rain.level.setTargetAtTime(localRain*(.27+.15*Math.min(1,speed)),now,.32);
       rain.cutoff.setTargetAtTime(3300+1850*localRain+480*speed,now,.39);
-      hub.level.setTargetAtTime(lastPedaling ? 0 : 0.034 * Math.min(1, speed * 3.4), now, 0.14);
-      hub.rate.setTargetAtTime(0.32 + speed * 1.94, now, 0.22);
+      // Crossfade the driven chain and freewheel. The chain tension pulses
+      // twice per crank revolution, in phase with the two pedal strokes.
+      const pushing=lastPedaling&&!road.airborne&&rollingSpeed>.15;
+      const chainLoad=.76+.24*Math.abs(Math.cos(road.phase||0));
+      chain.level.setTargetAtTime(pushing?(.044+.093*(road.effort||0))*chainLoad:0,now,.035);
+      chain.rate.setTargetAtTime(clamp((road.cadence||0)/80,.20,2.12),now,.052);
+      hub.level.setTargetAtTime(pushing ? 0 : .045*Math.min(1,speed*3.4),now,.071);
+      hub.rate.setTargetAtTime(.22+speed*2.03,now,.11);
+      const scrubForce=road.airborne?0:clamp((road.brake||0)+.67*(Math.abs(road.corner||0)/11)**2,0,1);
+      scrub.level.setTargetAtTime(scrubForce*rollIn*(.048+.096*speed)*(1-.65*snowMix),now,.049);
+      scrub.frequency.setTargetAtTime(480+580*gravelMix+340*stoneRoll+530*speed,now,.093);
+      scrub.rate.setTargetAtTime(.56+.94*speed,now,.096);
       distanceToHiss-=moved*grassMix;
       if(distanceToHiss<=0 && rollingSpeed>2.5 && grassMix>.28) {
         brush(speed,gust,now);

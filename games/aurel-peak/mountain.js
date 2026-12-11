@@ -1,9 +1,17 @@
 (() => {
   const {height,center,random,smooth}=Course;
   function snowMaterial(T){
+    // Mipmapped wind crust avoids the bright aliasing of per-pixel noise at speed.
+    // Two scales of this seamless tile also pick out little ice inclusions.
+    const side=256,grain=new Uint8Array(side*side),rng=random(7919);
+    for(let i=0;i<grain.length;i++)grain[i]=Math.floor(rng()*256);
+    const ice=new T.DataTexture(grain,side,side,T.RedFormat);
+    ice.wrapS=ice.wrapT=T.RepeatWrapping;
+    ice.generateMipmaps=true;ice.minFilter=T.LinearMipmapLinearFilter;
+    ice.magFilter=T.LinearFilter;ice.needsUpdate=true;
     return new T.ShaderMaterial({
-      vertexShader:`attribute float frost;varying vec3 p,n;varying float rim;void main(){p=(modelMatrix*vec4(position,1.)).xyz;n=normal;rim=frost;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      uniforms:{origin:{value:0},dusk:{value:0}},fragmentShader:`uniform float origin,dusk;varying vec3 p,n;varying float rim;
+      vertexShader:`attribute float frost;attribute vec2 piste;varying vec3 p,n;varying vec2 track;varying float rim;void main(){track=piste;p=(modelMatrix*vec4(position,1.)).xyz;n=normal;rim=frost;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      uniforms:{origin:{value:0},dusk:{value:0},ice:{value:ice}},fragmentShader:`uniform float origin,dusk;uniform sampler2D ice;varying vec3 p,n;varying vec2 track;varying float rim;
       float hash(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
       float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
       void main(){
@@ -12,7 +20,7 @@
         float grain=noise(snowUV*1.4); float shade=dot(N,normalize(vec3(-.63,.58,-.48)));
         float direct=smoothstep(.23,.84,shade+(.5-wide)*.14);
         float skyshade=noise(snowUV*.008+vec2(0.,31.))*.68+noise(snowUV*.026)*.32;
-        vec3 col=mix(vec3(.56,.71,.87),vec3(.993,.969,.925),direct);
+        vec3 col=mix(vec3(.51,.667,.855),vec3(.99,.968,.925),direct);
         col=mix(col,col*vec3(.79,.88,.97),smoothstep(.42,.80,skyshade)*.66);
         float ribs=sin(snowUV.x*1.34+snowUV.y*.41+wide*9.+drifts*3.);
         float hollow=smoothstep(.51,.84,drifts)*smoothstep(.32,.77,wide);
@@ -22,9 +30,26 @@
         float lee=pow(.5+.5*cos(lip*3.4),7.)*smoothstep(.24,.70,drifts);
         float litLip=pow(.5+.5*cos(lip*3.4+.82),8.);
         col+=((litLip*.034-lee*.070)*smoothstep(.17,.67,wide)+.014*(grain-.5))*(1.-smoothstep(9.,48.,d));
-        float crystals=noise(snowUV*47.);
-        float fleck=smoothstep(.91,.99,crystals)*(1.-smoothstep(3.,17.,d));
-        col+=vec3(.10,.12,.15)*fleck;
+        // Wind-sculpted powder and groups of corduroy grooves. The groomed
+        // lane follows the fall line. Fade subpixel ridges before they shimmer.
+        float near=1.-smoothstep(5.,34.,d);
+        float crust=texture2D(ice,snowUV*vec2(.032,.015625)).r;
+        float crystals=texture2D(ice,snowUV*.125+vec2(.018*drifts,.006*grain)).r;
+        float pack=(1.-smoothstep(7.,16.,abs(track.x)+drifts*3.))*(.19+.81*wide)*(.38+.62*smoothstep(.26,.72,drifts));
+        float groom=track.x*62.83185+drifts*1.2+wide*6.;
+        float ribsAA=(1.-smoothstep(1.1,4.,fwidth(groom)))*pack;
+        float ridge=cos(groom)*.028+sin(groom*2.)*.008-.012;
+        float blade=track.x*.34+drifts*.05+.17*wide;
+        float seam=1.-smoothstep(.015,.042,abs(fract(blade)-.5));
+        float fleck=smoothstep(.876,.995,crystals)*smoothstep(.28,.6,crust);
+        float scuff=(crust-.5)*.089+(crystals-.55)*.044;
+        col+=vec3(1.04,.87,.66)*near*(ridge*ribsAA-.045*seam*pack+scuff-.029);
+        col+=vec3(.20,.22,.24)*fleck*near;
+        // The blue ice at the last metres of each jump is visible from the
+        // approach, even with the sun directly behind the slope.
+        float lipIce=smoothstep(.06,.93,track.y);
+        col=mix(col,vec3(.37,.72,.84)+direct*vec3(.18,.115,.082),
+          lipIce*(.39+.27*drifts)*(1.-smoothstep(62.,164.,d)));
         col+=(.018*ribs+.056*(drifts-.5)+.034*(grain-.5))*(1.-smoothstep(42.,175.,d));
         col=mix(col,vec3(.48,.78,.84)+direct*vec3(.31,.16,.10),rim*(.19+.21*drifts));
         float rock=(1.-smoothstep(.52,.81,N.y))*smoothstep(.18,.69,wide+.13*drifts);
@@ -222,11 +247,11 @@
     function slot(){
       const group=new T.Group();scene.add(group);
       const geo=new T.BufferGeometry(),n=(rows+1)*stride;
-      for(const [key,size] of [['position',3],['normal',3],['frost',1]])geo.setAttribute(key,new T.BufferAttribute(new Float32Array(n*size),size).setUsage(T.DynamicDrawUsage));
+      for(const [key,size] of [['position',3],['normal',3],['frost',1],['piste',2]])geo.setAttribute(key,new T.BufferAttribute(new Float32Array(n*size),size).setUsage(T.DynamicDrawUsage));
       geo.setIndex(coarse);
       const ground=new T.Mesh(geo,snow);group.add(ground);
       return {id:NaN,group,ground,geo,objects:[],structure:null,
-        trees:inst(treePlane,fir,240,group),crowns:inst(crown,crownMat,68,group),shadows:inst(flat,shadow,80,group),
+        trees:inst(treePlane,fir,240,group),crowns:inst(crown,crownMat,68,group),shadows:inst(flat,shadow,134,group),
         stones:inst(granite,stoneMat,50,group),grass:inst(tuft,grassMat,115,group),
         poles:inst(pole,poleMat,8,group),flags:inst(flagGeo,flagMat,8,group)};
     }
@@ -276,6 +301,11 @@
         if(Course.reserved(x,s))continue;
         const w=1.3+Math.pow(r(),1.4)*6,h=w*(.39+r()*.48),y=localH(x,s);
         setMatrix(t.stones,x,y-h*.25,start-s,w,h,w*.77,r()*Math.PI);
+        const sx=x+h*.31,ss=s-h*.23;
+        dummy.position.set(sx,localH(sx,ss)+.065,start-ss);
+        dummy.quaternion.setFromUnitVectors(up,Course.normal(sx,-ss,norm));
+        dummy.rotateY(-1.02);dummy.scale.set(w*2.37,1,w*2.81);
+        dummy.updateMatrix();t.shadows.setMatrixAt(t.shadows.count++,dummy.matrix);
         t.objects.push({x,z:-s,y:y-.33*start,r:w*.65,h:h*.66,kind:'stone'});
       }
       for(let i=0;i<97;i++){
@@ -302,11 +332,14 @@
       for(const m of [t.trees,t.crowns,t.shadows,t.stones,t.grass,t.poles,t.flags]){m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();}
     }
     function populate(t,id){
-      t.id=id;const start=id*LENGTH,p=t.geo.attributes.position,n=t.geo.attributes.normal,f=t.geo.attributes.frost,e=.42;
+      t.id=id;const start=id*LENGTH,p=t.geo.attributes.position,n=t.geo.attributes.normal,f=t.geo.attributes.frost,piste=t.geo.attributes.piste,e=.42;
       for(let j=0;j<=rows;j++){
         const s=start+j*2,r=Course.row(s),back=Course.row(s+e),front=Course.row(s-e);
+        const lip=r.jumps.find(l=>s<=l.s+1&&s>l.s-7);
         for(let i=0;i<stride;i++){
           const x=xs[i],k=j*stride+i;
+          const ice=lip?smooth(lip.s-7,lip.s,s)*(1-smooth(lip.w*.54,lip.w*.92,Math.abs(x-lip.x))):0;
+          piste.setXY(k,x-r.c,ice);
           p.setXYZ(k,x,Course.elevation(x,r)+.33*start,-j*2);
           norm.set(Course.elevation(x-e,r)-Course.elevation(x+e,r),2*e,Course.elevation(x,back)-Course.elevation(x,front)).normalize();
           n.setXYZ(k,norm.x,norm.y,norm.z);
@@ -314,7 +347,7 @@
           f.setX(k,r.bankH/8*smooth(.41,.93,q)*(1-smooth(1.02,1.32,q)));
         }
       }
-      p.needsUpdate=n.needsUpdate=f.needsUpdate=true;t.geo.computeBoundingSphere();decorate(t,start);
+      p.needsUpdate=n.needsUpdate=f.needsUpdate=piste.needsUpdate=true;t.geo.computeBoundingSphere();decorate(t,start);
     }
     for(let i=0;i<COUNT;i++)slots.push(slot());
     const index=id=>((id%COUNT)+COUNT)%COUNT;

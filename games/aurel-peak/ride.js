@@ -2,12 +2,12 @@
 (() => {
   const {height,clamp,smooth,lipCrossed,center}=Course, gravity=17.5;
   const damp=(a,b,k,dt)=>b+(a-b)*Math.exp(-k*dt);
-  const tau=Math.PI*2;
+  const tau=Math.PI*2,pumpWindow=.32,cueTime=.90;
   const wrapped=(v,period)=>v-period*Math.round(v/period);
   function makeRide(contact,emit,clearance){
     const state={},input={side:0,tuck:false,brake:false,held:false,grab:false};
     const totals={},sequence=[];let rotation=null,grip=0,lock=null,exitSide=0,contactUntil=-Infinity,buffer=0;
-    let queued=null;
+    let queued=null,arcSide=0,arcLength=0,releaseWait=0,absorbTimer=0,absorbKey=false;
     function title(parts){
       const spins=parts.filter(p=>p==='spin').length,flips=parts.length-spins;
       return [spins?'Spin '+(spins*360)+'°':'',flips?(flips>1?flips+' flips':'Backflip'):''].filter(Boolean).join(' + ');
@@ -16,13 +16,18 @@
       Object.assign(state,{mode:'intro',phase:'carve',x:0,z:0,y:height(0,0),groundY:height(0,0),heading:0,speed:0,vy:0,
         time:0,steer:0,lean:0,crouch:0,tucking:false,braking:false,brakeSlide:0,landingSquash:0,
         airTime:0,grabStyle:"method",scoredGrab:"",peakDrop:0,yaw:0,pitch:0,grabBlend:0,airPose:0,grabbed:false,bankSide:0,wallCarry:0,edgeLoad:0,releaseLoad:0,
-        tumblePhase:0,tumblePitch:0,tumbleRoll:0,tumbleSpin:0,recoverProgress:0,impact:0,landingPulse:0,airName:''});
+        tumblePhase:0,tumblePitch:0,tumbleRoll:0,tumbleSpin:0,recoverProgress:0,impact:0,landingPulse:0,airName:'',
+        touchdown:0,landingETA:Infinity,absorb:0,drivePulse:0,popPower:0,turnRate:0});
       Object.assign(totals,{jumps:0,bestAir:0,clean:0,score:0,runTime:0});
       Object.assign(input,{side:0,tuck:false,brake:false,held:false,grab:false});
       rotation=null;grip=0;lock=null;exitSide=0;contactUntil=-Infinity;buffer=0;queued=null;sequence.length=0;
+      arcSide=arcLength=releaseWait=absorbTimer=0;absorbKey=false;
     }
     function start(){if(state.mode==='intro'){state.mode='ride';state.speed=14;}}
     function launch(vertical,lip){
+      state.popPower=state.crouch;
+      state.airPose=state.absorb=state.touchdown=absorbTimer=arcSide=arcLength=state.edgeLoad=0;
+      state.landingETA=Infinity;
       state.phase='air';state.bankSide=0;state.wallCarry=0;state.airTime=0;state.peakDrop=0;state.yaw=0;state.pitch=0;
       state.airName='';state.landedTrick='';state.scoredGrab='';state.grabStyle='method';state.grabbed=false;state.grabBlend=0;state.vy=vertical;state.y+=.04;
       state.crouch=0;rotation=null;grip=0;buffer=0;queued=null;sequence.length=0;totals.jumps++;
@@ -30,13 +35,38 @@
     }
     function slopeAt(x,z,head){const dx=-Math.sin(head)*.55,dz=-Math.cos(head)*.55;
       return (height(x+dx,z+dz)-height(x-dx,z-dz))/1.1;}
+    // Intersect a short ballistic prediction with the actual terrain. The
+    // distance under the board alone cannot predict a sloping landing.
+    function anticipateLanding(){
+      const vx=-Math.sin(state.heading)*state.speed,vz=-Math.cos(state.heading)*state.speed;
+      let eta=Infinity,prev=state.y-state.groundY;
+      if(state.airTime>.13 && prev>0){
+        for(let i=1;i<=6;i++){
+          const t=i*cueTime/6;
+          const gap=state.y+(state.vy-gravity*.5*t)*t-height(state.x+vx*t,state.z+vz*t);
+          if(gap<=0){eta=t+(cueTime/6)*gap/(prev-gap);break;}
+          prev=gap;
+        }
+      }
+      state.landingETA=eta;
+      state.touchdown=1-smooth(.03,.36,eta);
+    }
+    // Treat a fresh press in the gold window as a landing, even if both
+    // edges of a short tap arrive between two simulation frames.
+    function press(){
+      if(input.held)return;
+      input.held=true;
+      absorbKey=state.phase==='air' && state.landingETA<=pumpWindow;
+      if(absorbKey)absorbTimer=pumpWindow+.07;
+    }
     function jump(){
+      if(absorbKey){absorbKey=false;return;}
       if(state.mode!=='ride')return;
       if(state.phase==='carve'){
         const bank=Course.bankAt(state.x,-state.z);
         const sideHit=bank && bank.pressure>.25 && state.speed>8;
         const ramp=slopeAt(state.x,state.z,state.heading)*state.speed;
-        const pop=5.0+6.1*state.crouch;
+        const pop=4.85+6.6*state.crouch+1.5*state.releaseLoad;
         launch(sideHit?clamp(ramp,-3,6)+pop+bank.pressure*2.4:ramp+pop,sideHit?{name:'Bank transfer'}:null);
         if(sideHit){state.bankSide=bank.side;state.wallCarry=.81+.43*bank.pressure;}
       }
@@ -51,6 +81,8 @@
       emit('trick',state.airName);
     }
     function tumble(strength,label){
+      state.absorb=state.touchdown=state.drivePulse=state.releaseLoad=state.edgeLoad=arcSide=arcLength=absorbTimer=buffer=0;
+      state.landingETA=Infinity;
       state.phase='tumble';state.impact=clamp(strength,.2,1.5);
       state.tumblePhase=0;state.tumblePitch=wrapped(state.pitch,tau);state.tumbleRoll=0;state.tumbleSpin=wrapped(state.yaw,tau);
       state.speed=Math.max(8,state.speed*(.90-.17*state.impact));
@@ -64,14 +96,22 @@
       if(tilt>1.03||(twist>1.0&&normalSpeed>8.3)){
         tumble(.26+normalSpeed*.026+state.peakDrop*.025,tilt>1.03?'Caught the nose':'Caught an edge');return;
       }
-      const sketch=tilt>.51||twist>.58;state.phase='carve';state.landingSquash=clamp(.26+normalSpeed*.034,.32,1);
-      state.landingPulse=state.landingSquash;state.speed=clamp(state.speed*(sketch?.89:1)+(sketch?0:1.45),5,40);
+      // Bent legs can absorb a slightly late turn. A caught edge above is
+      // still a fall, regardless of the timing of the press.
+      const braced=absorbTimer>0&&state.airTime>.36&&state.speed>7&&!input.brake;
+      const sketch=tilt>(braced?.76:.51)||twist>(braced?.81:.58);
+      const pumped=!sketch&&braced;
+      state.phase='carve';state.landingSquash=clamp(.20+normalSpeed*.038+(pumped?.2:0),.28,1);
+      state.landingPulse=state.landingSquash*(pumped?.56:1);
+      state.touchdown=state.absorb=absorbTimer=state.airPose=0;state.landingETA=Infinity;
+      state.drivePulse=pumped?1:0;
+      state.speed=clamp(state.speed*(sketch?.89:1)+(sketch?0:.8),0,40);
       const completed=rotation&&rotation.t/rotation.length>.83?[...sequence,rotation.kind]:sequence;
       const style=[title(completed),state.grabbed?state.scoredGrab:''].filter(Boolean).join(' + ');
       const variety=(completed.includes('spin')&&completed.includes('flip'))?150:0;
-      const points=sketch?0:Math.round((state.airTime*45+completed.length*230+variety+(state.grabbed?140:0))/5)*5;
+      const points=sketch?0:Math.round((state.airTime*45+completed.length*230+variety+(state.grabbed?140:0)+(pumped?100:0))/5)*5;
       totals.score+=points;if(!sketch)totals.clean++;
-      emit('land',{label:sketch?'Slid it out':style||'Clean landing',air:state.airTime,points});
+      emit('land',{label:sketch?'Slid it out':style||(pumped?'Soft landing':'Clean landing'),air:state.airTime,points,pumped,impact:state.landingPulse});
       state.yaw=0;state.pitch=0;state.grabBlend=0;state.wallCarry=0;state.bankSide=0;rotation=null;
       if(buffer>0)jump();
     }
@@ -99,13 +139,45 @@
       state.groundY=height(state.x,state.z);
       if(state.phase!=='air')state.y=state.groundY;
       lock=o;contactUntil=Math.max(contactUntil,-o.z+r+.60);
+      arcLength=state.releaseLoad=state.drivePulse=0;
       if(sameCluster)return;
       if(!glance&&speed*into>20&&state.phase==='carve'){tumble(.45+speed*.013,'Shoulder roll');}
       else{state.speed*=glance?.973:.83;emit('brush',o.kind==='fir'?'Powder brush':'Rock skim');}
     }
+    function carve(dt,edge){
+      const speed=state.speed,steer=state.steer;
+      const bite=smooth(2,14,speed)*(1-.85*state.brakeSlide);
+      const reversing=state.heading*steer<0;
+      const rate=4.6-.82*smooth(12,38,speed)+(reversing?.8:0)+(input.brake?.75:0);
+      const old=state.heading;
+      state.heading=damp(old,steer*(.99-.06*smooth(22,38,speed)+.06*state.brakeSlide),rate,dt);
+      state.turnRate=damp(state.turnRate,(state.heading-old)/dt,12,dt);
+      const load=Math.abs(steer)*bite*(.74+.26*smooth(0,1.65,Math.abs(state.turnRate)));
+      state.edgeLoad=damp(state.edgeLoad,load,6.7,dt);
+      state.lean=damp(state.lean,-steer*(.53+.11*state.edgeLoad)*smooth(.3,12,speed),10.6,dt);
+      // Only a sustained, weighted turn stores energy. Release into neutral
+      // or cross to the other edge to extend the knees and carry speed out.
+      if(input.brake || edge>.1 || speed<9){arcSide=arcLength=0;return;}
+      if(arcSide && input.side*arcSide<.15){
+        if(releaseWait<=0 && arcLength>2.8 && state.edgeLoad>.32){
+          state.releaseLoad=clamp(.25+.7*state.edgeLoad+.22*smooth(3,10,arcLength),0,1);
+          releaseWait=.48;
+          emit('release',state.releaseLoad);
+        }
+        arcSide=arcLength=0;
+      }
+      if(Math.abs(input.side)>.36 && steer*input.side<0){
+        arcSide=Math.sign(input.side);
+        arcLength+=speed*Math.abs(steer)*dt;
+      }
+    }
     function tick(dt){
       if(state.mode!=='ride')return;
       totals.runTime+=dt;buffer=Math.max(0,buffer-dt);
+      releaseWait=Math.max(0,releaseWait-dt);
+      absorbTimer=Math.max(0,absorbTimer-dt);
+      state.drivePulse=damp(state.drivePulse,0,input.brake?22:5.55,dt);
+      state.releaseLoad=damp(state.releaseLoad,0,input.brake?22:6.4,dt);
       state.landingPulse=damp(state.landingPulse,0,7,dt);
       state.landingSquash=damp(state.landingSquash,0,6.5,dt);
       const oldS=-state.z,oldY=state.y;
@@ -119,23 +191,23 @@
       const wallTurn=bank?bank.side*bank.pressure*(1-Math.abs(input.side)*.79):0;
       const requested=clamp(-input.side+wallTurn,-1,1);
       const target=requested+side*Math.max(0,side*(limit/.98-requested))*edge;
-      state.steer=damp(state.steer,target,8,dt);
+      state.steer=damp(state.steer,target,state.phase==='air'?8:11.7,dt);
       state.tucking=input.tuck;state.braking=input.brake;
       if(state.phase==='carve'){
-        state.crouch=damp(state.crouch,input.held?1:0,input.held?5:12,dt);
+        state.crouch=damp(state.crouch,input.held&&!absorbKey?1:0,input.held?5.4:12,dt);
         state.brakeSlide=damp(state.brakeSlide,input.brake?1:0,8,dt);
-        const previousEdge=state.lean;
-        state.heading=damp(state.heading,state.steer*.98,3.45,dt);
-        state.edgeLoad=damp(state.edgeLoad,Math.abs(state.steer)*clamp(state.speed/20,0,1),4.3,dt);
-        state.releaseLoad=damp(state.releaseLoad,Math.max(0,Math.abs(previousEdge)*1.6-Math.abs(state.steer)),9,dt);
-        state.lean=damp(state.lean,-state.steer*.62*smooth(.3,12,state.speed),7,dt);
+        carve(dt,edge);
         const slope=slopeAt(state.x,state.z,state.heading);
         const gravityDrive=3.4+clamp(-slope,-1.4,1.2)*13+(input.tuck?4.8:0);
         const rollingStart=input.brake?0:1-smooth(7,14,state.speed);
-        const drive=gravityDrive+Math.max(0,6-gravityDrive)*rollingStart;
+        const push=input.brake?0:state.releaseLoad*10+state.drivePulse*17;
+        const drive=gravityDrive+Math.max(0,6-gravityDrive)*rollingStart+push;
         state.speed=clamp(state.speed+(drive-.0077*state.speed**2-Math.abs(state.steer)*1.5-(input.brake?20:0))*dt,0,40);
       }else if(state.phase==='air'){
         state.airTime+=dt;
+        state.turnRate=damp(state.turnRate,0,8,dt);
+        state.absorb=damp(state.absorb,absorbTimer>0?1:0,21,dt);
+        state.lean=damp(state.lean,0,5,dt);
         const returnLine=state.bankSide*state.wallCarry*.72*(1-Math.abs(input.side));
         state.heading=damp(state.heading,state.steer*.53+returnLine,state.bankSide?2.9:1.0,dt);
         state.wallCarry=Math.max(0,state.wallCarry-dt*.40);
@@ -164,8 +236,10 @@
           state.speed=damp(state.speed,10,1.0,dt);
           if(state.tumblePhase>.36+state.impact*.67){state.phase='recover';state.recoverProgress=0;state.tumblePitch=wrapped(state.tumblePitch,tau);}
         }else{
-          state.recoverProgress+=dt/.37;state.tumblePitch=damp(state.tumblePitch,0,10,dt);state.tumbleRoll=damp(state.tumbleRoll,0,10,dt);
-          if(state.recoverProgress>=1){state.phase='carve';state.landingSquash=.65;}
+          state.recoverProgress=clamp(state.recoverProgress+dt/.47,0,1);
+          state.tumblePitch=damp(state.tumblePitch,0,10,dt);state.tumbleRoll=damp(state.tumbleRoll,0,10,dt);
+          state.tumbleSpin=damp(state.tumbleSpin,0,11,dt);
+          if(state.recoverProgress>=1){state.phase='carve';state.landingSquash=.60;state.tumbleSpin=state.tumblePitch=state.tumbleRoll=0;}
         }
       }
       // Carry momentum along the curved rim during a jump or recovery as well.
@@ -178,6 +252,7 @@
         state.peakDrop=Math.max(state.peakDrop,state.y-state.groundY);
         const extension=state.vy<0?clamp(-state.vy*.23,1.1,4.5):1.1;
         state.airPose=smooth(0,.22,state.airTime)*smooth(.05,extension,state.y-state.groundY);
+        anticipateLanding();
         if(state.y<=state.groundY&&state.airTime>.045)land();
       }else{
         state.y=state.groundY;state.vy=(state.y-oldY)/dt;
@@ -189,7 +264,7 @@
       }
       resolve(contact(state.x,state.z,state.y));
     }
-    reset();return {state,input,totals,tick,jump,trick,start,reset};
+    reset();return {state,input,totals,tick,press,jump,trick,start,reset};
   }
-  globalThis.Ride={create:makeRide};
+  globalThis.Ride={create:makeRide,pumpWindow,cueTime};
 })();

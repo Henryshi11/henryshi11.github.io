@@ -118,7 +118,8 @@ globalThis.RideChimes=function(T,scene,routes,places,terrain,audio,reduced,finis
   function placeArch(mesh,id,at){
     const p=pointAt(id,at),next=pointAt(id,at+.5);
     mesh.position.copy(p);
-    mesh.rotation.y=Math.atan2(p.x-next.x,next.z-p.z);
+    // The local +Z axis is the plane normal used by the crossing test.
+    mesh.rotation.y=Math.atan2(next.x-p.x,next.z-p.z);
   }
   function advance(){
     const {id,index}=run;

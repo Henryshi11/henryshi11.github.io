@@ -22,9 +22,6 @@
           vec3 c=mix(vec3(.87,.91,.99),vec3(.33,.61,.87),smoothstep(-.03,.16,h));
           c=mix(c,vec3(.14,.32,.68),smoothstep(.07,.48,h));
           c=mix(c,vec3(.09,.21,.55),smoothstep(.33,.88,h));
-          vec3 sun=normalize(vec3(-.68,.34,-.72));float a=max(dot(d,sun),0.);
-          c+=vec3(.32,.17,.05)*pow(a,10.)+vec3(.22,.20,.14)*pow(a,70.);
-          c=mix(c,vec3(1.,.96,.81),smoothstep(.9993,.9998,a));
           vec2 uv=d.xz/(max(h,.012)+.12);
           float wisps=fb(uv*vec2(1.5,6.)+vec2(clock*.002,fb(uv*1.7)*1.5));
           c=mix(c,vec3(.93,.96,1.),smoothstep(.49,.78,wisps)*.35*smoothstep(.005,.16,h));
@@ -35,12 +32,17 @@
           vec3 sunset=mix(vec3(.99,.64,.47),vec3(.43,.38,.64),smoothstep(.02,.32,h));
           sunset=mix(sunset,vec3(.12,.17,.39),smoothstep(.28,.85,h));
           sunset+=vec3(.15,.095,.09)*smoothstep(.49,.78,wisps)*smoothstep(.01,.2,h);
-          vec3 light=normalize(vec3(.37,.24,-1.));
-          float halo=clamp(dot(d,light),0.,1.);
-          sunset+=vec3(.36,.21,.04)*pow(halo,11.)+vec3(.34,.32,.20)*pow(halo,105.);
-          sunset=mix(sunset,vec3(1.,.976,.84),smoothstep(.99928,.9995,halo));
           sunset=mix(sunset,bank*vec3(1.,.78,.82),smoothstep(.01,.17,-h));
           c=mix(c,sunset,dusk);
+          // Move one sun across the ridge. Crossfading two independently
+          // painted discs produced blue sunspots during the transition.
+          float az=mix(-.756,.354,dusk);
+          vec3 light=normalize(vec3(sin(az),mix(.34,.23,dusk),-cos(az)));
+          float halo=clamp(dot(d,light),0.,1.);
+          c+=mix(vec3(.31,.18,.065),vec3(.36,.21,.065),dusk)*pow(halo,11.);
+          c+=mix(vec3(.23,.21,.15),vec3(.35,.32,.20),dusk)*pow(halo,93.);
+          c+=vec3(.32,.28,.15)*pow(halo,1140.);
+          c=mix(c,vec3(1.,.98,.855),smoothstep(.99942,.99962,halo));
           gl_FragColor=vec4(c,1.);
         }`});
     const sky=new T.Mesh(new T.SphereGeometry(4900,44,20),grad); sky.renderOrder=-100;root.add(sky);

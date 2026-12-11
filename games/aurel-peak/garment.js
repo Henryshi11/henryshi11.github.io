@@ -37,13 +37,13 @@
   }
 
   const pantRings=[
-    [0,.091,.092],[.065,.098,.101],[.16,.093,.097],[.29,.091,.087],
+    [-.128,.001,.001],[-.109,.046,.05],[-.064,.078,.083],[0,.091,.092],[.065,.098,.101],[.16,.093,.097],[.29,.091,.087],
     [.37,.084,.086],[.41,.090,.090],[.45,.083,.082],[.49,.080,.081],
     [.54,.085,.085],[.595,.079,.080],[.68,.081,.078],[.76,.076,.074],
     [.79,.079,.080],[.85,.072,.071],[.90,.079,.079],[.945,.075,.077],[1,.072,.076]
   ];
   const armRings=[
-    [0,.066,.072],[.07,.076,.078],[.16,.073,.075],[.29,.065,.067],
+    [-.132,.001,.001],[-.114,.039,.042],[-.064,.06,.065],[0,.066,.072],[.07,.076,.078],[.16,.073,.075],[.29,.065,.067],
     [.376,.063,.064],[.425,.067,.068],[.46,.058,.062],[.51,.061,.061],
     [.565,.063,.065],[.64,.058,.061],[.74,.054,.056],[.82,.050,.053],
     [.864,.053,.054],[.91,.047,.048],[1,.040,.044]
@@ -62,7 +62,7 @@
     geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);
     const mesh=new T.Mesh(geo,material);mesh.frustumCulled=false;parent.add(mesh);
     const a=new T.Vector3(),b=new T.Vector3(),p=new T.Vector3(),tang=new T.Vector3(),u=new T.Vector3(),v=new T.Vector3();
-    const cross=new T.Vector3(),end=new T.Vector3();
+    const previous=new T.Vector3(),down=new T.Vector3(0,-1,0),end=new T.Vector3(),transport=new T.Quaternion();
     const sections=shape.map(([t,rx,rz],j)=>{
       const crease=(arm?.017:.033)*(1-Math.min(1,Math.abs(t-.53)*1.8));
       const lo=shape[Math.max(0,j-1)],hi=shape[Math.min(shape.length-1,j+1)];
@@ -83,8 +83,12 @@
         else if(t>.61)p.copy(mid).addScaledVector(b,2*t-1);
         else p.copy(mid).addScaledVector(a,-.22*(1-blend)**2).addScaledVector(b,.22*blend**2);
         tang.copy(a).lerp(b,blend).normalize();
-        cross.set(0,0,1);if(Math.abs(tang.z)>.97)cross.set(0,1,0);
-        u.crossVectors(cross,tang).normalize();v.crossVectors(u,tang).normalize();
+        // Parallel transport keeps the fabric seams continuous as the elbows
+        // and knees pass the camera axis.
+        if(!j){u.set(1,0,0);previous.copy(down);}
+        transport.setFromUnitVectors(previous,tang);
+        u.applyQuaternion(transport).normalize();v.crossVectors(u,tang).normalize();
+        previous.copy(tang);
         for(let i=0;i<stride;i++){
           const {ca,sa,x,z,lip}=sections[j][i],k=j*stride+i;
           const nx=u.x*ca+v.x*sa,ny=u.y*ca+v.y*sa,nz=u.z*ca+v.z*sa;

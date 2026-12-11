@@ -7,7 +7,7 @@
   <meta name="description" content="Snowboard Crown Ridge in 3D. Chase a personal best through twelve golden arches or explore endless snow in Freeride.">
   <title>Aurel Peak · Halo Run</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173143'/%3E%3Cpath d='M3 23L13 7L23 23ZM18 15L22 9L30 23H23' stroke='%23ffd084' fill='none' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=halo2">
+  <link rel="stylesheet" href="style.css?v=edge3">
 </head>
 <body data-mode="intro">
 <main>
@@ -45,6 +45,10 @@
     <p id="gateHint"></p>
   </div>
   <div id="trick" role="status" aria-live="polite"><strong></strong><small></small></div>
+  <div id="landing" hidden aria-hidden="true">
+    <span>Landing boost · <b class="key">Space</b><b class="tap">Jump</b></span>
+    <div><i></i></div>
+  </div>
   <div id="profile"><div><span id="dist">0 m</span><span>Ahead</span></div><canvas width="364" height="50" aria-label="Upcoming snow profile"></canvas></div>
   <aside id="guide" hidden aria-labelledby="guideTitle">
     <div class="guide-head"><h2 id="guideTitle">Controls</h2><button id="close" aria-label="Close controls">×</button></div>
@@ -58,8 +62,9 @@
       <dt>H / R</dt><dd>Pause or restart</dd>
     </dl>
     <p class="touch-note">Drag the pad to steer. Push up to tuck or pull down to brake. Hold Jump, then release.</p>
-    <p class="guide-note">Aim for the centre of each arch. Every three in a row boosts your multiplier, up to ×3. A miss, rough landing or fall breaks the chain. Only your best landing between arches counts. Finish under 55 seconds for a time bonus.</p>
-    <p class="guide-note">Paired flags mark automatic jumps. In freeride, chain clean landings for extra points.</p>
+    <p class="guide-note">Hold a turn to load the blue bar. Straighten out or switch edges for a burst of speed. Paired flags mark automatic jumps.</p>
+    <p class="guide-note">Tap <b class="key">Space</b><b class="tap">Jump</b> as the landing bar turns gold to absorb a slight wobble. A clean, timed landing adds speed and 100 points before multipliers.</p>
+    <p class="guide-note">Every three arches in a row raises your multiplier up to ×3. A miss, rough landing or fall breaks the chain. Only your best landing between arches counts. Finish under 55 seconds for a bonus. In freeride, chain clean landings instead.</p>
     <div class="settings">
       <button id="captions" aria-pressed="true" title="Toggle trick captions (V)">Captions on</button>
       <button id="path" aria-pressed="true" title="Follow your highest scoring run">Best line on</button>
@@ -84,19 +89,19 @@
   <p id="error" hidden role="alert"></p>
 </main>
 <script src="vendor/three.min.js"></script>
-<script src="course.js?v=halo2"></script>
-<script src="toon.js"></script>
-<script src="mountain.js?v=halo2"></script>
-<script src="sky.js?v=halo2"></script>
-<script src="outfit.js"></script>
-<script src="garment.js"></script>
-<script src="rider-shadow.js"></script>
-<script src="boarder.js"></script>
-<script src="effects.js"></script>
-<script src="sound.js?v=halo2"></script>
-<script src="ride.js?v=halo2"></script>
-<script src="halo.js?v=halo2"></script>
-<script src="halo-art.js?v=halo2"></script>
-<script src="game.js?v=halo2"></script>
+<script src="course.js?v=edge3"></script>
+<script src="toon.js?v=edge3"></script>
+<script src="mountain.js?v=edge3"></script>
+<script src="sky.js?v=edge3"></script>
+<script src="outfit.js?v=edge3"></script>
+<script src="garment.js?v=edge3"></script>
+<script src="rider-shadow.js?v=edge3"></script>
+<script src="boarder.js?v=edge3"></script>
+<script src="effects.js?v=edge3"></script>
+<script src="sound.js?v=edge3"></script>
+<script src="ride.js?v=edge3"></script>
+<script src="halo.js?v=edge3"></script>
+<script src="halo-art.js?v=edge3"></script>
+<script src="game.js?v=edge3"></script>
 </body>
 </html>

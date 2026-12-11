@@ -109,13 +109,13 @@
     const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const foliageTime = {value:0};
     const state = {x:0,z:0,y:0,heading:0,speed:0,steer:0,pitch:0,travel:0,time:0,
-      handle:0,yawRate:0,grade:0,acceleration:0,effort:0,drive:true,coastHold:0,throttle:false,sprint:false,
+      handle:0,yawRate:0,grade:0,acceleration:0,effort:0,drive:true,brakePressure:0,leanIntent:0,sprint:false,
       deckId:null,airborne:false,airCourse:0,verticalSpeed:0,airHeight:0,
       landingImpulse:0,landingCompression:0,landingAge:1,landingCount:0,
       routeDistance:0,guided:false,pace:true,paceTarget:13.5,parked:false,mode:'intro',sound:true,atBarrier:false};
     const dynamics={effort:0,grade:0,acceleration:0,braking:false,barTurn:0,cruise:true,gust:0,crosswind:0,tailwind:0};
     const cameraPresets=[
-      {name:'Wide Vista',az:-.12,pitch:.16,distance:7.1,height:1.68,fov:52},
+      {name:'Wide Vista',az:-.16,pitch:.145,distance:6.50,height:1.56,fov:52},
       {name:'Close Cape',az:-.48,pitch:.17,distance:3.75,height:.92,fov:43},
       {name:'Low Grass',az:-.22,pitch:.22,distance:4.85,height:.72,fov:56},
       {name:'Front Cinema',az:2.42,pitch:.14,distance:4.9,height:1.18,fov:48}
@@ -133,12 +133,37 @@
     const stoneBridge=RideWhiteBridge;
     const rider=RideRider.create(T,wheelHeight);
     scene.add(rider.root);
+    // Keep a common power ceiling for timed trails. The three frames differ
+    // in steering response and how much momentum their tyres carry off road.
+    const frames={
+      road:   {response:1.07,grip:1.00,rough:1.18,drag:.00132},
+      step:   {response:.87, grip:.99, rough:1.01,drag:.00151},
+      gravel: {response:.96, grip:1.01,rough:.74, drag:.00141}
+    };
+    // Plan comfortable speeds along each loop once. A three-point circle
+    // measures curvature, then v² = u² + 2as propagates braking distance
+    // backwards through the start line. The result is only used by Auto.
+    function cornerLimits(samples,length){
+      const n=samples.length,ds=length/n,span=Math.max(1,Math.round(8/ds));
+      const limits=new Float32Array(n);
+      for(let i=0;i<n;i++){
+        const a=samples[(i+n-span)%n],p=samples[i],b=samples[(i+span)%n];
+        const dx=p.x-a.x,dz=p.z-a.z,ex=b.x-p.x,ez=b.z-p.z;
+        const curvature=2*Math.abs(dx*ez-dz*ex)/Math.max(.001,Math.hypot(dx,dz)*Math.hypot(ex,ez)*Math.hypot(dx+ex,dz+ez));
+        limits[i]=clamp(Math.sqrt(6.3/Math.max(.001,curvature)),7.8,44);
+      }
+      for(let i=2*n-1;i>=0;i--){
+        const v=limits[(i+1)%n];
+        limits[i%n]=Math.min(limits[i%n],Math.sqrt(v*v+2*3.15*ds));
+      }
+      return limits;
+    }
     for(const source of [...RideWorld.routes,RideTrails.route,RideVale.route,RideVale.bloomRoute,stoneBridge.route].filter(Boolean)){
       const curve=new T.CatmullRomCurve3(source.points.map(([x,z])=>new T.Vector3(x,0,z)),true,'centripetal');
       curve.arcLengthDivisions=source.points.length*70;
       const length=curve.getLength(), count=Math.max(240,Math.ceil(length/3));
       const samples=Array.from({length:count},(_,i)=>curve.getPointAt(i/count));
-      routes.set(source.id,{id:source.id,curve,length,samples,name:source.name});
+      routes.set(source.id,{id:source.id,curve,length,samples,name:source.name,limits:cornerLimits(samples,length)});
     }
     let route=routes.get('grand'),region=RideWorld.zones(0,0),hudAt=-10;
     const phases={sunny:'Sunny',cloud:'Cloudy',shower:'Sunshower',clearing:'Clearing'};
@@ -156,7 +181,8 @@
     let noticeTimer,quietTimer,drag=null,clockLast=0;
     let displayedFov=53,changePitch=wideLens.pitch,changeYaw=wideLens.az,changeDist=wideLens.distance;
     let deckCameraLift=0,chaseHeading=0,cameraHeight=height(0,0),cameraRoll=0,chaseLateral=0,cameraGrade=0,fallLook=0,boomLimit=1,titleSpace=0;
-    const lensVelocity={yaw:0,pitch:0,distance:0,ground:0,side:0,grade:0,roll:0};
+    const lensVelocity={yaw:0,pitch:0,distance:0,ground:0,side:0,grade:0,roll:0,lead:0,surge:0};
+    let cornerLead=0,surge=0;
     let fogPass=null, previousFrameReady=false;
     const riderTrackMask={value:1};
     const worldSunDir=new T.Vector3(.55,.62,.56).normalize();
@@ -454,50 +480,64 @@
       const brake=held.has('KeyS')||held.has('ArrowDown');
       const sprint=held.has('ShiftLeft')||held.has('ShiftRight')||isJoySprint;
       state.sprint=sprint;
-      if((throttle||joyActive)&&!brake)state.parked=false;
+      if((throttle||joyActive||sprint)&&!brake)state.parked=false;
       if(state.pace&&(brake||state.atBarrier))setPace(false);
       const turn=Number(held.has('KeyD')||held.has('ArrowRight'))-Number(held.has('KeyA')||held.has('ArrowLeft'));
       if((turn||joyActive)&&state.guided){setGuided(false);if(turn)tell('Free Ride · Press C for Auto Tour');}
       const fx=Math.sin(state.heading)*.60,fz=-Math.cos(state.heading)*.60;
       const uphill=state.airborne?0:(wheelHeight(state.x+fx,state.z+fz)-wheelHeight(state.x-fx,state.z-fz))/1.2;
       state.grade=damp(state.grade,uphill,8,dt);
-      state.throttle=throttle||joyActive;
-      state.coastHold=0;
-      const gearScale=1.0;
-      const cruiseSpeed=clamp(19.5-state.grade*14-Math.abs(state.steer)*3.2,13.5,24.5)*gearScale;
-      if(state.speed>cruiseSpeed+1.2)state.drive=false;
-      if(state.speed<cruiseSpeed-1.45)state.drive=true;
-      const descending=T.MathUtils.smoothstep(-state.grade,.065,.15)*T.MathUtils.smoothstep(state.speed,5,11);
+      const frame=frames[rider.bike.id]||frames.road;
       const slopeLength=Math.hypot(1,state.grade);
       const breeze=weather.state;
       const fxAir=Math.sin(state.heading),fzAir=-Math.cos(state.heading);
       const airSpeed=breeze.windSpeed*.55;
       const apparentForward=state.speed-airSpeed*(breeze.windX*fxAir+breeze.windZ*fzAir);
       const apparentSide=airSpeed*(breeze.windX*fzAir-breeze.windZ*fxAir);
-      const airDrag=.00135*apparentForward*Math.hypot(apparentForward,apparentSide);
+      const airDrag=frame.drag*apparentForward*Math.hypot(apparentForward,apparentSide);
       const surface=RideTrails.surfaceAt(state.x,state.z);
-      const rolling=surface.material==='timber'?.045:surface.material==='gravel'?.062:.074;
+      const roughness=state.deckId?0:lerp(1,surface.material==='timber'?.08:surface.material==='gravel'?.62:.46,surface.weight);
       const inRiver=!state.deckId&&!RideTrails.isDeck(state.x,state.z)?RideWorld.waterDepth(state.x,state.z):0;
       const waterSplashDrag=inRiver>.015?clamp(inRiver*.18,.04,.22)/(1+state.speed*.045):0;
-      const surfaceDrag=(state.deckId ? .042 : lerp(.068,rolling,surface.weight)+.02*breeze.wetness)+waterSplashDrag;
+      const rough=roughness*frame.rough;
+      const load=clamp(Math.abs(state.yawRate)*state.speed/11,0,1);
+      // Loose ground absorbs more energy under cornering load. Reduce grip
+      // on wet surfaces without taking direction control away from the rider.
+      const grip=frame.grip*(1-.087*rough-.091*breeze.wetness-.085*waterSplashDrag);
+      const surfaceDrag=.042+rough*(.087+.006*state.speed)+.041*breeze.wetness+
+        load*load*(.29+.61*rough)+waterSplashDrag;
       const resistance=(state.airborne?0:surfaceDrag)+airDrag;
-      // Uphill is softened so climbing feels effortless; downhill carries exhilarating momentum.
-      const gravity=state.airborne?0:(state.grade>0?5.8:13.2)*state.grade/slopeLength;
-      const climbing=T.MathUtils.smoothstep(state.grade,.06,.145);
-      const levelEffort=state.drive?clamp(.62+(cruiseSpeed-state.speed)*.03,.50,.94):0;
-      const climbEffort=clamp((gravity+resistance+.75*(cruiseSpeed-state.speed))/6.6,.18,1);
-      const cruiseEffort=(1-descending)*lerp(levelEffort,climbEffort,climbing);
-      const paceSpeed=(sprint?22.5:state.paceTarget)*gearScale;
-      const paceEffort=clamp((.85*(paceSpeed-state.speed)+resistance+gravity)/6.6,0,sprint?1:.88);
+      const gravity=state.airborne?0:(state.grade>0?6.8:9.81)*state.grade/slopeLength;
+      let corner=44;
+      if(state.guided){
+        const n=route.limits.length;
+        const station=((state.routeDistance+.31*state.speed)%route.length)*n/route.length;
+        const i=Math.floor(station);
+        corner=lerp(route.limits[i],route.limits[(i+1)%n],station-i)*Math.sqrt(grip);
+      }
+      const cruiseSpeed=Math.min(corner,clamp(19.5-state.grade*14,13.5,24.5));
+      const paceSpeed=state.guided?cruiseSpeed:state.paceTarget;
+      // Hysteresis lets the freehub spin down a hill instead of toggling
+      // continuously between coasting and pedaling at cruise speed.
+      const required=.92*(paceSpeed-state.speed)+resistance+gravity;
+      if(required<.14)state.drive=false;
+      if(required>.60||state.speed<3)state.drive=true;
+      const paceEffort=state.drive?clamp(required/6.8,.08,.88):0;
       const normPull=clamp((joy.mag-.08)/.76,0,1);
-      const joyTargetSpeed=(isJoySprint?lerp(21.5,33.5,clamp((joy.mag-.84)/.16,0,1)):lerp(3.4,18.2,Math.pow(normPull,1.12)))*gearScale;
+      const joyTargetSpeed=isJoySprint?lerp(18.2,33.5,clamp((joy.mag-.84)/.16,0,1)):lerp(3.4,18.2,Math.pow(normPull,1.12));
       const joyEffort=clamp((1.18*(joyTargetSpeed-state.speed)+resistance+gravity)/6.8,0,isJoySprint?1.24:1.02);
-      const targetEffort=brake||state.airborne?0:joyActive?joyEffort:(throttle||sprint)?(sprint?1.24:1):state.guided?cruiseEffort:(state.pace&&!joy.used)?paceEffort:0;
-      state.effort=damp(state.effort,targetEffort,targetEffort>state.effort?7.2:7.8,dt);
+      const requested=joyActive?joyEffort:(throttle||sprint)?(sprint?1.24:1):state.guided||(state.pace&&!joy.used)?paceEffort:0;
+      const powerLimit=state.guided?T.MathUtils.smoothstep(corner-state.speed,0,2.4):1;
+      const autoBrake=state.guided?clamp((state.speed-corner)*.28,0,.72):0;
+      const pressure=state.airborne?0:brake?1:autoBrake;
+      state.brakePressure=damp(state.brakePressure,pressure,pressure>state.brakePressure?24:17,dt);
+      const targetEffort=pressure>0||state.airborne?0:requested*powerLimit;
+      state.effort=damp(state.effort,targetEffort,targetEffort>state.effort?7.2:pressure>0?25:12,dt);
       if(state.effort<.003)state.effort=0;
-      const maxPowerSpeed=(sprint?40:34)*Math.max(1,gearScale*.95);
-      const drive=state.effort*6.8*(1-T.MathUtils.smoothstep(state.speed,maxPowerSpeed-11,maxPowerSpeed));
-      const acceleration=(state.airborne?0:drive)-resistance-gravity-(brake&&!state.airborne?8.5+.12*state.speed:0);
+      const maxPowerSpeed=sprint?40:34;
+      const drive=targetEffort>0?state.effort*6.8*(1-T.MathUtils.smoothstep(state.speed,maxPowerSpeed-11,maxPowerSpeed)):0;
+      const braking=state.brakePressure*(8.7+.13*state.speed)*grip;
+      const acceleration=(state.airborne?0:drive-braking)-resistance-gravity;
       const previousSpeed=state.speed;
       state.speed=clamp(state.speed+acceleration*dt,0,44);
       if(brake&&!state.airborne&&state.speed<.09&&!state.parked){
@@ -507,10 +547,11 @@
       }
       if(state.parked)state.speed=0;
       state.acceleration=damp(state.acceleration,(state.speed-previousSpeed)/dt,7.5,dt);
-      // Progressive 2-stage carving + Honor of Kings 360° camera-relative joystick + gentle camera-guided flow!
-      steerHold=turn?(Math.sign(turn)===lastTurnSign?Math.min(1,steerHold+dt*4.6):.15):Math.max(0,steerHold-dt*9.0);
+      // Small taps place the front wheel. A sustained press progressively
+      // commits the bike to the arc, and reversing the bars unloads it faster.
+      steerHold=turn?(turn===lastTurnSign?Math.min(1,steerHold+dt*4.2):0):Math.max(0,steerHold-dt*12);
       if(turn)lastTurnSign=Math.sign(turn);
-      const progressiveTurn=turn*(.56+.44*steerHold*steerHold);
+      const progressiveTurn=turn*(.45+.55*T.MathUtils.smoothstep(steerHold,.1,1));
       let joySteer=0;
       if(joyActive){
         if(Math.abs(joy.angle)<.30 && camPointers.size===0){
@@ -518,25 +559,19 @@
         }
         const wantedHeading=joy.camRef+joy.angle;
         const headingErr=angleDelta(wantedHeading-state.heading);
-        joySteer=clamp(headingErr*1.45,-1,1);
+        joySteer=clamp((headingErr-.11*state.yawRate)*2.25,-1,1);
         if(Math.abs(joy.angle)>=.30 && camPointers.size===0){
           view.targetAz=angleDelta(view.targetAz+state.yawRate*dt*.92);
         }
       }
-      let flowSteer=0;
-      if(!joyActive && !turn && !state.guided && !drag && camPointers.size===0 && !view.pointerLook && !view.locked && (throttle||sprint) && state.speed>2.5){
-        const activePreset=cameraPresets[view.base-1]||wideLens;
-        const viewDiff=angleDelta(activePreset.az-view.targetAz);
-        if(Math.abs(viewDiff)>.06 && Math.abs(viewDiff)<1.45){
-          flowSteer=clamp(viewDiff*.38,-.42,.42);
-          view.targetAz=angleDelta(view.targetAz+viewDiff*(1-Math.exp(-dt*.95)));
-        }
-      }
-      const desiredInput=joyActive?joySteer:turn?progressiveTurn:flowSteer;
-      const rollingYaw=Math.min(1.65,12.6/Math.max(state.speed,2.4))*T.MathUtils.smoothstep(state.speed,0,.58);
-      const maxYaw=state.atBarrier&&turn?Math.max(.98,rollingYaw):rollingYaw;
-      const counterSteer=turn && state.handle*turn<0;
-      state.handle=damp(state.handle,desiredInput,counterSteer?16.5:turn?9.2:13.5,dt);
+      // A camera orbit is independent of steering, including while sprinting.
+      const desiredInput=joyActive?joySteer:progressiveTurn;
+      const lateralBudget=12.6*grip*(1-.15*state.brakePressure*state.brakePressure);
+      const rollingYaw=Math.min(1.65,lateralBudget/Math.max(state.speed,2.4))*T.MathUtils.smoothstep(state.speed,0,.58);
+      const maxYaw=state.atBarrier&&(turn||joyActive)?Math.max(.98,rollingYaw):rollingYaw;
+      const reverse=state.yawRate*desiredInput<0;
+      const response=reverse?29:turn?14:19;
+      state.handle=damp(state.handle,desiredInput,response*frame.response,dt);
       let targetYaw=state.handle*maxYaw;
       const groundStep=state.speed*dt,step=groundStep/slopeLength;
       if(state.guided){
@@ -548,11 +583,15 @@
         targetYaw=clamp(angleDelta(wanted-state.heading)*2.4,-maxYaw,maxYaw);
       }
       if(state.airborne)targetYaw=clamp(targetYaw,-.32,.32);
-      state.yawRate=damp(state.yawRate,targetYaw,10.5,dt);
-      state.heading+=state.yawRate*dt;
-      state.steer=damp(state.steer,clamp(state.yawRate*state.speed/8.2,-1.15,1.15),8.5,dt);
+      const oldYaw=state.yawRate;
+      state.leanIntent=state.airborne?0:clamp(targetYaw*state.speed/9.81,-1,1);
+      state.yawRate=damp(state.yawRate,targetYaw,state.guided?12:reverse?24:15,dt);
+      const headingStep=.5*(state.yawRate+oldYaw)*dt;
+      state.heading+=headingStep;
+      state.steer=damp(state.steer,clamp(state.yawRate*state.speed/10.2,-1.15,1.15),14,dt);
       state.airCourse=state.airborne?state.airCourse+angleDelta(state.heading-state.airCourse)*(1-Math.exp(-.60*dt)):state.heading;
-      const nx=state.x+Math.sin(state.airCourse)*step,nz=state.z-Math.cos(state.airCourse)*step;
+      const travelAngle=state.airborne?state.airCourse:state.heading-.5*headingStep;
+      const nx=state.x+Math.sin(travelAngle)*step,nz=state.z-Math.cos(travelAngle)*step;
       if(freeSpace(nx,nz)){state.x=nx;state.z=nz;state.travel+=groundStep;if(step>.0005)state.atBarrier=false;}
       else {
         let slid=false;
@@ -625,18 +664,27 @@
       const az=view.targetAz;
       const pitch=view.targetPitch;
       const moving=reduced?0:T.MathUtils.smoothstep(state.speed,3,28);
-      const sprintBoost=state.sprint?1:0;
+      const sprintBoost=!reduced&&state.sprint&&!state.airborne?Math.min(1,state.effort):0;
       const pull=(view.base===2?-.14:.10)*moving+.22*sprintBoost;
+      const directLook=Boolean(drag||camPointers.size>0||view.pointerLook);
+      const follow=!reduced&&!directLook&&!view.locked&&state.mode==='ride'&&!held.has('KeyQ')&&
+        state.time-view.lastLookAt>.8;
       if(snap){
         changeYaw=az;changePitch=pitch;changeDist=effectiveDistance+pull;
         for(const key in lensVelocity)lensVelocity[key]=0;
         chaseHeading=state.heading;cameraHeight=state.y;cameraRoll=cameraGrade=chaseLateral=fallLook=0;deckCameraLift=0;boomLimit=1;
+        cornerLead=surge=0;
       }else{
-        const directLook=Boolean(drag||camPointers.size>0||view.pointerLook);
         changeYaw=spring(changeYaw,changeYaw+angleDelta(az-changeYaw),'yaw',directLook?26:12,dt);
         changePitch=spring(changePitch,pitch,'pitch',directLook?26:14,dt);
         changeDist=spring(changeDist,effectiveDistance+pull,'distance',10,dt);
-        chaseHeading+=angleDelta(state.heading-chaseHeading)*(1-Math.exp(-dt*5.8));
+        // Anticipate a turn rather than dragging a long boom through its apex.
+        // The lead depends on angular velocity, not the rate of key presses.
+        const tracking=follow?T.MathUtils.smoothstep(state.speed,2,11)*Math.max(0,Math.cos(changeYaw)):0;
+        cornerLead=spring(cornerLead,tracking*clamp(.135*state.yawRate,-.17,.17),'lead',14,dt);
+        const inertia=follow?clamp(state.acceleration*.019,-.19,.15):0;
+        surge=spring(surge,inertia,'surge',8.2,dt);
+        chaseHeading+=angleDelta(state.heading+cornerLead-chaseHeading)*(1-Math.exp(-dt*8.8));
         const probe=2.8+.15*state.speed;
         const hx=Math.sin(state.heading)*probe,hz=-Math.cos(state.heading)*probe;
         const roadAngle=state.airborne?state.pitch:Math.atan2(wheelHeight(state.x+hx,state.z+hz)-wheelHeight(state.x-hx,state.z-hz),2*probe);
@@ -647,9 +695,9 @@
         fallLook=damp(fallLook,descent,state.airborne?3.8:2.6,dt);
         const pulse=.020*state.effort*Math.sin(rider.motion.crankAngle);
         const windLoad=.028*(dynamics.gust-.45)*dynamics.crosswind;
-        // Lean camera slightly toward outside of corner so rider + flying cape sit on the rule-of-thirds.
-        chaseLateral=spring(chaseLateral,moving*(-.42*state.steer+pulse+windLoad),'side',5.6,dt);
-        cameraRoll=spring(cameraRoll,-moving*.068*state.steer*Math.cos(changeYaw),'roll',5.4,dt);
+        const side=tracking*(.24*state.steer+pulse+windLoad)*(1-.55*portrait);
+        chaseLateral=spring(chaseLateral,side,'side',8.4,dt);
+        cameraRoll=spring(cameraRoll,-tracking*.046*state.steer,'roll',7.3,dt);
       }
       const small=clamp((wideLens.distance-changeDist)/(wideLens.distance-closeLens.distance),0,1);
       const baseBodyHeight=activePreset.height??lerp(1.68,.92,small);
@@ -658,9 +706,10 @@
       const orbit=(lookingBack?Math.PI-.45:changeYaw)-chaseHeading;
       backPos.set(Math.sin(orbit),0,Math.cos(orbit));
       const lensScale=clamp(Math.tan(28*Math.PI/180)/Math.tan(displayedFov*Math.PI/360),.88,1.52);
-      const distance=lookingBack?5.0:changeDist*lensScale;
+      const distance=lookingBack?5.0:(changeDist+surge)*lensScale;
       const vOffset=clamp((activePreset.pitch-changePitch)*.65,-.75,.85);
-      const desiredEye=lookingBack?2.55:bodyHeight+vOffset*distance+.58*fallLook;
+      const settle=follow?.080*state.landingCompression:0;
+      const desiredEye=lookingBack?2.55:bodyHeight+vOffset*distance+.58*fallLook+.24*surge-settle;
       aimPos.set(state.x,state.y+1.16,state.z);
       nearWall.set(aimPos.x+backPos.x*distance+Math.cos(chaseHeading)*chaseLateral,
         cameraHeight+desiredEye,aimPos.z+backPos.z*distance+Math.sin(chaseHeading)*chaseLateral);
@@ -707,7 +756,7 @@
       const openingOffset=state.mode==='intro'?portrait*.17:0;
       titleSpace=snap||reduced?openingOffset:damp(titleSpace,openingOffset,5,dt);
       const bias=clamp(horizontalFov,.55,1.76)*(lerp(.042,.125,small)+titleSpace)*behindWeight;
-      const direction=-orbit-bias;
+      const direction=-orbit-bias+cornerLead*.27*clamp(horizontalFov,.36,1.3);
       const eyePitch=clamp(Math.atan(Math.tan(changePitch)/lensScale)-vOffset*.14+cameraGrade*.12*(1-hillFollow)
         -Math.atan2(relief+deckCameraLift,distance)-moving*.006-fallLook*(reduced?.10:.22),-.85,.78);
       ahead.set(Math.sin(direction)*Math.cos(eyePitch),Math.sin(eyePitch),-Math.cos(direction)*Math.cos(eyePitch));
@@ -765,6 +814,7 @@
     function relocate(place,path,preserve=false){
       if(!preserve)chimes.stop();
       joy.used=false;state.parked=false;
+      steerHold=lastTurnSign=physAcc=0;
       land.resetTrail?.();
       audio.resetPosition();
       route=path;forkLocked=false;
@@ -772,7 +822,7 @@
         speed:5.4,steer:0,pitch:0,travel:0,routeDistance:0,
         deckId:null,airborne:false,verticalSpeed:0,airHeight:0,airCourse:place.heading,
         landingAge:1,landingImpulse:0,landingCompression:0,landingCount:0,
-        handle:0,yawRate:0,grade:0,effort:0,acceleration:0,coastHold:0,drive:true,throttle:false,atBarrier:false});
+        handle:0,yawRate:0,grade:0,effort:0,acceleration:0,brakePressure:0,leanIntent:0,drive:true,sprint:false,atBarrier:false});
       if(preserve&&place.id==='skybridge'){
         const top=stoneBridge.deckAt(state.x,state.z);
         if(top!=null){state.deckId=stoneBridge.surfaceId(state.x,state.z);state.y=top;}
@@ -1159,9 +1209,12 @@
       dynamics.inWater=inWaterNow;
       dynamics.airborne=state.airborne;dynamics.verticalSpeed=state.verticalSpeed;
       dynamics.airHeight=state.airHeight;dynamics.landingCompression=state.landingCompression;dynamics.shadowHeight=receivingHeight;
-      dynamics.braking=active&&(held.has('KeyS')||held.has('ArrowDown'));
+      dynamics.braking=active&&state.brakePressure>.1;
+      dynamics.brakePressure=state.brakePressure;
+      dynamics.leanIntent=-state.leanIntent;
+      dynamics.lateralAcceleration=state.airborne?0:-state.yawRate*state.speed;
       dynamics.barTurn=-Math.atan2(1.11*state.yawRate,Math.max(state.speed,.8));dynamics.cruise=state.guided;
-      dynamics.gust=w.gust;
+      dynamics.gust=w.gust;dynamics.windSpeed=w.windSpeed;
       dynamics.crosswind=w.windX*Math.cos(state.heading)+w.windZ*Math.sin(state.heading);
       dynamics.tailwind=w.windX*Math.sin(state.heading)-w.windZ*Math.cos(state.heading);
       if(state.mode!=='pause')rider.update(active?dt:0,active?state.speed:0,-state.steer,foliageTime.value,dynamics);
@@ -1174,7 +1227,9 @@
       bankTrees.update(state.x,state.z,state.time,w);
       dragon?.update(foliageTime.value);
       const windPan=-(w.windX*camera.matrix.elements[0]+w.windZ*camera.matrix.elements[2]);
-      const ambience=RideAudio.environment(state.x,state.z,state.travel,rider.axles,camera,{airborne:state.airborne,stone:!!state.deckId,impact:state.landingImpulse});
+      const ambience=RideAudio.environment(state.x,state.z,state.travel,rider.axles,camera,{airborne:state.airborne,stone:!!state.deckId,impact:state.landingImpulse,
+        brake:state.brakePressure,corner:dynamics.lateralAcceleration,cadence:rider.motion.cadenceRPM,
+        phase:rider.motion.crankAngle,effort:state.effort,tailwind:w.windSpeed*dynamics.tailwind});
       const turningCranks=!rider.motion.coasting&&Math.abs(rider.motion.cadenceRPM)>4;
       audio.update(state.speed,turningCranks,state.mode==='ride',dynamics.gust,clamp(windPan,-1,1),w,ambience);
       if(state.time-hudAt>.4){
@@ -1195,6 +1250,7 @@
       chimes:chimes.current?{id:chimes.current.id,count:chimes.current.index,assisted:chimes.current.assisted}:null,
       distance:state.travel,elevation:state.y,cameraDistance:changeDist,orbit:changeYaw,lookPitch:changePitch,heading:state.heading,
       effort:state.effort,grade:state.grade,steer:state.steer,yawRate:state.yawRate,acceleration:state.acceleration,
+      brakePressure:state.brakePressure,lateralAcceleration:dynamics.lateralAcceleration,leanIntent:dynamics.leanIntent,
       simTime:state.time,region:region.id,route:route.id,pace:state.pace,parked:state.parked,field:RideWildfields.sample(state.x,state.z),
       onDeck:!!state.deckId||RideTrails.isDeck(state.x,state.z),stoneDeck:state.deckId,airborne:state.airborne,
       airHeight:state.airHeight,verticalSpeed:state.verticalSpeed,landingCompression:state.landingCompression,landingCount:state.landingCount,

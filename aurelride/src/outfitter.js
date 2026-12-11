@@ -13,7 +13,7 @@ globalThis.RideOutfitter=function(T,renderer,liveRider,onClose){
     {key:'bike',list:'bikes',set:'setBike',host:'atelier-bikes'},
     {key:'look',list:'looks',set:'setLook',host:'atelier-looks'}
   ];
-  let room,model,eye,clock=0,angle=-.99,targetAngle=-.99,spinning=true,drag=null,returnTo;
+  let room,model,eye,clock=0,angle=-2.19,targetAngle=-2.19,mode=1,previewSpeed=4,detail=0,closeView=false,drag=null,returnTo;
   let width=0,height=0;
   const pose={effort:.24,gust:.24,crosswind:.18,tailwind:.12,grade:0};
   function initialize(){
@@ -58,7 +58,8 @@ globalThis.RideOutfitter=function(T,renderer,liveRider,onClose){
     ensureOptions();
     for(const g of groups)model[g.set](liveRider[g.key].id);
     syncOptions();returnTo=opener||document.activeElement;
-    angle=targetAngle=-.99;drag=null;width=height=0;clock=0;
+    angle=targetAngle=-2.19;drag=null;width=height=0;clock=0;
+    previewSpeed=4;mode=1;detail=0;closeView=false;syncPreview();
     still.width=Math.min(960,canvas.width);still.height=Math.max(1,Math.round(still.width*canvas.height/canvas.width));
     still.getContext('2d').drawImage(canvas,0,0,still.width,still.height);home.insertBefore(still,canvas);
     stage.prepend(canvas);canvas.setAttribute('aria-label','Rider and bicycle preview, drag to rotate');
@@ -73,12 +74,26 @@ globalThis.RideOutfitter=function(T,renderer,liveRider,onClose){
       renderer.setSize(w,h,false);eye.aspect=w/h;eye.updateProjectionMatrix();
     }
     clock+=dt;angle+=Math.atan2(Math.sin(targetAngle-angle),Math.cos(targetAngle-angle))*(1-Math.exp(-14*dt));
-    // The body and both wheels stay in frame even on a narrow portrait screen.
-    const distance=Math.max(height<335?4.60:4.32,3.8/eye.aspect);
-    eye.position.set(Math.sin(angle)*distance,1.12+distance*.10,-Math.cos(angle)*distance);
-    eye.lookAt(0,.87,-.05);
-    pose.parked=!spinning;pose.effort=spinning?.30:0;
-    model.update(dt,spinning?4:0,0,clock,pose);
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const blend=reduced?1:1-Math.exp(-9*dt);
+    previewSpeed+=([0,4,14][mode]-previewSpeed)*blend;
+    detail+=((closeView?1:0)-detail)*blend;
+    // Keep both wheels above the controls. The tighter frame centres on the
+    // rider's shoulders so that the fabric can be inspected while turning.
+    const roomier=h<320?5.04:4.62;
+    const full=Math.max(roomier,4.24/eye.aspect);
+    const close=Math.max(2.29,2.13/eye.aspect);
+    const distance=full+(close-full)*detail;
+    const aimZ=.14-.16*detail;
+    const aimY=.9-.06*Math.min(1,320/h)+.40*detail;
+    eye.position.set(Math.sin(angle)*distance,aimY+distance*(.146+.090*detail),aimZ-Math.cos(angle)*distance);
+    eye.lookAt(0,aimY,aimZ);
+    pose.parked=mode===0;pose.sprint=mode===2;pose.effort=[0,.36,1][mode];
+    pose.brakePressure=mode===0?Math.min(1,previewSpeed*.6):0;
+    pose.windSpeed=mode===2?4.7:1.7;
+    pose.crosswind=.32*Math.sin(clock*.93);
+    pose.gust=.34+.2*Math.cos(clock*1.36);
+    model.update(dt,previewSpeed,0,clock,pose);
     renderer.setRenderTarget(null);renderer.render(room,eye);
   }
   function close(accept){
@@ -102,7 +117,14 @@ globalThis.RideOutfitter=function(T,renderer,liveRider,onClose){
   canvas.addEventListener('pointerup',()=>{drag=null;});
   get('atelier-left').onclick=()=>{targetAngle-=Math.PI/4;};
   get('atelier-right').onclick=()=>{targetAngle+=Math.PI/4;};
-  get('atelier-motion').onclick=()=>{spinning=!spinning;get('atelier-motion').setAttribute('aria-pressed',String(spinning));};
+  const motionButtons=['atelier-rest','atelier-motion','atelier-sprint'].map(get);
+  function syncPreview(){
+    motionButtons.forEach((button,index)=>button.setAttribute('aria-pressed',String(index===mode)));
+    get('atelier-detail').setAttribute('aria-pressed',String(closeView));
+    get('atelier-detail').textContent=closeView?'Full view':'Close up';
+  }
+  motionButtons.forEach((button,index)=>button.onclick=()=>{mode=index;syncPreview()});
+  get('atelier-detail').onclick=()=>{closeView=!closeView;syncPreview()};
   get('atelier-equip').onclick=()=>close(true);get('atelier-close').onclick=()=>close(false);
   dialog.addEventListener('cancel',e=>{e.preventDefault();close(false);});
   return {open,close,draw,get visible(){return dialog.open;}};

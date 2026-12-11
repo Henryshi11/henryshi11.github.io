@@ -12,9 +12,9 @@
   <meta property="og:url" content="https://henryshi11.github.io/aurelride/">
   <meta property="og:image" content="https://henryshi11.github.io/aurelride/preview.webp">
   <link rel="preload" href="vendor/three.min.js" as="script">
-  <link rel="preload" href="aurelride.min.js?v=chimes2" as="script">
+  <link rel="preload" href="aurelride.min.js?v=windward3" as="script">
   <link rel="preload" href="art/city-matte.webp" as="image" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.min.css?v=chimes2">
+  <link rel="stylesheet" href="style.min.css?v=windward3">
 </head>
 <body data-mode="intro">
   <main id="ride" aria-label="AurelRide 3D Cycling">
@@ -129,9 +129,12 @@
     <dialog id="ride-atelier" aria-labelledby="atelier-title">
       <div class="atelier-layout">
         <div id="atelier-view" aria-label="Drag to rotate rider and bicycle">
-          <div class="preview-tools">
+          <button type="button" id="atelier-detail" aria-pressed="false">Close up</button>
+          <div class="preview-tools" role="group" aria-label="Rider motion and angle">
             <button type="button" id="atelier-left" aria-label="Rotate left">‹</button>
-            <button type="button" id="atelier-motion" aria-pressed="true">Pedal Preview</button>
+            <button type="button" id="atelier-rest" aria-pressed="false">Rest</button>
+            <button type="button" id="atelier-motion" aria-pressed="true">Ride</button>
+            <button type="button" id="atelier-sprint" aria-pressed="false">Sprint</button>
             <button type="button" id="atelier-right" aria-label="Rotate right">›</button>
           </div>
         </div>
@@ -147,6 +150,6 @@
     <div id="error" role="alert" hidden></div>
   </main>
   <script src="vendor/three.min.js"></script>
-  <script src="aurelride.min.js?v=chimes2"></script>
+  <script src="aurelride.min.js?v=windward3"></script>
 </body>
 </html>

@@ -5,7 +5,8 @@
   const bridge={x:channel.x,z:-405,halfLength:26,halfWidth:2.30,railStart:23.6,railLateral:2.16,railRadius:.073};
   const along=s=>[bridge.x+s,bridge.z];
   const bank=(z,s)=>[world.river(z).x+s,z];
-  const cityFork={id:'city-fork',x:25.65,z:-219,heading:.259};
+  // Keep both the track and the guided line clear of the fortress wall.
+  const cityFork={id:'city-fork',x:22.5,z:-219,heading:.10};
   // The first and last knots share the straight approach. The signed X span
   // remains collinear through both portals, even in the closed guided spline.
   const bridgeApproach=[along(90),along(58),along(38),along(26)];
@@ -17,7 +18,7 @@
     [-377,-590],[-299,-553],[-223,-498],[-182,-426],[-164,-340],[-139,-260],
     [-109,-193],[-84,-151],[-56,-125],[-28,-119],[-4,-132],[10,-150],
     [15.05,-168],[17.92,-190],[20.42,-200], [cityFork.x,cityFork.z]];
-  const outward=[[28.3,-237],[23.0,-261],[7,-283],[-18,-298],[-54,-307],
+  const outward=[[23.7,-237],[23.0,-261],[7,-283],[-18,-298],[-54,-307],
     [-107,-313],[-164,-334],[-231,-361],[-302,-373],[-369,-379],[-427,-394],
     [-486,-414],[-541,-418],[-580,-408]];
   const points=[...bridgeApproach,...crossing,...west,...ford,...home,...outward];

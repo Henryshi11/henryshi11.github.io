@@ -54,6 +54,26 @@
     const oLen = Math.hypot(ox, oy, oz) || 0.0001;
     ox /= oLen; oy /= oLen; oz /= oLen;
 
+    // Transport the last elbow or knee plane onto this frame's axis. At
+    // full tuck the wrist crosses the pole line; directly normalizing that
+    // projection can otherwise flip an elbow to the opposite side in one frame.
+    const axis=scratch.direction.set(dx,dy,dz),bend=scratch.bend.set(ox,oy,oz);
+    const last=upperMesh.userData.bend;
+    if(!scratch.reset&&last.lengthSq()>.1){
+      last.addScaledVector(axis,-axis.dot(last)).normalize();
+      if(last.lengthSq()>.1){
+        const across=scratch.across.crossVectors(axis,last);
+        const angle=Math.atan2(across.dot(bend),last.dot(bend));
+        const limit=scratch.dt*(endGroup?12:16);
+        const turn=clamp(angle,-limit,limit);
+        bend.copy(last).multiplyScalar(cos(turn)).addScaledVector(across,sin(turn));
+      }
+    }
+    if(bend.lengthSq()<.1){
+      bend.set(abs(dx)>.9?0:1,abs(dx)>.9?1:0,0);
+      bend.addScaledVector(axis,-axis.dot(bend));
+    }
+    bend.normalize();last.copy(bend);ox=bend.x;oy=bend.y;oz=bend.z;
     const cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
     const sinA = sqrt(max(0, 1 - cosA * cosA));
 
@@ -202,14 +222,15 @@
     }
     PeakKit.batchRigid(T,neck);PeakKit.batchRigid(T,boardRig);
     // 4. Two-Bone Analytic IK Legs & Realistic Slim Gloved Arms
-    const LEG_L1 = 0.30, LEG_L2 = 0.29;
-    const ARM_L1 = 0.23, ARM_L2 = 0.22;
+    const LEG_L1=.32, LEG_L2=.306;
+    const ARM_L1=.26, ARM_L2=.235;
     const downAxis = new T.Vector3(0, -1, 0);
 
     const pants=PeakGarment.fabric(T,false),sleeves=PeakGarment.fabric(T,true);
-    const ikScratch={direction:new T.Vector3(),end:new T.Vector3()};
+    const ikScratch={direction:new T.Vector3(),end:new T.Vector3(),bend:new T.Vector3(),across:new T.Vector3()};
     function limb(arm,side){
       const upperMesh=new T.Group(),lowerMesh=new T.Group(),handGroup=arm?new T.Group():null;
+      upperMesh.userData.bend=new T.Vector3();
       leanPivot.add(upperMesh,lowerMesh);
       if(arm){
         oval(T,handGroup,[0,-.028,0],[.040,.060,.034],matGloveDark);
@@ -229,128 +250,60 @@
       [backLeg.lowerMesh,0,0,0],[boardRig,-.02,.13,.34],[boardRig,0,.04,-.82],[boardRig,0,.04,.82]
     ];
 
-    // 5. Realistic Woven Crimson-Terracotta Alpine Scarf / Mantle (5x7 Verlet Cloth)
-    const CAPE_COLS = 5;
-    const CAPE_ROWS = 7;
-    const ROW_LEN = 0.072;
-    const capeNodes = [];
-    for (let r = 0; r < CAPE_ROWS; r++) {
-      for (let c = 0; c < CAPE_COLS; c++) {
-        capeNodes.push({
-          x: 0, y: 1.4 - r * ROW_LEN, z: -1.5,
-          px: 0, py: 1.4 - r * ROW_LEN, pz: -1.5
-        });
-      }
+    // Simulate a knitted tail in the co-moving frame. Each segment carries its
+    // own delayed direction. Travel and origin shifts cannot stretch the weave.
+    const rows=13, cols=7, scarfPos=new T.BufferAttribute(new Float32Array(rows*cols*3),3).setUsage(T.DynamicDrawUsage);
+    const scarfGeo=new T.BufferGeometry(), scarfUv=[], scarfIndex=[];
+    const trail=Array.from({length:rows},()=>new T.Vector3(0,-1,0));
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const k=j*cols+i;
+      scarfUv.push(i/(cols-1),1-j/(rows-1));
+      if(i<cols-1&&j<rows-1)scarfIndex.push(k,k+cols,k+cols+1,k,k+cols+1,k+1);
     }
-    const capeGeo = new T.BufferGeometry();
-    const capePos = new Float32Array(CAPE_COLS * CAPE_ROWS * 3);
-    const capeIdx = [];
-    for (let r = 0; r < CAPE_ROWS - 1; r++) {
-      for (let c = 0; c < CAPE_COLS - 1; c++) {
-        const a = r * CAPE_COLS + c, b = a + 1, d = a + CAPE_COLS, e = d + 1;
-        capeIdx.push(a, d, e, a, e, b);
-      }
-    }
-    capeGeo.setAttribute('position', new T.BufferAttribute(capePos, 3));
-    capeGeo.setIndex(capeIdx);
-    const capeMat = PeakToon.createToonMaterial(T, {
-      color: 0xc63a28,
-      shadow: 0x5e181d,
-      side: T.DoubleSide,
-      roughness: 0.76,
-      spec: 0.10,
-      grain: 0.10,
-      translucency: 0.22,
-      rim: 0.18
-    });
-    const capeMesh = new T.Mesh(capeGeo, capeMat);
-    capeMesh.frustumCulled = false;
-    scene.add(capeMesh);
-
-    const anchorLocal = new T.Vector3();
-    const anchorWorld = new T.Vector3();
-
-    let clothZ = Infinity;
-    function updateCape(dt, state) {
-      capeMat.uniforms.uTime.value = state.time;
-      chest.updateWorldMatrix(true, false);
-
-      for (let c = 0; c < CAPE_COLS; c++) {
-        const u = (c / (CAPE_COLS - 1)) * 2 - 1;
-        anchorLocal.set(-0.10 - 0.025 * (1 - u * u), 0.44, u * 0.049 + .134);
-        anchorWorld.copy(anchorLocal).applyMatrix4(chest.matrixWorld);
-        const n = capeNodes[c];
-        n.x = n.px = anchorWorld.x;
-        n.y = n.py = anchorWorld.y;
-        n.z = n.pz = anchorWorld.z;
-      }
-
-      if (abs(state.z-clothZ)>8) {
-        for(let r=1;r<CAPE_ROWS;r++) for(let c=0;c<CAPE_COLS;c++){
-          const a=capeNodes[c], n=capeNodes[r*CAPE_COLS+c];
-          n.x=n.px=a.x; n.y=n.py=a.y-r*ROW_LEN*.62; n.z=n.pz=a.z+r*ROW_LEN*.62;
+    scarfGeo.setAttribute('position',scarfPos);
+    scarfGeo.setAttribute('uv',new T.Float32BufferAttribute(scarfUv,2));
+    scarfGeo.setIndex(scarfIndex);
+    const scarfMaterial=PeakToon.createToonMaterial(T,{color:0xffffff,map:PeakKit.scarf(T),shadow:0x661826,side:T.DoubleSide,
+      roughness:.86,spec:.05,grain:.16,translucency:.20,rim:.10});
+    const scarfMesh=new T.Mesh(scarfGeo,scarfMaterial);
+    scarfMesh.frustumCulled=false;
+    scene.add(scarfMesh);
+    const center=new T.Vector3(),span=new T.Vector3(),cross=new T.Vector3(),direction=new T.Vector3();
+    const gust=new T.Vector3(),across=new T.Vector3(),shoulder=new T.Vector3(),flow=new T.Vector3();
+    let clothReady=false;
+    function updateScarf(dt,s,reset){
+      const t=s.time,v=clamp(s.speed/27,0,1),h=s.heading;
+      center.set(-.104,.487,.125).applyMatrix4(chest.matrixWorld);
+      shoulder.set(-.67,.17,.7).transformDirection(chest.matrixWorld);
+      span.set(.72,.01,.68).transformDirection(chest.matrixWorld);
+      across.set(cos(h),0,-sin(h));
+      // Wind lifts on descent, presses down on takeoff. The scarf streams
+      // out from the hood first, then trails the turn and rolls at the tip.
+      flow.set(sin(h)*v,-.98*(1-v)-.08-clamp(s.vy*.025,-.47,.42)*v,cos(h)*v)
+          .addScaledVector(across,-.27*(1-v)-.28*v+s.lean*.31).normalize();
+      for(let j=0;j<rows;j++){
+        const r=j/(rows-1),wave=t*(5+v*11)-r*6.5,turn=sin(wave)*.22*v;
+        gust.copy(shoulder).lerp(flow,.13+.87*smoothstep(0,.46,r)).addScaledVector(across,turn*r);
+        gust.y+=r*((.045+.18*v)*sin(wave-1.3)+.06*cos(t*5.3+2*r));
+        gust.normalize();
+        direction.copy(gust).lerp(trail[j],reset||!clothReady?0:Math.exp(-(44-32*r)*dt));
+        if(j)direction.lerp(trail[j-1],.21);
+        direction.normalize();trail[j].copy(direction);
+        if(j)center.addScaledVector(direction,.045);
+        // Project the weave across the local tangent, avoiding ribbon twists.
+        span.addScaledVector(direction,-direction.dot(span));
+        if(span.lengthSq()<.0001)span.crossVectors(direction,upAxis);
+        span.normalize();
+        cross.crossVectors(span,direction);
+        const twist=(.38+.37*sin(wave+.42))*r*v;
+        span.addScaledVector(cross,twist/cols).normalize();
+        cross.crossVectors(span,direction);
+        for(let i=0;i<cols;i++){
+          const a=i/(cols-1)*2-1, w=a*(.057+.012*sin(PI*r)),fold=(.009+.009*r)*cos(a*3.1+r*2.2+t*2);
+          scarfPos.setXYZ(j*cols+i,center.x+w*span.x+fold*cross.x,center.y+w*span.y+fold*cross.y,center.z+w*span.z+fold*cross.z);
         }
       }
-      clothZ=state.z;
-      const stepDt = min(0.022, dt);
-      const spd = state.speed;
-      const spdNorm = min(1, spd / 18);
-      const baseWindX = sin(state.heading) * (1.5 + spd * 0.44);
-      const baseWindZ = cos(state.heading) * (1.5 + spd * 0.44);
-
-      for (let r = 1; r < CAPE_ROWS; r++) {
-        const rowFrac = r / (CAPE_ROWS - 1);
-        for (let c = 0; c < CAPE_COLS; c++) {
-          const idx = r * CAPE_COLS + c;
-          const n = capeNodes[idx];
-          const vx = (n.x - n.px) * 0.84;
-          const vy = (n.y - n.py) * 0.84;
-          const vz = (n.z - n.pz) * 0.84;
-          n.px = n.x; n.py = n.y; n.pz = n.z;
-
-          const wave = sin(state.time * 13 - r * 0.9 + c * 0.8) * 0.48 * spdNorm * rowFrac;
-          const lift = -5.2 + min(4.2, spd * 0.15) + cos(state.time * 15 - r * 1.1 + c) * 0.35 * spdNorm;
-          n.x += vx + (baseWindX + cos(state.heading) * wave) * stepDt * 0.40;
-          n.y += vy + lift * stepDt * 0.40;
-          n.z += vz + (baseWindZ - sin(state.heading) * wave) * stepDt * 0.40;
-        }
-      }
-
-      for (let iter = 0; iter < 3; iter++) {
-        for (let r = 1; r < CAPE_ROWS; r++) {
-          const flareW = 0.023 - (r / (CAPE_ROWS - 1)) * 0.006;
-          for (let c = 0; c < CAPE_COLS; c++) {
-            const up = capeNodes[(r - 1) * CAPE_COLS + c];
-            const cur = capeNodes[r * CAPE_COLS + c];
-            let dx = cur.x - up.x, dy = cur.y - up.y, dz = cur.z - up.z;
-            let d = Math.hypot(dx, dy, dz) || 0.001;
-            let diff = (d - ROW_LEN) / d;
-            if (r === 1) {
-              cur.x -= dx * diff; cur.y -= dy * diff; cur.z -= dz * diff;
-            } else {
-              up.x += dx * diff * 0.3; up.y += dy * diff * 0.3; up.z += dz * diff * 0.3;
-              cur.x -= dx * diff * 0.7; cur.y -= dy * diff * 0.7; cur.z -= dz * diff * 0.7;
-            }
-            if (c > 0) {
-              const left = capeNodes[r * CAPE_COLS + (c - 1)];
-              dx = cur.x - left.x; dy = cur.y - left.y; dz = cur.z - left.z;
-              d = Math.hypot(dx, dy, dz) || 0.001;
-              diff = (d - flareW) / d * 0.5;
-              left.x += dx * diff; left.y += dy * diff; left.z += dz * diff;
-              cur.x -= dx * diff; cur.y -= dy * diff; cur.z -= dz * diff;
-            }
-          }
-        }
-      }
-
-      for (let i = 0; i < capeNodes.length; i++) {
-        const n = capeNodes[i];
-        capePos[i * 3] = n.x;
-        capePos[i * 3 + 1] = n.y;
-        capePos[i * 3 + 2] = n.z;
-      }
-      capeGeo.attributes.position.needsUpdate = true;
-      capeGeo.computeVertexNormals();
+      scarfPos.needsUpdate=true;scarfGeo.computeVertexNormals();scarfMaterial.uniforms.uTime.value=t;clothReady=true;
     }
 
     // 6. Soft Feathered Slope-Aligned Ground Contact Shadow (zero hard disc seams!)
@@ -382,250 +335,253 @@
     const shSlopeQ = new T.Quaternion();
     const shYawQ = new T.Quaternion();
 
-    const ch = {
-      hipX: 0, hipY: 0.60, hipZ: 0,
-      hipYaw: 0.16,
-      chestYaw: 0.26, chestPitch: 0, chestRoll: 0,
+    // During a roll the helmet, a forearm or a board tip can reach the snow
+    // first. Cache the actual steel rim and test against the current tangent.
+    const rim=[],sample=new T.Vector3(),points=boardRig.children[0].geometry.attributes.position;
+    for(let i=0;i<points.count;i++){
+      if(i===0||i+1===points.count||points.getZ(i)!==points.getZ(i-1)||points.getZ(i)!==points.getZ(i+1))rim.push(i);
+    }
+    function rollContact(state,normal){
+      let gap=0;
+      const offset=state.x*normal.x+state.groundY*normal.y+state.z*normal.z;
+      for(const i of rim){
+        sample.fromBufferAttribute(points,i).applyMatrix4(boardRig.matrixWorld);
+        gap=min(gap,sample.dot(normal)-offset);
+      }
+      for(let i=0;i<13;i++){
+        const [bone,x,y,z]=markers[i];
+        sample.set(x,y,z).applyMatrix4(bone.matrixWorld);
+        const radius=i===0?.112:i<=2?.165:.066;
+        gap=min(gap,sample.dot(normal)-offset-radius);
+      }
+      if(gap<0){
+        root.position.y-=gap/max(.4,normal.y);
+        root.updateWorldMatrix(false,true);
+      }
+    }
+
+    const basePose = {
+      hipX: 0, hipY: .59, hipZ: 0, hipYaw: .27,
+      chestYaw: .32, chestPitch: -.12, chestRoll: -.12, gaze: 0,
       boardX: 0, boardY: 0, boardZ: 0,
       boardRx: 0, boardRy: 0, boardRz: 0,
-      fFootX: 0, fFootY: 0.095, fFootZ: -0.27,
-      bFootX: 0, bFootY: 0.095, bFootZ:  0.27,
-      fHandX: 0.20, fHandY: 0.64, fHandZ: -0.40,
-      bHandX: -0.14, bHandY: 0.70, bHandZ: 0.40,
-      skidYaw: 0, skidTilt: 0
+      fHandX: .19, fHandY: .64, fHandZ: -.40,
+      bHandX: -.14, bHandY: .70, bHandZ: .40,
+      skidYaw: 0, skidTilt: 0, rise: 0, reach: 0
     };
-
-    let prevLean=0,edgeUnweight=0;
+    const ch={...basePose},tgt={...basePose};
+    let prevLean=0,prevTime=-1,prevPhase='',heading=0,edgeUnweight=0,tuck=0;
     const forwardVec = new T.Vector3(), rightVec = new T.Vector3(), bodyUpVec = new T.Vector3();
-    const basisMat = new T.Matrix4(), targetSlopeQuat = new T.Quaternion();
+    const basisMat = new T.Matrix4(), targetSlopeQuat = new T.Quaternion(), headQuat=new T.Quaternion();
     const invLeanMat = new T.Matrix4();
     const tmpHipF = new T.Vector3(), tmpHipB = new T.Vector3();
     const tmpShF = new T.Vector3(), tmpShB = new T.Vector3();
-    const tmpFootF = new T.Vector3(), tmpFootB = new T.Vector3();
+    const tmpFootF = new T.Vector3(), tmpFootB = new T.Vector3(), reachF = new T.Vector3();
     const tmpHandF = new T.Vector3(), tmpHandB = new T.Vector3();
     const legPole = new T.Vector3(1, 0.18, 0);
-    const armPoleF = new T.Vector3(-0.35, -0.2, -0.8);
-    const armPoleB = new T.Vector3(-0.45, -0.2,  0.8);
+    const armPoleF = new T.Vector3(), armPoleB = new T.Vector3();
 
     const boardLocalF = new T.Vector3(-.022, .138, -.34);
     const boardLocalB = new T.Vector3(-.022, .138, .34);
-
-    function shift(delta){clothZ+=delta;for(const n of capeNodes){n.z+=delta;n.pz+=delta;n.y+=delta*.33;n.py+=delta*.33;}}
+    const hipLimit=new T.Vector3(),axisX=new T.Vector3(1,0,0),axisZ=new T.Vector3(0,0,1);
+    const surfaceUp=new T.Vector3(),boardOrientation=new T.Quaternion(),neutral=new T.Quaternion();
+    // Local scarf state is invariant to the course origin.
+    function shift(){}
     function update(dt, state, slopeNormal) {
-      root.position.set(state.x,state.y+.029,state.z);
+      const reset=prevTime<0 || prevTime>state.time;
+      const ground=state.phase==='carve',air=state.phase==='air',tumble=state.phase==='tumble';
+      const airGap=max(0,state.y-state.groundY),speed=clamp(state.speed/31,0,1);
+      const touch=state.touchdown||0,absorb=state.absorb||0,boost=state.drivePulse||0;
+      const pop=state.popPower||0,load=clamp(state.edgeLoad,0,1),release=clamp(state.releaseLoad,0,1);
+      const s=state.steer,lean=state.lean,skid=state.brakeSlide||0;
+      const edge=clamp(abs(lean)/.62,0,1);
+      const unwind=abs(prevLean)-abs(lean);
+      if(reset){heading=state.heading;prevLean=lean;edgeUnweight=0;tuck=0;}
+      const steerRate=(lean-prevLean)/max(.001,dt);
+      edgeUnweight=damp(edgeUnweight,clamp(unwind/max(.001,dt)*.31,0,1),12,dt);
+      heading=damp(heading,state.heading,ground?23:15,dt);
+      tuck=damp(tuck,ground&&state.tucking?(1-skid)*(1-edge*.61):0,9,dt);
+      Object.assign(tgt,basePose);
+      let activeSpin=0,activeFlip=0,activeRoll=0;
+      if(ground){
+        const jump=state.crouch,impact=clamp(state.landingSquash*1.65,0,1);
+        // Heel and toe turns have distinct angulation. Push through the tail
+        // at release, keep the pelvis low and let the shoulders lead the exit.
+        const pressure=(edge*.48+load*.52)*(1-skid);
+        const extension=clamp(edgeUnweight*.64+release*.71+boost*.51,0,1);
+        const bend=clamp(tuck*.68+jump*.94+skid*.48+pressure*.62+impact*.9,0,1);
+        const breath=sin(state.time*2.3)*.006*(1-speed);
+        const relief=clamp((.33*state.speed+state.vy)*.0018,-.022,.022)*speed;
+        tgt.skidYaw=-.105+skid*1.23-s*.17;
+        tgt.skidTilt=-lean*.45*(1-skid)-skid*.11;
+        tgt.boardRz=-lean*(.75+load*.26)*(1-skid)-skid*.08;
+        tgt.hipX=-.043+lean*.295*(1-skid)-.042*bend-.045*skid;
+        tgt.hipZ=-.047+.105*jump+.054*tuck-.064*extension+.081*impact+.037*skid;
+        tgt.hipY=.585-.182*bend+.064*extension+breath-relief;
+        tgt.hipYaw=.33-s*.16*(1-skid)-.07*tuck;
+        tgt.chestYaw=.34-s*.28*(1-skid)-.21*tuck-.22*skid;
+        tgt.chestRoll=-.15-.16*bend-.32*tuck+.05*lean*(1-skid)-.075*impact;
+        tgt.chestPitch=-.115-.41*tuck-.11*jump-.19*impact-.15*extension+s*.105*(1-skid);
+        tgt.gaze=s*.34+clamp(-steerRate*.035,-.135,.135)-tgt.skidYaw*.79;
+        // Lower the inside glove, leave the other one free as a counterweight.
+        const wave=sin(state.time*3.4)*.013*speed*(1-pressure);
+        const spread=pressure*(1-skid),swing=clamp(steerRate*.029,-.12,.12);
+        tgt.fHandX=.15+lean*.45*(1-skid)+swing+.155*tuck-.126*jump;
+        tgt.fHandY=tgt.hipY+.136+min(0,-lean)*.27+max(0,-lean)*.45+wave+.145*impact+.205*tuck+.075*jump;
+        tgt.fHandZ=-.45-.13*spread+.115*skid+.235*jump+.24*tuck-.065*extension;
+        tgt.bHandX=-.16+lean*.26*(1-skid)-swing-.08*tuck+.33*skid-.08*jump-.15*impact;
+        tgt.bHandY=tgt.hipY+.16+lean*.32*(1-skid)-wave+.06*impact+.132*jump+.11*extension;
+        tgt.bHandZ=.46+.03*spread-.15*tuck-.08*skid+.08*jump;
+      }else if(air){
+        const p=state.airPose,g=state.grabBlend*p,nose=state.grabStyle==='nose'?g:0,method=g-nose;
+        const kick=pop*(1-smoothstep(.02,.22,state.airTime)),brace=touch*absorb;
+        activeSpin=state.yaw+p*(.80+state.bankSide*.23);
+        activeFlip=-state.pitch-.09*p;
+        activeRoll=.17*p-.50*method+.11*nose;
+        // Lead the jump with the front knee, gather both feet, then reach
+        // back down to the snow. A held landing opens the arms for balance.
+        tgt.hipY=.61+.058*kick-.083*p-.096*method-.087*brace;
+        tgt.hipX=-.042-.025*method;
+        tgt.hipZ=-.041-.136*nose+.06*method;
+        tgt.hipYaw=.34-.11*method;
+        tgt.boardRx=.31*p+.61*nose-.56*method+.15*kick;
+        tgt.boardRy=-.34*p+.74*method+.04*nose;
+        tgt.boardRz=-.19*p-1.04*method-.08*nose;
+        tgt.boardY=.125*p+.219*method+.074*nose;
+        tgt.boardX=-.11*method+.045*nose;
+        tgt.boardZ=-.05*nose;
+        tgt.chestRoll=-.17+.60*method-.08*nose-.125*brace;
+        tgt.chestPitch=-.17-.095*p-.15*nose+.13*method-.14*brace;
+        tgt.chestYaw=.29+.32*p-.21*nose;
+        tgt.gaze=.20*p+.24*s;
+        tgt.fHandX=.19-.40*method+.108*brace;
+        tgt.fHandY=.73+.11*p-.28*g+.02*brace;
+        tgt.fHandZ=-.47+.23*method-.052*brace;
+        tgt.bHandX=-.22+.27*p-.40*method+.23*nose-.088*brace;
+        tgt.bHandY=.75+.26*p+.16*g+.043*brace;
+        tgt.bHandZ=.43+.14*p+.12*brace;
+        tgt.reach=smoothstep(.06,.82,g);
+      }else{
+        const w=state.tumblePhase*6.5,fall=tumble?1:1-smoothstep(.04,.97,state.recoverProgress);
+        const push=tumble?0:sin(PI*clamp(state.recoverProgress,0,1));
+        tgt.hipY=.55-.15*fall+.035*push;
+        tgt.chestPitch=-.12-.43*fall-.16*push;
+        tgt.chestRoll=-.17-.29*fall;
+        tgt.fHandY=.68+fall*(.11+.09*sin(w))-.21*push;
+        tgt.fHandX=.16+fall*.16*cos(w);
+        tgt.bHandY=.72+fall*(.12+.09*cos(w))-.15*push;
+        tgt.bHandX=-.11-fall*.13*sin(w);
+        tgt.rise=fall*(.15+.15*abs(sin(state.tumblePhase*3.2)));
+      }
+      for(const k in ch){
+        const hands=k.startsWith('fHand')||k.startsWith('bHand');
+        const rate=hands?11:k==='gaze'?10:k.startsWith('board')||k==='reach'?(air?19:28):ground?17:14;
+        ch[k]=reset?tgt[k]:damp(ch[k],tgt[k],rate,dt);
+      }
+      prevLean=lean;prevTime=state.time;
+      // The board sits on the actual tangent, even when traversing a bank.
+      // Blend toward level during flight and project it back before touchdown.
+      bodyUpVec.copy(slopeNormal);
+      if(air)bodyUpVec.lerp(upAxis,smoothstep(0,.17,state.airTime)*(1-touch)).normalize();
+      forwardVec.set(-sin(heading),0,-cos(heading));
+      rightVec.crossVectors(forwardVec,bodyUpVec).normalize();
+      forwardVec.crossVectors(bodyUpVec,rightVec).normalize();
+      basisMat.makeBasis(rightVec,bodyUpVec,forwardVec.negate());
+      targetSlopeQuat.setFromRotationMatrix(basisMat);
+      if(reset||ground)slopePivot.quaternion.copy(targetSlopeQuat);
+      else slopePivot.quaternion.slerp(targetSlopeQuat,1-Math.exp(-(air?17:13)*dt));
+      trickPivot.position.set(0,.56+(ground?0:ch.rise),0);
+      leanPivot.position.set(0,-.56,0);
+      leanPivot.rotation.set(0,ch.skidYaw,ch.skidTilt,'YZX');
+      if(air)trickPivot.rotation.set(activeFlip,activeSpin,activeRoll,'YXZ');
+      else if(!ground){
+        trickPivot.rotation.set(-state.tumblePitch,state.tumbleSpin,state.tumbleRoll,'YXZ');
+      }else if(reset){
+        trickPivot.quaternion.identity();
+      }else{
+        // A short skid absorbs residual twist without pitching the board into snow.
+        if(prevPhase!=='carve'){
+          forwardVec.set(0,0,1).applyQuaternion(trickPivot.quaternion);
+          const turn=Math.atan2(forwardVec.x,forwardVec.z);
+          trickPivot.rotation.set(0,clamp(turn,-1.38,1.38),0);
+        }
+        trickPivot.quaternion.slerp(neutral,1-Math.exp(-16*dt));
+      }
+      prevPhase=state.phase;
+      boardRig.position.set(ch.boardX,ch.boardY,ch.boardZ);
+      boardRig.rotation.set(ch.boardRx,ch.boardRy,ch.boardRz,'YXZ');
 
-      const airGap = max(0, state.y - state.groundY);
-      groundShadow.position.set(
-        state.x + slopeNormal.x * 0.06,
-        state.groundY + slopeNormal.y * 0.06,
-        state.z + slopeNormal.z * 0.06
-      );
-      shSlopeQ.setFromUnitVectors(upAxis, slopeNormal);
-      shYawQ.setFromAxisAngle(upAxis, state.heading + ch.skidYaw);
+      // Rest the low steel edge on the surface, allowing for camber. The
+      // offset is computed from the board in slope space, not from steering.
+      let lift=.012;
+      if(ground){
+        boardOrientation.copy(leanPivot.quaternion).multiply(boardRig.quaternion).invert();
+        surfaceUp.copy(upAxis).applyQuaternion(boardOrientation);
+        lift=max(.007,.159*abs(surfaceUp.x)+.62*abs(surfaceUp.z)-ch.boardY+.007);
+      }
+      root.position.set(state.x,state.y+lift/max(.45,slopeNormal.y),state.z);
+      groundShadow.position.set(state.x+slopeNormal.x*.04,state.groundY+slopeNormal.y*.04,state.z+slopeNormal.z*.04);
+      shSlopeQ.setFromUnitVectors(upAxis,slopeNormal);
+      shYawQ.setFromAxisAngle(upAxis,heading+ch.skidYaw);
       groundShadow.quaternion.copy(shSlopeQ).multiply(shYawQ);
-      const shadowScale = 1 / (1 + airGap * 0.11);
+      const shadowScale=1/(1+airGap*.11);
       groundShadow.scale.set(.57*shadowScale,1,.77*shadowScale);
-      shadowMat.opacity = 0.53 * shadowScale * max(0,1-airGap/3);
+      shadowMat.opacity=.56*shadowScale*max(0,1-airGap/3);
 
-      const leanVel = (state.lean - prevLean) / max(dt, 0.001);
-      prevLean = state.lean;
-      if (state.phase === 'carve' && abs(leanVel) > 0.8) {
-        edgeUnweight = min(1.0, edgeUnweight + abs(leanVel) * dt * 1.4);
-      } else {
-        edgeUnweight = damp(edgeUnweight, 0, 7.5, dt);
+      pelvis.position.set(ch.hipX,ch.hipY,ch.hipZ);
+      pelvis.rotation.set(0,ch.hipYaw,0);
+      chest.rotation.set(ch.chestPitch,ch.chestYaw,ch.chestRoll,'YXZ');
+      // Keep both boots planted. If the rear leg would overextend in a nose
+      // grab, move the pelvis toward the ankle before solving either knee.
+      boardRig.updateMatrix();
+      tmpFootF.copy(boardLocalF).applyMatrix4(boardRig.matrix);
+      tmpFootB.copy(boardLocalB).applyMatrix4(boardRig.matrix);
+      function limitHip(ankle,side){
+        hipLimit.set(0,-.02,.14*side).applyQuaternion(pelvis.quaternion).add(pelvis.position).sub(ankle);
+        const d=hipLimit.length(),reach=(LEG_L1+LEG_L2)*.986;
+        if(d>reach)pelvis.position.addScaledVector(hipLimit,reach/d-1);
       }
+      limitHip(tmpFootF,-1);limitHip(tmpFootB,1);
+      // Stabilize the horizon through the shoulders; the eyes spot a turn first.
+      headQuat.copy(pelvis.quaternion).multiply(chest.quaternion).invert();
+      neck.quaternion.setFromAxisAngle(upAxis,ch.gaze+.09);
+      boardOrientation.setFromAxisAngle(axisX,.027+.20*ch.chestPitch);
+      neck.quaternion.multiply(boardOrientation);
+      boardOrientation.setFromAxisAngle(axisZ,-.61*ch.skidTilt+.28*ch.chestRoll);
+      neck.quaternion.multiply(boardOrientation).premultiply(headQuat);
 
-      const tgt = {
-        hipX: 0, hipY: 0.60, hipZ: 0,
-        hipYaw: 0.14,
-        chestYaw: 0.26, chestPitch: 0, chestRoll: 0,
-        boardX: 0, boardY: 0, boardZ: 0,
-        boardRx: 0, boardRy: 0, boardRz: 0,
-        fFootX: 0, fFootY: 0.095, fFootZ: -0.27,
-        bFootX: 0, bFootY: 0.095, bFootZ:  0.27,
-        fHandX: 0.20, fHandY: 0.64, fHandZ: -0.40,
-        bHandX: -0.14, bHandY: 0.70, bHandZ: 0.40,
-        skidYaw: 0, skidTilt: 0
-      };
-
-      let activeSpin = 0, activeFlip = 0, activeRoll = 0;
-
-      if (state.phase === 'air') {
-        const p = state.airPose, g = state.grabBlend * p;
-        activeSpin = state.yaw+p*(.73+state.bankSide*.22);
-        activeFlip = -state.pitch - p * .10;
-        activeRoll = p * .17 - g * .49;
-        tgt.hipY = .61 - p * .10 - g * .095;
-        tgt.hipX = -.055*g;
-        tgt.boardRx = .28*p - .60*g;
-        tgt.boardRz = -.20*p - 1.02*g;
-        tgt.boardRy = -.35*p+.83*g;
-        tgt.boardY = .12*p + .21*g;
-        tgt.boardX = -.14*g;
-        tgt.chestRoll = .33*g;
-        tgt.chestYaw = .24 + .37*p;
-        tgt.fHandX = .23 - .48*g;
-        tgt.fHandY = .68 + .08*p - .44*g;
-        tgt.fHandZ = -.40 + .20*g;
-        tgt.bHandX = -.26 - .08*p;
-        tgt.bHandY = .71 + .32*p + .10*g;
-        tgt.bHandZ = .42 + .18*p;
-        if(state.grabStyle==='nose' && g>0){
-          tgt.boardX=.035*g;tgt.boardY=.16*p+.11*g;tgt.boardRx=.27*p+1.04*g;
-          tgt.boardRz=-.19*p;tgt.boardRy=-.26*p;tgt.hipZ=-.12*g;
-          tgt.chestPitch=-.35*g;tgt.bHandY=.72+.34*g;tgt.bHandZ=.47+.12*g;
-          activeRoll=.10*p+.13*g;
-        }
-      } else if (state.phase === 'tumble') {
-        const w = state.tumblePhase * 6.5;
-        tgt.hipY = 0.46;
-        tgt.fHandY = 0.88 + 0.20 * sin(w); tgt.fHandX = 0.24 * cos(w);
-        tgt.bHandY = 0.88 + 0.20 * cos(w); tgt.bHandX = -0.24 * sin(w);
-      } else if (state.phase === 'recover') {
-        const p = state.recoverProgress;
-        const pop = sin(p * PI);
-        tgt.hipY = 0.42 + 0.18 * p + pop * 0.07;
-        tgt.fHandY = 0.68 + pop * 0.18;
-        tgt.bHandY = 0.68 + pop * 0.16;
-      } else {
-        const skid = state.brakeSlide || 0;
-        const crouch = max(state.crouch, state.landingSquash * 0.9);
-        const tuck = state.tucking ? 0.52 : 0;
-        const carveAmt = Math.min(1,abs(state.lean) / 0.62); // 0..1 normalized carve intensity
-        const speedNorm = clamp(state.speed / 26, 0, 1);
-        const microPump = sin(state.time * (5.2 + speedNorm * 4.5)) * 0.014 * speedNorm * (1 - skid);
-
-        const movingSkid = skid * clamp(state.speed / 10, 0.25, 1.0);
-        tgt.skidYaw = -.14 + skid*1.13 - state.steer*.21;
-        tgt.skidTilt = -movingSkid * 0.11;
-
-        // Athletic knee flexion & upright counter-angulated torso!
-        const bend = clamp(0.14 + crouch * 0.62 + tuck * 0.42 + carveAmt * 0.18 + skid * 0.32 - edgeUnweight * 0.16, 0.04, 0.88);
-        tgt.hipX = .025 + state.lean * .39*(1-skid) + skid*.04;
-        tgt.hipZ = -.061 - state.releaseLoad*.055;
-        tgt.hipY = .606 - bend*.225 - state.edgeLoad*.062 + state.releaseLoad*.069 + microPump*.28;
-
-        // Board tilts cleanly on edge (-state.lean * 0.85 ≈ ±12.5°), while upper body counter-angulates UPRIGHT!
-        tgt.boardRz = -state.lean * .98 * (1 - skid);
-        tgt.hipYaw = .36 - state.steer * .18 * (1 - skid);
-        tgt.chestYaw = (.30 - state.steer * .32) * (1 - skid * 0.70);
-        // Counter-angulation: chest rolls slightly OPPOSITE to board lean so torso stays upright & stacked!
-        tgt.chestRoll = -bend * .32 * (1 - skid * 0.45) - state.lean * 0.20 * (1 - skid) - skid * 0.10;
-        tgt.chestPitch = -.08 - bend*.14 + state.steer * .12 * (1 - skid);
-
-        const armWave = sin(state.time * 5.6) * 0.03 * speedNorm * (1 - skid);
-        if (skid > 0.15) {
-          tgt.fHandX = 0.22; tgt.fHandY = tgt.hipY + 0.04; tgt.fHandZ = -0.36;
-          tgt.bHandX = 0.14; tgt.bHandY = tgt.hipY + 0.06; tgt.bHandZ =  0.36;
-        } else if (tuck > 0.2) {
-          tgt.fHandX = 0.22; tgt.fHandY = tgt.hipY + 0.06; tgt.fHandZ = -0.24;
-          tgt.bHandX = 0.15; tgt.bHandY = tgt.hipY + 0.08; tgt.bHandZ =  0.22;
-        } else {
-          tgt.fHandX = 0.20 - state.steer * 0.10;
-          tgt.fHandY = tgt.hipY+.115-state.lean*.23+armWave;
-          tgt.fHandZ = -.50 - carveAmt*.06;
-          tgt.bHandX = -0.14 - state.steer * 0.08;
-          tgt.bHandY = tgt.hipY+.16+state.lean*.23-armWave;
-          tgt.bHandZ = .43+carveAmt*.09;
-        }
-      }
-
-      const rate = state.phase === 'air' ? 11 : 14;
-      for (const k in ch) {
-        ch[k] = damp(ch[k], tgt[k], rate, dt);
-      }
-
-      forwardVec.set(-sin(state.heading), 0, -cos(state.heading)).normalize();
-      if (state.phase === 'air') {
-        basisMat.makeRotationY(state.heading);
-        targetSlopeQuat.setFromRotationMatrix(basisMat);
-        slopePivot.quaternion.slerp(targetSlopeQuat, 1 - Math.exp(-8 * dt));
-
-        trickPivot.position.set(0, 0.58, 0);
-        trickPivot.rotation.order = 'YXZ';
-        trickPivot.rotation.set(activeFlip, activeSpin, activeRoll);
-        leanPivot.position.set(0, -0.58, 0);
-        leanPivot.rotation.set(0, 0, 0);
-      } else if (state.phase === 'tumble' || state.phase === 'recover') {
-        rightVec.crossVectors(forwardVec, slopeNormal).normalize();
-        forwardVec.crossVectors(slopeNormal, rightVec).normalize();
-        basisMat.makeBasis(rightVec, slopeNormal, forwardVec.negate());
-        targetSlopeQuat.setFromRotationMatrix(basisMat);
-        slopePivot.quaternion.slerp(targetSlopeQuat, 1 - Math.exp(-12 * dt));
-
-        trickPivot.position.set(0, 0.56 + abs(sin(state.tumblePhase * 2.3)) * 0.26, 0);
-        trickPivot.rotation.order = 'XYZ';
-        trickPivot.rotation.set(state.tumblePitch, state.tumbleSpin, state.tumbleRoll);
-        leanPivot.position.set(0, -0.56, 0);
-        leanPivot.rotation.set(0, 0, 0);
-      } else {
-        // UPRIGHT COUNTER-ANGULATION:
-        // Blend lateral up-vector 82% toward world gravity (0,1,0) while preserving forward downhill pitch,
-        // so traversing & carving left/right NEVER tips the rider's body sideways like a plank!
-        bodyUpVec.set(slopeNormal.x * 0.18, 0.82 + slopeNormal.y * 0.18, slopeNormal.z).normalize();
-        rightVec.crossVectors(forwardVec, bodyUpVec).normalize();
-        forwardVec.crossVectors(bodyUpVec, rightVec).normalize();
-        basisMat.makeBasis(rightVec, bodyUpVec, forwardVec.negate());
-        targetSlopeQuat.setFromRotationMatrix(basisMat);
-        slopePivot.quaternion.slerp(targetSlopeQuat, 1 - Math.exp(-15 * dt));
-
-        // Match board cross-slope contact + crisp edge angle while keeping leanPivot subtle (max ±7°!)
-        const crossSlopeRoll = slopeNormal.x * cos(state.heading) - slopeNormal.z * sin(state.heading);
-        const groundRoll = clamp(crossSlopeRoll * 0.78, -0.32, 0.32);
-        ch.boardRz = damp(ch.boardRz, tgt.boardRz + groundRoll, 12, dt);
-
-        trickPivot.position.set(0, 0, 0);
-        trickPivot.rotation.set(0, 0, 0);
-        leanPivot.position.set(0, 0, 0);
-        leanPivot.rotation.order = 'YZX';
-        leanPivot.rotation.set(0, ch.skidYaw, -state.lean * 0.42 * (1 - (state.brakeSlide || 0)) + ch.skidTilt);
-      }
-
-      pelvis.position.set(ch.hipX, ch.hipY, ch.hipZ);
-      pelvis.rotation.set(0, ch.hipYaw, 0);
-      chest.rotation.order = 'YXZ';
-      chest.rotation.set(ch.chestPitch, ch.chestYaw, ch.chestRoll);
-
-      neck.rotation.y = -(ch.hipYaw+ch.chestYaw+ch.skidYaw*.72)*.86 - state.steer*.31 + .12;
-      neck.rotation.x = 0.04 - ch.chestRoll * 0.25;
-
-      boardRig.position.set(ch.boardX, ch.boardY, ch.boardZ);
-      boardRig.rotation.order = 'YXZ';
-      boardRig.rotation.set(ch.boardRx, ch.boardRy, ch.boardRz);
-
-      leanPivot.updateWorldMatrix(true, true);
+      leanPivot.updateWorldMatrix(true,true);
       invLeanMat.copy(leanPivot.matrixWorld).invert();
-
-      tmpHipF.set(0, -0.02, -0.14).applyMatrix4(pelvis.matrixWorld).applyMatrix4(invLeanMat);
-      tmpHipB.set(0, -0.02,  0.14).applyMatrix4(pelvis.matrixWorld).applyMatrix4(invLeanMat);
-      tmpShF.set(0, 0.39, -0.18).applyMatrix4(chest.matrixWorld).applyMatrix4(invLeanMat);
-      tmpShB.set(0, 0.39,  0.18).applyMatrix4(chest.matrixWorld).applyMatrix4(invLeanMat);
-
-      tmpFootF.copy(boardLocalF).applyMatrix4(boardRig.matrixWorld).applyMatrix4(invLeanMat);
-      tmpFootB.copy(boardLocalB).applyMatrix4(boardRig.matrixWorld).applyMatrix4(invLeanMat);
-
-      legPole.set(1.0, 0.18, -0.12);
-      solveTwoBoneIK(T, tmpHipF, tmpFootF, legPole, LEG_L1, LEG_L2, frontLeg.mid, ikScratch, downAxis, frontLeg.upperMesh, frontLeg.lowerMesh, null);
-      legPole.set(1.0, 0.18,  0.12);
-      solveTwoBoneIK(T, tmpHipB, tmpFootB, legPole, LEG_L1, LEG_L2, backLeg.mid, ikScratch, downAxis, backLeg.upperMesh, backLeg.lowerMesh, null);
-
-
+      tmpHipF.set(0,-.02,-.14).applyMatrix4(pelvis.matrixWorld).applyMatrix4(invLeanMat);
+      tmpHipB.set(0,-.02, .14).applyMatrix4(pelvis.matrixWorld).applyMatrix4(invLeanMat);
+      tmpShF.set(0,.39,-.18).applyMatrix4(chest.matrixWorld).applyMatrix4(invLeanMat);
+      tmpShB.set(0,.39, .18).applyMatrix4(chest.matrixWorld).applyMatrix4(invLeanMat);
+      ikScratch.dt=dt;ikScratch.reset=reset;
+      legPole.set(1,.14,-.33-.19*edge);
+      solveTwoBoneIK(T,tmpHipF,tmpFootF,legPole,LEG_L1,LEG_L2,frontLeg.mid,ikScratch,downAxis,frontLeg.upperMesh,frontLeg.lowerMesh,null);
+      legPole.set(1,.14,.20+.16*edge);
+      solveTwoBoneIK(T,tmpHipB,tmpFootB,legPole,LEG_L1,LEG_L2,backLeg.mid,ikScratch,downAxis,backLeg.upperMesh,backLeg.lowerMesh,null);
       frontLeg.fit(tmpHipF,frontLeg.mid,tmpFootF);backLeg.fit(tmpHipB,backLeg.mid,tmpFootB);
-      tmpHandF.set(ch.fHandX, ch.fHandY, ch.fHandZ);
-      if(state.phase==='air' && state.grabBlend>.01){
-        const edgeTarget = tmpFootF.set(state.grabStyle==='nose'?0:-.13,.045,state.grabStyle==='nose'?-.74:-.19).applyMatrix4(boardRig.matrixWorld).applyMatrix4(invLeanMat);
-        tmpHandF.lerp(edgeTarget,state.grabBlend*state.airPose);
+      tmpHandF.set(ch.fHandX,ch.fHandY,ch.fHandZ);
+      if(ch.reach>.001){
+        const nose=state.grabStyle==='nose';
+        reachF.set(nose?0:-.154,nose?.078:.065,nose?-.77:-.19).applyMatrix4(boardRig.matrix);
+        tmpHandF.lerp(reachF,ch.reach);
       }
-      tmpHandB.set(ch.bHandX, ch.bHandY, ch.bHandZ);
-      solveTwoBoneIK(T, tmpShF, tmpHandF, armPoleF, ARM_L1, ARM_L2, frontArm.mid, ikScratch, downAxis, frontArm.upperMesh, frontArm.lowerMesh, frontArm.handGroup);
-      solveTwoBoneIK(T, tmpShB, tmpHandB, armPoleB, ARM_L1, ARM_L2, backArm.mid, ikScratch, downAxis, backArm.upperMesh, backArm.lowerMesh, backArm.handGroup);
-
+      tmpHandB.set(ch.bHandX,ch.bHandY,ch.bHandZ);
+      armPoleF.set(-.73,-.29,-.75);
+      armPoleB.set(-.67,-.06,.84);
+      solveTwoBoneIK(T,tmpShF,tmpHandF,armPoleF,ARM_L1,ARM_L2,frontArm.mid,ikScratch,downAxis,frontArm.upperMesh,frontArm.lowerMesh,frontArm.handGroup);
+      solveTwoBoneIK(T,tmpShB,tmpHandB,armPoleB,ARM_L1,ARM_L2,backArm.mid,ikScratch,downAxis,backArm.upperMesh,backArm.lowerMesh,backArm.handGroup);
+      frontArm.handGroup.quaternion.copy(frontArm.lowerMesh.quaternion);
+      backArm.handGroup.quaternion.copy(backArm.lowerMesh.quaternion);
       frontArm.fit(tmpShF,frontArm.mid,frontArm.handGroup.position);
       backArm.fit(tmpShB,backArm.mid,backArm.handGroup.position);
       for(const bone of [frontLeg.lowerMesh,backLeg.lowerMesh,frontArm.upperMesh,frontArm.lowerMesh,frontArm.handGroup,backArm.upperMesh,backArm.lowerMesh,backArm.handGroup])bone.updateWorldMatrix(false,false);
+      if(!ground&&!air)rollContact(state,slopeNormal);
       castShadow(state,slopeNormal,markers);
       for (let i = 0; i < riderMats.length; i++) riderMats[i].uniforms.uTime.value = state.time;
-      updateCape(dt, state);
+      updateScarf(dt,state,reset);
     }
 
     return {root,update,shift};

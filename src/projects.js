@@ -22,7 +22,7 @@ window.portfolioCatalog = {
       cover: "./assets/covers/aurelride.webp", link: "./aurelride/",
       gameplayPoster: "./assets/work/aurelride.webp",
       action: "Play AurelRide", video: "./aurelride/preview.mp4",
-      summary: "Ride through cherry orchards, follow the wind chimes or stop for a postcard in the valley."
+      summary: "Choose a rider and bike, lean into the orchard bends and play a melody on eight wind chime trails."
     },
     {
       id: "photon-maze", title: "Photon Maze", categories: ["games"], stage: "browser",
@@ -40,7 +40,7 @@ window.portfolioCatalog = {
       id: "snowboard", title: "Aurel Peak", categories: ["games"], stage: "browser",
       cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/index.html",
       action: "Ride Crown Ridge",
-      summary: "Ride through twelve golden arches, chase your best line at sunset, or carve an endless ridge."
+      summary: "Carve for speed, time your landings and chase your best run through twelve golden arches. Freeride goes on forever."
     },
     {
       id: "teris", title: "Teris Tower Defense", categories: ["games"], stage: "ios",

@@ -31,7 +31,7 @@ body[data-mode=ride] #prompt,body[data-mode=pause] #hint{display:none}
 #controls p{margin:.6em 0;font-size:13.5px}
 kbd{font:inherit;font-weight:600;display:inline-block;min-width:62px;color:#ecd7a0}
 #controls button{background:transparent;border:0;border-bottom:1px solid #fff8;padding:4px 0;margin-top:4px}
-#notice{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);padding:8px 16px;font-size:13.5px;letter-spacing:.02em;background:#192334b0;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#notice{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 59px);left:50%;transform:translateX(-50%);padding:8px 16px;font-size:13.5px;letter-spacing:.02em;background:#192334b0;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 #notice.show{opacity:1}
 #error{position:absolute;inset:30% 10% auto;margin:auto;max-width:36rem;background:#152133ed;padding:1.5em;border-radius:12px}
 #touch-controls{position:absolute;inset:auto max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:none;align-items:flex-end;justify-content:space-between;pointer-events:none;z-index:4;user-select:none;-webkit-user-select:none}
@@ -95,7 +95,10 @@ body:not([data-mode=ride]) #conditions{display:none}
 .preview-tools{position:absolute;z-index:1;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:4px;border:1px solid #809d91;border-radius:30px;background:#f8f6e9df;padding:2px}
 .preview-tools button{background:transparent;color:#29443d;border:0;padding:0 10px;min-height:32px;font-size:13px;border-radius:22px}
 .preview-tools #atelier-left,.preview-tools #atelier-right{font-size:23px}
-#atelier-motion[aria-pressed=true]{background:#d6e5da}
+.preview-tools [aria-pressed=true]{background:#235842;color:#fff9e8}
+#atelier-detail{position:absolute;top:14px;right:14px;z-index:1;min-height:34px;border:1px solid #52756b80;background:#fffdf1db;color:#26483e;border-radius:22px;padding:6px 13px;font-size:13px}
+#atelier-detail:focus-visible,.preview-tools button:focus-visible{outline:3px solid #1c504c;outline-offset:2px}
+@media(max-width:740px),(max-height:490px){#atelier-detail{right:8px;top:8px;font-size:12px;min-height:30px;padding:4px 10px}.preview-tools{gap:1px}.preview-tools button{padding-inline:7px;min-height:31px}}
 .atelier-sheet{display:flex;flex-direction:column;padding:clamp(17px,2.8vw,36px);gap:clamp(13px,2.4vh,23px)}
 .atelier-sheet header{display:flex;align-items:center;justify-content:space-between}
 .atelier-sheet h2{font:500 clamp(24px,2.3vw,32px)/1.15 "Baskervville",Georgia,"Times New Roman",serif;letter-spacing:.01em;margin:0}
@@ -175,6 +178,6 @@ body.touch-device[data-mode=ride].quiet #bar{opacity:.85}
 #prompt{bottom:max(16px,env(safe-area-inset-bottom))}#prompt h1{font-size:42px;margin-bottom:13px}
 #prompt #ride-stats,#prompt #hint{margin-top:10px}
 #map-field{min-height:182px}.map-bottom,#trail-info{padding:6px 12px}#trail-end{padding:20px}
-#notice{bottom:15%;top:auto}
+#notice{top:56px;bottom:auto;left:12px;transform:none;max-width:max(160px,calc(100% - 240px));font-size:12px;text-align:left;padding:7px 11px}
 }
 @media(prefers-reduced-motion:reduce){.drag-icon{animation:none}}

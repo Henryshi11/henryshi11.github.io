@@ -27,7 +27,7 @@
   // river. The turn opens out again before either wheel reaches deep water.
   const riverBend=[
     [-472,51],[-498,57],[-516,62],[-530,72],[-539,87],[-541,105],
-    bank(132,54),bank(167,68),bank(211,82),bank(257,88),bank(302,75)
+    bank(132,54),bank(167,68),bank(211,82),bank(257,92),bank(302,71)
   ];
   const ford=[bank(327,56),bank(335,37),bank(335,18),bank(335,0),
     bank(335,-18),bank(335,-40),bank(339,-66)];

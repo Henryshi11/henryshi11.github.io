@@ -35,6 +35,18 @@
       emblem(c,511,250,1.8);emblem(c,89,186,.82);
     });
   }
+  function scarf(T){
+    return canvasMap(T,128,512,(c,w,h)=>{
+      const dyed=c.createLinearGradient(0,0,w,0);
+      dyed.addColorStop(0,'#8d2627');dyed.addColorStop(.44,'#dc4430');dyed.addColorStop(1,'#a32723');
+      c.fillStyle=dyed;c.fillRect(0,0,w,h);
+      c.fillStyle='#f2ae63';
+      for(const x of [5,w-8])c.fillRect(x,0,3,h);
+      for(const y of [407,451,463])path(c,[[0,y],[65,y+22],[w,y]],null,'#f9b656',y===451?8:3);
+      c.fillStyle='rgba(70,12,12,.14)';
+      for(let i=0;i<h;i+=3)c.fillRect(0,i,w,1);
+    });
+  }
   function boardPaint(T,base){
     return canvasMap(T,256,1024,(c,w,h)=>{
       const grad=c.createLinearGradient(0,0,w,h);grad.addColorStop(0,base?'#0c353f':'#182c36');grad.addColorStop(.56,base?'#19727c':'#29615e');grad.addColorStop(1,'#0e3948');
@@ -121,5 +133,5 @@
       merged.setIndex(idx);root.add(new T.Mesh(merged,material));
     }
   }
-  globalThis.PeakKit={jacket,deck,lens,batchRigid};
+  globalThis.PeakKit={jacket,deck,lens,batchRigid,scarf};
 })();

@@ -10,6 +10,7 @@
     const sun=new T.DirectionalLight(0xffeacb,2);sun.position.set(-.63,.58,-.48);scene.add(sun);
     const cam=new T.PerspectiveCamera(54,1,.12,5400),mountain=Mountain.create(T,scene),sky=PeakSky.create(T,scene);
     let origin=0;
+    const prevTarget=new T.Vector3();
     const localSnow=(x,z)=>Course.height(x,z-origin)+.33*origin;
     const boarder=PeakBoarder.create(T,scene,localSnow),effects=PeakEffects.create(T,scene,localSnow),audio=PeakAudio.create();
     const ride=Ride.create(mountain.contact,onEvent,mountain.clearance),{state,input,totals}=ride;
@@ -28,13 +29,15 @@
     showBest();
     function syncView(){
       const next=1536*Math.floor(Math.max(0,-state.z)/1536),delta=next-origin;
-      if(delta){origin=next;cam.position.y+=delta*.33;cam.position.z+=delta;effects.shift(delta);boarder.shift(delta);}
+      if(delta){origin=next;cam.position.y+=delta*.33;cam.position.z+=delta;prevTarget.y+=delta*.33;prevTarget.z+=delta;effects.shift(delta);boarder.shift(delta);}
       view.z=state.z+origin;view.y=state.y+.33*origin;view.groundY=state.groundY+.33*origin;
     }
     syncView();
     const keys=new Set(),orbit={yaw:0,pitch:0,active:false,id:null,x:0,y:0,last:-10};
     const orient=new T.Vector3(),look=new T.Vector3(),camTarget=new T.Vector3();
-    let yaw=0,side=0,airCam=0,ready=false,lastNow=0,accum=0,hudTime=0,toastUntil=0,pad=null,jumpPointer=null,grabPointer=null;
+    let yaw=0,side=0,airCam=0,slopeCam=0,boostCam=0,ready=false,lastNow=0,accum=0,hudTime=0,toastUntil=0,boostUntil=0,pad=null,jumpPointer=null,grabPointer=null;
+    const landing=$('landing'),meter=landing.querySelector('i'),charge=$('charge').firstElementChild;
+    landing.style.setProperty('--target',(100*(1-Ride.pumpWindow/Ride.cueTime))+'%');
     const wait=$('start'),profile=$('profile').querySelector('canvas'),graph=profile.getContext('2d');
     const notification=$('trick'), title=notification.querySelector('strong'),detail=notification.querySelector('small');
     function notice(name,sub,secs){title.textContent=name;detail.textContent=sub;toastUntil=state.time+secs;}
@@ -69,8 +72,9 @@
       }
     }
     function onEvent(kind,data){
+      if(kind==='release'){boostUntil=state.time+.68;audio.playRelease(data);}
       if(kind==='pop'){
-        audio.playPop();powder(9,.55);
+        audio.playPop(state.popPower);powder(8+Math.round(8*state.popPower),.45+.25*state.popPower);
         const gate=Halo.gates[run.index];
         if(!run.trial||!gate||Math.abs(-state.z-gate.s)>1)notice(data,'',.7);
       }
@@ -80,8 +84,8 @@
       if(kind==='fall'){race.fall();powder(30,1.13);audio.playWhump(1);notice(data,'',1.10);}
       if(kind==='land'){
         const scored=race.landing(data);
-        audio.playStomp(data.points>=230);powder(24,.97);
-        notice(data.label,data.air.toFixed(1)+' s air'+(scored?'  ·  +'+scored:''),1.6);
+        audio.playStomp(data.points>=230,data.pumped,data.impact);powder(Math.round(8+23*data.impact),.46+data.impact*.66);
+        notice(data.label,(data.pumped?'Landing boost  ·  ':'')+data.air.toFixed(1)+' s air'+(scored?'  ·  +'+scored:''),1.6);
       }
 
     }
@@ -104,7 +108,8 @@
       guide(false);clearInput();ride.reset();race.reset(false);
       $('scoreboard').hidden=$('summit').hidden=$('result').hidden=true;
       document.body.dataset.mode='intro';showBest();
-      orbit.yaw=orbit.pitch=0;orbit.last=-10;yaw=side=airCam=0;lastNow=accum=0;
+      orbit.yaw=orbit.pitch=0;orbit.last=-10;yaw=side=airCam=slopeCam=boostCam=0;lastNow=accum=boostUntil=0;
+      landing.hidden=true;$('tjump').classList.remove('window');
       toastUntil=0;title.textContent=detail.textContent='';syncView();effects.clearTrail(view.x,view.y,view.z);
       cameraStep(.016,true);wait.focus({preventScroll:true});
     }
@@ -156,7 +161,7 @@
       if(e.code==='Space'&&e.target.tagName==='BUTTON')return;
       e.preventDefault();if(e.repeat)return;start();if(state.mode!=='ride')return;
       keys.add(e.code);
-      if(e.code==='Space')input.held=true;
+      if(e.code==='Space')ride.press();
       if(e.code==='KeyX')ride.trick('spin');if(e.code==='KeyC')ride.trick('flip');
     });
     window.addEventListener('keyup',e=>{const down=keys.delete(e.code);if(e.code==='Space'&&down){input.held=false;ride.jump();}});
@@ -177,14 +182,15 @@
       $('pad').firstElementChild.style.transform='translate('+pad.x*24+'px,'+pad.y*24+'px)';}
     $('pad').onpointerdown=e=>{if(pad)return;$('pad').setPointerCapture(e.pointerId);pad={id:e.pointerId,x:0,y:0};movePad(e);};
     $('pad').onpointermove=movePad;$('pad').onlostpointercapture=()=>{pad=null;$('pad').firstElementChild.style.transform='';};
-    $('tjump').onpointerdown=e=>{jumpPointer=e.pointerId;e.target.setPointerCapture(e.pointerId);input.held=true;};
+    $('tjump').onpointerdown=e=>{if(jumpPointer!==null)return;jumpPointer=e.pointerId;e.target.setPointerCapture(e.pointerId);ride.press();};
     $('tjump').onpointerup=e=>{if(e.pointerId===jumpPointer){input.held=false;jumpPointer=null;ride.jump();}};
     $('tjump').onlostpointercapture=()=>{jumpPointer=null;input.held=keys.has('Space');};
     $('tgrab').onpointerdown=e=>{grabPointer=e.pointerId;e.target.setPointerCapture(e.pointerId);};
     $('tgrab').onlostpointercapture=()=>grabPointer=null;
     $('tspin').onpointerdown=()=>ride.trick('spin');$('tflip').onpointerdown=()=>ride.trick('flip');
     function sampleInput(){
-      input.side=pad?pad.x:Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'));
+      // A narrow quiet zone makes it possible to tuck straight on a phone.
+      input.side=pad?Math.sign(pad.x)*Math.max(0,(Math.abs(pad.x)-.085)/.915)**1.24:Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'));
       input.tuck=(pad&&pad.y<-.42)||keys.has('KeyW')||keys.has('ArrowUp');input.brake=(pad&&pad.y>.42)||keys.has('KeyS')||keys.has('ArrowDown');
       input.grab=keys.has('KeyZ')||grabPointer!==null;
     }
@@ -194,22 +200,35 @@
       const gap=Math.max(0,state.y-state.groundY),intro=state.mode==='intro',air=state.phase==='air';
       if(!orbit.active&&!intro&&state.time-orbit.last>1.6){orbit.yaw=ease(orbit.yaw,0,2.3,dt);orbit.pitch=ease(orbit.pitch,0,2.3,dt);}
       const drift=air?Math.min(1,gap/2):0;airCam=ease(airCam,drift,air?4:6,dt);
-      yaw=ease(yaw,state.heading*.57,3.7,dt);
+      const forward=Course.smooth(6,38,state.speed),bend=Course.clamp(state.turnRate,-1.85,1.85);
+      const impulse=reduced?0:Math.max(state.drivePulse,state.releaseLoad*.75);
+      boostCam=ease(boostCam,impulse,impulse>boostCam?18:6,dt);
+      yaw=ease(yaw,state.heading*.63+(reduced?0:bend*.045),5.35,dt);
+      const ahead=localSnow(state.x-Math.sin(yaw)*6,state.z-Math.cos(yaw)*6)-state.groundY;
+      slopeCam=ease(slopeCam,intro||reduced?0:Course.clamp((ahead+1.8)*.085,-.3,.32),6,dt);
       const portrait=1-Course.smooth(.78,1.30,cam.aspect);
-      const shoulder=intro?.46:((run.trial?1.16:1.85)+airCam*.45-state.lean*.48)*(1-.71*portrait);
-      side=snap?shoulder:ease(side,shoulder,3.7,dt);
-      const a=yaw+orbit.yaw, d=(intro?3.69+portrait*.36:2.91)+state.speed*.031+airCam*.52;
-      const offsetY=1.66+airCam*.15+orbit.pitch*d-state.landingPulse*.20;
+      const shoulder=intro?.46:((run.trial?1.12:1.63)+airCam*.4-state.lean*.6)*(1-.71*portrait);
+      side=snap?shoulder:ease(side,shoulder,5.3,dt);
+      const a=yaw+orbit.yaw, d=(intro?3.69+portrait*.36:3.00)+state.speed*.021+airCam*.45+boostCam*.18;
+      const offsetY=1.66+airCam*.35+orbit.pitch*d-(reduced?0:state.landingPulse*.28+forward*.20+boostCam*.09);
       camTarget.set(state.x+Math.sin(a)*d+Math.cos(a)*side,state.y+offsetY,state.z+Math.cos(a)*d-Math.sin(a)*side);
       camTarget.y=Math.max(camTarget.y,localSnow(camTarget.x,camTarget.z)+.64);
-      if(snap)cam.position.copy(camTarget);else cam.position.lerp(camTarget,1-Math.exp(-12*dt));
+      // Integrate a moving camera target instead of a stationary endpoint so
+      // the chase distance stays consistent on slower frames and fast turns.
+      if(snap)cam.position.copy(camTarget);
+      else if(dt>0){
+        const r=13.5*dt,e=Math.exp(-r),u=(1-e)/r;
+        cam.position.multiplyScalar(e).addScaledVector(prevTarget,u-e).addScaledVector(camTarget,1-u);
+        cam.position.y=Math.max(cam.position.y,localSnow(cam.position.x,cam.position.z)+.53);
+      }
+      prevTarget.copy(camTarget);
       const compact=1-Course.smooth(540,835,innerHeight);
-      const lead=intro?2.7:3.05, lookY=state.y+(intro?.77-(1.00+.53*compact)*portrait:.61)+(air?-.13:0)-state.landingPulse*.15;
+      const lead=intro?2.7:3.05+forward*.46, lookY=state.y+(intro?.77-(1.00+.53*compact)*portrait:.61)+slopeCam-airCam*.23-(reduced?0:state.landingPulse*.17);
       const framing=intro?-1.16+.84*portrait:side*((1-portrait)*.21-portrait*.98*lead/d);
       look.set(state.x-Math.sin(a)*lead+Math.cos(a)*framing,lookY-orbit.pitch*2,state.z-Math.cos(a)*lead-Math.sin(a)*framing);
-      cam.lookAt(look);cam.rotateZ(reduced?0:state.lean*.044);
-      const fov=52+(intro?0:reduced?6:2+10*Course.smooth(12,40,state.speed)+airCam*1.8);
-      cam.fov=snap?fov:ease(cam.fov,fov,4.0,dt);cam.updateProjectionMatrix();
+      cam.lookAt(look);cam.rotateZ(reduced?0:state.lean*.062-bend*.008);
+      const fov=52+(intro?0:reduced?6:1+12*Course.smooth(12,40,state.speed)+airCam*1.7+boostCam*4.4);
+      cam.fov=snap?fov:ease(cam.fov,fov,boostCam>.12?9:4.8,dt);cam.updateProjectionMatrix();
     }
     let needsDraw=true;
     function resize(){
@@ -247,10 +266,21 @@
       mountain.updateGround(state.z,origin,dusk);Course.normal(state.x,state.z,orient);
       boarder.update(dt,view,orient);cameraStep(dt);sky.update(cam.position,state.time,-state.z,dusk);
       drawRace(state,run,showPath);
-      effects.update(active?dt:0,view,cam.position,cam.quaternion);audio.update(state,active&&!run.finished);
+      effects.update(active?dt:0,view,cam.position,cam.quaternion,dusk);audio.update(state,active&&!run.finished);
+      const imminent=active&&!run.finished&&state.phase==='air'&&!state.braking&&state.speed>7&&state.airTime+state.landingETA>.36&&state.landingETA<Ride.cueTime;
+      const tap=imminent&&state.landingETA<=Ride.pumpWindow;
+      landing.hidden=!imminent;
+      $('tjump').classList.toggle('window',tap);
+      if(imminent){
+        landing.classList.toggle('window',tap);
+        meter.style.transform='scaleX('+Course.clamp(1-state.landingETA/Ride.cueTime,0,1)+')';
+      }
+      const jumpLoad=state.crouch>.015;
+      charge.classList.toggle('edge',!jumpLoad);
+      charge.style.transform='scaleX('+(jumpLoad?state.crouch:state.edgeLoad)+')';
       if(toastUntil&&state.time>toastUntil){title.textContent=detail.textContent='';toastUntil=0;}
-      if((hudTime+=dt)>.09){hudTime=0;$('sector').textContent=Course.zone(-state.z).toUpperCase();$('speed').textContent=Math.round(state.speed*3.6);
-        $('dist').textContent=(-state.z<1000?Math.max(0,Math.round(-state.z))+' m':(-state.z/1000).toFixed(2)+' km');$('charge').firstElementChild.style.width=Math.round(state.crouch*100)+'%';drawProfile();
+      if((hudTime+=dt)>.09){hudTime=0;$('sector').textContent=state.time<boostUntil?'Edge boost':Course.zone(-state.z).toUpperCase();$('speed').textContent=Math.round(state.speed*3.6);
+        $('dist').textContent=(-state.z<1000?Math.max(0,Math.round(-state.z))+' m':(-state.z/1000).toFixed(2)+' km');drawProfile();
         $('points').textContent=format(run.score);
         $('multiplier').textContent=race.multiplier()>1?'×'+race.multiplier():'';
         if(run.trial){
