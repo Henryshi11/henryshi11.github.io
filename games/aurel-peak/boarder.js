@@ -287,6 +287,7 @@
     let clothReady=false,windPhase=0;
     function updateScarf(dt,s,reset){
       const t=s.time,v=s.mode==='intro'?.35:clamp(s.speed/24,0,1),h=s.heading;
+      const down=s.phase==='tumble'||s.phase==='recover';
       if(reset)windPhase=.45;
       windPhase+=dt*(3.6+6.4*v);
       across.set(cos(h),0,-sin(h));
@@ -309,6 +310,14 @@
           gust.normalize();
           direction.copy(gust).lerp(trail[j],reset||!clothReady?0:Math.exp(-(48-26*r)*dt));
           if(j)direction.lerp(trail[j-1],.15);
+          if(down&&j){
+            const surface=height(center.x+direction.x*step,center.z+direction.z*step);
+            if(surface+.042>center.y+direction.y*step){
+              direction.y=clamp((surface+.042-center.y)/step,-.99,.99);
+              const scale=sqrt(1-direction.y*direction.y)/max(.001,Math.hypot(direction.x,direction.z));
+              direction.x*=scale;direction.z*=scale;
+            }
+          }
           direction.normalize();trail[j].copy(direction);
           if(j)center.addScaledVector(direction,step);
           span.addScaledVector(direction,-direction.dot(span));
@@ -360,28 +369,39 @@
     const shYawQ = new T.Quaternion();
 
     // During a roll the helmet, a forearm or a board tip can reach the snow
-    // first. Cache the actual steel rim and test against the current tangent.
+    // first. Check the curved steel rim and padded contact points against
+    // actual snow heights, including when landing across a lip or bank.
     const rim=[],sample=new T.Vector3(),points=boardRig.children[0].geometry.attributes.position;
     for(let i=0;i<points.count;i++){
-      if(i===0||i+1===points.count||points.getZ(i)!==points.getZ(i-1)||points.getZ(i)!==points.getZ(i+1))rim.push(i);
+      if(i===0||i+1===points.count||points.getZ(i)!==points.getZ(i-1)||points.getZ(i)!==points.getZ(i+1)){
+        if(abs(points.getZ(i))>.76||Math.round(points.getZ(i)*32/.93)%5===0)rim.push(i);
+      }
+    }
+    const padding=[
+      [neck,0,.153,0,.139],[neck,0,.132,-.124,.062],
+      [chest,-.055,.388,0,.174],[chest,.016,.297,0,.157],
+      [chest,-.01,.118,0,.163],[pelvis,-.016,0,0,.143]
+    ];
+    for(const [side,arm,leg] of [[-1,frontArm,frontLeg],[1,backArm,backLeg]]){
+      padding.push([chest,0,.354,.134*side,.11],[pelvis,-.014,.008,.117*side,.102],
+        [arm.lowerMesh,0,0,0,.078],[arm.handGroup,0,-.069,0,.049],
+        [leg.lowerMesh,0,0,0,.091],[boardRig,-.016,.14,.34*side,.105]);
     }
     function rollContact(state,normal){
-      let gap=0;
-      const offset=state.x*normal.x+state.groundY*normal.y+state.z*normal.z;
+      let gap=Infinity;
+      const vertical=1/max(.42,normal.y);
       for(const i of rim){
         sample.fromBufferAttribute(points,i).applyMatrix4(boardRig.matrixWorld);
-        gap=min(gap,sample.dot(normal)-offset);
+        gap=min(gap,sample.y-height(sample.x,sample.z));
       }
-      for(let i=0;i<13;i++){
-        const [bone,x,y,z]=markers[i];
+      for(const [bone,x,y,z,radius] of padding){
         sample.set(x,y,z).applyMatrix4(bone.matrixWorld);
-        const radius=i===0?.112:i<=2?.165:.066;
-        gap=min(gap,sample.dot(normal)-offset-radius);
+        gap=min(gap,sample.y-height(sample.x,sample.z)-radius*vertical);
       }
-      if(gap<0){
-        root.position.y-=gap/max(.4,normal.y);
-        root.updateWorldMatrix(false,true);
-      }
+      // Keeping the support point on the slope also lowers the centre of
+      // mass when the rider lands on their back instead of on the board.
+      root.position.y+=.008-gap+(state.fallLift||0);
+      root.updateWorldMatrix(false,true);
     }
 
     const basePose = {
@@ -396,6 +416,75 @@
     const ch={...basePose},tgt={...basePose};
     const goggleTouch=new T.Vector3(),mittenAim=new T.Quaternion();
     let prevLean=0,prevTime=-1,prevPhase='',heading=0,edgeUnweight=0,tuck=0;
+    // The feet stay in the bindings. Windmill, ball up around the knees,
+    // then let the limbs spill outward as the last revolution runs out.
+    function wipeout(state,tumble){
+      const side=state.fallSide||1,face=side>0;
+      const t=tumble?clamp(state.fallProgress||0,0,1):1;
+      const r=tumble?0:state.recoverProgress;
+      const flail=1-smoothstep(.065,.195,t);
+      const roll=smoothstep(.07,.21,t)*(1-smoothstep(.58,.76,t));
+      const spill=smoothstep(.58,.78,t)*(1-smoothstep(.06,.29,r));
+      const brace=smoothstep(.025,.22,r)*(1-smoothstep(.39,.74,r));
+      const rising=smoothstep(.24,.79,r),up=smoothstep(.72,1,r);
+      const drop=1-rising,wobble=sin((r-.30)*PI*4.5)*sin(PI*r);
+      const whirl=state.tumblePhase*29*side;
+      const cringe=sin(state.tumblePhase*17)*roll;
+      const plank=face?.035:-.136;
+      tgt.hipX=-.068+(plank+.068)*drop-(face?.21:.047)*roll-.07*brace+.13*wobble;
+      tgt.hipY=.46-.064*roll+.017*cringe+.064*up-.05*brace;
+      tgt.hipZ=-.047+.088*spill*side+.049*cringe+.06*wobble;
+      tgt.hipYaw=.27-.15*roll+.08*cringe+.17*wobble;
+      tgt.chestYaw=.53-.21*drop+.23*cringe+.26*spill*side-.27*wobble;
+      tgt.chestPitch=-.156+.25*flail*sin(whirl)-.13*roll+.16*cringe+.22*wobble;
+      tgt.chestRoll=-.11-.27*(1-up)+(face?.25:-.08)*drop
+        -(face?.88:.53)*roll+(face?.12:-.06)*spill-.19*brace-.17*wobble;
+      tgt.gaze=.39*flail*sin(whirl)+.14*cringe-.37*spill*side+.44*wobble;
+      tgt.boardRy=-.21*roll+.095*cringe+.11*spill*side;
+      tgt.boardRx=.14*cringe-.085*spill*side;
+      tgt.boardRz=.25*roll*side+.055*cringe+.10*wobble;
+      tgt.boardY=.063*roll;
+      tgt.skidYaw=-.105+.18*spill*side+.16*wobble;
+
+      // Forward reach over the bars on the toe edge, palms behind the hips
+      // on the heel edge. One glove catches before the other.
+      const reach=face?.32:-.43;
+      const poseArm=(f)=>{
+        const sign=f?-1:1,phase=whirl+(f?0:PI*.86);
+        const plant=clamp(brace*(f?1.32:1)-(!f?.12:0),0,1);
+        let x=.10+drop*(reach-.10);
+        let y=.79+.08*up+(face?.20:-.15)*drop;
+        let z=sign*(.42+.23*spill+.19*(1-up));
+        x+=(.075+.068*cringe-x)*roll;
+        y+=(.337-.052*sign+.026*cringe-y)*roll;
+        z+=(sign*.322-z)*roll;
+        x+=flail*(.31*cos(phase)+.16-x);
+        y+=flail*(1.02+.44*sin(phase)-y);
+        z+=flail*(.55*sign-z);
+        x+=((face?.42:-.46)-x)*plant;
+        y+=((face?.73:.44)-y)*plant;
+        z+=(sign*.344-z)*plant;
+        x+=wobble*.35;
+        y+=sign*wobble*.39;
+        if(f){tgt.fHandX=x;tgt.fHandY=y;tgt.fHandZ=z;}
+        else{tgt.bHandX=x;tgt.bHandY=y;tgt.bHandZ=z;}
+      };
+      poseArm(true);poseArm(false);
+      // Go limp for a beat after the last bounce. The knees bend away
+      // from the snow on a heel-side slide and extend on a toe-side one.
+      if(spill>0){
+        const flop=(key,to)=>tgt[key]+=(to-tgt[key])*spill;
+        flop('hipX',face?.209:-.235);flop('hipY',face?.634:.50);
+        flop('hipZ',-.032);flop('hipYaw',.02);
+        flop('chestYaw',.08);flop('chestRoll',-.238*side);
+        flop('chestPitch',-.03);flop('gaze',-.35*side);
+        flop('boardRy',.013);flop('boardRx',-.035);flop('skidYaw',-.02);
+        flop('fHandX',face?.358:-.428);flop('bHandX',face?.348:-.41);
+        flop('fHandY',.972);flop('bHandY',.895);
+        flop('fHandZ',-.59);flop('bHandZ',.59);
+      }
+      return roll;
+    }
     const forwardVec = new T.Vector3(), rightVec = new T.Vector3(), bodyUpVec = new T.Vector3();
     const basisMat = new T.Matrix4(), targetSlopeQuat = new T.Quaternion(), headQuat=new T.Quaternion();
     const invLeanMat = new T.Matrix4();
@@ -427,7 +516,7 @@
       heading=damp(heading,state.heading,ground?23:15,dt);
       tuck=damp(tuck,ground&&state.tucking?(1-skid)*(1-edge*.61):0,9,dt);
       Object.assign(tgt,basePose);
-      let activeSpin=0,activeFlip=0,activeRoll=0;
+      let activeSpin=0,activeFlip=0,activeRoll=0,curled=0;
       if(ground){
         const jump=state.crouch,impact=clamp(state.landingSquash*1.65,0,1);
         // Heel and toe turns have distinct angulation. Push through the tail
@@ -504,20 +593,11 @@
         tgt.bHandZ=.43+.14*p+.12*brace-.37*gather;
         tgt.reach=smoothstep(.06,.82,g);
       }else{
-        const w=state.tumblePhase*6.5,fall=tumble?1:1-smoothstep(.04,.97,state.recoverProgress);
-        const push=tumble?0:sin(PI*clamp(state.recoverProgress,0,1));
-        tgt.hipY=.55-.15*fall+.035*push;
-        tgt.chestPitch=-.12-.43*fall-.16*push;
-        tgt.chestRoll=-.17-.29*fall;
-        tgt.fHandY=.68+fall*(.11+.09*sin(w))-.21*push;
-        tgt.fHandX=.16+fall*.16*cos(w);
-        tgt.bHandY=.72+fall*(.12+.09*cos(w))-.15*push;
-        tgt.bHandX=-.11-fall*.13*sin(w);
-        tgt.rise=fall*(.15+.15*abs(sin(state.tumblePhase*3.2)));
+        curled=wipeout(state,tumble);
       }
       for(const k in ch){
         const hands=k.startsWith('fHand')||k.startsWith('bHand');
-        const rate=hands?11:k==='gaze'?10:k.startsWith('board')||k==='reach'?(air?19:28):ground?17:14;
+        const rate=!ground&&!air?hands?25:21:hands?11:k==='gaze'?10:k.startsWith('board')||k==='reach'?(air?19:28):ground?17:14;
         ch[k]=reset?tgt[k]:damp(ch[k],tgt[k],rate,dt);
       }
       prevLean=lean;prevTime=state.time;
@@ -587,7 +667,7 @@
       // Stabilize the horizon through the shoulders; the eyes spot a turn first.
       headQuat.copy(pelvis.quaternion).multiply(chest.quaternion).invert();
       neck.quaternion.setFromAxisAngle(upAxis,ch.gaze+.09);
-      boardOrientation.setFromAxisAngle(axisX,.027+.20*ch.chestPitch);
+      boardOrientation.setFromAxisAngle(axisX,.027+.20*ch.chestPitch-.67*curled);
       neck.quaternion.multiply(boardOrientation);
       boardOrientation.setFromAxisAngle(axisZ,-.61*ch.skidTilt+.28*ch.chestRoll);
       neck.quaternion.multiply(boardOrientation).premultiply(headQuat);
@@ -617,8 +697,12 @@
         tmpHandF.lerp(reachF,ch.reach);
       }
       tmpHandB.set(ch.bHandX,ch.bHandY,ch.bHandZ);
-      armPoleF.set(-.73,-.29-.69*ch.adjust,-.75);
-      armPoleB.set(-.67,-.06,.84);
+      armPoleF.set(-.73+.47*curled,-.29-.69*ch.adjust,-.75-.24*curled);
+      armPoleB.set(-.67+.47*curled,-.06-.20*curled,.84+.24*curled);
+      if(!ground&&!air&&state.fallSide<0){
+        const planted=smoothstep(.58,.78,state.fallProgress)*(1-smoothstep(.40,.76,state.recoverProgress));
+        armPoleF.x+=1.55*planted;armPoleB.x+=1.55*planted;
+      }
       solveTwoBoneIK(T,tmpShF,tmpHandF,armPoleF,ARM_L1,ARM_L2,frontArm.mid,ikScratch,downAxis,frontArm.upperMesh,frontArm.lowerMesh,frontArm.handGroup);
       solveTwoBoneIK(T,tmpShB,tmpHandB,armPoleB,ARM_L1,ARM_L2,backArm.mid,ikScratch,downAxis,backArm.upperMesh,backArm.lowerMesh,backArm.handGroup);
       frontArm.handGroup.quaternion.copy(frontArm.lowerMesh.quaternion);
@@ -637,7 +721,7 @@
       updateScarf(dt,state,reset);
     }
 
-    return {root,update,shift};
+    return {root,update,shift,markers};
   }
 
   globalThis.PeakBoarder = { create };

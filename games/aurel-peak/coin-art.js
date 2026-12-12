@@ -2,7 +2,7 @@
    batch, plus a shared snow contact pass and a small pool of glints. */
 (() => {
   'use strict';
-  const radius=.47, limit=64;
+  const radius=.37, limit=64;
   function die(T){
     const pos=[],colors=[],color=new T.Color();
     const p=(i,r,z,n=40)=>[r*Math.cos(i*2*Math.PI/n),r*Math.sin(i*2*Math.PI/n),z];
@@ -44,9 +44,10 @@
   }
   function create(T,scene,reduced){
     const metal=new T.ShaderMaterial({
-      vertexColors:true,side:T.DoubleSide,
+      vertexColors:true,side:T.DoubleSide,transparent:true,forceSinglePass:true,depthWrite:true,
       vertexShader:`
         varying vec3 gold;
+        varying float opacity;
         varying vec2 reflection;
         void main(){
           vec4 world=instanceMatrix*vec4(position,1.);
@@ -57,14 +58,18 @@
           gold=color*mix(vec3(.87,.57,.28),vec3(1.32,1.18,1.03),sun);
           reflection=vec2(band-2.5*roll,(.24+rim*.62)*color.r);
           gold+=vec3(.19,.25,.28)*rim*pow(sun,4.)*color.g;
-          gl_Position=projectionMatrix*modelViewMatrix*world;
+          vec4 eye=modelViewMatrix*world;
+          // Leave room to read the next obstacle through a near coin.
+          opacity=mix(.13,.97,smoothstep(3.8,11.,-eye.z));
+          gl_Position=projectionMatrix*eye;
         }`,
       fragmentShader:`
         varying vec3 gold;
+        varying float opacity;
         varying vec2 reflection;
         void main(){
           float shine=1.-smoothstep(0.,.26,abs(reflection.x));
-          gl_FragColor=vec4(gold+vec3(1.,.73,.28)*shine*reflection.y,1.);
+          gl_FragColor=vec4(gold+vec3(1.,.73,.28)*shine*reflection.y,opacity);
           #include <colorspace_fragment>
         }`
     });
@@ -88,7 +93,7 @@
       obj.frustumCulled=false;obj.visible=false;
       obj.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(obj);
     }
-    const pieces=reduced?5:16;
+    const pieces=reduced?4:10;
     const bursts=Array.from({length:5},()=>({time:-1,x:0,y:0,s:0}));
     const data=new T.BufferGeometry();
     const points=new T.BufferAttribute(new Float32Array((limit+bursts.length*pieces)*3),3).setUsage(T.DynamicDrawUsage);
@@ -147,9 +152,9 @@
         obj.scale.setScalar(r);obj.updateMatrix();stamped.setMatrixAt(n++,obj.matrix);
         if(!reduced){
           const flash=Math.pow(Math.max(0,Math.cos(phase-.24)),8);
-          if(flash>.03){
+          if(flash>.03&&d>3.5){
             hit.set(.59,.72,.23).applyMatrix4(obj.matrix);
-            glint(hit.x,hit.y,hit.z,r*(.45+flash*.9),flash,.19);
+            glint(hit.x,hit.y,hit.z,r*(.45+flash*.9),flash*Course.smooth(3,8,d),.19);
           }
         }
         if(d>46)continue;
@@ -175,9 +180,9 @@
         const z=origin-b.s+(state.z+b.s)*follow;
         const x=b.x+(state.x-b.x)*follow;
         for(let i=0;i<pieces;i++){
-          const a=2.39996*i,spread=(.77+(.71*i%1)*.88)*(.22+f*(2-f));
+          const a=2.39996*i,spread=(.55+(.71*i%1)*.70)*(.22+f*(2-f));
           glint(x+Math.cos(a)*spread,y+.71*Math.sin(a)*spread+.79*f,
-            z-.19+Math.sin(i*43)*f*.67,(.085+.085*(i*.37%1))*(1-f*f),1-f*f,a+f*2);
+            z-.19+Math.sin(i*43)*f*.67,(.064+.054*(i*.37%1))*(1-f*f),1-f*f,a+f*2);
         }
       }
       stamped.count=n;stamped.visible=n>0;stamped.instanceMatrix.needsUpdate=n>0;

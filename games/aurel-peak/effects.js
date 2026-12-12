@@ -254,14 +254,14 @@
       const spring=Math.max(state.releaseLoad||0,state.drivePulse||0);
       const loading=clamp(carve*.54+(state.edgeLoad||0)*.54+spring*.46,0,1);
       const ice=state.ice||0,jet=state.gust||0;
-      const pressure=falls?1:Math.max(loading,skid,state.landingPulse||0)*(1-.55*ice);
+      const pressure=falls?.25+.37*state.fallContact:phase==='recover'?.18*(1-state.recoverProgress):Math.max(loading,skid,state.landingPulse||0)*(1-.55*ice);
       const outside=lean>=0?-1:1,rx=Math.cos(heading),rz=-Math.sin(heading);
       const dx=x-lastX,dz=z-lastZ,dist=Math.hypot(dx,dz);
       if(onSnow&&dt>0) {
         if(!grounded||dist>Math.max(1.5,speed*dt+1.3)){
           stamped=false;residue=emitted=seconds=0;lastX=x;lastZ=z;
         }
-        const width=falls?.46+Math.sin(state.tumblePhase*10)*.11:
+        const width=falls?.39+.13*state.fallContact:phase==='recover'?.17+.21*(1-state.recoverProgress):
           (.168-.041*carve+skid*.43+state.landingPulse*.13)*(1-.48*ice);
         const gap=Math.hypot(x-markX,z-markZ);
         if(!stamped)section(x,z,rx,rz,width,pressure,outside);
@@ -303,7 +303,7 @@
           }
         }
       } else if(!onSnow)stamped=false;
-      spraySheet(dt,state,onSnow,rx,rz,v,pressure,carve,skid);
+      spraySheet(dt,state,onSnow,rx,rz,v,pressure*(falls?.30:1),carve,skid);
       lastX=x;lastZ=z;grounded=onSnow;
       const drag=Math.exp(-3.9*dt),friction=Math.exp(-1.20*dt);
       let visible=0;
@@ -321,7 +321,7 @@
         const t=1-p.life/p.duration;
         const flash=p.flash?Math.max(0,1-5.2*Math.abs(.24-t)):0;
         const size=p.chip?p.size*(1+3.8*flash):p.size*(.44+1.39*t);
-        const opacity=(p.loose?smooth(0,.23,t)*(p.chip?.72:.28):p.chip?.94:.51)*smooth(.95,2.9,near)*smooth(0,.14,p.h)*
+        const opacity=(p.loose?smooth(0,.23,t)*(p.chip?.72:.28):p.chip?.88:falls?.26:.40)*smooth(.95,2.9,near)*smooth(0,.14,p.h)*
           (1-smooth(p.chip?.65:.22,1,t));
         centre.setXYZW(visible,p.x,y,p.z,size);
         velocity.setXYZW(visible,p.vx,p.vy,p.vz,p.chip?1:0);

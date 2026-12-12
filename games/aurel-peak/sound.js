@@ -111,6 +111,13 @@
       tone(880,880,.044,.25,.054,.17);
       if(big)tone(1175,1175,.036,.34,.102,-.1);
     }
+    function playRoll(beat,force,side){
+      if(!enabled||!ctx)return;
+      const p=side*.26,f=89+beat*12;
+      tone(f*1.6,f*.63,.135*force,.13,0,p);
+      tone(2.15*f,f,.033*force,.12,.026,p);
+      swish(1150+beat*109,255,.54*force,.24,.016,p);
+    }
     function playWhump(intensity=1){
       if(!enabled||!ctx)return;
       tone(109,38,.23*clamp(intensity),.20);
@@ -149,7 +156,7 @@
       // Fade one-shots too. A coin chime must not ring through mute.
       bus.gain.setTargetAtTime(on?.86:0,ctx.currentTime,.012);
     }
-    return {resume,setEnabled,get enabled(){return enabled;},playPop,playRelease,playCoin,playTrick,playStomp,playWhump,update};
+    return {resume,setEnabled,get enabled(){return enabled;},playPop,playRelease,playCoin,playTrick,playStomp,playWhump,playRoll,update};
   }
   globalThis.PeakAudio={create};
 })();

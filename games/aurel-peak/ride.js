@@ -13,6 +13,7 @@
     const totals={},sequence=[];let airPoints=0,rotation=null,grip=0,lock=null,exitSide=0,contactUntil=-Infinity,buffer=0;
     let queued=null,arcSide=0,arcLength=0,releaseWait=0,absorbTimer=0,absorbKey=false;
     let bufferedMove='',bufferTime=0,tapGrab=0,checkAir=0;
+    let startPitch=0,startSpin=0,startRoll=0,rollTime=0,rolls=0,beat=0;
     function title(parts){
       const spins=parts.filter(p=>p==='spin').length,flips=parts.filter(p=>p==='flip').length,corks=parts.length-spins-flips;
       return [spins?'Spin '+(spins*360)+'°':'',flips?(flips>1?flips+' flips':'Backflip'):'',corks?(corks>1?corks+' corks':'Cork 720°'):''].filter(Boolean).join(' + ');
@@ -27,7 +28,7 @@
       Object.assign(state,{mode:'intro',phase:'carve',x:0,z:0,y:height(0,0),groundY:height(0,0),heading:0,speed:0,vy:0,
         time:0,steer:0,lean:0,crouch:0,tucking:false,braking:false,brakeSlide:0,landingSquash:0,
         airTime:0,grabStyle:"method",scoredGrab:"",peakDrop:0,yaw:0,pitch:0,grabBlend:0,airPose:0,grabbed:false,bankSide:0,wallCarry:0,edgeLoad:0,releaseLoad:0,
-        tumblePhase:0,tumblePitch:0,tumbleRoll:0,tumbleSpin:0,recoverProgress:0,impact:0,landingPulse:0,airName:'',
+        tumblePhase:0,tumblePitch:0,fallSide:1,fallProgress:0,fallLift:0,fallTurns:0,fallContact:0,tumbleRoll:0,tumbleSpin:0,recoverProgress:0,impact:0,landingPulse:0,airName:'',
         ice:0,storm:0,gust:0,maneuver:'',corkRoll:0,remaining:0,nextMove:'',airLeft:Infinity,touchdown:0,landingETA:Infinity,absorb:0,drivePulse:0,popPower:0,turnRate:0});
       Object.assign(totals,{jumps:0,bestAir:0,clean:0,score:0,runTime:0});
       Object.assign(input,{side:0,tuck:false,brake:false,held:false,grab:false});
@@ -83,7 +84,7 @@
     // Treat a fresh press in the gold window as a landing, even if both
     // edges of a short tap arrive between two simulation frames.
     function press(){
-      if(input.held)return;
+      if(input.held||state.phase==='tumble'||state.phase==='recover')return;
       input.held=true;
       absorbKey=state.phase==='air' && state.landingETA<=pumpWindow;
       if(absorbKey)absorbTimer=pumpWindow+.07;
@@ -124,10 +125,59 @@
       state.absorb=state.touchdown=state.drivePulse=state.releaseLoad=state.edgeLoad=arcSide=arcLength=absorbTimer=buffer=0;
       state.landingETA=Infinity;
       state.phase='tumble';state.impact=clamp(strength,.2,1.5);
-      state.tumblePhase=0;state.tumblePitch=wrapped(state.pitch,tau);state.tumbleRoll=0;state.tumbleSpin=wrapped(state.yaw,tau);
-      state.speed=Math.max(8,state.speed*(.90-.17*state.impact));
+      startPitch=wrapped(state.pitch,tau);startSpin=wrapped(state.yaw,tau);startRoll=state.corkRoll;
+      state.tumblePhase=state.recoverProgress=state.fallProgress=state.fallLift=state.fallTurns=beat=0;
+      state.tumblePitch=startPitch;state.tumbleSpin=startSpin;state.tumbleRoll=startRoll;
+      state.fallSide=Math.sign(Math.abs(state.lean)>.12?state.lean:startSpin||Math.sin(-state.z*.41))||1;
+      state.landingPulse=state.landingSquash=state.turnRate=state.brakeSlide=0;
+      state.fallContact=1;
+      rolls=state.impact>1.13?5:state.impact>.61?4:3;
+      rollTime=.46*rolls+.12;
+      state.speed=Math.max(9,state.speed*(.94-.10*state.impact));
       clearMoves();state.corkRoll=state.remaining=0;state.maneuver='';
       rotation=null;state.airName='';state.grabBlend=0;emit('fall',label);
+    }
+    function wipeout(dt){
+      const p=state,side=p.fallSide;
+      p.lean=damp(p.lean,0,8,dt);
+      p.fallContact=damp(p.fallContact,0,11,dt);
+      if(p.phase==='tumble'){
+        p.tumblePhase+=dt;
+        const t=p.tumblePhase,duration=rollTime+.60;
+        const u=clamp((t-.10)/rollTime,0,1);
+        p.fallProgress=clamp(t/duration,0,1);
+        // A short snag, the rapid first impacts and a final laboured roll.
+        // The diminishing bounce is tied to the same phase as each thud.
+        const q=u+u*(1-u)*.36;
+        const rotation=rolls*q,turn=rotation%1;
+        const first=smooth(0,.34,u),slide=smooth(.77,1,u);
+        const wobble=Math.sin(rotation*tau+.8)*Math.sin(Math.PI*u);
+        p.fallTurns=rotation;
+        p.tumblePitch=startPitch*(1-first)+tau*rotation;
+        p.tumbleRoll=startRoll*(1-first)-side*(.31*first+.29*wobble+1.01*slide);
+        p.tumbleSpin=startSpin*(1-first)+side*(.29*Math.sin(Math.PI*u)+.13*wobble);
+        p.fallLift=4*turn*(1-turn)*(.10+.24*p.impact)*(1-.83*q);
+        p.heading=damp(p.heading,side*(.08+.075*wobble)*(1-slide),3.25,dt);
+        p.speed=damp(p.speed,slide?5.6:10,.86+slide*.60,dt);
+        if(rotation>=beat+1){
+          beat++;p.fallContact=1-.45*q;
+          emit('thud',{beat,strength:p.fallContact,side:side*(beat%2?1:-1)});
+        }
+        if(t>=duration){p.phase='recover';p.tumblePitch=p.tumbleSpin=p.fallLift=0;}
+      }else{
+        p.recoverProgress=clamp(p.recoverProgress+dt/.88,0,1);
+        const u=p.recoverProgress,up=smooth(.18,.77,u);
+        p.tumbleRoll=side*(-1.32*(1-up)+.105*Math.sin((u-.69)*19)*Math.sin(Math.PI*u));
+        p.tumblePitch=.16*Math.sin(Math.PI*u);
+        p.heading=damp(p.heading,p.steer*.55*up,3,dt);
+        p.speed=damp(p.speed,6+5*up,2,dt);
+        if(u-dt/.88<.60&&u>=.60)emit('shake');
+        if(u>=1){
+          p.phase='carve';p.landingSquash=.56;
+          p.tumblePitch=p.tumbleSpin=p.tumbleRoll=p.fallContact=p.fallProgress=0;
+          p.pitch=p.yaw=p.crouch=0;
+        }
+      }
     }
     function land(){
       const slopeV=slopeAt(state.x,state.z,state.heading)*state.speed;
@@ -285,19 +335,7 @@
           }
         }
         state.vy-=gravity*dt;state.y+=state.vy*dt;
-      }else{
-        state.heading=damp(state.heading,state.steer*.38,2.2,dt);state.lean=damp(state.lean,0,6,dt);
-        if(state.phase==='tumble'){
-          state.tumblePhase+=dt;state.tumblePitch-=(4.4+state.impact*3.3)*dt;state.tumbleRoll+=2.0*dt;
-          state.speed=damp(state.speed,10,1.0,dt);
-          if(state.tumblePhase>.36+state.impact*.67){state.phase='recover';state.recoverProgress=0;state.tumblePitch=wrapped(state.tumblePitch,tau);}
-        }else{
-          state.recoverProgress=clamp(state.recoverProgress+dt/.47,0,1);
-          state.tumblePitch=damp(state.tumblePitch,0,10,dt);state.tumbleRoll=damp(state.tumbleRoll,0,10,dt);
-          state.tumbleSpin=damp(state.tumbleSpin,0,11,dt);
-          if(state.recoverProgress>=1){state.phase='carve';state.landingSquash=.60;state.tumbleSpin=state.tumblePitch=state.tumbleRoll=0;}
-        }
-      }
+      }else wipeout(dt);
       // Carry momentum along the curved rim during a jump or recovery as well.
       if(edge>0&&side*(limit-state.heading)>0){
         state.heading=damp(state.heading,limit,3.7*edge,dt);

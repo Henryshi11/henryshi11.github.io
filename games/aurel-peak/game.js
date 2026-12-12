@@ -16,6 +16,7 @@
     const ride=Ride.create(mountain.contact,onEvent,mountain.clearance),{state,input,totals}=ride;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const descent=Endless.create(ride,onAward),{run}=descent,art=CoinArt.create(T,scene,reduced);
+    const pack=PeakPack.create(T,scene,cam,$('remark')),snowcoat=PeakCoat.create(T,scene,boarder);
     const view=Object.create(state);
     const coach=PeakCoach.create(ride),school=coach.training;
     const weather=PeakWeather.create(T,scene,cam,matchMedia('(pointer: coarse)').matches||reduced);
@@ -66,7 +67,7 @@
     syncView();
     const keys=new Set(),orbit={yaw:0,pitch:0,active:false,id:null,x:0,y:0,last:-10};
     const orient=new T.Vector3(),look=new T.Vector3(),camTarget=new T.Vector3();
-    let yaw=0,side=0,airCam=0,slopeCam=0,boostCam=0,ready=false,lastNow=0,accum=0,hudTime=0,toastUntil=0,boostUntil=0,pad=null,jumpPointer=null,grabPointer=null;
+    let wipeCam=0,yaw=0,side=0,airCam=0,slopeCam=0,boostCam=0,ready=false,lastNow=0,accum=0,hudTime=0,toastUntil=0,boostUntil=0,pad=null,jumpPointer=null,grabPointer=null;
     const charge=$('charge').firstElementChild;
     const glass=$('stormGlass');let mist=0;
     const wait=$('start'),profile=$('profile').querySelector('canvas'),graph=profile.getContext('2d');
@@ -98,7 +99,18 @@
       }
       if(kind==='brush'&&state.speed>2.8){const strength=Course.smooth(2.8,23,state.speed);
         powder(Math.round(2+7*strength),.30+.39*strength);audio.playWhump(.11+.15*strength);}
-      if(kind==='fall'){run.fallCount++;coach.result(null);powder(30,1.13);audio.playWhump(1);notice(data,'',1.10);}
+      if(kind==='fall'){
+        run.fallCount++;coach.result(null);powder(13,.84);audio.playWhump(.84);
+        notice('','',0);clearRewards();
+      }
+      if(kind==='thud'){
+        audio.playRoll(data.beat,data.strength,data.side);
+        powder(6+Math.round(data.strength*6),.52+data.strength*.28);
+      }
+      if(kind==='shake'){
+        effects.burst(state.x,state.y+.33*origin+.64,state.z+origin,9,.54,.64,0,-state.speed*.22);
+        audio.playWhump(.17);
+      }
       if(kind==='land'){
         coach.result(data);
         audio.playStomp(data.points>=230,data.pumped,data.impact);powder(Math.round(8+23*data.impact),.46+data.impact*.66);
@@ -108,7 +120,7 @@
     }
     function start(training=false){
       if(!ready||state.mode!=='intro'||!$('guide').hidden)return;
-      descent.reset(training);coach.reset(training);school.complete=false;
+      descent.reset(training);pack.reset();coach.reset(training);school.complete=false;
       clearRewards();
       $('runLabel').textContent=training?'Trick school':'Score';
       $('collection').hidden=training;
@@ -120,7 +132,7 @@
     }
     function practiceJump(){
       clearInput();coach.practice();readyTurn=0;
-      orbit.yaw=orbit.pitch=yaw=side=airCam=slopeCam=boostCam=boostUntil=toastUntil=accum=0;
+      wipeCam=orbit.yaw=orbit.pitch=yaw=side=airCam=slopeCam=boostCam=boostUntil=toastUntil=accum=0;
       title.textContent=detail.textContent='';
       syncView();effects.clearTrail(view.x,view.y,view.z);cameraStep(.016,true);
 
@@ -146,7 +158,7 @@
       school.complete=false;guide(false);clearInput();ride.reset();descent.reset();clearRewards();
       $('scoreboard').hidden=$('summit').hidden=$('result').hidden=true;
       document.body.dataset.mode='intro';showBest();
-      orbit.yaw=orbit.pitch=0;orbit.last=-10;yaw=side=airCam=slopeCam=boostCam=0;lastNow=accum=boostUntil=0;
+      wipeCam=orbit.yaw=orbit.pitch=0;orbit.last=-10;yaw=side=airCam=slopeCam=boostCam=0;lastNow=accum=boostUntil=0;
       coach.reset(false);readyTurn=-2.22;
       toastUntil=0;title.textContent=detail.textContent='';syncView();effects.clearTrail(view.x,view.y,view.z);
       cameraStep(.016,true);wait.focus({preventScroll:true});
@@ -173,7 +185,7 @@
     $('help').onclick=()=>guide($('guide').hidden);$('close').onclick=()=>guide(false);$('sound').onclick=sound;$('restart').onclick=()=>{guide(false);restart();};
     const captions=$('captions');
     function toggleCaptions(){const hidden=document.body.classList.toggle('quiet');
-      captions.setAttribute('aria-pressed',String(!hidden));captions.textContent=hidden?'Trick captions off':'Trick captions on';}
+      captions.setAttribute('aria-pressed',String(!hidden));captions.textContent=hidden?'Captions off':'Captions on';}
     captions.onclick=toggleCaptions;
     wait.onclick=()=>start();
     $('school').onclick=()=>start(true);
@@ -243,6 +255,8 @@
       const state=view;
       const gap=Math.max(0,state.y-state.groundY),intro=state.mode==='intro',air=state.phase==='air';
       if(!orbit.active&&!intro&&state.time-orbit.last>1.6){orbit.yaw=ease(orbit.yaw,0,2.3,dt);orbit.pitch=ease(orbit.pitch,0,2.3,dt);}
+      const down=state.phase==='tumble'||state.phase==='recover';
+      wipeCam=ease(wipeCam,down?1-Course.smooth(.56,1,state.recoverProgress):0,down?6:4,dt);
       const drift=air?Math.min(1,gap/2):0;airCam=ease(airCam,drift,air?4:6,dt);
       const forward=Course.smooth(6,38,state.speed),bend=Course.clamp(state.turnRate,-1.85,1.85);
       const impulse=reduced?0:Math.max(state.drivePulse,state.releaseLoad*.75);
@@ -254,10 +268,11 @@
       // Close the gap to the rider above the lip and widen out again
       // before contact. Never tighten the shot on a small hop.
       const focus=intro||reduced?0:airCam*Course.smooth(1.15,5.9,gap)*(1-.84*portrait);
-      const shoulder=intro?0:(-.76-airCam*.34-state.lean*.47)*(1-(school.active?.74:.33)*portrait);
+      const shoulder=intro?0:(-.86-airCam*.21-state.lean*.34-wipeCam*.63)*(1-(school.active?.74:.37)*portrait);
       side=snap?shoulder:ease(side,shoulder,5.3,dt);
-      const a=yaw+orbit.yaw, d=(intro?2.94+portrait*1.28:2.64)+state.speed*.013+airCam*.35+boostCam*.18-focus*(.65+.018*state.speed);
-      const offsetY=(intro?1.04:1.52)+airCam*.50-focus*.68+orbit.pitch*d-(reduced?0:state.landingPulse*.28+forward*.20+boostCam*.09);
+      const a=yaw+orbit.yaw;
+      const d=(intro?2.94+portrait*1.28:3.33+.14*portrait)+state.speed*.013+airCam*.35+boostCam*.18-focus*(.48+.009*state.speed)+wipeCam*.63;
+      const offsetY=(intro?1.04:1.99)+airCam*.49-focus*.53+orbit.pitch*d-(reduced?0:state.landingPulse*.16+forward*.17+boostCam*.09)+wipeCam*.82;
       camTarget.set(state.x+Math.sin(a)*d+Math.cos(a)*side,state.y+offsetY,state.z+Math.cos(a)*d-Math.sin(a)*side);
       camTarget.y=Math.max(camTarget.y,localSnow(camTarget.x,camTarget.z)+.64);
       // Integrate a moving camera target instead of a stationary endpoint so
@@ -267,10 +282,18 @@
         const r=13.5*dt,e=Math.exp(-r),u=(1-e)/r;
         cam.position.multiplyScalar(e).addScaledVector(prevTarget,u-e).addScaledVector(camTarget,1-u);
         cam.position.y=Math.max(cam.position.y,localSnow(cam.position.x,cam.position.z)+.53);
+        // Clear the crest between the lens and the rider during a low roll.
+        if(wipeCam>.1){
+          for(let i=1;i<=5;i++){
+            const t=i/6,x=state.x+t*(cam.position.x-state.x),z=state.z+t*(cam.position.z-state.z);
+            const floor=localSnow(x,z)+.21;
+            cam.position.y=Math.max(cam.position.y,state.y+.19+(floor-state.y-.19)/t);
+          }
+        }
       }
       prevTarget.copy(camTarget);
       const compact=1-Course.smooth(540,835,innerHeight);
-      const lead=intro?2.7:3.05+forward*.46, lookY=state.y+(intro?.54-(1.07+.65*compact)*portrait:.67-.40*portrait)+slopeCam-airCam*.23-(reduced?0:state.landingPulse*.17);
+      const lead=intro?2.7:3.48+forward*.53, lookY=state.y+(intro?.54-(1.07+.65*compact)*portrait:.88-.23*portrait)+slopeCam-airCam*.19-.42*wipeCam-(reduced?0:state.landingPulse*.17);
       const framing=intro?-1.78+1.65*portrait:side*((1-portrait)*.21-portrait*(school.active?.98:.55)*lead/d);
       look.set(state.x-Math.sin(a)*lead+Math.cos(a)*framing,lookY-orbit.pitch*2,state.z-Math.cos(a)*lead-Math.sin(a)*framing);
       cam.lookAt(look);cam.rotateZ(reduced?0:state.lean*.062-bend*.008);
@@ -312,7 +335,9 @@
         sampleInput();accum+=simDt;
         while(accum>=1/120&&!school.complete){
           PeakWeather.climate(-state.z,state);
-          descent.tick(1/120);accum-=1/120;
+          descent.tick(1/120);
+          if(!school.active)pack.tick(1/120,state);
+          accum-=1/120;
         }
         readyTurn=ease(readyTurn,0,6.2,dt);
         if(school.active){
@@ -325,12 +350,14 @@
       const dusk=.5-.5*Math.cos(Math.PI*Math.max(0,-state.z)/1152);
       mountain.updateGround(state.z,origin,dusk,state.storm);Course.normal(state.x,state.z,orient);
       boarder.update(simDt,view,orient);cameraStep(dt);
+      snowcoat(state,origin);
       sky.update(cam.position,state.time,-state.z,dusk,state.storm);
       weather(state,active?simDt:0,origin);
       const haze=state.storm*state.storm;
       if(Math.abs(haze-mist)>.018||(!haze&&mist)){mist=haze;glass.style.opacity=mist.toFixed(2);}
       sun.intensity=2-1.28*state.storm;sun.color.copy(sunlit).lerp(coldTone,state.storm);
       art.update(state,descent.coins,origin,state.mode==='ride'&&!school.active);
+      pack.render(active?simDt:0,state,origin,state.mode==='ride'&&!school.active,!active||document.body.classList.contains('quiet'));
       updateRewards();
       effects.update(active?simDt:0,view,cam.position,cam.quaternion,dusk);audio.update(state,active&&!school.complete);
       coach.update(active&&!school.complete);

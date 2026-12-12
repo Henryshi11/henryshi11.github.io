@@ -51,6 +51,7 @@
       if(!training.active)return;
       training.elapsed+=dt;
       if(!training.delay)return;
+      if(s.phase==='tumble'||s.phase==='recover'){training.delay=.50;return;}
       training.delay=Math.max(0,training.delay-dt);
       if(training.delay)return;
       if(training.ok)training.index++;
@@ -92,12 +93,12 @@
         }
       }
       set($('jumpLabel'),air?'Land':'Jump');
-      if(school&&training.delay>0){
+      if(s.phase==='tumble'||s.phase==='recover'){
+        coach.hidden=true;
+      }else if(school&&training.delay>0){
         hint(training.ok?'✓':'Retry',training.ok?(training.index===moves.length-1?'All six landed':'Landed · next jump'):'Same jump again',training.ok?'ready':'hold');
       }else if(!school&&!hints&&!pumping){coach.hidden=true;}
-      else if(s.phase==='tumble'||s.phase==='recover'){
-        hint('Recovering','Ride resumes automatically','hold');
-      }else if(pumping){
+      else if(pumping){
         hint(jump, s.absorb>.2?'Landing set':timed?'Tap now for a boost':'Tap when gold',timed?'gold':'');
       }else if(school){
         if(!air)hint(key(move),move[0]==='boost'?'Watch for gold on descent':'Auto jump · get ready');
