@@ -38,7 +38,7 @@ window.portfolioCatalog = {
     },
     {
       id: "snowboard", title: "Aurel Peak", categories: ["games"], stage: "browser",
-      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=ride9",
+      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=glass10",
       gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4?v=drift7",
       previewTitle: "Watch the descent",
       action: "Start riding",

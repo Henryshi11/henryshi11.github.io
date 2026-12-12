@@ -1,79 +1,58 @@
-/* Embossed alpine coins. Render every visible pickup in a single instanced
-   batch, plus a shared snow contact pass and a small pool of glints. */
+/* One surface per coin. The gold rim, compass and glass share a single
+   alpha sample, so overlapping faces never fill the centre back in. */
 (() => {
   'use strict';
-  const radius=.37, limit=64;
-  function die(T){
-    const pos=[],colors=[],color=new T.Color();
-    const p=(i,r,z,n=40)=>[r*Math.cos(i*2*Math.PI/n),r*Math.sin(i*2*Math.PI/n),z];
-    function tri(a,b,c,col){
-      pos.push(...a,...b,...c);color.set(col);
-      for(let j=0;j<3;j++)colors.push(color.r,color.g,color.b);
-    }
-    const bronze=0x994112,copper=0xdb6606,sun=0xffba09,light=0xffed76,white=0xfffee0;
-    function band(r0,z0,r1,z1,palette){
-      for(let i=0;i<40;i++){
-        const a=p(i,r0,z0),b=p(i,r1,z1),c=p(i+1,r1,z1),d=p(i+1,r0,z0);
-        const hue=palette[i%palette.length];
-        tri(a,b,c,hue);tri(a,c,d,hue);
-      }
-    }
-    band(1,.095,1,-.095,[bronze,copper,sun,copper]);
-    for(const face of [-1,1]){
-      const depth=z=>z*face;
-      band(.94,depth(.17),1,depth(.095),[copper]);
-      band(.81,depth(.17),.94,depth(.17),[light]);
-      band(.76,depth(.115),.81,depth(.17),[bronze]);
-      for(let i=0;i<40;i++)tri([0,0,depth(.115)],p(i,.76,depth(.115)),p(i+1,.76,depth(.115)),sun);
-      // Eight-arm compass rose. Paired light and dark facets keep the
-      // stamped symbol distinct even when the coin is only 20 px across.
-      const tip=(i,z,k=1)=>p(i,(i%2?.27:i%4?.48:.66)*k,depth(z),16);
-      const facets=[white,white,light,white,light,sun,copper,light,copper,copper,copper,sun,sun,light,light,light];
-      for(let i=0;i<16;i++){
-        const a=tip(i,.148),b=tip(i+1,.148);
-        tri([0,0,depth(.29)],a,b,facets[i]);
-        tri(a,b,tip(i,.119,1.17),bronze);
-        tri(b,tip(i+1,.119,1.17),tip(i,.119,1.17),bronze);
-      }
-      for(let i=0;i<4;i++)tri(p(i+.5,.59,depth(.126),4),p(i+.44,.69,depth(.126),4),p(i+.56,.69,depth(.126),4),white);
-    }
-    const g=new T.BufferGeometry();
-    g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
-    g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-    return g;
-  }
+  const radius=.37,limit=64;
   function create(T,scene,reduced){
-    const metal=new T.ShaderMaterial({
-      vertexColors:true,side:T.DoubleSide,transparent:true,forceSinglePass:true,depthWrite:true,
+    const glass=new T.ShaderMaterial({
+      side:T.DoubleSide,transparent:true,forceSinglePass:true,depthWrite:false,
       vertexShader:`
-        varying vec3 gold;
-        varying float opacity;
-        varying vec2 reflection;
+        varying vec2 disc;
+        varying float roll;
+        varying float distanceFade;
         void main(){
-          vec4 world=instanceMatrix*vec4(position,1.);
-          float roll=instanceMatrix[2].x;
-          float band=position.x*.58+position.y*.82;
-          float rim=smoothstep(.78,.81,length(position.xy));
-          float sun=clamp(.51+.46*position.y-.31*position.x-.32*roll,0.,1.);
-          gold=color*mix(vec3(.87,.57,.28),vec3(1.32,1.18,1.03),sun);
-          reflection=vec2(band-2.5*roll,(.24+rim*.62)*color.r);
-          gold+=vec3(.19,.25,.28)*rim*pow(sun,4.)*color.g;
-          vec4 eye=modelViewMatrix*world;
-          // Leave room to read the next obstacle through a near coin.
-          opacity=mix(.13,.97,smoothstep(3.8,11.,-eye.z));
+          disc=position.xy;
+          roll=instanceMatrix[2].x;
+          vec4 eye=modelViewMatrix*instanceMatrix*vec4(position,1.);
+          distanceFade=.58+.42*smoothstep(3.,12.,-eye.z);
           gl_Position=projectionMatrix*eye;
         }`,
       fragmentShader:`
-        varying vec3 gold;
-        varying float opacity;
-        varying vec2 reflection;
+        varying vec2 disc;
+        varying float roll;
+        varying float distanceFade;
         void main(){
-          float shine=1.-smoothstep(0.,.26,abs(reflection.x));
-          gl_FragColor=vec4(gold+vec3(1.,.73,.28)*shine*reflection.y,opacity);
+          float r=length(disc);
+          float aa=clamp(.56*fwidth(r),.003,.14);
+          float trim=smoothstep(.825-aa,.825+aa,r);
+          float bevel=smoothstep(.89-aa,.89+aa,r)*(1.-smoothstep(.959-aa,.959+aa,r));
+          vec3 amber=vec3(.87,.32,.008);
+          vec3 copper=vec3(.50,.126,.001);
+          vec3 sun=vec3(1.,.74,.134);
+          float sweep=1.-smoothstep(0.,.17,abs(dot(disc,vec2(.58,.82))-2.5*roll));
+          float light=clamp(.54+.47*disc.y-.35*disc.x-.3*roll,0.,1.);
+          vec3 rim=mix(copper,mix(amber,sun,light),bevel);
+          rim+=vec3(.4,.38,.31)*sweep*bevel;
+          // Fold each octant onto the two edges of a compass point.
+          vec2 a=abs(disc);
+          vec2 q=vec2(max(a.x,a.y),min(a.x,a.y));
+          float d=min(dot(q,vec2(.194,.981))-.13,dot(q,vec2(.886,-.464))-.144);
+          float edgeAA=clamp(.54*fwidth(d),.004,.11);
+          float star=1.-smoothstep(-edgeAA,edgeAA,d);
+          float outline=1.-smoothstep(.009,.032+edgeAA,abs(d));
+          float facet=step(.0,disc.x*disc.y*(a.x-a.y));
+          vec3 emblem=mix(mix(amber,sun,facet),copper,outline);
+          vec3 tint=mix(amber,emblem,star);
+          // Preserve the view of ramps, terrain and skiers at every distance.
+          float coverage=mix(.086+.035*sweep,.24+.08*facet,star);
+          coverage=mix(coverage,.48,outline);
+          coverage=mix(coverage,.65-.08*bevel,trim);
+          gl_FragColor=vec4(mix(tint,rim,trim),coverage*distanceFade);
           #include <colorspace_fragment>
         }`
     });
-    const stamped=new T.InstancedMesh(die(T),metal,limit);
+    const stamped=new T.InstancedMesh(new T.CircleGeometry(1,48),glass,limit);
+    stamped.renderOrder=4;
     const contact=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({
       transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
       vertexShader:`
@@ -86,7 +65,7 @@
         varying vec2 coord;
         void main(){
           float a=max(0.,1.-dot(coord,coord));
-          gl_FragColor=vec4(.19,.31,.52,a*a*.34);
+          gl_FragColor=vec4(.19,.31,.52,a*a*.17);
         }`
     }),limit);
     for(const obj of [contact,stamped]){
@@ -154,7 +133,7 @@
           const flash=Math.pow(Math.max(0,Math.cos(phase-.24)),8);
           if(flash>.03&&d>3.5){
             hit.set(.59,.72,.23).applyMatrix4(obj.matrix);
-            glint(hit.x,hit.y,hit.z,r*(.45+flash*.9),flash*Course.smooth(3,8,d),.19);
+            glint(hit.x,hit.y,hit.z,r*(.35+flash*.64),.42*flash*Course.smooth(3,8,d),.19);
           }
         }
         if(d>46)continue;
