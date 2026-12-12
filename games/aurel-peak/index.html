@@ -7,7 +7,8 @@
   <meta name="description" content="Ride an endless mountain through powder and snowstorms. Collect coins, spin, flip and grab your board on the way down.">
   <title>Aurel Peak · Snowboarding</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173143'/%3E%3Cpath d='M3 23L13 7L23 23ZM18 15L22 9L30 23H23' stroke='%23ffd084' fill='none' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=ride9">
+  <link rel="stylesheet" href="style.css?v=gems11">
+  <link rel="stylesheet" href="treasure.css?v=gems11">
 </head>
 <body data-mode="intro">
 <main>
@@ -17,6 +18,12 @@
     <button class="primary" id="start" disabled>Start riding</button>
   </div>
   <div id="pace"><strong id="speed">0</strong> km/h</div>
+  <aside id="gems" aria-label="Collection"></aside>
+  <div id="promotion" hidden aria-hidden="true">
+    <canvas width="640" height="640"></canvas>
+    <div id="prize"></div>
+    <div id="exchange"></div>
+  </div>
   <div id="remark" hidden><b></b><span></span></div>
   <div id="rewards" aria-hidden="true"></div>
   <aside id="moves" aria-label="Air tricks">
@@ -49,15 +56,17 @@
 <script src="rider-shadow.js?v=ride9"></script>
 <script src="boarder.js?v=ride9"></script>
 <script src="effects.js?v=ride9"></script>
-<script src="sound.js?v=ride9"></script>
+<script src="sound.js?v=gems11"></script>
 <script src="ride.js?v=ride9"></script>
-<script src="endless.js?v=ride9"></script>
+<script src="endless.js?v=gems11"></script>
+<script src="jewels.js?v=gems11"></script>
+<script src="treasure.js?v=gems11"></script>
 <script src="coin-art.js?v=glass10"></script>
 <script src="atmosphere.js?v=ride9"></script>
 <script src="coach.js?v=ride9"></script>
 <script src="skier.js?v=ride9"></script>
 <script src="pack.js?v=ride9"></script>
 <script src="snowcoat.js?v=ride9"></script>
-<script src="game.js?v=ride9"></script>
+<script src="game.js?v=gems11"></script>
 </body>
 </html>

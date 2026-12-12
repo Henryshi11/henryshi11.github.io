@@ -15,6 +15,7 @@
     const boarder=PeakBoarder.create(T,scene,localSnow),effects=PeakEffects.create(T,scene,localSnow),audio=PeakAudio.create();
     const ride=Ride.create(mountain.contact,onEvent,mountain.clearance),{state,input}=ride;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const treasure=PeakTreasure.create(audio,reduced);
     const descent=Endless.create(ride,onAward),{run}=descent,art=CoinArt.create(T,scene,reduced);
     const pack=PeakPack.create(T,scene,cam,$('remark')),snowcoat=PeakCoat.create(T,scene,boarder);
     const view=Object.create(state);
@@ -30,8 +31,8 @@
       const coin=!!data.coin,el=document.createElement('div');
       el.className=coin?'coin-pop':'move-pop';
       const value=document.createElement('b');
-      value.textContent='+'+data.points;
-      el.append(value);
+      value.textContent='+'+data.amount;
+      el.append(PeakJewels.icon(0),value);
       const lane=coin?'coin':'move';
       for(const old of popups)if(old.lane===lane){
         old.offset+=coin?1.02:1.26;
@@ -70,9 +71,13 @@
     let mist=0;
     function powder(count,intensity){effects.burst(state.x,state.y+.33*origin+.05,state.z+origin,count,intensity,.90,-Math.sin(state.heading)*state.speed*.40,-Math.cos(state.heading)*state.speed*.40);}
     function onAward(data){
+      // Only completed moves reach this callback. A missed rotation earns nothing.
+      data.amount=data.coin?1:20;
+      const tier=treasure.add(data.amount,state.time);
       if(data.coin){
-        art.collect(data.coin);audio.playCoin(data.note);
-      }else if(data.kind!=='boost')audio.playTrick(data.points>=300);
+        art.collect(data.coin);
+        if(!tier)audio.playCoin(data.note);
+      }else if(!tier&&data.kind!=='boost')audio.playTrick(data.points>=300);
       floatScore(data);
     }
     function onEvent(kind,data){
@@ -103,6 +108,7 @@
     function start(){
       if(!ready||state.mode!=='intro')return;
       descent.reset();pack.reset();clearRewards();ride.start();
+      treasure.start();
       updateSpeed();document.body.dataset.mode='ride';audio.resume();
       canvas.focus({preventScroll:true});
     }
@@ -234,7 +240,9 @@
       look.set(state.x-Math.sin(a)*lead+Math.cos(a)*framing,lookY-orbit.pitch*2,state.z-Math.cos(a)*lead-Math.sin(a)*framing);
       cam.lookAt(look);cam.rotateZ(reduced?0:state.lean*.062-bend*.008);
       const fov=51+(intro?5:reduced?6:1+10*Course.smooth(12,40,state.speed)+airCam*1.7+boostCam*4.4-focus*4.2);
-      cam.fov=snap?fov:ease(cam.fov,fov,boostCam>.12?9:4.8,dt);cam.updateProjectionMatrix();
+      cam.fov=snap?fov:ease(cam.fov,fov,boostCam>.12?9:4.8,dt);
+      if(!intro)treasure.kick(cam,state.time);
+      cam.updateProjectionMatrix();
     }
     function resize(){
       const pixelBudget=document.body.classList.contains('touch')?1230000:2050000;
@@ -270,7 +278,7 @@
       pack.render(active?dt:0,state,origin,state.mode==='ride',!active||document.body.classList.contains('quiet'));
       updateRewards();
       effects.update(active?dt:0,view,cam.position,cam.quaternion,dusk);audio.update(state,active&&!document.hidden);
-      if(active){updateSpeed();coach.update();}
+      if(active){updateSpeed();coach.update();treasure.update(state.time);}
       renderer.render(scene,cam);requestAnimationFrame(frame);
     }
     sky.ready.then(()=>{ready=true;wait.disabled=false;});

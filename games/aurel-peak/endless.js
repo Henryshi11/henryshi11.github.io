@@ -34,20 +34,20 @@
         const vy=Math.max(1.8,v*slope)+3.3;
         // Preview the neutral takeoff, then tune the arc once at the lip.
         // Each coin remains fixed laterally, so steering and gusts matter.
-        for(let d=7;d<=35;d+=7){
+        for(let d=10;d<=34;d+=12){
           const t=d/v,at=lip.s+d;
           coins.push({s:at,x,y:Math.max(height(x,-at),h+(vy-8.75*t)*t)+1.07,lip:lip.s,taken:false});
         }
         // Space the runs into short phrases, with a clear patch on landing.
-        const end=next.s-40,start=lip.s+82;
+        const end=next.s-48,start=lip.s+82;
         if(end>=start){
-          const groups=Math.max(1,Math.ceil((end-start)/58));
-          const room=(end-start)/groups;
+          const groups=Math.max(1,Math.ceil((end-start)/68)),room=(end-start)/groups;
           for(let j=0;j<groups;j++){
-            for(let d=0;d<=Math.min(35,room);d+=7)ground(start+j*room+d);
+            const length=Math.min(36,room-(j<groups-1?12:0));
+            for(let d=0;d<=length;d+=12)ground(start+j*room+d);
           }
         }
-        for(let d=28;d>=7;d-=7)ground(next.s-d);
+        for(let d=30;d>=6;d-=12)ground(next.s-d);
       }
       index++;
     }
@@ -56,8 +56,8 @@
       coins.length=0;index=0;
       Object.assign(run,{score:0,count:0,trickPoints:0,fallCount:0,notes:0});
       if(training)return;
-      for(let d=18;d<=53;d+=7)ground(d);
-      for(let d=74;d<=95;d+=7)ground(d);
+      for(let d=18;d<=54;d+=12)ground(d);
+      for(let d=72;d<=96;d+=12)ground(d);
       extend();
     }
     function takeoff(){

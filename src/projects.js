@@ -38,11 +38,11 @@ window.portfolioCatalog = {
     },
     {
       id: "snowboard", title: "Aurel Peak", categories: ["games"], stage: "browser",
-      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=glass10",
-      gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4?v=glass10",
+      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=gems11",
+      gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4?v=gems11",
       previewTitle: "Watch the descent",
       action: "Start riding",
-      summary: "Chase six skiers down an endless mountain. Collect coins, land aerial tricks and try to keep up when the snow starts blowing."
+      summary: "Race six skiers through shifting weather. Earn 20 coins per trick and turn coins into diamonds, crowns and rarer treasures."
     },
     {
       id: "teris", title: "Teris Tower Defense", categories: ["games"], stage: "ios",

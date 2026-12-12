@@ -105,6 +105,51 @@
       tone(f*2.04,f*2,.022,.19,.023,.15);
       tone(f*3.05,f*3,.009,.066,0,-.13);
     }
+    // Slightly inharmonic overtones die out before the crystal's pitched tail.
+    function crystal(hz,level,delay,pan,length){
+      tone(hz*1.006,hz,level,length,delay,pan);
+      tone(hz*2.63,hz*2.60,level*.30,length*.31,delay+.001,-pan);
+      tone(hz*4.17,hz*4.13,level*.12,.092,delay,pan);
+    }
+    let nextChime=0;
+    function playMerge(tier){
+      if(!enabled||!ctx||!(tier>=1))return;
+      const now=ctx.currentTime;
+      if(tier===1){
+        // A single trick may bank multiple diamonds on the same frame.
+        if(now<nextChime)return;
+        nextChime=now+.10;
+        crystal(1175,.082,0,-.24,.26);
+        crystal(1760,.068,.054,.24,.42);
+        return;
+      }
+      nextChime=now+.36;
+      // A stereo intake meets the crest as it strikes at 80 ms.
+      const hit=.080,t=now+hit;
+      swish(390,4400,.52,.081,.058,-.84);
+      swish(510,5200,.46,.075,.052,.84,.007);
+      const drum=ctx.createOscillator(),g=ctx.createGain();
+      drum.frequency.setValueAtTime(228,t);
+      drum.frequency.exponentialRampToValueAtTime(81,t+.034);
+      drum.frequency.exponentialRampToValueAtTime(48,t+.245);
+      curve(g,t,.49,.0013,.48);
+      drum.connect(g);route(g);drum.start(t);drum.stop(t+.525);
+      // A higher, short knock keeps the accent audible on phone speakers.
+      tone(337,143,.18,.108,hit);
+      swish(6100,900,.85,.186,.002,-.19,hit);
+      swish(3250,580,.65,.284,.003,.27,hit+.004);
+      crystal(587.33,.104,hit,-.15,.96);
+      crystal(1174.66,.066,hit+.012,.26,.78);
+      crystal(1760,.048,hit+.087,-.31,.92);
+      tone(880,880,.041,1.17,hit+.094,.38);
+      // The rarest tiers extend the same chord progressively up the register.
+      if(tier>=3)crystal(740,.064,hit+.163,-.46,1.20);
+      if(tier>=4)crystal(1174.66,.058,hit+.243,.49,1.26);
+      if(tier>=5){
+        crystal(2349.32,.041,hit+.333,-.28,1.25);
+        tone(293.66,293.66,.064,1.47,hit+.336,.19);
+      }
+    }
     function playTrick(big){
       if(!enabled||!ctx)return;
       tone(587,587,.046,.21);
@@ -156,7 +201,7 @@
       // Fade one-shots too. A coin chime must not ring through mute.
       bus.gain.setTargetAtTime(on?.86:0,ctx.currentTime,.012);
     }
-    return {resume,setEnabled,get enabled(){return enabled;},playPop,playRelease,playCoin,playTrick,playStomp,playWhump,playRoll,update};
+    return {resume,setEnabled,get enabled(){return enabled;},playPop,playRelease,playCoin,playMerge,playTrick,playStomp,playWhump,playRoll,update};
   }
   globalThis.PeakAudio={create};
 })();
