@@ -8,7 +8,7 @@
   const centerSlope=s=>10/132*Math.cos(s/132)-5/68*Math.cos(s/68)+5/291*Math.cos(s/291);
   const opening=[
     [102,0,14,25,6.4,3,'First light'],[278,-7,14,30,8.6,4,'Choir loft'],
-    [444,15,15,32,10,6,'Aqueduct drop'],[641,-9,24,35,10.6,7,'Halo gap'],
+    [444,15,15,32,10,6,'Aqueduct drop'],[641,-9,24,35,10.6,7,'Wind gap'],
     [842,-17,15,29,8.2,4,'Silver birch'],[1024,1,20,34,10.4,6,'Wind lip']
   ];
   const names=['Blue Hour Bowl','Larch Traverse','Windward Cirque','Ivory Pass','Cloud Shelf','Sun Cup Glade','Silver Moraine'];
@@ -75,7 +75,7 @@
     const start=id*span,rng=random(Math.imul(id+417,45481)),jumps=[],banks=[],ice=[],snow=[];
     let name='';
     if(id>=0){
-      name=id<3?['Crown Ridge','Halo Gap','Silver Glade'][id]:names[(id+Math.floor(rng()*5))%names.length];
+      name=id<3?['Crown Ridge','Wind Gap','Silver Glade'][id]:names[(id+Math.floor(rng()*5))%names.length];
       if(id<3){
         for(const [s,x,w,run,rise,cut,n] of opening)if(Math.floor(s/span)===id)jumps.push({s,x,w,run,rise,cut,name:n});
         if(id===0)banks.push({start:27,end:153,side:1,offset:8,width:12.5,h:7.2,phase:rng()*2});
@@ -184,7 +184,21 @@
     const e=.45,r=row(-z);
     return out.set(elevation(x-e,r)-elevation(x+e,r),2*e,height(x,z-e)-height(x,z+e)).normalize();
   }
+  // Connect consecutive takeoffs, leaving the first stretch after each lip
+  // straight for the jump. Markers and trees respect the same coin line.
+  function line(s){
+    if(s<=opening[0][0])return 0;
+    const id=Math.floor(s/span),pair=section(id).jumps;
+    const next=pair.findIndex(j=>j.s>s);
+    const a=next===0?section(id-1).jumps[1]:pair[next===1?0:1];
+    const b=next<0?section(id+1).jumps[0]:pair[next];
+    const len=b.s-a.s,u=smooth(a.s+Math.min(len*.32,45),b.s-Math.min(len*.15,24),s);
+    // Bend the longer traverses back into the open snow before the next jump.
+    const arc=clamp((len-146)/90,0,1)*.55*Math.sin(Math.PI*u);
+    return (a.x+(b.x-a.x)*u)*(1-arc)+center(s)*arc;
+  }
   function reserved(x,s){
+    if(s>=0&&Math.abs(x-line(s))<6)return true;
     const {jumps,banks}=section(Math.floor(s/span));
     if(jumps.some(l=>Math.abs(x-l.x)<l.w+5&&s>l.s-l.run-6&&s<l.s+63))return true;
     // Paired walls curve across the natural fall line. Keep the trough
@@ -195,6 +209,6 @@
       return d>(b.phase===undefined?-b.offset-2:-4)&&d<b.width*1.85+3;
     });
   }
-  globalThis.Course={span,center,centerSlope,row,elevation,height,normal,section,bankAt,reserved,zone,surface,
+  globalThis.Course={span,center,centerSlope,row,elevation,height,normal,section,bankAt,reserved,line,zone,surface,
     lipCrossed,clamp,smooth,random};
 })();

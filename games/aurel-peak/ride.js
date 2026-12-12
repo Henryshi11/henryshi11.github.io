@@ -5,14 +5,23 @@
   const tau=Math.PI*2,pumpWindow=.32,cueTime=.90;
   const wrapped=(v,period)=>v-period*Math.round(v/period);
   const durations={spin:.94,flip:1.10,cork:1.33};
+  // Score at the animation's completion frame, never on a key press.
+  const rewards={method:100,nose:150,spin:250,flip:300,cork:500,boost:50};
+  const moveNames={method:'Method grab',nose:'Nose grab',spin:'Spin 360°',flip:'Backflip',cork:'Cork 720°',boost:'Landing boost'};
   function makeRide(contact,emit,clearance){
     const state={},input={side:0,tuck:false,brake:false,held:false,grab:false};
-    const totals={},sequence=[];let rotation=null,grip=0,lock=null,exitSide=0,contactUntil=-Infinity,buffer=0;
+    const totals={},sequence=[];let airPoints=0,rotation=null,grip=0,lock=null,exitSide=0,contactUntil=-Infinity,buffer=0;
     let queued=null,arcSide=0,arcLength=0,releaseWait=0,absorbTimer=0,absorbKey=false;
     let bufferedMove='',bufferTime=0,tapGrab=0,checkAir=0;
     function title(parts){
       const spins=parts.filter(p=>p==='spin').length,flips=parts.filter(p=>p==='flip').length,corks=parts.length-spins-flips;
       return [spins?'Spin '+(spins*360)+'°':'',flips?(flips>1?flips+' flips':'Backflip'):'',corks?(corks>1?corks+' corks':'Cork 720°'):''].filter(Boolean).join(' + ');
+    }
+    function award(kind){
+      const points=rewards[kind];
+      airPoints+=points;
+      totals.score+=points;
+      emit('award',{kind,label:moveNames[kind],points});
     }
     function reset(){
       Object.assign(state,{mode:'intro',phase:'carve',x:0,z:0,y:height(0,0),groundY:height(0,0),heading:0,speed:0,vy:0,
@@ -22,7 +31,7 @@
         ice:0,storm:0,gust:0,maneuver:'',corkRoll:0,remaining:0,nextMove:'',airLeft:Infinity,touchdown:0,landingETA:Infinity,absorb:0,drivePulse:0,popPower:0,turnRate:0});
       Object.assign(totals,{jumps:0,bestAir:0,clean:0,score:0,runTime:0});
       Object.assign(input,{side:0,tuck:false,brake:false,held:false,grab:false});
-      rotation=null;grip=0;lock=null;exitSide=0;contactUntil=-Infinity;buffer=0;queued=null;sequence.length=0;
+      airPoints=0;rotation=null;grip=0;lock=null;exitSide=0;contactUntil=-Infinity;buffer=0;queued=null;sequence.length=0;
       arcSide=arcLength=releaseWait=absorbTimer=0;absorbKey=false;clearMoves();
     }
     function clearMoves(){
@@ -30,7 +39,7 @@
     }
     function start(){if(state.mode==='intro'){state.mode='ride';state.speed=14;}}
     function launch(vertical,lip){
-      state.popPower=state.crouch;
+      airPoints=0;state.popPower=state.crouch;
       state.airPose=state.absorb=state.touchdown=absorbTimer=arcSide=arcLength=state.edgeLoad=0;
       state.landingETA=Infinity;
       state.phase='air';state.bankSide=0;state.wallCarry=0;state.airTime=0;state.peakDrop=0;state.yaw=0;state.pitch=0;
@@ -138,11 +147,11 @@
       state.touchdown=state.absorb=absorbTimer=state.airPose=0;state.landingETA=Infinity;
       state.drivePulse=pumped?1:0;
       state.speed=clamp(state.speed*(sketch?.89:1)+(sketch?0:.8),0,40);
-      const completed=rotation&&rotation.t/rotation.length>.83?[...sequence,rotation.kind]:sequence;
+      const completed=sequence;
       const style=[title(completed),state.grabbed?state.scoredGrab:''].filter(Boolean).join(' + ');
-      const variety=(completed.includes('spin')&&completed.includes('flip')?150:0)+completed.filter(k=>k==='cork').length*125;
-      const points=sketch?0:Math.round((state.airTime*45+completed.length*230+variety+(state.grabbed?140:0)+(pumped?100:0))/5)*5;
-      totals.score+=points;if(!sketch)totals.clean++;
+      if(pumped)award('boost');
+      const points=sketch?0:airPoints;
+      if(!sketch)totals.clean++;
       emit('land',{moves:completed.slice(),grab:state.grabbed?state.grabStyle:'',label:sketch?'Slid it out':style||(pumped?'Soft landing':'Clean landing'),air:state.airTime,points,pumped,impact:state.landingPulse});
       state.yaw=0;state.pitch=0;state.grabBlend=0;state.wallCarry=0;state.bankSide=0;rotation=null;
       clearMoves();state.corkRoll=state.remaining=0;state.maneuver='';
@@ -252,11 +261,11 @@
         const reaching=input.grab||tapGrab>0;
         state.grabBlend=damp(state.grabBlend,reaching?1:0,reaching?9:13,dt);
         if(reaching){
-          if(grip===0)state.grabStyle=input.tuck?'nose':'method';
+          if(grip===0&&!state.grabbed)state.grabStyle=input.tuck?'nose':'method';
           grip+=dt;
-          if(grip>=.19){
-            const name=state.grabStyle==='nose'?'Nose grab':'Method grab';
-            if(state.scoredGrab!==name){state.grabbed=true;state.scoredGrab=name;emit('trick',name);}
+          if(grip>=.19&&!state.grabbed){
+            state.grabbed=true;state.scoredGrab=moveNames[state.grabStyle];
+            award(state.grabStyle);
           }
         }else grip=0;
         if(rotation){const r=rotation;r.t+=dt;const t=clamp(r.t/r.length,0,1);
@@ -271,7 +280,7 @@
             state.corkRoll=r.sign*1.31*Math.sin(a*.5);
           }
           if(t>=1){
-            sequence.push(r.kind);rotation=null;state.maneuver=state.nextMove='';state.corkRoll=0;
+            award(r.kind);sequence.push(r.kind);rotation=null;state.maneuver=state.nextMove='';state.corkRoll=0;
             if(queued){const next=queued;queued=null;trick(next);}
           }
         }
@@ -315,5 +324,5 @@
     }
     reset();return {state,input,totals,tick,press,jump,trick,start,reset,clearMoves};
   }
-  globalThis.Ride={create:makeRide,pumpWindow,cueTime,durations};
+  globalThis.Ride={create:makeRide,pumpWindow,cueTime,durations,rewards,moveNames};
 })();

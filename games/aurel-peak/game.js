@@ -15,22 +15,48 @@
     const boarder=PeakBoarder.create(T,scene,localSnow),effects=PeakEffects.create(T,scene,localSnow),audio=PeakAudio.create();
     const ride=Ride.create(mountain.contact,onEvent,mountain.clearance),{state,input,totals}=ride;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const race=Halo.create(ride,onCheckpoint),{run}=race,drawRace=HaloArt.create(T,scene,reduced);
+    const descent=Endless.create(ride,onAward),{run}=descent,art=CoinArt.create(T,scene,reduced);
     const view=Object.create(state);
     const coach=PeakCoach.create(ride),school=coach.training;
     const weather=PeakWeather.create(T,scene,cam,matchMedia('(pointer: coarse)').matches||reduced);
     let readyTurn=-2.22;
-    const finishTone=0xffeacb,coldTone=new T.Color(0xc2dbff),sunlit=new T.Color(finishTone);
+    const noonTone=0xffeacb,coldTone=new T.Color(0xc2dbff),sunlit=new T.Color(noonTone);
     const format=n=>n.toLocaleString('en-CA');
-    const track=Halo.gates.map(()=>document.createElement('i'));
-    $('ringBar').append(...track);
-    let showPath=true;
+    const readout=$('points'),count=$('coinCount'),pops=$('rewards');
+    const popups=[];
     function showBest(){
-      $('best').hidden=!run.best;
-      $('path').hidden=!run.best;
-      if(run.best)$('best').textContent='Personal best  ·  '+format(run.best.score)+' pts  /  '+run.best.time.toFixed(2)+' s';
+      $('best').hidden=!descent.best;
+      $('best').textContent='Best  ·  '+format(descent.best)+' pts';
+    }
+    function clearRewards(){
+      pops.replaceChildren();popups.length=0;
+    }
+    function floatScore(data){
+      const coin=!!data.coin,el=document.createElement('div');
+      el.className=coin?'coin-pop':'move-pop';
+      const value=document.createElement('b');
+      value.textContent='+'+data.points;
+      if(!coin)el.append(data.label+' ');
+      el.append(value);
+      const lane=coin?'coin':'move';
+      for(const old of popups)if(old.lane===lane){
+        old.offset+=coin?1.02:1.26;
+        if(old.offset>(coin?2.1:1.3))old.life=0;
+      }
+      popups.push({el,lane,time:state.time,life:coin?.51:1.27,offset:0});
+      pops.append(el);
+    }
+    function updateRewards(){
+      for(let j=popups.length-1;j>=0;j--){
+        const p=popups[j],t=p.life?(state.time-p.time)/p.life:1;
+        if(t>=1){p.el.remove();popups.splice(j,1);continue;}
+        const travel=reduced?0:t*(p.lane==='coin'?1.48:.58);
+        p.el.style.transform='translate(-50%,'+(-travel-p.offset)+'em) scale('+(reduced?1:1+.16*Math.sin(Math.min(1,t*3.6)*Math.PI))+')';
+        p.el.style.opacity=1-Course.smooth(.57,1,t);
+      }
     }
     showBest();
+    window.addEventListener('pagehide',descent.save);
     function syncView(){
       const next=1536*Math.floor(Math.max(0,-state.z)/1536),delta=next-origin;
       if(delta){origin=next;cam.position.y+=delta*.33;cam.position.z+=delta;prevTarget.y+=delta*.33;prevTarget.z+=delta;effects.shift(delta);boarder.shift(delta);}
@@ -47,64 +73,46 @@
     const notification=$('trick'), title=notification.querySelector('strong'),detail=notification.querySelector('small');
     function notice(name,sub,secs){title.textContent=name;detail.textContent=sub;toastUntil=state.time+secs;}
     function powder(count,intensity){effects.burst(state.x,state.y+.33*origin+.05,state.z+origin,count,intensity,.90,-Math.sin(state.heading)*state.speed*.40,-Math.cos(state.heading)*state.speed*.40);}
-    function onCheckpoint(kind,data){
-      if(kind==='gate'){
-        const {passed,perfect,index,split,points}=data;
-        track[index-1].className=perfect?'perfect':passed?'hit':'miss';
-        let sub=passed?'+'+points+(run.chain>1?'  ·  '+run.chain+' in a row':''):'Chain reset';
-        if(split!==null)sub+='   /   '+(split>=0?'+':'−')+Math.abs(split).toFixed(2)+' s';
-        if(state.phase!=='air'||(!state.maneuver&&!state.grabbed))notice(perfect?'Bullseye':passed?'Through the arch':'Missed arch',sub,1.22);
-        if(passed)audio.playGate(run.chain,perfect);
+    function onAward(data){
+      readout.textContent=format(run.score);
+      if(data.coin){
+        count.textContent=format(run.count);
+        art.collect(data.coin);audio.playCoin(data.note);
+      }else{
+        // The score is the caption. Don't repeat the move above the points.
+        title.textContent=detail.textContent='';toastUntil=0;
+        if(data.kind!=='boost')audio.playTrick(data.points>=300);
       }
-      if(kind==='finish'){
-        document.body.dataset.mode='finish';
-        $('result').hidden=false;
-        $('award').textContent=run.newBest?'New personal best':'Crown Ridge  /  1,152 m';
-        $('resultTitle').textContent=run.hits===Halo.gates.length?'All arches cleared':'Run complete';
-        $('finalPoints').textContent=format(run.score)+' pts';
-        $('breakdown').textContent=format(run.ringPoints)+' arches  +  '+format(run.trickPoints)+' air  +  '+format(run.bonus)+' time';
-        const rows=[['Arches',run.hits+' / '+Halo.gates.length],['Bullseyes',run.perfect],
-          ['Longest chain',run.longest],['Falls',run.fallCount],['Time',run.elapsed.toFixed(2)+' s']];
-        $('stats').replaceChildren();
-        for(const [k,v] of rows){
-          const label=document.createElement('dt'),value=document.createElement('dd');
-          label.textContent=k;value.textContent=v;$('stats').append(label,value);
-        }
-        $('personal').textContent=!run.saved?'Best line saved for this session.':
-          run.newBest&&showPath?'Follow the blue trail of this run on your next ride.':'Personal best · '+format(run.best.score)+' pts';
-        clearInput();audio.playGate(4,true);
-        $('retry').focus({preventScroll:true});
-      }
+      floatScore(data);
     }
     function onEvent(kind,data){
       if(kind==='release'){boostUntil=state.time+.68;audio.playRelease(data);}
       if(kind==='pop'){
         audio.playPop(state.popPower);powder(8+Math.round(8*state.popPower),.45+.25*state.popPower);
-        const gate=Halo.gates[run.index];
-        if(school.active)return;
-        if(!run.trial||!gate||Math.abs(-state.z-gate.s)>1)notice(data,'',.7);
+        if(!school.active){descent.takeoff();notice(data,'',.64);}
       }
-      if(kind==='trick'){
+      if(kind==='award')descent.award(data);
+      if(kind==='trick'&&school.active){
         const combo=[state.airName,state.scoredGrab].filter(Boolean).join(' + ');
         notice(combo||data,'',1.05);
       }
       if(kind==='brush'&&state.speed>2.8){const strength=Course.smooth(2.8,23,state.speed);
         powder(Math.round(2+7*strength),.30+.39*strength);audio.playWhump(.11+.15*strength);}
-      if(kind==='fall'){race.fall();coach.result(null);powder(30,1.13);audio.playWhump(1);notice(data,'',1.10);}
+      if(kind==='fall'){run.fallCount++;coach.result(null);powder(30,1.13);audio.playWhump(1);notice(data,'',1.10);}
       if(kind==='land'){
-        const scored=race.landing(data);coach.result(data);
+        coach.result(data);
         audio.playStomp(data.points>=230,data.pumped,data.impact);powder(Math.round(8+23*data.impact),.46+data.impact*.66);
-        notice(data.label,(data.pumped?'Landing boost  ·  ':'')+data.air.toFixed(1)+' s air'+(scored?'  ·  +'+scored:''),1.6);
+        if(school.active||!data.points)notice(data.label,(data.pumped?'Landing boost  ·  ':'')+data.air.toFixed(1)+' s air',1.24);
       }
 
     }
-    function start(trial=true,training=false){
+    function start(training=false){
       if(!ready||state.mode!=='intro'||!$('guide').hidden)return;
-      race.reset(trial);coach.reset(training);
-      $('retry').textContent='Ride again';$('finishHome').textContent='Summit';
-      for(const dot of track)dot.className='';
-      $('runLabel').textContent=training?'Trick school':trial?'Halo Run':'Freeride';
-      $('ringBar').hidden=$('clock').hidden=$('gateHint').hidden=!trial;
+      descent.reset(training);coach.reset(training);school.complete=false;
+      clearRewards();
+      $('runLabel').textContent=training?'Trick school':'Score';
+      $('collection').hidden=training;
+      count.textContent=readout.textContent='0';
       $('scoreboard').hidden=false;$('summit').hidden=false;
       if(training){practiceJump();}else ride.start();
       document.body.dataset.mode='ride';audio.resume();
@@ -118,15 +126,15 @@
 
     }
     function finishSchool(){
-      run.finished=true;
+      school.complete=true;
       document.body.dataset.mode='finish';$('result').hidden=false;
       $('award').textContent='Trick school  /  6 of 6';$('resultTitle').textContent='Ready for Crown Ridge';
       $('finalPoints').textContent=format(school.score)+' pts';
       $('breakdown').textContent='All six drills landed in '+school.attempts+' jumps.';
       $('stats').replaceChildren();
-      $('personal').textContent='Try the same moves at full speed between the arches.';
-      $('retry').textContent='Start Halo Run';$('finishHome').textContent='Summit';
-      clearInput();audio.playGate(4,true);$('retry').focus({preventScroll:true});
+      $('personal').textContent='Take your tricks to the slopes and follow the coins.';
+      $('retry').textContent='Start riding';$('finishHome').textContent='Summit';
+      clearInput();audio.playTrick(true);$('retry').focus({preventScroll:true});
     }
     function clearInput(){
       ride.clearMoves();
@@ -135,7 +143,7 @@
     }
     function summit(){
       if(!ready)return;
-      guide(false);clearInput();ride.reset();race.reset(false);
+      school.complete=false;guide(false);clearInput();ride.reset();descent.reset();clearRewards();
       $('scoreboard').hidden=$('summit').hidden=$('result').hidden=true;
       document.body.dataset.mode='intro';showBest();
       orbit.yaw=orbit.pitch=0;orbit.last=-10;yaw=side=airCam=slopeCam=boostCam=0;lastNow=accum=boostUntil=0;
@@ -144,24 +152,20 @@
       cameraStep(.016,true);wait.focus({preventScroll:true});
     }
     function restart(){
-      const trial=state.mode==='intro'||run.trial,training=school.active; summit();start(trial,training);
+      const training=school.active;summit();start(training);
     }
     function guide(open){
-      if(run.finished)return;
+      if(school.complete)return;
       $('guide').hidden=!open;document.body.classList.toggle('reading',open);$('help').setAttribute('aria-expanded',String(open));
       $('guideTitle').textContent=state.mode==='intro'?'Controls':'Paused';
       $('touch').inert=$('intro').inert=open;
       canvas.inert=open;
       clearInput();lastNow=accum=0;
-      if(open){coach.update(false);audio.update(state,false);$('close').focus({preventScroll:true});}
+      if(open){descent.save();coach.update(false);audio.update(state,false);$('close').focus({preventScroll:true});}
       else (state.mode==='ride'?canvas:wait).focus({preventScroll:true});
     }
-    $('retry').onclick=()=>{if(school.active){summit();start(true);}else restart();};
+    $('retry').onclick=()=>{summit();start();};
     $('finishHome').onclick=$('summit').onclick=summit;
-    $('path').onclick=()=>{
-      showPath=!showPath;$('path').setAttribute('aria-pressed',String(showPath));
-      $('path').textContent=showPath?'Best line on':'Best line off';
-    };
     function sound(){
       audio.setEnabled(!audio.enabled);$('sound').setAttribute('aria-pressed',String(audio.enabled));
       if(state.mode==='ride'&&$('guide').hidden)canvas.focus({preventScroll:true});
@@ -171,9 +175,8 @@
     function toggleCaptions(){const hidden=document.body.classList.toggle('quiet');
       captions.setAttribute('aria-pressed',String(!hidden));captions.textContent=hidden?'Trick captions off':'Trick captions on';}
     captions.onclick=toggleCaptions;
-    wait.onclick=()=>start(true);
-    $('free').onclick=()=>start(false);
-    $('school').onclick=()=>start(false,true);
+    wait.onclick=()=>start();
+    $('school').onclick=()=>start(true);
     function pressJump(){if(!school.active||state.phase==='air')ride.press();}
     function releaseJump(){
       const wasDown=input.held;input.held=false;
@@ -182,7 +185,7 @@
     const playKeys=['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyS','KeyA','KeyD','KeyZ','KeyX','KeyC','KeyF'];
     window.addEventListener('keydown',e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;
-      if(run.finished){
+      if(school.complete){
         if(e.code==='Escape')summit();
         if(e.code==='KeyR'&&!e.repeat)restart();
         if(e.code==='Tab'){e.preventDefault();(document.activeElement===$('retry')?$('finishHome'):$('retry')).focus();}
@@ -207,7 +210,7 @@
     window.addEventListener('blur',clearInput);
     document.addEventListener('visibilitychange',()=>{
       clearInput();lastNow=accum=0;audio.update(state,false);
-      if(document.hidden&&state.mode==='ride'&&!run.finished)guide(true);
+      if(document.hidden&&state.mode==='ride'&&!school.complete)guide(true);
     });
     canvas.addEventListener('pointerdown',e=>{if(orbit.active)return;orbit.active=true;orbit.id=e.pointerId;orbit.x=e.clientX;orbit.y=e.clientY;canvas.setPointerCapture(e.pointerId);});
     canvas.addEventListener('pointermove',e=>{if(!orbit.active||orbit.id!==e.pointerId)return;
@@ -251,7 +254,7 @@
       // Close the gap to the rider above the lip and widen out again
       // before contact. Never tighten the shot on a small hop.
       const focus=intro||reduced?0:airCam*Course.smooth(1.15,5.9,gap)*(1-.84*portrait);
-      const shoulder=intro?0:((run.trial?-.73:-.94)-airCam*.34-state.lean*.47)*(1-.74*portrait);
+      const shoulder=intro?0:(-.76-airCam*.34-state.lean*.47)*(1-(school.active?.74:.33)*portrait);
       side=snap?shoulder:ease(side,shoulder,5.3,dt);
       const a=yaw+orbit.yaw, d=(intro?2.94+portrait*1.28:2.64)+state.speed*.013+airCam*.35+boostCam*.18-focus*(.65+.018*state.speed);
       const offsetY=(intro?1.04:1.52)+airCam*.50-focus*.68+orbit.pitch*d-(reduced?0:state.landingPulse*.28+forward*.20+boostCam*.09);
@@ -268,7 +271,7 @@
       prevTarget.copy(camTarget);
       const compact=1-Course.smooth(540,835,innerHeight);
       const lead=intro?2.7:3.05+forward*.46, lookY=state.y+(intro?.54-(1.07+.65*compact)*portrait:.67-.40*portrait)+slopeCam-airCam*.23-(reduced?0:state.landingPulse*.17);
-      const framing=intro?-1.78+1.65*portrait:side*((1-portrait)*.21-portrait*.98*lead/d);
+      const framing=intro?-1.78+1.65*portrait:side*((1-portrait)*.21-portrait*(school.active?.98:.55)*lead/d);
       look.set(state.x-Math.sin(a)*lead+Math.cos(a)*framing,lookY-orbit.pitch*2,state.z-Math.cos(a)*lead-Math.sin(a)*framing);
       cam.lookAt(look);cam.rotateZ(reduced?0:state.lean*.062-bend*.008);
       const fov=51+(intro?0:reduced?6:1+10*Course.smooth(12,40,state.speed)+airCam*1.7+boostCam*4.4-focus*4.2);
@@ -296,22 +299,20 @@
       graph.beginPath();graph.arc(2+20/span*(w-4),lineY(s),3.8,0,Math.PI*2);graph.fillStyle='#ad4b2e';graph.fill();
     }
     function frame(now){
-      if((run.finished||!$('guide').hidden)&&!needsDraw){
+      if((school.complete||!$('guide').hidden)&&!needsDraw){
         if(lastNow)audio.update(state,false);
         lastNow=0;requestAnimationFrame(frame);return;
       }
       needsDraw=false;
       const dt=lastNow?Math.min(.09,(now-lastNow)/1000):1/60;lastNow=now;
-      const active=state.mode==='ride'&&!run.finished&&$('guide').hidden&&!document.hidden;
-      // Practice slows the same physics clock. Competitive times, lines
-      // and achievements are recorded in Halo Run alone.
+      const active=state.mode==='ride'&&!school.complete&&$('guide').hidden&&!document.hidden;
       const simDt=active&&school.active&&state.phase==='air'?dt*.48:dt;
-      if(!document.hidden&&$('guide').hidden&&!run.finished)state.time+=simDt;
+      if(!document.hidden&&$('guide').hidden&&!school.complete)state.time+=simDt;
       if(active){
         sampleInput();accum+=simDt;
-        while(accum>=1/120&&!run.finished){
+        while(accum>=1/120&&!school.complete){
           PeakWeather.climate(-state.z,state);
-          race.tick(1/120);accum-=1/120;
+          descent.tick(1/120);accum-=1/120;
         }
         readyTurn=ease(readyTurn,0,6.2,dt);
         if(school.active){
@@ -321,7 +322,7 @@
         }
       }
       syncView();
-      const dusk=run.trial?Course.smooth(120,Halo.courseLength,-state.z):.5-.5*Math.cos(Math.max(0,-state.z)/790);
+      const dusk=.5-.5*Math.cos(Math.PI*Math.max(0,-state.z)/1152);
       mountain.updateGround(state.z,origin,dusk,state.storm);Course.normal(state.x,state.z,orient);
       boarder.update(simDt,view,orient);cameraStep(dt);
       sky.update(cam.position,state.time,-state.z,dusk,state.storm);
@@ -329,30 +330,21 @@
       const haze=state.storm*state.storm;
       if(Math.abs(haze-mist)>.018||(!haze&&mist)){mist=haze;glass.style.opacity=mist.toFixed(2);}
       sun.intensity=2-1.28*state.storm;sun.color.copy(sunlit).lerp(coldTone,state.storm);
-      drawRace(state,run,showPath);
-      effects.update(active?simDt:0,view,cam.position,cam.quaternion,dusk);audio.update(state,active&&!run.finished);
-      coach.update(active&&!run.finished);
+      art.update(state,descent.coins,origin,state.mode==='ride'&&!school.active);
+      updateRewards();
+      effects.update(active?simDt:0,view,cam.position,cam.quaternion,dusk);audio.update(state,active&&!school.complete);
+      coach.update(active&&!school.complete);
       const jumpLoad=state.crouch>.015;
       charge.classList.toggle('edge',!jumpLoad);
       charge.style.transform='scaleX('+(jumpLoad?state.crouch:state.edgeLoad)+')';
       if(toastUntil&&state.time>toastUntil){title.textContent=detail.textContent='';toastUntil=0;}
       if((hudTime+=dt)>.09){hudTime=0;$('sector').textContent=state.time<boostUntil?'Edge boost':Course.zone(-state.z).toUpperCase();$('speed').textContent=Math.round(state.speed*3.6);
-        $('dist').textContent=(-state.z<1000?Math.max(0,Math.round(-state.z))+' m':(-state.z/1000).toFixed(2)+' km');drawProfile();
-        $('points').textContent=school.active?Math.min(coach.count,school.index+Number(school.ok))+' / '+coach.count:format(run.score);
-        $('multiplier').textContent=!school.active&&race.multiplier()>1?'×'+race.multiplier():'';
-        if(run.trial){
-          $('clock').textContent=run.elapsed.toFixed(1)+' s';
-          const gate=Halo.gates[run.index];
-          const dx=gate?gate.x-state.x:0;
-          const dir=Math.abs(dx)<2?'↑':dx<0?'←':'→';
-          $('gateHint').textContent=gate?
-            'Arch '+(run.index+1)+'  '+dir+'  '+Math.ceil(gate.s+state.z)+' m':
-            'Finish  ·  '+Math.max(0,Math.ceil(Halo.courseLength+state.z))+' m';
-        }
+        $('travel').textContent=$('dist').textContent=(-state.z<1000?Math.max(0,Math.round(-state.z))+' m':(-state.z/1000).toFixed(2)+' km');drawProfile();
+        if(school.active)readout.textContent=Math.min(coach.count,school.index+Number(school.ok))+' / '+coach.count;
       }
       renderer.render(scene,cam);requestAnimationFrame(frame);
     }
-    sky.ready.then(()=>{ready=true;wait.disabled=$('school').disabled=$('free').disabled=false;wait.textContent='Start run';});
+    sky.ready.then(()=>{ready=true;wait.disabled=$('school').disabled=false;wait.textContent='Start riding';});
     drawProfile();requestAnimationFrame(frame);
   }
 })();

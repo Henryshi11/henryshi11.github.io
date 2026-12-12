@@ -469,38 +469,6 @@
       }
       return viaduct;
     }
-    const halo=new T.Group();
-    const r=28;
-    function archivolt(rad,thick,depth,mat){
-      const from=-.055*Math.PI,to=1.055*Math.PI,shape=new T.Shape();
-      shape.absarc(0,0,rad+thick/2,from,to,false);
-      shape.absarc(0,0,rad-thick/2,to,from,true);shape.closePath();
-      const g=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:72});g.translate(0,0,-depth/2);
-      halo.add(new T.Mesh(g,mat));
-    }
-    archivolt(r-1.20,1.22,3.18,limestone);
-    archivolt(r-1.77,.22,3.55,cap);
-    archivolt(r-.68,.18,3.44,brass);
-    archivolt(r+2.24,.52,3.24,cap);
-    const bays=28,spacing=Math.PI*r/bays;
-    for(let i=0;i<bays;i++){
-      const a=(i+.5)*Math.PI/bays,w=spacing*.50,opening=w*.72;
-      const shape=new T.Shape();shape.moveTo(-w,-.79);shape.lineTo(-opening,-.79);shape.lineTo(-opening,.23);
-      shape.quadraticCurveTo(-opening,1.20,0,1.72);shape.quadraticCurveTo(opening,1.20,opening,.23);
-      shape.lineTo(opening,-.79);shape.lineTo(w,-.79);shape.lineTo(w,2.24);shape.lineTo(-w,2.24);shape.closePath();
-      const g=new T.ExtrudeGeometry(shape,{depth:2.14,bevelEnabled:false,curveSegments:5});g.translate(0,0,-1.07);
-      const bay=new T.Mesh(g,limestone);bay.position.set(Math.cos(a)*r,Math.sin(a)*r,0);bay.rotation.z=a-Math.PI/2;halo.add(bay);
-      if(i%3===0){
-        const fin=new T.Mesh(new T.ConeGeometry(.53,2.7,4),cap);
-        fin.position.set(Math.cos(a)*(r+3.65),Math.sin(a)*(r+3.65),0);fin.rotation.z=a-Math.PI/2;halo.add(fin);
-      }
-    }
-    for(const side of [-1,1]){
-      const x=side*r,depth=32;
-      const pier=new T.Mesh(new T.CylinderGeometry(1.8,3.4,depth,8),limestone);
-      pier.position.set(x,-depth*.5,0);halo.add(pier);
-
-    }
     function merge(group){
       const batches=new Map();
       for(const mesh of [...group.children]){
@@ -514,7 +482,7 @@
         geo.setAttribute('position',new T.Float32BufferAttribute(data.pos,3));geo.setAttribute('normal',new T.Float32BufferAttribute(data.normal,3));group.add(new T.Mesh(geo,mat));}
       return group;
     }
-    return {halo:merge(halo),bridge:merge(viaduct(0,0,8,17,0))};
+    return {bridge:merge(viaduct(0,0,8,17,0))};
   }
   const LENGTH=96,BEHIND=3,AHEAD=8,COUNT=BEHIND+AHEAD+1;
   function create(T,scene){
@@ -644,10 +612,7 @@
         const grade=Course.row(s);
         const wall=grade.bank&&grade.bank.side===side?grade.bank:grade.opposite;
         const wallX=wall===grade.bank?grade.bankX:grade.oppositeX;
-        const gates=globalThis.Halo?.gates;
-        const next=gates?gates.findIndex(g=>g.s>s):-1;
-        const base=next<0?center(s):!next?gates[0].x:
-          gates[next-1].x+(gates[next].x-gates[next-1].x)*smooth(gates[next-1].s,gates[next].s,s);
+        const base=Course.line(s);
         const x=wall?wallX+side*(wall.width+.31):base+side*(12.5+Math.cos(s*.049+side));
         if(Math.abs(x-base)<10.5||Course.surface&&Course.surface(x,s)>.08)continue;
         const y=localH(x,s);
@@ -679,16 +644,12 @@
       }
       if(t.structure){t.group.remove(t.structure);t.structure=null;}
       const sid=Math.floor(start/Course.span),s0=sid*Course.span;
-      const type=sid===0||sid===2?'bridge':sid===1?'halo':sid>2&&sid%5===2?'halo':sid>2&&sid%3===0?'bridge':'';
-      const sLoc=sid===0?354:sid===1?665:sid===2?897:type==='halo'?sec.jumps[1].s+23:s0+220;
-      if(type&&sLoc>=start&&sLoc<start+LENGTH){
-        const obj=structures[type].clone(),x=type==='halo'?sec.jumps[1].x:center(sLoc)+65;
-        obj.rotation.y=type==='halo'?-.18:.37;obj.position.set(x,localH(x,sLoc)+(type==='halo'?6:18),start-sLoc);
+      // Distant architecture only. Keep the riding line completely open.
+      const sLoc=sid===0?354:sid===2?897:sid>2&&sid%3===0?s0+220:null;
+      if(sLoc!==null&&sLoc>=start&&sLoc<start+LENGTH){
+        const obj=structures.bridge.clone(),x=center(sLoc)+65;
+        obj.rotation.y=.37;obj.position.set(x,localH(x,sLoc)+18,start-sLoc);
         t.group.add(obj);t.structure=obj;
-        if(type==='halo')for(const side of [-1,1]){
-          const xx=x+side*28*Math.cos(obj.rotation.y),ss=sLoc+side*28*Math.sin(obj.rotation.y);
-          t.objects.push({x:xx,z:-ss,y:height(xx,-ss),r:2.3,h:31,kind:'stone'});
-        }
       }
       for(const m of [t.spire,t.markers,t.glow,t.trees,t.crowns,t.stones,t.grass,t.poles,t.flags]){m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();}
     }

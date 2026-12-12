@@ -38,11 +38,11 @@ window.portfolioCatalog = {
     },
     {
       id: "snowboard", title: "Aurel Peak", categories: ["games"], stage: "browser",
-      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=summit5",
-      gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4",
+      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=flow6",
+      gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4?v=flow6",
       previewTitle: "Watch the descent",
       action: "Ride Crown Ridge",
-      summary: "Practice spins, grabs and landings in Trick School, chase twelve golden arches through a snow squall or carve your own line in endless freeride."
+      summary: "Follow strings of coins down an endless mountain. Link grabs, flips and spins over the jumps, or practice each move in Trick School."
     },
     {
       id: "teris", title: "Teris Tower Defense", categories: ["games"], stage: "ios",

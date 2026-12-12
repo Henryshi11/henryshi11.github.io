@@ -97,19 +97,19 @@
         tone(2012,2012,.012,.19,.058,.22);
       }else if(bigBonus)tone(789,784,.037,.29,.06);
     }
-    function playGate(chain,perfect){
+    const notes=[784,880,988,1175,1319,1568];
+    function playCoin(index){
       if(!enabled||!ctx)return;
-      // A struck brass shell with a brighter ice overtone for a centre hit.
-      const ring=547+Math.min(12,chain)*16;
-      tone(ring,ring*.997,.082,.41);
-      tone(ring*2.61,ring*2.59,.023,.22,0,-.18);
-      tone(ring*3.87,ring*3.87,.011,.13,0,.21);
-      swish(2080,680,.26,.19,.01);
-      if(perfect){
-        tone(2*ring,2*ring,.044,.50,.049,.16);
-        tone(ring,ring,.018,.57,.126,-.32);
-        swish(920,2890,.17,.31,.04,.12);
-      }
+      const f=notes[index%notes.length];
+      tone(f*.98,f,.064,.16);
+      tone(f*2.04,f*2,.022,.19,.023,.15);
+      tone(f*3.05,f*3,.009,.066,0,-.13);
+    }
+    function playTrick(big){
+      if(!enabled||!ctx)return;
+      tone(587,587,.046,.21);
+      tone(880,880,.044,.25,.054,.17);
+      if(big)tone(1175,1175,.036,.34,.102,-.1);
     }
     function playWhump(intensity=1){
       if(!enabled||!ctx)return;
@@ -146,10 +146,10 @@
       if(on)resume();
       if(!ctx)return;
       if(!on)update(null,false);
-      // Fade one-shots too. A gate chord must not ring through mute.
+      // Fade one-shots too. A coin chime must not ring through mute.
       bus.gain.setTargetAtTime(on?.86:0,ctx.currentTime,.012);
     }
-    return {resume,setEnabled,get enabled(){return enabled;},playPop,playRelease,playGate,playStomp,playWhump,update};
+    return {resume,setEnabled,get enabled(){return enabled;},playPop,playRelease,playCoin,playTrick,playStomp,playWhump,update};
   }
   globalThis.PeakAudio={create};
 })();

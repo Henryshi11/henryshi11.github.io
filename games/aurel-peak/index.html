@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#234253">
-  <meta name="description" content="Carve down Crown Ridge through blizzards, ice and golden gates. Learn grabs, flips and spins in Trick School or ride endless powder.">
+  <meta name="description" content="Ride an endless mountain through powder and snowstorms. Collect coins, spin, flip and grab your board to beat your best score.">
   <title>Aurel Peak · Snowboarding</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173143'/%3E%3Cpath d='M3 23L13 7L23 23ZM18 15L22 9L30 23H23' stroke='%23ffd084' fill='none' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=summit5">
+  <link rel="stylesheet" href="style.css?v=flow6">
 </head>
 <body data-mode="intro">
 <main>
@@ -40,12 +40,12 @@
         </g>
       </g>
     </svg></h1>
-    <p id="objective">Chase 12 golden arches on a 1,152 m descent.</p>
+    <p id="objective">Endless snow. Collect coins and land tricks.</p>
     <div class="choices">
       <button class="primary" id="start" disabled>Loading ridge…</button>
       <button class="alt" id="school" disabled><svg viewBox="0 0 24 24"><path d="M2 20h20M4 16q9 0 14-11l3 1M10 5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>Trick school</button>
     </div>
-    <div class="secondary"><button id="free" disabled><svg viewBox="0 0 26 20"><path d="M13 10C-1-9-1 29 13 10S27 29 13 10"/></svg>Endless freeride</button><p id="best" hidden></p></div>
+    <div class="secondary"><span class="coin-key"><i class="medal" aria-hidden="true"></i> +10 per coin</span><p id="best" hidden></p></div>
   </section>
   <div id="startKeys">
     <div><kbd>A</kbd><kbd>D</kbd> Carve</div><div><kbd>Space</kbd> Hold &amp; release to jump</div>
@@ -57,11 +57,11 @@
     <div id="charge"><i></i></div>
   </div>
   <div id="scoreboard" hidden>
-    <div><span id="runLabel">Halo Run</span><b id="multiplier"></b></div>
-    <strong id="points">0</strong><span id="clock"></span>
-    <div id="ringBar"></div>
-    <p id="gateHint"></p>
+    <div id="runLabel">Score</div>
+    <strong id="points">0</strong>
+    <div id="collection"><i class="medal" aria-hidden="true"></i><strong id="coinCount" aria-label="Coins">0</strong><span id="travel"></span></div>
   </div>
+  <div id="rewards" aria-hidden="true"></div>
   <div id="trick" role="status" aria-live="polite"><strong></strong><small></small></div>
   <div id="conditions" hidden><svg viewBox="0 0 24 24"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h8a3 3 0 1 1-3 3"/></svg><span></span></div>
   <aside id="moves" aria-label="Air tricks">
@@ -99,18 +99,17 @@
     <p class="touch-note">Steer with the pad. Push up to tuck or pull back to brake. Hold Jump and release. In the air, tap Spin, Flip or Cork. Hold Grab for a Method, or push up with Grab for a Nose grab.</p>
     <p class="guide-note">Ride between flags to launch automatically. Link tricks on high jumps. Tap <b class="key">Space</b><b class="tap">Jump</b> as the bar turns gold for a landing boost.</p>
     <p class="guide-note">Turn early on blue ice. Lean against crosswinds. Straighten after a long carve to release a burst of speed.</p>
-    <p class="guide-note">Three arches in a row raise your multiplier. Only your best landing between arches counts. Finish under 55 seconds for a bonus. In freeride, link clean landings instead.</p>
+    <p class="guide-note">Each coin earns 10 points. Complete a spin for 250, a flip for 300 or a cork for 500. Your first grab per jump earns 100 for a Method or 150 for a Nose grab. A landing boost adds 50.</p>
     <div class="settings">
       <button id="captions" aria-pressed="true" title="Toggle trick captions (V)">Captions on</button>
       <button id="hints" aria-pressed="true" title="Toggle hints (G)">Hints on</button>
-      <button id="path" aria-pressed="true" title="Follow your highest scoring run">Best line on</button>
     </div>
     <button id="summit" hidden>Back to summit</button>
   </aside>
   <section id="result" hidden aria-labelledby="resultTitle" role="dialog" aria-modal="true">
     <div class="finish-card">
       <div class="eyebrow" id="award"></div>
-      <h2 id="resultTitle">Run complete</h2>
+      <h2 id="resultTitle">Trick school</h2>
       <div id="finalPoints"></div>
       <div id="breakdown"></div>
       <dl id="stats"></dl>
@@ -125,21 +124,21 @@
   <p id="error" hidden role="alert"></p>
 </main>
 <script src="vendor/three.min.js"></script>
-<script src="course.js?v=summit5"></script>
-<script src="toon.js?v=summit5"></script>
-<script src="mountain.js?v=summit5"></script>
-<script src="sky.js?v=summit5"></script>
-<script src="outfit.js?v=summit5"></script>
-<script src="garment.js?v=summit5"></script>
-<script src="rider-shadow.js?v=summit5"></script>
-<script src="boarder.js?v=summit5"></script>
-<script src="effects.js?v=summit5"></script>
-<script src="sound.js?v=summit5"></script>
-<script src="ride.js?v=summit5"></script>
-<script src="halo.js?v=summit5"></script>
-<script src="halo-art.js?v=summit5"></script>
-<script src="atmosphere.js?v=summit5"></script>
-<script src="coach.js?v=summit5"></script>
-<script src="game.js?v=summit5"></script>
+<script src="course.js?v=flow6"></script>
+<script src="toon.js?v=flow6"></script>
+<script src="mountain.js?v=flow6"></script>
+<script src="sky.js?v=flow6"></script>
+<script src="outfit.js?v=flow6"></script>
+<script src="garment.js?v=flow6"></script>
+<script src="rider-shadow.js?v=flow6"></script>
+<script src="boarder.js?v=flow6"></script>
+<script src="effects.js?v=flow6"></script>
+<script src="sound.js?v=flow6"></script>
+<script src="ride.js?v=flow6"></script>
+<script src="endless.js?v=flow6"></script>
+<script src="coin-art.js?v=flow6"></script>
+<script src="atmosphere.js?v=flow6"></script>
+<script src="coach.js?v=flow6"></script>
+<script src="game.js?v=flow6"></script>
 </body>
 </html>
