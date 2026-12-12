@@ -39,7 +39,7 @@ window.portfolioCatalog = {
     {
       id: "snowboard", title: "Aurel Peak", categories: ["games"], stage: "browser",
       cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=glass10",
-      gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4?v=drift7",
+      gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4?v=glass10",
       previewTitle: "Watch the descent",
       action: "Start riding",
       summary: "Chase six skiers down an endless mountain. Collect coins, land aerial tricks and try to keep up when the snow starts blowing."
