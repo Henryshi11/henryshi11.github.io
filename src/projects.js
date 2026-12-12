@@ -38,9 +38,11 @@ window.portfolioCatalog = {
     },
     {
       id: "snowboard", title: "Aurel Peak", categories: ["games"], stage: "browser",
-      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/index.html",
+      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=summit5",
+      gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4",
+      previewTitle: "Watch the descent",
       action: "Ride Crown Ridge",
-      summary: "Carve for speed, time your landings and chase your best run through twelve golden arches. Freeride goes on forever."
+      summary: "Practice spins, grabs and landings in Trick School, chase twelve golden arches through a snow squall or carve your own line in endless freeride."
     },
     {
       id: "teris", title: "Teris Tower Defense", categories: ["games"], stage: "ios",

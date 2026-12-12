@@ -1,12 +1,12 @@
-/* A single fabric surface runs from shoulder to cuff, or hip to boot. */
+/* Continuous fabric surfaces from each shoulder to its mitten and from hip to boot. */
 (() => {
   function fabric(T, arm) {
     const canvas = document.createElement('canvas');
     canvas.width = 512; canvas.height = 512;
     const c = canvas.getContext('2d'), w = canvas.width;
     const grad = c.createLinearGradient(0, 0, w, 0);
-    const palette = arm ? ['#b65030','#dd723e','#ec8c50','#c4643d','#b65030'] :
-      ['#2e464e','#395863','#4b6770','#3d5a65','#2e464e'];
+    const palette = arm ? ['#e73328','#f9562c','#ff6d3b','#fa4227','#e73328'] :
+      ['#1d3960','#2e5175','#335982','#264772','#1d3960'];
     palette.forEach((col, i) => grad.addColorStop(i / 4, col));
     c.fillStyle = grad; c.fillRect(0, 0, w, 512);
     function line(points, color, width, fill = false) {
@@ -15,38 +15,60 @@
       else { c.strokeStyle=color; c.lineWidth=width; c.stroke(); }
     }
     if (arm) {
-      line([[0,0],[512,0],[512,93],[385,70],[272,92],[185,132],[73,98],[0,93]],'#eadbb5',0,true);
-      line([[0,273],[92,308],[238,288],[397,235],[512,273],[512,512],[0,512]],'#365555',0,true);
-      line([[0,267],[92,302],[238,282],[397,229],[512,267]],'#e5ac65',6);
-      c.fillStyle='#273d40';c.fillRect(0,453,w,59);
-      c.fillStyle='#e0af70';c.fillRect(0,468,w,4);
-    } else {
-      for (const x of [58,321]) {
-        line([[x,79],[x+106,74],[x+110,181],[x+13,196],[x,182]],'#34515a',0,true);
-        line([[x-3,77],[x+109,70],[x+105,100],[x+60,112],[x+4,104]],'#526c70',0,true);
-        line([[x+5,104],[x+59,111],[x+103,100]],'#283f49',5);
-        c.fillStyle='#bcaa85';c.fillRect(x+52,102,12,4);
+      const stripes=[[0,69],[100,62],[208,87],[274,91],[381,65],[512,69]];
+      line([[0,0],[512,0],...stripes.slice().reverse()],'#fff0cb',0,true);
+      line(stripes,'#ffb232',11);
+      const panel=[[0,284],[102,314],[239,309],[385,251],[512,284]];
+      line([...panel,[512,512],[0,512]],'#102a46',0,true);
+      line(panel,'#28b3b6',16);
+      line(panel.map(([a,b])=>[a,b-19]),'#fff2d0',9);
+      for(const x of [38,289]){
+        line([[x,102],[x+105,107],[x+94,193],[x+51,212],[x,193]],'#c02134',0,true);
+        line([[x-2,103],[x+96,107],[x+97,126],[x+45,140],[x-2,118]],'#ff803b',0,true);
+        line([[x+14,183],[x+43,149],[x+54,162],[x+66,154],[x+83,183]],'#ffeed1',12);
       }
-      c.fillStyle='#304851';c.fillRect(0,466,w,46);
+      c.fillStyle='#3c6189';c.fillRect(0,426,w,31);
+      c.fillStyle='#57dbd5';c.fillRect(0,445,w,8);
+    } else {
+      c.fillStyle='#193559';c.fillRect(0,207,w,82);
+      line([[0,176],[79,192],[224,159],[380,191],[512,176]],'#426a92',4);
+      line([[0,215],[80,221],[221,189],[355,226],[512,215]],'#2e557b',14);
+      for (const x of [50,296]) {
+        line([[x-9,59],[x+130,51],[x+124,158],[x+68,183],[x,159]],'#152c4d',0,true);
+        line([[x-8,61],[x+124,53],[x+122,143],[x+69,168],[x+4,154]],'#255079',0,true);
+        line([[x-7,60],[x+126,54],[x+119,88],[x+50,103],[x,86]],'#446790',0,true);
+        line([[x,89],[x+47,104],[x+114,91]],'#192c46',7);
+        line([[x+16,66],[x+83,63]],'#49c3d2',8);
+        c.fillStyle='#ffb14d';c.fillRect(x+76,63,8,22);
+      }
+      c.fillStyle='#132743';c.fillRect(0,413,w,99);
+      line([[0,429],[62,421],[224,447],[352,415],[512,429]],'#4f88a0',8);
+      c.fillStyle='#49b9bd';c.fillRect(0,475,w,9);
+      for(const x of [3,244]){
+        line([[x,0],[x+16,144],[x,265],[x+6,397]],'#173058',18);
+        line([[x,0],[x+16,144],[x,265],[x+6,397]],'#328698',6);
+      }
     }
     c.setLineDash([4,4]);
-    for(const x of [12,255,499])line([[x,0],[x-9,142],[x+12,300],[x,512]],arm?'#af835e':'#78908b',1.8);
+    for(const x of [23,269,499])line([[x,0],[x-9,142],[x+12,300],[x,512]],arm?'#ea9565':'#7a94a3',1.7);
     c.setLineDash([]);
     const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
-    return new T.MeshStandardMaterial({map:tex,roughness:.91,metalness:.012});
+    return PeakKit.shell(T,0xffffff,tex,.028);
   }
 
   const pantRings=[
-    [-.128,.001,.001],[-.109,.046,.05],[-.064,.078,.083],[0,.091,.092],[.065,.098,.101],[.16,.093,.097],[.29,.091,.087],
-    [.37,.084,.086],[.41,.090,.090],[.45,.083,.082],[.49,.080,.081],
-    [.54,.085,.085],[.595,.079,.080],[.68,.081,.078],[.76,.076,.074],
-    [.79,.079,.080],[.85,.072,.071],[.90,.079,.079],[.945,.075,.077],[1,.072,.076]
+    [-.145,.001,.001],[-.128,.051,.052],[-.071,.084,.089],[0,.097,.097],[.065,.107,.107],
+    [.12,.108,.106],[.16,.101,.101],[.25,.103,.101],[.29,.098,.096],
+    [.358,.093,.096],[.387,.1,.1],[.405,.095,.093],[.423,.097,.097],[.45,.089,.091],[.49,.085,.086],
+    [.54,.092,.092],[.595,.084,.086],[.68,.087,.083],[.76,.084,.082],
+    [.79,.089,.089],[.82,.082,.08],[.85,.084,.084],[.89,.092,.091],[.91,.086,.085],[.926,.09,.088],[.967,.088,.087],[1,.078,.081]
   ];
   const armRings=[
-    [-.132,.001,.001],[-.114,.039,.042],[-.064,.06,.065],[0,.066,.072],[.07,.076,.078],[.16,.073,.075],[.29,.065,.067],
-    [.376,.063,.064],[.425,.067,.068],[.46,.058,.062],[.51,.061,.061],
-    [.565,.063,.065],[.64,.058,.061],[.74,.054,.056],[.82,.050,.053],
-    [.864,.053,.054],[.91,.047,.048],[1,.040,.044]
+    [-.168,.001,.001],[-.147,.043,.044],[-.099,.071,.072],[-.045,.082,.085],[0,.085,.087],
+    [.07,.084,.084],[.135,.078,.08],[.165,.075,.076],[.178,.079,.08],[.29,.071,.074],
+    [.365,.068,.07],[.405,.073,.075],[.425,.071,.072],[.46,.064,.068],[.51,.068,.069],
+    [.565,.071,.073],[.64,.064,.067],[.74,.061,.062],[.82,.056,.058],
+    [.864,.06,.061],[.91,.055,.057],[.939,.047,.05],[1,.042,.045]
   ];
   function limb(T,parent,material,arm,side) {
     const shape=arm?armRings:pantRings, sectors=20, stride=sectors+1;
@@ -64,7 +86,7 @@
     const a=new T.Vector3(),b=new T.Vector3(),p=new T.Vector3(),tang=new T.Vector3(),u=new T.Vector3(),v=new T.Vector3();
     const previous=new T.Vector3(),down=new T.Vector3(0,-1,0),end=new T.Vector3(),transport=new T.Quaternion();
     const sections=shape.map(([t,rx,rz],j)=>{
-      const crease=(arm?.017:.033)*(1-Math.min(1,Math.abs(t-.53)*1.8));
+      const crease=(arm?.046:.05)*(1-Math.min(1,Math.abs(t-.53)*1.8));
       const lo=shape[Math.max(0,j-1)],hi=shape[Math.min(shape.length-1,j+1)];
       const taper=(hi[1]-lo[1])/((hi[0]-lo[0])*(arm?.46:.60));
       return angles.map(angle=>{

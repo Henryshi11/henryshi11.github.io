@@ -33,10 +33,10 @@
   }
   function cord(T,parent,points,radius,material){
     const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
-    const m=new T.Mesh(new T.TubeGeometry(curve,Math.max(8,points.length*4),radius,6,false),material);parent.add(m);return m;
+    const m=new T.Mesh(new T.TubeGeometry(curve,Math.max(6,points.length*3),radius,5,false),material);parent.add(m);return m;
   }
   function oval(T,parent,xyz,scale,mat){
-    const m=new T.Mesh(new T.SphereGeometry(1,20,13),mat);m.position.set(...xyz);m.scale.set(...scale);parent.add(m);return m;
+    const m=new T.Mesh(new T.SphereGeometry(1,12,8),mat);m.position.set(...xyz);m.scale.set(...scale);parent.add(m);return m;
   }
 
   function solveTwoBoneIK(T, rootPos, targetPos, poleDir, L1, L2, outMid, scratch, downAxis, upperMesh, lowerMesh, endGroup) {
@@ -106,122 +106,129 @@
     slopePivot.add(trickPivot);
     trickPivot.add(leanPivot);
 
-    // Realistic Continuous PBR-Style Backcountry Palette (weathered stone-ivory, slate-charcoal, nubuck, cedar & crimson-rust!)
-    const matShellStone  = PeakToon.createToonMaterial(T, { color: 0xe46e38, shadow: 0x4a649c, roughness: 0.68, spec: 0.14, grain: 0.08, rim: 0.12 });
-    const matShellSlate  = PeakToon.createToonMaterial(T, { color: 0x355553, shadow: 0x15223e, roughness: 0.66, spec: 0.16, grain: 0.08, rim: 0.10 });
-    const matSkiPants    = PeakToon.createToonMaterial(T, { color: 0x244752, shadow: 0x18253c, roughness: 0.72, spec: 0.12, grain: 0.08, rim: 0.08 });
-    const matCrimsonWool = PeakToon.createToonMaterial(T, { color: 0xb83824, shadow: 0x5c191c, roughness: 0.78, spec: 0.08, grain: 0.10, rim: 0.16 });
-    const matCedarBoard  = PeakToon.createToonMaterial(T, { color: 0xe39844, shadow: 0x4b2a22, roughness: 0.34, spec: 0.42, grain: 0.07, rim: 0.12 });
-    const matCarbonDeck  = PeakToon.createToonMaterial(T, { color: 0x14595b, shadow: 0x121826, roughness: 0.36, spec: 0.38, grain: 0.05, rim: 0.10 });
-    const matNubuck      = PeakToon.createToonMaterial(T, { color: 0x4d382e, shadow: 0x241918, roughness: 0.75, spec: 0.14, grain: 0.07, rim: 0.08 });
-    const matGloveDark   = PeakToon.createToonMaterial(T, { color: 0x282e38, shadow: 0x141824, roughness: 0.64, spec: 0.18, grain: 0.06, rim: 0.08 });
-    const matBrass       = PeakToon.createToonMaterial(T, { color: 0xd4ad64, shadow: 0x6c5128, roughness: 0.28, spec: 0.62, grain: 0.02, rim: 0.14 });
-    const matHelmet      = PeakToon.createToonMaterial(T, { color: 0xe0d7bf, shadow: 0x162034, roughness: 0.42, spec: 0.34, grain: 0.04, rim: 0.12 });
-    const matGoggleLens = PeakKit.lens(T);
-    const matSkin        = PeakToon.createToonMaterial(T, { color: 0xdca884, shadow: 0x8f5f54, roughness: 0.65, spec: 0.12, grain: 0.02, rim: 0.10 });
-
-    const riderMats = [
-      matShellStone, matShellSlate, matSkiPants, matCrimsonWool,
-      matCedarBoard, matCarbonDeck, matNubuck, matGloveDark,
-      matBrass, matHelmet, matSkin
-    ];
-
-    // 1. Realistic Wood-Core & Carbon Freeride Snowboard
-    const boardRig = new T.Group();
-    leanPivot.add(boardRig);
-
+    // The helmet, buckles, boot lasts and gloves are merged by rigid parent.
+    const solid=(c,shine=.045)=>PeakKit.shell(T,c,null,shine);
+    const ivory=solid(0xfff3d4,.22),amber=solid(0xffb326,.18);
+    const red=solid(0xff4228),wine=solid(0xb0203b),mandarin=solid(0xff7a2e);
+    const navy=solid(0x142946),slate=solid(0x2b4870),black=solid(0x0d1931);
+    const aqua=solid(0x45e3d1,.22),teal=solid(0x0a8192,.22),silver=solid(0xc0cbd0,.42);
+    const loft=(parent,rings,mat,sides=18)=>{
+      const m=new T.Mesh(sculptLoft(T,rings,sides),mat);parent.add(m);return m;
+    };
+    const boardRig = new T.Group();leanPivot.add(boardRig);
     boardRig.add(PeakKit.deck(T));
-
     for(const z of [-.34,.34]){
-      const bind=new T.Group();bind.position.set(0,.037,z);bind.rotation.y=z<0?.34:-.19;boardRig.add(bind);
-      oval(T,bind,[.004,.012,0],[.151,.021,.078],matGloveDark);
-      oval(T,bind,[-.093,.085,0],[.029,.089,.073],matCarbonDeck).rotation.z=-.14;
-      const boot=new T.Group();boot.position.set(0,.101,0);bind.add(boot);
-      oval(T,boot,[.033,-.047,0],[.127,.052,.061],matNubuck);
-      oval(T,boot,[-.042,.026,0],[.073,.107,.061],matNubuck);
-      oval(T,boot,[.027,-.078,0],[.138,.019,.065],matGloveDark);
-      for(const [x,y] of [[-.035,.021],[.068,-.041]]){
-        cord(T,boot,[[x-.022,y-.024,-.061],[x,y+.026,-.058],[x+.014,y+.045,0],[x,y+.025,.057],[x-.012,y-.019,.060]],.013,matShellSlate);
-        oval(T,boot,[x,y+.002,.061],[.023,.012,.007],matBrass);
+      const bind=new T.Group();bind.position.set(0,.033,z);bind.rotation.y=z<0?.34:-.19;boardRig.add(bind);
+      // Heel cup, baseplate, grooved sole and a high-back with a release tab.
+      loft(bind,[[0,.135,.064,.012,0,.67],[.013,.152,.078,.012,0,.55],[.023,.149,.077,.012,0,.56]],teal);
+      loft(bind,[[.017,.135,.065,.014,0,.65],[.028,.148,.071,.016,0,.64],[.041,.146,.07,.016,0,.57]],black);
+      loft(bind,[[.034,.14,.068,.016,0,.65],[.05,.142,.066,.016,0,.58],[.056,.13,.061,.018,0,.61]],ivory);
+      loft(bind,[[.052,.138,.067,.016,0,.64],[.079,.135,.063,.015,0,.59],[.097,.127,.061,.011,0,.69],
+        [.119,.098,.061,-.018,0,.78],[.147,.075,.062,-.037],[.20,.071,.067,-.029],[.223,.074,.062,-.024]],navy);
+      loft(bind,[[.037,.031,.073,-.107,0,.65],[.106,.022,.069,-.12,0,.72],[.179,.015,.061,-.125,0,.84],
+        [.215,.013,.052,-.133],[.228,.009,.037,-.13]],teal);
+      loft(bind,[[.174,.018,.063,-.125],[.194,.017,.061,-.13]],aqua);
+      oval(T,bind,[-.141,.128,0],[.012,.032,.019],amber);
+      for(const sign of [-1,1]){
+        cord(T,bind,[[-.105,.078,.06*sign],[-.012,.096,.067*sign],[.061,.080,.063*sign],[.13,.076,.044*sign]],.005,aqua);
+        for(let i=0;i<4;i++)oval(T,bind,[.12-.069*i,.03,.068*sign],[.014,.01,.006],black);
+        oval(T,bind,[-.104,.074,.072*sign],[.019,.019,.006],silver);
+        oval(T,bind,[-.104,.074,.078*sign],[.01,.01,.004],black);
+      }
+      for(const [x,y] of [[.018,.147],[.106,.106]]){
+        const band=[[x-.036,.039,-.063],[x-.01,y-.039,-.071],[x,y,-.041],[x,y+.006,.001],[x,y,.04],[x-.01,y-.039,.070],[x-.036,.038,.063]];
+        cord(T,bind,band,.016,slate);
+        cord(T,bind,band.map(([a,b,c])=>[a+.011,b+.01,c]),.006,ivory);
+        oval(T,bind,[x-.002,y-.037,.078],[.021,.018,.01],amber);
       }
     }
     const pelvis = new T.Group();
     pelvis.position.set(0, 0.64, 0);
     leanPivot.add(pelvis);
 
-    const hipHemGeo = sculptLoft(T, [
-      [-0.07, 0.132, 0.175, 0, 0, 0.92],
-      [ 0.00, 0.136, 0.182, 0, 0, 0.92],
-      [ 0.07, 0.126, 0.168, 0, 0, 0.95],
-      [ 0.12, 0.112, 0.150, 0, 0, 0.98]
-    ], 24);
-    pelvis.add(new T.Mesh(hipHemGeo, matShellSlate));
-
+    // An extended powder skirt overlaps the waist when the shoulders twist
+    // forward. Side panels cover the top of each leg at maximum compression.
+    loft(pelvis,[[-.094,.106,.149,-.01],[-.063,.132,.199,0,0,.8],[-.021,.15,.211,0,0,.85],
+      [.046,.155,.205,0,0,.87],[.10,.142,.172]],navy);
     const chest = new T.Group();
-    chest.position.set(0, 0.09, 0);
-    pelvis.add(chest);
-
-    const jacket=new T.Mesh(sculptLoft(T,[
-      [-.025,.141,.181,-.005,0,.86],[.002,.161,.199,-.006,0,.87],[.033,.160,.196,-.008,0,.88],
-      [.055,.149,.189,-.009],[.086,.157,.197,-.014,.004],[.12,.148,.188,-.009,-.003],
-      [.18,.150,.183,-.008],[.25,.163,.203,-.012],[.34,.167,.219,-.010],[.404,.157,.224,-.005],
-      [.449,.140,.210,0],[.475,.114,.163,.002],[.497,.096,.123,0]],36),
-      new T.MeshStandardMaterial({map:PeakKit.jacket(T),roughness:.84,metalness:.024}));chest.add(jacket);
-    // The folded hood sits over the rear yoke and follows the shoulder rotation.
-    const hood=new T.Mesh(sculptLoft(T,[
-      [.251,.027,.047,-.138],[.281,.045,.109,-.143],[.33,.059,.154,-.139],
-      [.393,.071,.182,-.129],[.447,.071,.163,-.108],[.486,.059,.122,-.080]
-    ],28),matShellStone);chest.add(hood);
-    cord(T,chest,[[-.095,.484,-.115],[-.155,.451,-.152],[-.192,.404,-.08],[-.202,.38,.01],[-.176,.417,.113],[-.097,.483,.123]],.012,matCrimsonWool);
-    cord(T,chest,[[.109,.45,0],[.153,.37,.005],[.151,.24,.001],[.142,.14,.001],[.152,.032,0]],.0047,matGloveDark);
-    // Tailored storm collar &crimson-wool neck gaiter (compact, realistic — NO giant marshmallow!)
-    const stormCollar = new T.Mesh(sculptLoft(T, [
-      [0.45, 0.092, 0.112, 0, 0, 0.96],
-      [0.52, 0.096, 0.115, 0, 0, 0.96],
-      [0.55, 0.088, 0.106, 0, 0, 0.98]
-    ], 22), matCrimsonWool);
-    chest.add(stormCollar);
-
-    oval(T,chest,[.153,.374,.008],[.007,.018,.008],matBrass);
-    // 3. Sleek Alpine Helmet & Spherical Mirror Ski Goggles
+    chest.position.set(0,.09,0);pelvis.add(chest);
+    const jacket=loft(chest,[
+      [-.06,.139,.184,-.01,0,.89],[-.048,.161,.209,-.012,0,.87],[-.015,.167,.212,-.012,0,.91],
+      [.008,.158,.212,-.012,0,.91],[.028,.164,.206,-.016,0,.85],[.053,.16,.207,-.012,0,.87],
+      [.067,.172,.208,-.011,.003],[.080,.161,.204,-.011,0],[.097,.166,.206,-.012,.003],
+      [.122,.153,.198,-.009,-.003],[.149,.15,.193,-.007],[.18,.158,.198,-.009],
+      [.25,.163,.205,-.012],[.34,.168,.218,-.01],[.404,.156,.226,-.006],
+      [.446,.141,.217,0],[.47,.116,.172,.003],[.502,.099,.122,0]
+    ],PeakKit.shell(T,0xffffff,PeakKit.jacket(T)),38);
+    jacket.name='Sunbird powder jacket';
+    // Set the hood above the graphic on the back. The opening has a soft
+    // contrasting lining, drawcord welt and a raised rim.
+    loft(chest,[[.316,.026,.061,-.161],[.332,.051,.111,-.164],[.381,.068,.18,-.145],
+      [.404,.067,.182,-.137],[.45,.057,.154,-.111],[.483,.053,.121,-.091]],wine);
+    loft(chest,[[.34,.024,.071,-.185],[.374,.042,.138,-.173],[.416,.061,.161,-.147],
+      [.451,.048,.156,-.119],[.489,.048,.126,-.084]],red);
+    const hoodRim=[[-.086,.487,-.113],[-.165,.46,-.133],[-.199,.422,-.08],[-.214,.395,.01],[-.18,.432,.119],[-.095,.486,.12]];
+    cord(T,chest,hoodRim,.015,mandarin);
+    cord(T,chest,hoodRim.map(([x,y,z])=>[x-.008,y+.012,z]),.005,ivory);
+    cord(T,chest,[[.113,.46,0],[.158,.37,0],[.153,.24,0],[.149,.142,.001],[.155,.032,0],[.158,-.043,0]],.007,navy);
+    oval(T,chest,[.164,.377,.008],[.008,.022,.009],amber);
+    // Neck gaiter, two turns of knitted wool and tucked knot.
+    loft(chest,[[.446,.101,.11],[.477,.138,.132],[.518,.13,.13],[.551,.111,.106]],mandarin);
+    loft(chest,[[.446,.115,.116],[.456,.139,.138],[.479,.146,.145],[.5,.138,.13]],amber).rotation.z=.052;
+    loft(chest,[[.50,.128,.129],[.512,.142,.144],[.543,.126,.134],[.557,.107,.108]],amber).rotation.x=-.082;
+    oval(T,chest,[-.106,.506,.095],[.054,.047,.059],amber);
+    PeakKit.batchRigid(T,chest);
     const neck = new T.Group();
-    neck.position.set(0, 0.52, 0);
-    chest.add(neck);
-
-    const headGeo = sculptLoft(T, [
-      [0.00, 0.052, 0.055],
-      [0.05, 0.082, 0.088, 0, -0.006],
-      [0.12, 0.092, 0.098, 0, -0.008],
-      [0.19, 0.086, 0.092, 0, -0.004],
-      [0.23, 0.045, 0.048]
-    ], 22);
-    neck.add(new T.Mesh(headGeo, matSkin));
-
-    // Matte slate helmet shell
-    const helmetGeo = sculptLoft(T, [
-      [0.08, 0.102, 0.109, 0,  0.004, 0.94],
-      [0.14, 0.108, 0.116, 0,  0.002, 0.94],
-      [0.20, 0.098, 0.106, 0,  0.002, 0.96],
-      [0.245,0.064, 0.070, 0,  0.004, 0.98],
-      [0.262,0.020, 0.022, 0,  0.004, 1.00]
-    ], 24);
-    neck.add(new T.Mesh(helmetGeo,matHelmet));
-    for(const sign of [-1,1]){
-      oval(T,neck,[sign*.089,.087,.004],[.016,.048,.054],matGloveDark);
-      cord(T,neck,[[sign*.059,.207,-.068],[sign*.060,.235,-.026],[sign*.052,.237,.028],[sign*.044,.213,.061]],.005,matShellSlate);
+    neck.position.set(0,.52,0);chest.add(neck);
+    // Close-fitting face guard, snow helmet and vented outer shell.
+    loft(neck,[[-.017,.061,.079],[.003,.083,.102,0,-.005],[.023,.091,.106,0,-.01],
+      [.065,.10,.116,0,-.014],[.079,.099,.126,0,-.012],[.119,.096,.112,0,-.009]],navy);
+    for(const s of [-1,1]){
+      cord(T,neck,[[s*.008,.045,-.128],[s*.042,.049,-.12],[s*.091,.073,-.06]],.0037,teal);
+      oval(T,neck,[s*.096,.079,-.002],[.026,.063,.054],black);
+      oval(T,neck,[s*.114,.084,.002],[.018,.045,.043],slate);
+      oval(T,neck,[s*.131,.084,.002],[.004,.023,.024],aqua);
     }
-    const mask=new T.Mesh(sculptLoft(T,[[-.013,.069,.078],[.035,.091,.092],[.079,.092,.097],[.094,.074,.086]],24),matCrimsonWool);neck.add(mask);
-    const strap=new T.Mesh(new T.CylinderGeometry(.104,.103,.033,36,1,true),matShellSlate);strap.position.set(0,.141,.004);neck.add(strap);
-    const goggle=new T.Group();goggle.position.set(0,.138,-.076);goggle.rotation.x=-.11;neck.add(goggle);
-    oval(T,goggle,[0,0,0],[.111,.063,.055],matGloveDark);
-    oval(T,goggle,[0,.003,-.006],[.108,.053,.059],matGoggleLens);
-    cord(T,neck,[[-.103,.146,.002],[-.060,.149,.092],[0,.149,.107],[.067,.146,.088],[.102,.142,.007]],.004,matBrass);
-    for(const sign of [-1,1]){
-      cord(T,neck,[[sign*.103,.157,.039],[sign*.087,.163,.079],[sign*.055,.164,.102]],.0038,matGloveDark);
-      cord(T,neck,[[sign*.083,.196,.05],[sign*.062,.219,.063],[sign*.040,.235,.058]],.0031,matBrass);
+    loft(neck,[[.063,.085,.097,0,.022],[.080,.116,.121,0,.012],[.123,.126,.139,0,.005],
+      [.17,.126,.135,0,.003],[.206,.119,.134,0,-.002],[.239,.099,.116],[.264,.064,.08],[.274,.035,.051],[.278,.012,.021]],ivory,36);
+    const visorBand=loft(neck,[[.108,.125,.142,0,.007],[.116,.13,.147,0,.007],
+      [.151,.132,.146,0,.007],[.162,.13,.144,0,.007]],PeakKit.shell(T,0xffffff,PeakKit.strap(T)),40);
+    visorBand.name='Jacquard goggle strap';
+    for(const s of [-1,1]){
+      cord(T,neck,[[s*.047,.204,-.128],[s*.046,.24,-.102],[s*.043,.262,-.053],
+        [s*.032,.274,.007],[s*.029,.245,.111],[s*.026,.20,.137],[s*.022,.168,.143]],.007,red);
+      for(let i=0;i<2;i++)
+        cord(T,neck,[[s*(.087+.015*i),.221-.018*i,-.077],[s*(.078+.018*i),.246-.02*i,-.024],
+          [s*(.075+.019*i),.246-.018*i,.037],[s*(.065+.02*i),.235-.02*i,.083]],.006,navy);
+      cord(T,neck,[[s*.119,.191,-.042],[s*.107,.19,.072],[s*.072,.18,.119],[s*.049,.175,.132]],.0045,teal);
+    }
+    oval(T,neck,[0,.209,.134],[.015,.02,.006],red);
+    oval(T,neck,[0,.181,-.092],[.129,.025,.081],ivory);
+    oval(T,neck,[0,.172,-.094],[.131,.014,.084],navy);
+    // Curved shield, swept outer wings and bridge cutout. The reflective
+    // lens and both frame layers share a single profile around the face.
+    function shield(w,h,offset,mat){
+      const xyz=[],uv=[],tri=[],slices=36,rows=8;
+      for(let j=0;j<=rows;j++)for(let i=0;i<=slices;i++){
+        const u=2*i/slices-1,v=j/rows,m=abs(u),edge=1-.48*smoothstep(.79,1,m);
+        const x=u*w,y=.132+(v-.50)*h*edge-.01*(1-m)+.033*(1-smoothstep(0,.37,m))*(1-v);
+        const z=-.139-offset+.100*u*u-.014*(1-((v-.5)*2)**2);
+        xyz.push(x,y,z);uv.push(i/slices,v);
+        if(i<slices&&j<rows){const a=j*(slices+1)+i,b=a+slices+1;tri.push(a,b,b+1,a,b+1,a+1);}
+      }
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+      g.setIndex(tri);g.computeVertexNormals();neck.add(new T.Mesh(g,mat));
+    }
+    shield(.138,.124,.010,black);
+    shield(.133,.112,.021,amber);
+    shield(.129,.105,.030,PeakKit.lens(T));
+    for(const s of [-1,1]){
+      oval(T,neck,[s*.126,.126,-.055],[.017,.032,.03],black);
+      oval(T,neck,[s*.141,.127,-.059],[.007,.019,.015],red);
     }
     PeakKit.batchRigid(T,neck);PeakKit.batchRigid(T,boardRig);
-    // 4. Two-Bone Analytic IK Legs & Realistic Slim Gloved Arms
+    // Two linked bones with continuously fitted sleeves and trousers.
     const LEG_L1=.32, LEG_L2=.306;
     const ARM_L1=.26, ARM_L2=.235;
     const downAxis = new T.Vector3(0, -1, 0);
@@ -233,8 +240,14 @@
       upperMesh.userData.bend=new T.Vector3();
       leanPivot.add(upperMesh,lowerMesh);
       if(arm){
-        oval(T,handGroup,[0,-.028,0],[.040,.060,.034],matGloveDark);
-        oval(T,handGroup,[.031,-.018,.003],[.016,.032,.019],matNubuck).rotation.z=.40;
+        // Padded mittens with a thumb, palm seam, gusset and contrast cuff.
+        loft(handGroup,[[-.115,.012,.014,.008],[-.108,.032,.03,.007],[-.09,.041,.038,.009],
+          [-.051,.046,.041,.005],[-.023,.045,.041],[.005,.043,.04],[.018,.042,.038]],black,16);
+        loft(handGroup,[[-.038,.045,.043],[-.032,.051,.047],[.008,.051,.05],[.017,.048,.045]],slate,16);
+        loft(handGroup,[[-.012,.052,.049],[.005,.053,.05]],aqua,16);
+        oval(T,handGroup,[.037,-.057,-.018*side],[.022,.036,.022],navy).rotation.z=.54;
+        oval(T,handGroup,[-.004,-.066,.037*side],[.022,.027,.006],amber);
+        PeakKit.batchRigid(T,handGroup);
         leanPivot.add(handGroup);
       }
       const fit=PeakGarment.limb(T,leanPivot,arm?sleeves:pants,arm,side);
@@ -250,63 +263,74 @@
       [backLeg.lowerMesh,0,0,0],[boardRig,-.02,.13,.34],[boardRig,0,.04,-.82],[boardRig,0,.04,.82]
     ];
 
-    // Simulate a knitted tail in the co-moving frame. Each segment carries its
-    // own delayed direction. Travel and origin shifts cannot stretch the weave.
-    const rows=13, cols=7, scarfPos=new T.BufferAttribute(new Float32Array(rows*cols*3),3).setUsage(T.DynamicDrawUsage);
-    const scarfGeo=new T.BufferGeometry(), scarfUv=[], scarfIndex=[];
-    const trail=Array.from({length:rows},()=>new T.Vector3(0,-1,0));
-    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-      const k=j*cols+i;
-      scarfUv.push(i/(cols-1),1-j/(rows-1));
-      if(i<cols-1&&j<rows-1)scarfIndex.push(k,k+cols,k+cols+1,k,k+cols+1,k+1);
-    }
-    scarfGeo.setAttribute('position',scarfPos);
-    scarfGeo.setAttribute('uv',new T.Float32BufferAttribute(scarfUv,2));
-    scarfGeo.setIndex(scarfIndex);
-    const scarfMaterial=PeakToon.createToonMaterial(T,{color:0xffffff,map:PeakKit.scarf(T),shadow:0x661826,side:T.DoubleSide,
-      roughness:.86,spec:.05,grain:.16,translucency:.20,rim:.10});
-    const scarfMesh=new T.Mesh(scarfGeo,scarfMaterial);
-    scarfMesh.frustumCulled=false;
-    scene.add(scarfMesh);
+    // Wind is integrated in the rider's frame. Waves travel outward with
+    // constant arc length, so an origin shift cannot stretch either tail.
+    const scarfMaterial=PeakKit.shell(T,0xffffff,PeakKit.scarf(T),.018,T.DoubleSide);
     const center=new T.Vector3(),span=new T.Vector3(),cross=new T.Vector3(),direction=new T.Vector3();
     const gust=new T.Vector3(),across=new T.Vector3(),shoulder=new T.Vector3(),flow=new T.Vector3();
-    let clothReady=false;
-    function updateScarf(dt,s,reset){
-      const t=s.time,v=clamp(s.speed/27,0,1),h=s.heading;
-      center.set(-.104,.487,.125).applyMatrix4(chest.matrixWorld);
-      shoulder.set(-.67,.17,.7).transformDirection(chest.matrixWorld);
-      span.set(.72,.01,.68).transformDirection(chest.matrixWorld);
-      across.set(cos(h),0,-sin(h));
-      // Wind lifts on descent, presses down on takeoff. The scarf streams
-      // out from the hood first, then trails the turn and rolls at the tip.
-      flow.set(sin(h)*v,-.98*(1-v)-.08-clamp(s.vy*.025,-.47,.42)*v,cos(h)*v)
-          .addScaledVector(across,-.27*(1-v)-.28*v+s.lean*.31).normalize();
-      for(let j=0;j<rows;j++){
-        const r=j/(rows-1),wave=t*(5+v*11)-r*6.5,turn=sin(wave)*.22*v;
-        gust.copy(shoulder).lerp(flow,.13+.87*smoothstep(0,.46,r)).addScaledVector(across,turn*r);
-        gust.y+=r*((.045+.18*v)*sin(wave-1.3)+.06*cos(t*5.3+2*r));
-        gust.normalize();
-        direction.copy(gust).lerp(trail[j],reset||!clothReady?0:Math.exp(-(44-32*r)*dt));
-        if(j)direction.lerp(trail[j-1],.21);
-        direction.normalize();trail[j].copy(direction);
-        if(j)center.addScaledVector(direction,.045);
-        // Project the weave across the local tangent, avoiding ribbon twists.
-        span.addScaledVector(direction,-direction.dot(span));
-        if(span.lengthSq()<.0001)span.crossVectors(direction,upAxis);
-        span.normalize();
-        cross.crossVectors(span,direction);
-        const twist=(.38+.37*sin(wave+.42))*r*v;
-        span.addScaledVector(cross,twist/cols).normalize();
-        cross.crossVectors(span,direction);
-        for(let i=0;i<cols;i++){
-          const a=i/(cols-1)*2-1, w=a*(.057+.012*sin(PI*r)),fold=(.009+.009*r)*cos(a*3.1+r*2.2+t*2);
-          scarfPos.setXYZ(j*cols+i,center.x+w*span.x+fold*cross.x,center.y+w*span.y+fold*cross.y,center.z+w*span.z+fold*cross.z);
-        }
+    const scarfAxis=new T.Vector3();
+    function weave(rows,cols,step,size,offset){
+      const pos=new T.BufferAttribute(new Float32Array(rows*cols*3),3).setUsage(T.DynamicDrawUsage);
+      const geo=new T.BufferGeometry(),uv=[],idx=[],trail=Array.from({length:rows},()=>new T.Vector3(0,-1,0));
+      for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+        const k=j*cols+i;
+        uv.push(i/(cols-1),1-j/(rows-1));
+        if(i<cols-1&&j<rows-1)idx.push(k,k+cols,k+cols+1,k,k+cols+1,k+1);
       }
-      scarfPos.needsUpdate=true;scarfGeo.computeVertexNormals();scarfMaterial.uniforms.uTime.value=t;clothReady=true;
+      geo.setAttribute('position',pos);
+      geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);
+      const mesh=new T.Mesh(geo,scarfMaterial);
+      mesh.frustumCulled=false;scene.add(mesh);
+      return {rows,cols,step,size,offset,trail,pos,geo};
     }
-
-    // 6. Soft Feathered Slope-Aligned Ground Contact Shadow (zero hard disc seams!)
+    const tails=[weave(13,7,.045,.057,0),weave(19,7,.043,.043,1)];
+    let clothReady=false,windPhase=0;
+    function updateScarf(dt,s,reset){
+      const t=s.time,v=s.mode==='intro'?.35:clamp(s.speed/24,0,1),h=s.heading;
+      if(reset)windPhase=.45;
+      windPhase+=dt*(3.6+6.4*v);
+      across.set(cos(h),0,-sin(h));
+      for(const {rows,cols,step,size,offset,trail,pos,geo} of tails){
+        center.set(-.113,.503,.101-.015*offset).applyMatrix4(chest.matrixWorld);
+        shoulder.set(-.76,.22-.16*offset,.61).transformDirection(chest.matrixWorld);
+        span.set(.67,.035,.74).transformDirection(chest.matrixWorld);
+        // Air pressure on the scarf reverses as the rider clears the lip.
+        flow.set(sin(h)*v,-.97*(1-v)-.09-clamp(s.vy*.026,-.5,.43)*v,cos(h)*v)
+          .addScaledVector(across,-.34-.20*offset+s.lean*.47).normalize();
+        if(s.mode==='intro'){
+          // A gentle crosswind carries the tails past the rear shoulder.
+          flow.set(-.92+.05*sin(t*1.43),-.034+.22*sin(t*1.84)-.15*offset,-.52).normalize();
+        }
+        for(let j=0;j<rows;j++){
+          const r=j/(rows-1),wave=windPhase-r*(5.3+1.8*offset)-.36*offset;
+          gust.copy(shoulder).lerp(flow,.045+.955*smoothstep(0,.52,r));
+          gust.addScaledVector(across,(.04+.23*v)*sin(wave+.45)*r);
+          gust.y+=r*((.072+.49*v)*sin(wave-1.3)+.078*cos(t*4.3+2*r)+.19*(1-offset)*v);
+          gust.normalize();
+          direction.copy(gust).lerp(trail[j],reset||!clothReady?0:Math.exp(-(48-26*r)*dt));
+          if(j)direction.lerp(trail[j-1],.15);
+          direction.normalize();trail[j].copy(direction);
+          if(j)center.addScaledVector(direction,step);
+          span.addScaledVector(direction,-direction.dot(span));
+          if(span.lengthSq()<.0001)span.crossVectors(direction,upAxis);
+          span.normalize();
+          cross.crossVectors(span,direction);
+          const twist=s.mode==='intro'?r*(.92+.47*sin(wave+.42)):(.72+.74*sin(wave+.42))*r*v;
+          scarfAxis.copy(span).multiplyScalar(cos(twist)).addScaledVector(cross,sin(twist));
+          cross.crossVectors(scarfAxis,direction);
+          for(let i=0;i<cols;i++){
+            const a=i/(cols-1)*2-1,w=a*size*(1+.19*sin(PI*r)),fold=(.007+.005*r)*cos(a*3.1+r*2.2+t*2);
+            let tip=j===rows-1?.025*abs(a):0;
+            pos.setXYZ(j*cols+i,center.x+w*scarfAxis.x+fold*cross.x+tip*direction.x,
+              center.y+w*scarfAxis.y+fold*cross.y+tip*direction.y,
+              center.z+w*scarfAxis.z+fold*cross.z+tip*direction.z);
+          }
+        }
+        pos.needsUpdate=true;geo.computeVertexNormals();
+      }
+      clothReady=true;
+    }
+    // Snow contact directly beneath the board.
     const shCanvas = document.createElement('canvas');
     shCanvas.width = 128; shCanvas.height = 128;
     const shCtx = shCanvas.getContext('2d');
@@ -367,9 +391,10 @@
       boardRx: 0, boardRy: 0, boardRz: 0,
       fHandX: .19, fHandY: .64, fHandZ: -.40,
       bHandX: -.14, bHandY: .70, bHandZ: .40,
-      skidYaw: 0, skidTilt: 0, rise: 0, reach: 0
+      skidYaw: 0, skidTilt: 0, rise: 0, reach: 0, adjust: 0
     };
     const ch={...basePose},tgt={...basePose};
+    const goggleTouch=new T.Vector3(),mittenAim=new T.Quaternion();
     let prevLean=0,prevTime=-1,prevPhase='',heading=0,edgeUnweight=0,tuck=0;
     const forwardVec = new T.Vector3(), rightVec = new T.Vector3(), bodyUpVec = new T.Vector3();
     const basisMat = new T.Matrix4(), targetSlopeQuat = new T.Quaternion(), headQuat=new T.Quaternion();
@@ -410,56 +435,73 @@
         const pressure=(edge*.48+load*.52)*(1-skid);
         const extension=clamp(edgeUnweight*.64+release*.71+boost*.51,0,1);
         const bend=clamp(tuck*.68+jump*.94+skid*.48+pressure*.62+impact*.9,0,1);
-        const breath=sin(state.time*2.3)*.006*(1-speed);
+        const breath=sin(state.time*2.3)*.008*(1-speed);
         const relief=clamp((.33*state.speed+state.vy)*.0018,-.022,.022)*speed;
         tgt.skidYaw=-.105+skid*1.23-s*.17;
         tgt.skidTilt=-lean*.45*(1-skid)-skid*.11;
         tgt.boardRz=-lean*(.75+load*.26)*(1-skid)-skid*.08;
-        tgt.hipX=-.043+lean*.295*(1-skid)-.042*bend-.045*skid;
+        tgt.hipX=-.068+lean*.283*(1-skid)-.042*bend-.045*skid;
         tgt.hipZ=-.047+.105*jump+.054*tuck-.064*extension+.081*impact+.037*skid;
-        tgt.hipY=.585-.182*bend+.064*extension+breath-relief;
-        tgt.hipYaw=.33-s*.16*(1-skid)-.07*tuck;
-        tgt.chestYaw=.34-s*.28*(1-skid)-.21*tuck-.22*skid;
-        tgt.chestRoll=-.15-.16*bend-.32*tuck+.05*lean*(1-skid)-.075*impact;
-        tgt.chestPitch=-.115-.41*tuck-.11*jump-.19*impact-.15*extension+s*.105*(1-skid);
+        tgt.hipY=.628-.201*bend+.052*extension+breath-relief;
+        tgt.hipYaw=.30-s*.14*(1-skid)-.07*tuck;
+        tgt.chestYaw=.53-s*.24*(1-skid)-.27*tuck-.32*skid;
+        tgt.chestRoll=-.11-.21*bend-.27*tuck+.05*lean*(1-skid)-.075*impact;
+        tgt.chestPitch=-.156-.34*tuck-.11*jump-.19*impact-.15*extension+s*.105*(1-skid);
         tgt.gaze=s*.34+clamp(-steerRate*.035,-.135,.135)-tgt.skidYaw*.79;
         // Lower the inside glove, leave the other one free as a counterweight.
         const wave=sin(state.time*3.4)*.013*speed*(1-pressure);
         const spread=pressure*(1-skid),swing=clamp(steerRate*.029,-.12,.12);
-        tgt.fHandX=.15+lean*.45*(1-skid)+swing+.155*tuck-.126*jump;
-        tgt.fHandY=tgt.hipY+.136+min(0,-lean)*.27+max(0,-lean)*.45+wave+.145*impact+.205*tuck+.075*jump;
-        tgt.fHandZ=-.45-.13*spread+.115*skid+.235*jump+.24*tuck-.065*extension;
-        tgt.bHandX=-.16+lean*.26*(1-skid)-swing-.08*tuck+.33*skid-.08*jump-.15*impact;
-        tgt.bHandY=tgt.hipY+.16+lean*.32*(1-skid)-wave+.06*impact+.132*jump+.11*extension;
-        tgt.bHandZ=.46+.03*spread-.15*tuck-.08*skid+.08*jump;
+        tgt.fHandX=.071+lean*.51*(1-skid)+swing+.155*tuck-.126*jump;
+        tgt.fHandY=tgt.hipY+.164+min(0,-lean)*.27+max(0,-lean)*.45+wave+.145*impact+.205*tuck+.075*jump;
+        tgt.fHandZ=-.354-.27*spread+.115*skid+.235*jump+.24*tuck-.065*extension;
+        tgt.bHandX=.12-.20*spread+lean*.36*(1-skid)-swing-.088*tuck+.33*skid-.08*jump-.15*impact;
+        tgt.bHandY=tgt.hipY+.166+lean*.48*(1-skid)-wave+.06*impact+.132*jump+.11*extension;
+        tgt.bHandZ=.381+.18*spread-.056*tuck-.052*skid+.088*jump;
+        if(state.mode==='intro'){
+          // The rider occasionally seats the goggles before pushing off.
+          const t=state.time%11.4,a=sin(state.time*1.42);
+          tgt.adjust=smoothstep(3.1,3.74,t)*(1-smoothstep(4.16,4.91,t));
+          tgt.gaze=-.62+.12*a-.15*tgt.adjust;
+          tgt.chestYaw=.48+.041*a;
+          tgt.chestPitch=-.085-.028*tgt.adjust;
+          tgt.chestRoll=-.06-.014*a;
+          tgt.hipX=-.046;tgt.hipZ=.021*a;
+          tgt.hipY=.661+breath;tgt.hipYaw=.26;
+          tgt.fHandX=.073+.014*a;tgt.fHandY=.785+.018*a;tgt.fHandZ=-.306;
+          tgt.bHandX=.208;tgt.bHandY=.891+.014*a;tgt.bHandZ=.241;
+        }
       }else if(air){
         const p=state.airPose,g=state.grabBlend*p,nose=state.grabStyle==='nose'?g:0,method=g-nose;
+        const spinLoad=abs(sin(state.yaw*.5))*p*(1-g);
+        const flipLoad=abs(sin(state.pitch*.5))*p*(1-g);
+        const cork=sin(state.corkRoll||0)*p*(1-g);
+        const gather=max(spinLoad,flipLoad,abs(cork));
         const kick=pop*(1-smoothstep(.02,.22,state.airTime)),brace=touch*absorb;
         activeSpin=state.yaw+p*(.80+state.bankSide*.23);
         activeFlip=-state.pitch-.09*p;
-        activeRoll=.17*p-.50*method+.11*nose;
+        activeRoll=.17*p-.50*method+.11*nose+(state.corkRoll||0);
         // Lead the jump with the front knee, gather both feet, then reach
         // back down to the snow. A held landing opens the arms for balance.
-        tgt.hipY=.61+.058*kick-.083*p-.096*method-.087*brace;
+        tgt.hipY=.61+.058*kick-.083*p-.096*method-.087*brace-.05*gather;
         tgt.hipX=-.042-.025*method;
         tgt.hipZ=-.041-.136*nose+.06*method;
         tgt.hipYaw=.34-.11*method;
-        tgt.boardRx=.31*p+.61*nose-.56*method+.15*kick;
-        tgt.boardRy=-.34*p+.74*method+.04*nose;
+        tgt.boardRx=.31*p+.61*nose-.56*method+.15*kick+.19*gather;
+        tgt.boardRy=-.34*p+.74*method+.04*nose+.23*cork;
         tgt.boardRz=-.19*p-1.04*method-.08*nose;
-        tgt.boardY=.125*p+.219*method+.074*nose;
+        tgt.boardY=.125*p+.219*method+.074*nose+.062*gather;
         tgt.boardX=-.11*method+.045*nose;
         tgt.boardZ=-.05*nose;
         tgt.chestRoll=-.17+.60*method-.08*nose-.125*brace;
-        tgt.chestPitch=-.17-.095*p-.15*nose+.13*method-.14*brace;
-        tgt.chestYaw=.29+.32*p-.21*nose;
-        tgt.gaze=.20*p+.24*s;
-        tgt.fHandX=.19-.40*method+.108*brace;
+        tgt.chestPitch=-.17-.095*p-.15*nose+.13*method-.14*brace-.21*flipLoad;
+        tgt.chestYaw=.29+.32*p-.21*nose+.14*sin(state.yaw)*p*(1-g);
+        tgt.gaze=.20*p+.24*s+.28*sin(state.yaw)*p-.25*cork;
+        tgt.fHandX=.19-.40*method+.108*brace+.25*gather;
         tgt.fHandY=.73+.11*p-.28*g+.02*brace;
-        tgt.fHandZ=-.47+.23*method-.052*brace;
-        tgt.bHandX=-.22+.27*p-.40*method+.23*nose-.088*brace;
-        tgt.bHandY=.75+.26*p+.16*g+.043*brace;
-        tgt.bHandZ=.43+.14*p+.12*brace;
+        tgt.fHandZ=-.47+.23*method-.052*brace+.18*gather;
+        tgt.bHandX=-.22+.27*p-.40*method+.23*nose-.088*brace+.24*gather;
+        tgt.bHandY=.75+.26*p+.16*g+.043*brace-.28*gather+.28*cork;
+        tgt.bHandZ=.43+.14*p+.12*brace-.37*gather;
         tgt.reach=smoothstep(.06,.82,g);
       }else{
         const w=state.tumblePhase*6.5,fall=tumble?1:1-smoothstep(.04,.97,state.recoverProgress);
@@ -563,24 +605,35 @@
       solveTwoBoneIK(T,tmpHipB,tmpFootB,legPole,LEG_L1,LEG_L2,backLeg.mid,ikScratch,downAxis,backLeg.upperMesh,backLeg.lowerMesh,null);
       frontLeg.fit(tmpHipF,frontLeg.mid,tmpFootF);backLeg.fit(tmpHipB,backLeg.mid,tmpFootB);
       tmpHandF.set(ch.fHandX,ch.fHandY,ch.fHandZ);
+      if(ch.adjust>.001){
+        const wrist=goggleTouch.set(-.203,.048,-.088).applyMatrix4(neck.matrixWorld).applyMatrix4(invLeanMat);
+        tmpHandF.lerp(wrist,ch.adjust);
+        tmpHandF.x+=.126*sin(PI*ch.adjust);
+        tmpHandF.z-=.178*sin(PI*ch.adjust);
+      }
       if(ch.reach>.001){
         const nose=state.grabStyle==='nose';
         reachF.set(nose?0:-.154,nose?.078:.065,nose?-.77:-.19).applyMatrix4(boardRig.matrix);
         tmpHandF.lerp(reachF,ch.reach);
       }
       tmpHandB.set(ch.bHandX,ch.bHandY,ch.bHandZ);
-      armPoleF.set(-.73,-.29,-.75);
+      armPoleF.set(-.73,-.29-.69*ch.adjust,-.75);
       armPoleB.set(-.67,-.06,.84);
       solveTwoBoneIK(T,tmpShF,tmpHandF,armPoleF,ARM_L1,ARM_L2,frontArm.mid,ikScratch,downAxis,frontArm.upperMesh,frontArm.lowerMesh,frontArm.handGroup);
       solveTwoBoneIK(T,tmpShB,tmpHandB,armPoleB,ARM_L1,ARM_L2,backArm.mid,ikScratch,downAxis,backArm.upperMesh,backArm.lowerMesh,backArm.handGroup);
       frontArm.handGroup.quaternion.copy(frontArm.lowerMesh.quaternion);
       backArm.handGroup.quaternion.copy(backArm.lowerMesh.quaternion);
+      if(ch.adjust>.001){
+        goggleTouch.set(-.131,.13,-.057).applyMatrix4(neck.matrixWorld).applyMatrix4(invLeanMat)
+          .sub(frontArm.handGroup.position).normalize();
+        mittenAim.setFromUnitVectors(downAxis,goggleTouch);
+        frontArm.handGroup.quaternion.slerp(mittenAim,ch.adjust);
+      }
       frontArm.fit(tmpShF,frontArm.mid,frontArm.handGroup.position);
       backArm.fit(tmpShB,backArm.mid,backArm.handGroup.position);
       for(const bone of [frontLeg.lowerMesh,backLeg.lowerMesh,frontArm.upperMesh,frontArm.lowerMesh,frontArm.handGroup,backArm.upperMesh,backArm.lowerMesh,backArm.handGroup])bone.updateWorldMatrix(false,false);
       if(!ground&&!air)rollContact(state,slopeNormal);
       castShadow(state,slopeNormal,markers);
-      for (let i = 0; i < riderMats.length; i++) riderMats[i].uniforms.uTime.value = state.time;
       updateScarf(dt,state,reset);
     }
 

@@ -69,7 +69,7 @@
     const alternate = project.alternate ? '<a class="text-link" href="' + escape(project.alternate.link)
       + '" lang="' + escape(project.alternate.lang) + '" target="_blank" rel="noopener">' + escape(project.alternate.label) + ' ↗</a>' : "";
     const download = project.download ? '<a class="sub-link" href="' + escape(project.download) + '">Download wallpaper source (.zip) ↓</a>' : "";
-    const preview = project.video ? '<details class="more"><summary>Watch the cape in motion</summary><video controls muted loop playsinline preload="none" aria-label="AurelRide cycling preview" poster="'
+    const preview = project.video ? '<details class="more"><summary>' + escape(project.previewTitle || 'Watch the cape in motion') + '</summary><video controls muted loop playsinline preload="none" aria-label="' + escape(project.title) + ' gameplay preview" poster="'
       + escape(project.gameplayPoster) + '" src="' + escape(project.video) + '"></video>'
       + (project.originalRide ? '<a class="sub-link" href="' + escape(project.originalRide) + '" target="_blank" rel="noopener">Watch the original ride ↗</a>' : "")
       + '</details>' : "";

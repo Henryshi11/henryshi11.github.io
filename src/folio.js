@@ -28,7 +28,7 @@
   position();
   const featured=[
     ['aurelride','./assets/covers/aurelride-wide.webp','50% 50%'],
-    ['snowboard','./assets/work/snowboard.webp','50% 51%'],
+    ['snowboard','./assets/work/snowboard.webp?v=summit5','50% 51%'],
     ['qingming-scroll','./games/qingming-scroll/assets/bridge-d27becdc96a9.webp','50% 46%'],
     ['livingpond','./assets/covers/livingpond.webp','50% 45%'],
     ['photon-maze','./assets/work/photon-maze.webp','50% 48%']

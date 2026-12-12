@@ -1,198 +1,155 @@
-/* Procedural Alpine Snowboard Web Audio Synthesizer
-   Edge Carve Scrape, Powder Shhh, High-Altitude Cliff Wind, Ollie Pop, Stomp Chime & Tumble Whumps */
+/* Alpine sound field. Noise is synthesized once, then filtered into independent
+   layers of friction, gusts and spindrift. Short events use the same mix bus. */
 (() => {
   'use strict';
-
+  const clamp=x=>Math.max(0,Math.min(1,x));
   function create() {
-    let ctx = null;
-    let enabled = true;
-    let carveGain = null, carveFilter = null;
-    let windGain = null, windFilter = null, pan = null, snow = null;
-
-    function init() {
-      if (ctx) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      ctx = new AudioCtx();
-
-      // Shared 2-second pink/white noise buffer for snow carve & alpine wind
-      const len = ctx.sampleRate * 2;
-      const buf = snow = ctx.createBuffer(1, len, ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < len; i++) {
-        const w = Math.random() * 2 - 1;
-        b0 = 0.997 * b0 + w * 0.029;
-        b1 = 0.985 * b1 + w * 0.032;
-        b2 = 0.950 * b2 + w * 0.048;
-        data[i] = (b0 + b1 + b2 + w * 0.18) * 0.45;
+    let ctx=null,enabled=true,bus,snow,edge,body,wind,gale,whistle,drift;
+    let channels=[];
+    function route(source,position=0){
+      if(!ctx.createStereoPanner){source.connect(bus);return null;}
+      const p=ctx.createStereoPanner();
+      p.pan.value=position;source.connect(p).connect(bus);
+      return p;
+    }
+    function layer(type,freq,q,rate,offset){
+      const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+      src.buffer=snow;src.loop=true;src.playbackRate.value=rate;
+      filter.type=type;filter.frequency.value=freq;filter.Q.value=q;
+      gain.gain.value=0;src.connect(filter).connect(gain);
+      const pan=route(gain);
+      src.start(0,offset);
+      return (volume=0,hz=freq,balance=0,rate=.075)=>{
+        const t=ctx.currentTime;
+        gain.gain.setTargetAtTime(volume,t,rate);
+        filter.frequency.setTargetAtTime(hz,t,rate);
+        if(pan)pan.pan.setTargetAtTime(balance,t,.11);
+      };
+    }
+    function init(){
+      if(ctx)return;
+      const AudioCtx=window.AudioContext||window.webkitAudioContext;
+      if(!AudioCtx)return;
+      ctx=new AudioCtx();
+      bus=ctx.createGain();bus.gain.value=.86;bus.connect(ctx.destination);
+      snow=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);
+      const data=snow.getChannelData(0);
+      let b0=0,b1=0,b2=0;
+      for(let i=0;i<data.length;i++){
+        const w=Math.random()*2-1;
+        b0=.997*b0+w*.029;b1=.985*b1+w*.032;b2=.950*b2+w*.048;
+        const splice=Math.min(1,i/256,(data.length-1-i)/256);
+        data[i]=(b0+b1+b2+w*.18)*.45*splice;
       }
-
-      // Snow Carve Edge Channel
-      const carveSrc = ctx.createBufferSource();
-      carveSrc.buffer = buf;
-      carveSrc.loop = true;
-      carveFilter = ctx.createBiquadFilter();
-      carveFilter.type = 'bandpass';
-      carveFilter.frequency.value = 950;
-      carveFilter.Q.value = 1.1;
-      carveGain = ctx.createGain();
-      carveGain.gain.value = 0;
-      pan=ctx.createStereoPanner?.();
-      carveSrc.connect(carveFilter).connect(carveGain);
-      if(pan)carveGain.connect(pan).connect(ctx.destination);
-      else carveGain.connect(ctx.destination);
-      carveSrc.start();
-
-      // Alpine Rushing Wind Channel
-      const windSrc = ctx.createBufferSource();
-      windSrc.buffer = buf;
-      windSrc.loop = true;
-      windFilter = ctx.createBiquadFilter();
-      windFilter.type = 'lowpass';
-      windFilter.frequency.value = 420;
-      windGain = ctx.createGain();
-      windGain.gain.value = 0;
-      windSrc.connect(windFilter).connect(windGain).connect(ctx.destination);
-      windSrc.start();
+      edge=layer('bandpass',1150,1.1,1.13,.19);
+      body=layer('lowpass',300,.55,.85,2.03);
+      wind=layer('lowpass',420,.8,.73,1.68);
+      gale=layer('bandpass',165,.62,.57,1.01);
+      whistle=layer('bandpass',850,12,.84,2.91);
+      drift=layer('bandpass',2310,.67,1.27,3.2);
+      channels=[edge,body,wind,gale,whistle,drift];
     }
-
-    function resume() {
-      if (!enabled) return;
-      init();
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    function resume(){
+      if(!enabled)return;
+      init();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
     }
-
-    function playRelease(load) {
-      if(!enabled || !ctx)return;
-      const t=ctx.currentTime,src=ctx.createBufferSource(),band=ctx.createBiquadFilter(),g=ctx.createGain();
-      src.buffer=snow;band.type='bandpass';band.Q.value=.76;
-      band.frequency.setValueAtTime(380,t);
-      band.frequency.exponentialRampToValueAtTime(1600*load+600,t+.15);
+    function curve(g,t,amp,attack,length){
       g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(.34*load,t+.044);
-      g.gain.exponentialRampToValueAtTime(.001,t+.32);
-      src.connect(band).connect(g).connect(ctx.destination);
-      src.start(t,Math.random());src.stop(t+.33);
+      g.gain.linearRampToValueAtTime(amp,t+attack);
+      g.gain.exponentialRampToValueAtTime(.0001,t+length);
     }
-
-    function playPop(power=0) {
-      if (!enabled || !ctx) return;
-      const t = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(155, t);
-      osc.frequency.exponentialRampToValueAtTime(290+power*154, t + 0.085);
-      g.gain.setValueAtTime(0.12+power*.055, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
-      osc.connect(g).connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.12);
+    function tone(from,to,amp,length,delay=0,pan=0){
+      const t=ctx.currentTime+delay,osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.frequency.setValueAtTime(from,t);
+      osc.frequency.exponentialRampToValueAtTime(to,t+length);
+      curve(g,t,amp,.004,length);
+      osc.connect(g);route(g,pan);
+      osc.start(t);osc.stop(t+length+.015);
     }
-
-    function playStomp(bigBonus=false,pumped=false,impact=.7) {
-      if (!enabled || !ctx) return;
-      const t = ctx.currentTime;
-      // Soft powder thud
-      const thud = ctx.createOscillator();
-      const tg = ctx.createGain();
-      thud.type = 'sine';
-      thud.frequency.setValueAtTime(118, t);
-      thud.frequency.exponentialRampToValueAtTime(42, t + 0.16);
-      tg.gain.setValueAtTime(0.09+impact*.18, t);
-      tg.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-      thud.connect(tg).connect(ctx.destination);
-      thud.start(t);
-      thud.stop(t + 0.19);
-
-      if(pumped)playRelease(1);
-      const notes = pumped ? [659.25, 783.99, 1046.5, 1318.51] : bigBonus ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 783.99];
-      notes.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'sine';
-        const st = t + i * 0.055;
-        osc.frequency.setValueAtTime(freq, st);
-        g.gain.setValueAtTime(0.09, st);
-        g.gain.exponentialRampToValueAtTime(0.001, st + 0.22);
-        osc.connect(g).connect(ctx.destination);
-        osc.start(st);
-        osc.stop(st + 0.24);
-      });
+    function swish(from,to,amp,length,attack,pan=0,delay=0){
+      const t=ctx.currentTime+delay,src=ctx.createBufferSource(),band=ctx.createBiquadFilter(),g=ctx.createGain();
+      src.buffer=snow;band.type='bandpass';band.Q.value=.76;
+      band.frequency.setValueAtTime(from,t);
+      band.frequency.exponentialRampToValueAtTime(to,t+length*.72);
+      curve(g,t,amp,attack,length);
+      src.connect(band).connect(g);route(g,pan);
+      src.start(t,Math.random()*3);src.stop(t+length+.012);
     }
-
-    function playGate(chain, perfect) {
-      if (!enabled || !ctx) return;
-      const notes = [392,440,523.25,587.33,659.25,783.99];
-      const pitch = notes[Math.max(0,chain-1)%notes.length];
-      for (let i=0; i<(perfect?3:2); i++) {
-        const osc=ctx.createOscillator(), gain=ctx.createGain(), t=ctx.currentTime+i*.044;
-        osc.type='sine';osc.frequency.value=pitch*[1,1.5,2][i];
-        gain.gain.setValueAtTime(0,t);
-        gain.gain.linearRampToValueAtTime(.077/(i+1),t+.01);
-        gain.gain.exponentialRampToValueAtTime(.0001,t+.44);
-        osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.45);
+    function playRelease(load){
+      if(!enabled||!ctx)return;
+      swish(440,2400,.47*load,.30,.042);
+    }
+    function playPop(power=0){
+      if(!enabled||!ctx)return;
+      // The tail flexes and releases before the snow leaves the edge.
+      tone(132,86,.117+.05*power,.103);
+      swish(540,2850,.50+.18*power,.19,.016);
+    }
+    function playStomp(bigBonus=false,pumped=false,impact=.7){
+      if(!enabled||!ctx)return;
+      const force=clamp(impact);
+      tone(114,34,.10+force*.19,.18);
+      swish(2490,520,.51+.36*force,.32,.009,-.34);
+      swish(1510,280,.37+.33*force,.36,.026,.38,.016);
+      if(pumped){
+        playRelease(1);
+        tone(1051,1046,.047,.39,.062);
+        tone(2012,2012,.012,.19,.058,.22);
+      }else if(bigBonus)tone(789,784,.037,.29,.06);
+    }
+    function playGate(chain,perfect){
+      if(!enabled||!ctx)return;
+      // A struck brass shell with a brighter ice overtone for a centre hit.
+      const ring=547+Math.min(12,chain)*16;
+      tone(ring,ring*.997,.082,.41);
+      tone(ring*2.61,ring*2.59,.023,.22,0,-.18);
+      tone(ring*3.87,ring*3.87,.011,.13,0,.21);
+      swish(2080,680,.26,.19,.01);
+      if(perfect){
+        tone(2*ring,2*ring,.044,.50,.049,.16);
+        tone(ring,ring,.018,.57,.126,-.32);
+        swish(920,2890,.17,.31,.04,.12);
       }
     }
-
-    function playWhump(intensity = 1) {
-      if (!enabled || !ctx) return;
-      const t = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(92 + Math.random() * 25, t);
-      osc.frequency.exponentialRampToValueAtTime(34, t + 0.14);
-      g.gain.setValueAtTime(Math.min(0.26, 0.16 * intensity), t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-      osc.connect(g).connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.16);
-    }
-
-    function update(state, active) {
-      if (!ctx) return;
-      const t = ctx.currentTime;
-      if (!enabled || !active) {
-        carveGain.gain.setTargetAtTime(0, t, 0.08);
-        windGain.gain.setTargetAtTime(0, t, 0.08);
-        return;
+    function playWhump(intensity=1){
+      if(!enabled||!ctx)return;
+      tone(109,38,.23*clamp(intensity),.20);
+      swish(1400,320,.80*intensity,.30,.017);
+      if(intensity>.6){
+        tone(79,48,.088,.22,.133);
+        swish(1010,150,.54,.35,.04,-.36,.164);
       }
-
-      const grounded = state.phase === 'carve';
-      const spdNorm = Math.min(1, state.speed / 40);
-      const edgeBite = .78*state.edgeLoad+.5*Math.abs(state.lean)+state.brakeSlide*.95;
-      if(pan)pan.pan.setTargetAtTime(-state.lean*.78,t,.08);
-
-      const targetCarve = grounded ? Math.min(0.22, spdNorm * (0.045 + edgeBite * 0.12)) : 0;
-      carveGain.gain.setTargetAtTime(targetCarve, t, 0.05);
-      carveFilter.frequency.setTargetAtTime(720 + edgeBite * 950 + spdNorm * 450, t, 0.06);
-
-      const airBoost = state.phase === 'air' ? 1.45 : 1+.65*state.drivePulse+.4*state.releaseLoad;
-      const targetWind = Math.min(0.20, Math.pow(spdNorm, 1.4) * 0.13 * airBoost);
-      windGain.gain.setTargetAtTime(targetWind, t, 0.08);
-      windFilter.frequency.setTargetAtTime(280 + spdNorm * 680 * airBoost, t, 0.08);
     }
-
-    function setEnabled(on) {
-      enabled = on;
-      if (on) resume();
-      else if (ctx) update({ speed: 0, phase: 'carve', lean: 0 }, false);
+    function update(s,active){
+      if(!ctx)return;
+      if(!enabled||!active){for(const layer of channels)layer();return;}
+      const v=clamp(s.speed/40),t=s.time||0,storm=clamp(s.storm||0);
+      const bite=clamp(.72*s.edgeLoad+.54*Math.abs(s.lean)+.96*s.brakeSlide);
+      const grounded=s.phase==='carve',weight=grounded?v:0;
+      const vibration=.87+.084*Math.sin(s.z*2.73)+.042*Math.sin(s.z*4.1);
+      const push=s.phase==='air'?1.39:1+.54*s.drivePulse+.32*s.releaseLoad;
+      const gust=.54+.22*Math.sin(t*1.59)+.14*Math.sin(t*3.37+.69)+.10*Math.sin(t*5.37);
+      const side=.7*(s.gust||0)+.22*Math.sin(t*.65+.28)+.08*Math.sin(t*1.45);
+      const pressure=storm*(.51+.49*gust);
+      const ice=clamp(s.ice||0);
+      edge(weight*(.067+.22*bite+.071*ice)*vibration,682+1470*bite+v*510+1450*ice,-s.lean*.92,.048);
+      body(weight*(.023+.082*bite)*vibration*(1-.74*ice),158+210*v+140*bite,s.lean*.28,.035);
+      wind(Math.pow(v,1.4)*.12*push+.022*storm,310+v*723*push+gust*160,.12*side);
+      // Offset noise sources ensure the howling gust, blowing ice and low
+      // rumble don't sound like one noise loop when weather closes in.
+      gale(pressure*.223,123+gust*153+v*48,-side*.83,.16);
+      whistle(storm*gust*gust*.19,427+gust*291+v*86,side,.24);
+      drift(pressure*(.066+v*.096),1760+gust*1450,side*.87,.14);
     }
-
-    return {
-      resume,
-      setEnabled,
-      get enabled() { return enabled; },
-      playPop,
-      playRelease,
-      playGate,
-      playStomp,
-      playWhump,
-      update
-    };
+    function setEnabled(on){
+      enabled=on;
+      if(on)resume();
+      if(!ctx)return;
+      if(!on)update(null,false);
+      // Fade one-shots too. A gate chord must not ring through mute.
+      bus.gain.setTargetAtTime(on?.86:0,ctx.currentTime,.012);
+    }
+    return {resume,setEnabled,get enabled(){return enabled;},playPop,playRelease,playGate,playStomp,playWhump,update};
   }
-
-  globalThis.PeakAudio = { create };
+  globalThis.PeakAudio={create};
 })();

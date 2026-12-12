@@ -4,24 +4,29 @@
   const damp=(a,b,k,dt)=>b+(a-b)*Math.exp(-k*dt);
   const tau=Math.PI*2,pumpWindow=.32,cueTime=.90;
   const wrapped=(v,period)=>v-period*Math.round(v/period);
+  const durations={spin:.94,flip:1.10,cork:1.33};
   function makeRide(contact,emit,clearance){
     const state={},input={side:0,tuck:false,brake:false,held:false,grab:false};
     const totals={},sequence=[];let rotation=null,grip=0,lock=null,exitSide=0,contactUntil=-Infinity,buffer=0;
     let queued=null,arcSide=0,arcLength=0,releaseWait=0,absorbTimer=0,absorbKey=false;
+    let bufferedMove='',bufferTime=0,tapGrab=0,checkAir=0;
     function title(parts){
-      const spins=parts.filter(p=>p==='spin').length,flips=parts.length-spins;
-      return [spins?'Spin '+(spins*360)+'°':'',flips?(flips>1?flips+' flips':'Backflip'):''].filter(Boolean).join(' + ');
+      const spins=parts.filter(p=>p==='spin').length,flips=parts.filter(p=>p==='flip').length,corks=parts.length-spins-flips;
+      return [spins?'Spin '+(spins*360)+'°':'',flips?(flips>1?flips+' flips':'Backflip'):'',corks?(corks>1?corks+' corks':'Cork 720°'):''].filter(Boolean).join(' + ');
     }
     function reset(){
       Object.assign(state,{mode:'intro',phase:'carve',x:0,z:0,y:height(0,0),groundY:height(0,0),heading:0,speed:0,vy:0,
         time:0,steer:0,lean:0,crouch:0,tucking:false,braking:false,brakeSlide:0,landingSquash:0,
         airTime:0,grabStyle:"method",scoredGrab:"",peakDrop:0,yaw:0,pitch:0,grabBlend:0,airPose:0,grabbed:false,bankSide:0,wallCarry:0,edgeLoad:0,releaseLoad:0,
         tumblePhase:0,tumblePitch:0,tumbleRoll:0,tumbleSpin:0,recoverProgress:0,impact:0,landingPulse:0,airName:'',
-        touchdown:0,landingETA:Infinity,absorb:0,drivePulse:0,popPower:0,turnRate:0});
+        ice:0,storm:0,gust:0,maneuver:'',corkRoll:0,remaining:0,nextMove:'',airLeft:Infinity,touchdown:0,landingETA:Infinity,absorb:0,drivePulse:0,popPower:0,turnRate:0});
       Object.assign(totals,{jumps:0,bestAir:0,clean:0,score:0,runTime:0});
       Object.assign(input,{side:0,tuck:false,brake:false,held:false,grab:false});
       rotation=null;grip=0;lock=null;exitSide=0;contactUntil=-Infinity;buffer=0;queued=null;sequence.length=0;
-      arcSide=arcLength=releaseWait=absorbTimer=0;absorbKey=false;
+      arcSide=arcLength=releaseWait=absorbTimer=0;absorbKey=false;clearMoves();
+    }
+    function clearMoves(){
+      bufferedMove=state.nextMove='';bufferTime=tapGrab=0;queued=null;
     }
     function start(){if(state.mode==='intro'){state.mode='ride';state.speed=14;}}
     function launch(vertical,lip){
@@ -31,15 +36,29 @@
       state.phase='air';state.bankSide=0;state.wallCarry=0;state.airTime=0;state.peakDrop=0;state.yaw=0;state.pitch=0;
       state.airName='';state.landedTrick='';state.scoredGrab='';state.grabStyle='method';state.grabbed=false;state.grabBlend=0;state.vy=vertical;state.y+=.04;
       state.crouch=0;rotation=null;grip=0;buffer=0;queued=null;sequence.length=0;totals.jumps++;
+      state.maneuver='';state.remaining=state.corkRoll=checkAir=0;state.airLeft=Infinity;
       emit('pop',lip?lip.name:'Ollie');
+      if(bufferedMove){const kind=bufferedMove;bufferedMove=state.nextMove='';bufferTime=0;trick(kind);}
     }
     function slopeAt(x,z,head){const dx=-Math.sin(head)*.55,dz=-Math.cos(head)*.55;
       return (height(x+dx,z+dz)-height(x-dx,z-dz))/1.1;}
     // Intersect a short ballistic prediction with the actual terrain. The
     // distance under the board alone cannot predict a sloping landing.
-    function anticipateLanding(){
+    function anticipateLanding(dt){
       const vx=-Math.sin(state.heading)*state.speed,vz=-Math.cos(state.heading)*state.speed;
       let eta=Infinity,prev=state.y-state.groundY;
+      // Longer predictions drive hints only. The short landing calculation
+      // below still evaluates every fixed tick on the exact terrain.
+      if(state.airTime>=checkAir){
+        checkAir=state.airTime+.055;state.airLeft=Infinity;
+        let last=prev;
+        for(let i=1;i<=28;i++){
+          const t=i*.12;
+          const h=state.y+(state.vy-gravity*.5*t)*t-height(state.x+vx*t,state.z+vz*t);
+          if(h<=0){state.airLeft=t+.12*h/(last-h);break;}
+          last=h;
+        }
+      }else state.airLeft=Math.max(0,state.airLeft-dt);
       if(state.airTime>.13 && prev>0){
         for(let i=1;i<=6;i++){
           const t=i*cueTime/6;
@@ -49,6 +68,7 @@
         }
       }
       state.landingETA=eta;
+      if(Number.isFinite(eta))state.airLeft=eta;
       state.touchdown=1-smooth(.03,.36,eta);
     }
     // Treat a fresh press in the gold window as a landing, even if both
@@ -73,10 +93,21 @@
       else if(state.phase==='air'&&state.vy<0&&state.y-state.groundY<.8)buffer=.14;
     }
     function trick(kind){
-      if(state.phase!=='air'||state.mode!=='ride')return;
-      // Accept a second trick during the last quarter of the first rotation.
-      if(rotation){if(rotation.t>rotation.length*.75)queued=kind;return;}
-      rotation={kind,t:0,length:kind==='spin'?1.03:1.23,from:kind==='spin'?state.yaw:state.pitch,sign:kind==='spin'&&input.side<0?-1:1};
+      if(state.mode!=='ride'||(state.phase!=='air'&&state.phase!=='carve'))return;
+      if(kind==='grab'){tapGrab=state.phase==='air'?.32:.46;return;}
+      if(!durations[kind])return;
+      if(state.phase==='carve'){
+        // A slightly early key press or a move chosen while loading a jump
+        // should start on takeoff, never on a later unrelated ramp.
+        bufferedMove=state.nextMove=kind;bufferTime=input.held?1.25:.52;
+        return;
+      }
+      if(rotation){
+        if(rotation.t>.18&&state.airLeft-state.remaining>durations[kind]*.78){queued=state.nextMove=kind;}
+        return;
+      }
+      rotation={kind,t:0,length:durations[kind],yaw:state.yaw,pitch:state.pitch,sign:input.side<0?-1:1};
+      state.maneuver=kind;state.remaining=rotation.length;
       state.airName=title([...sequence,kind]);
       emit('trick',state.airName);
     }
@@ -86,12 +117,13 @@
       state.phase='tumble';state.impact=clamp(strength,.2,1.5);
       state.tumblePhase=0;state.tumblePitch=wrapped(state.pitch,tau);state.tumbleRoll=0;state.tumbleSpin=wrapped(state.yaw,tau);
       state.speed=Math.max(8,state.speed*(.90-.17*state.impact));
+      clearMoves();state.corkRoll=state.remaining=0;state.maneuver='';
       rotation=null;state.airName='';state.grabBlend=0;emit('fall',label);
     }
     function land(){
       const slopeV=slopeAt(state.x,state.z,state.heading)*state.speed;
       const normalSpeed=Math.max(0,slopeV-state.vy)/Math.hypot(1,slopeV/Math.max(1,state.speed));
-      const tilt=Math.abs(wrapped(state.pitch,tau)),twist=Math.abs(wrapped(state.yaw,Math.PI));
+      const tilt=Math.hypot(wrapped(state.pitch,tau),state.corkRoll),twist=Math.abs(wrapped(state.yaw,Math.PI));
       state.y=state.groundY;state.vy=slopeV;totals.bestAir=Math.max(totals.bestAir,state.airTime);
       if(tilt>1.03||(twist>1.0&&normalSpeed>8.3)){
         tumble(.26+normalSpeed*.026+state.peakDrop*.025,tilt>1.03?'Caught the nose':'Caught an edge');return;
@@ -108,11 +140,12 @@
       state.speed=clamp(state.speed*(sketch?.89:1)+(sketch?0:.8),0,40);
       const completed=rotation&&rotation.t/rotation.length>.83?[...sequence,rotation.kind]:sequence;
       const style=[title(completed),state.grabbed?state.scoredGrab:''].filter(Boolean).join(' + ');
-      const variety=(completed.includes('spin')&&completed.includes('flip'))?150:0;
+      const variety=(completed.includes('spin')&&completed.includes('flip')?150:0)+completed.filter(k=>k==='cork').length*125;
       const points=sketch?0:Math.round((state.airTime*45+completed.length*230+variety+(state.grabbed?140:0)+(pumped?100:0))/5)*5;
       totals.score+=points;if(!sketch)totals.clean++;
-      emit('land',{label:sketch?'Slid it out':style||(pumped?'Soft landing':'Clean landing'),air:state.airTime,points,pumped,impact:state.landingPulse});
+      emit('land',{moves:completed.slice(),grab:state.grabbed?state.grabStyle:'',label:sketch?'Slid it out':style||(pumped?'Soft landing':'Clean landing'),air:state.airTime,points,pumped,impact:state.landingPulse});
       state.yaw=0;state.pitch=0;state.grabBlend=0;state.wallCarry=0;state.bankSide=0;rotation=null;
+      clearMoves();state.corkRoll=state.remaining=0;state.maneuver='';
       if(buffer>0)jump();
     }
     function resolve(o){
@@ -148,9 +181,9 @@
       const speed=state.speed,steer=state.steer;
       const bite=smooth(2,14,speed)*(1-.85*state.brakeSlide);
       const reversing=state.heading*steer<0;
-      const rate=4.6-.82*smooth(12,38,speed)+(reversing?.8:0)+(input.brake?.75:0);
+      const rate=(4.6-.82*smooth(12,38,speed)+(reversing?.8:0)+(input.brake?.75:0))*(1-.53*state.ice);
       const old=state.heading;
-      state.heading=damp(old,steer*(.99-.06*smooth(22,38,speed)+.06*state.brakeSlide),rate,dt);
+      state.heading=damp(old,steer*(.99-.06*smooth(22,38,speed)+.06*state.brakeSlide)*(1-.19*state.ice),rate,dt);
       state.turnRate=damp(state.turnRate,(state.heading-old)/dt,12,dt);
       const load=Math.abs(steer)*bite*(.74+.26*smooth(0,1.65,Math.abs(state.turnRate)));
       state.edgeLoad=damp(state.edgeLoad,load,6.7,dt);
@@ -173,7 +206,10 @@
     }
     function tick(dt){
       if(state.mode!=='ride')return;
-      totals.runTime+=dt;buffer=Math.max(0,buffer-dt);
+      totals.runTime+=dt;
+      if(bufferedMove&&(bufferTime-=dt)<=0)bufferedMove=state.nextMove='';
+      tapGrab=Math.max(0,tapGrab-dt);
+      buffer=Math.max(0,buffer-dt);
       releaseWait=Math.max(0,releaseWait-dt);
       absorbTimer=Math.max(0,absorbTimer-dt);
       state.drivePulse=damp(state.drivePulse,0,input.brake?22:5.55,dt);
@@ -182,6 +218,8 @@
       state.landingSquash=damp(state.landingSquash,0,6.5,dt);
       const oldS=-state.z,oldY=state.y;
       const margin=state.x-center(oldS);
+      const onIce=state.phase==='carve'&&Course.surface?Course.surface(state.x,oldS):0;
+      state.ice=damp(state.ice,onIce,8,dt);
       const side=Math.sign(margin),offset=Math.abs(margin);
       const edge=smooth(36,52,offset);
       const parallel=Math.atan(-Course.centerSlope(oldS));
@@ -198,11 +236,11 @@
         state.brakeSlide=damp(state.brakeSlide,input.brake?1:0,8,dt);
         carve(dt,edge);
         const slope=slopeAt(state.x,state.z,state.heading);
-        const gravityDrive=3.4+clamp(-slope,-1.4,1.2)*13+(input.tuck?4.8:0);
+        const gravityDrive=3.4+clamp(-slope,-1.4,1.2)*13+(input.tuck?4.8:0)+1.85*state.ice;
         const rollingStart=input.brake?0:1-smooth(7,14,state.speed);
         const push=input.brake?0:state.releaseLoad*10+state.drivePulse*17;
         const drive=gravityDrive+Math.max(0,6-gravityDrive)*rollingStart+push;
-        state.speed=clamp(state.speed+(drive-.0077*state.speed**2-Math.abs(state.steer)*1.5-(input.brake?20:0))*dt,0,40);
+        state.speed=clamp(state.speed+(drive-.0077*state.speed**2-Math.abs(state.steer)*1.5-(input.brake?20-5*state.ice:0))*dt,0,40);
       }else if(state.phase==='air'){
         state.airTime+=dt;
         state.turnRate=damp(state.turnRate,0,8,dt);
@@ -211,8 +249,9 @@
         const returnLine=state.bankSide*state.wallCarry*.72*(1-Math.abs(input.side));
         state.heading=damp(state.heading,state.steer*.53+returnLine,state.bankSide?2.9:1.0,dt);
         state.wallCarry=Math.max(0,state.wallCarry-dt*.40);
-        state.grabBlend=damp(state.grabBlend,input.grab?1:0,input.grab?9:13,dt);
-        if(input.grab){
+        const reaching=input.grab||tapGrab>0;
+        state.grabBlend=damp(state.grabBlend,reaching?1:0,reaching?9:13,dt);
+        if(reaching){
           if(grip===0)state.grabStyle=input.tuck?'nose':'method';
           grip+=dt;
           if(grip>=.19){
@@ -221,10 +260,18 @@
           }
         }else grip=0;
         if(rotation){const r=rotation;r.t+=dt;const t=clamp(r.t/r.length,0,1);
-          const angle=r.from+r.sign*tau*smooth(0,1,t);
-          if(r.kind==='spin')state.yaw=angle;else state.pitch=angle;
+          const a=tau*smooth(0,1,t);
+          state.remaining=Math.max(0,r.length-r.t);
+          if(r.kind==='spin')state.yaw=r.yaw+r.sign*a;
+          else if(r.kind==='flip')state.pitch=r.pitch+a;
+          else {
+            // Off-axis double spin, dipping under the first arc.
+            state.yaw=r.yaw+r.sign*2*a;
+            state.pitch=r.pitch+.82*Math.sin(a);
+            state.corkRoll=r.sign*1.31*Math.sin(a*.5);
+          }
           if(t>=1){
-            sequence.push(r.kind);rotation=null;
+            sequence.push(r.kind);rotation=null;state.maneuver=state.nextMove='';state.corkRoll=0;
             if(queued){const next=queued;queued=null;trick(next);}
           }
         }
@@ -246,13 +293,15 @@
       if(edge>0&&side*(limit-state.heading)>0){
         state.heading=damp(state.heading,limit,3.7*edge,dt);
       }
-      state.x-=Math.sin(state.heading)*state.speed*dt;state.z-=Math.cos(state.heading)*state.speed*dt;
+      // Crosswinds displace the rider, with a gentler effect on a loaded edge.
+      const drift=state.gust*4.35*(1-edge)*smooth(5,17,state.speed)*(state.phase==='air'?1.22:1-.45*state.edgeLoad);
+      state.x+=(drift-Math.sin(state.heading)*state.speed)*dt;state.z-=Math.cos(state.heading)*state.speed*dt;
       state.groundY=height(state.x,state.z);
       if(state.phase==='air'){
         state.peakDrop=Math.max(state.peakDrop,state.y-state.groundY);
         const extension=state.vy<0?clamp(-state.vy*.23,1.1,4.5):1.1;
         state.airPose=smooth(0,.22,state.airTime)*smooth(.05,extension,state.y-state.groundY);
-        anticipateLanding();
+        anticipateLanding(dt);
         if(state.y<=state.groundY&&state.airTime>.045)land();
       }else{
         state.y=state.groundY;state.vy=(state.y-oldY)/dt;
@@ -264,7 +313,7 @@
       }
       resolve(contact(state.x,state.z,state.y));
     }
-    reset();return {state,input,totals,tick,press,jump,trick,start,reset};
+    reset();return {state,input,totals,tick,press,jump,trick,start,reset,clearMoves};
   }
-  globalThis.Ride={create:makeRide,pumpWindow,cueTime};
+  globalThis.Ride={create:makeRide,pumpWindow,cueTime,durations};
 })();

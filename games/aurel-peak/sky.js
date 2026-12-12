@@ -2,25 +2,25 @@
   function create(T, scene) {
     const root=new T.Group(), plates=new T.Group();
     scene.add(root);root.add(plates);
-    const time={value:0},dusk={value:0};
+    const time={value:0},dusk={value:0},storm={value:0};
     const noiseData=new Uint8Array(128*128),rng=Course.random(9081);
     for(let i=0;i<noiseData.length;i++)noiseData[i]=Math.floor(rng()*256);
     const noiseMap=new T.DataTexture(noiseData,128,128,T.RedFormat);
     noiseMap.wrapS=noiseMap.wrapT=T.RepeatWrapping;noiseMap.magFilter=noiseMap.minFilter=T.LinearFilter;noiseMap.needsUpdate=true;
     const grad = new T.ShaderMaterial({
       side:T.BackSide,depthWrite:false,
-      uniforms:{clock:time,dusk,noiseMap:{value:noiseMap}},vertexShader:`
+      uniforms:{clock:time,dusk,storm,noiseMap:{value:noiseMap}},vertexShader:`
         varying vec3 ray;
         void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
       `,fragmentShader:`
-        varying vec3 ray;uniform float clock,dusk;
+        varying vec3 ray;uniform float clock,dusk,storm;
         uniform sampler2D noiseMap;
         float noise(vec2 p){return texture2D(noiseMap,(p+.5)/128.).r;}
         float fb(vec2 p){return noise(p)*.57+noise(p*2.07)*.28+noise(p*4.15)*.15;}
         void main(){
           vec3 d=normalize(ray);float h=d.y;
-          vec3 c=mix(vec3(.87,.91,.99),vec3(.33,.61,.87),smoothstep(-.03,.16,h));
-          c=mix(c,vec3(.14,.32,.68),smoothstep(.07,.48,h));
+          vec3 c=mix(vec3(.85,.922,1.),vec3(.29,.59,.91),smoothstep(-.03,.16,h));
+          c=mix(c,vec3(.115,.315,.701),smoothstep(.07,.48,h));
           c=mix(c,vec3(.09,.21,.55),smoothstep(.33,.88,h));
           vec2 uv=d.xz/(max(h,.012)+.12);
           float wisps=fb(uv*vec2(1.5,6.)+vec2(clock*.002,fb(uv*1.7)*1.5));
@@ -43,6 +43,18 @@
           c+=mix(vec3(.23,.21,.15),vec3(.35,.32,.20),dusk)*pow(halo,93.);
           c+=vec3(.32,.28,.15)*pow(halo,1140.);
           c=mix(c,vec3(1.,.98,.855),smoothstep(.99942,.99962,halo));
+          // Sheared bands of low cloud slide across the ridge as the whiteout
+          // overtakes the rider. Keep the lower edge close to the ground fog.
+          if(storm>.001){
+            vec2 flow=d.xz/(max(.0,h)+.14)+vec2(clock*.115,-clock*.014);
+            float front=fb(flow*vec2(1.8,3.9)+vec2(fb(flow+clock*.034)*1.62,0.));
+            float scatter=fb(flow*vec2(4.1,5.3)+vec2(-clock*.067,4.81));
+            float cover=smoothstep(.22,.79,.76*front+.24*scatter);
+            vec3 cloud=mix(vec3(.305,.404,.551),vec3(.717,.794,.846),cover);
+            vec3 stormSky=mix(vec3(.616,.706,.792),cloud,smoothstep(-.035,.18,h));
+            stormSky+=vec3(.11,.115,.122)*pow(halo,9.)*(.15+.85*cover);
+            c=mix(c,stormSky,storm);
+          }
           gl_FragColor=vec4(c,1.);
         }`});
     const sky=new T.Mesh(new T.SphereGeometry(4900,44,20),grad); sky.renderOrder=-100;root.add(sky);
@@ -63,10 +75,10 @@
       }
       geo.computeBoundingSphere();
       const mat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,
-        uniforms:{map:{value:texture(path)},dusk,haze:{value:haze},alpha:{value:opacity},clock:time,wind:{value:drift}},
+        uniforms:{map:{value:texture(path)},dusk,storm,haze:{value:haze},alpha:{value:opacity},clock:time,wind:{value:drift}},
         vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
         fragmentShader:`
-        varying vec2 v; uniform sampler2D map; uniform float haze,alpha,clock,wind,dusk;
+        varying vec2 v; uniform sampler2D map; uniform float haze,alpha,clock,wind,dusk,storm;
         void main(){vec2 p=v;p.x+=sin(clock*.055+v.y*5.)*.009*wind;
           vec4 t=texture2D(map,clamp(p,.001,.999));float edge=smoothstep(.001,.055,min(v.x,1.-v.x));
           float foot=smoothstep(.003,.15,v.y);float a=t.a*alpha*edge*foot;if(a<.003)discard;
@@ -74,7 +86,10 @@
           c+=vec3(.045,.018,-.007)*smoothstep(.55,.94,max(c.r,c.b));
           float lit=smoothstep(.49,.96,c.r);
           vec3 duskC=c*mix(vec3(.63,.56,.77),vec3(1.09,.81,.69),lit);
-          gl_FragColor=vec4(mix(c,duskC,dusk),a);}`});
+          vec3 plate=mix(c,duskC,dusk);
+          plate=mix(plate,vec3(.602,.701,.812),storm*.72);
+          a*=1.-smoothstep(.06,1.,storm)*(.94-.34*abs(wind));
+          gl_FragColor=vec4(plate,a);}`});
       const mesh=new T.Mesh(geo,mat);mesh.renderOrder=order;plates.add(mesh);
     }
     const far='art/strip-1-far-snow.webp',cloud='art/vista-cloud-bank.webp',wisps='art/trans-clouds.webp';
@@ -92,7 +107,8 @@
       const a=i*22.5+rand()*7; const h=3+rand()*4;
       plate(cloud,a,25+rand()*26,-10-rand()*3,-6+h,1180+rand()*260,-41+i*.01,.15,.82,i%2===0,1);
     }
-    return {ready:Promise.all(loads),update(pos,t,distance,strength=0){
+    return {ready:Promise.all(loads),update(pos,t,distance,strength=0,whiteout=0){
+      storm.value=whiteout;
       dusk.value=strength;
       root.position.copy(pos);time.value=t;
       plates.position.set(-pos.x*.53+35*Math.sin(distance/1200),42*Math.sin(distance/960),176*Math.sin(distance/750));
