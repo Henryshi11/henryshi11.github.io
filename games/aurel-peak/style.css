@@ -12,8 +12,8 @@ main>*:not(#world){position:absolute}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:none;background:none;padding:0;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #ffd061;outline-offset:3px}
 button svg{display:block;width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none}
-[hidden],body:not([data-mode=intro]) #intro,body:not([data-mode=ride]) :is(#touch,#moves,#unfold,#remark,#rewards),
-.reading :is(#moves,#unfold,#touch,#remark,#rewards),.touch :is(#moves,#unfold),.quiet :is(#rewards,#remark){display:none!important}
+[hidden],body:not([data-mode=intro]) #intro,body:not([data-mode=ride]) :is(#touch,#moves,#unfold,#remark,#rewards,#pace),
+.touch :is(#moves,#unfold),.quiet :is(#rewards,#remark){display:none!important}
 
 /* The live slope fills the start screen. */
 #intro{left:50%;transform:translateX(-50%);bottom:max(6.8vh,env(safe-area-inset-bottom),18px)}
@@ -35,7 +35,20 @@ button svg{display:block;width:20px;height:20px;stroke:currentColor;stroke-width
   .primary{font-size:14px;min-width:145px;min-height:41px;padding:8px 19px}
 }
 
-/* The only persistent desktop overlay. */
+#pace{
+  left:max(3vw,env(safe-area-inset-left),16px);bottom:max(4.3vh,env(safe-area-inset-bottom),16px);
+  pointer-events:none;white-space:nowrap;display:flex;align-items:baseline;gap:8px;
+  font-weight:800;font-size:clamp(13px,1.05vw,18px);line-height:1;color:#092740;
+  text-shadow:0 0 3px white,0 0 9px #ffffffeb,0 1px 1px white;
+}
+#speed{font:italic 900 clamp(34px,3.45vw,60px)/1 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.touch #pace{
+  top:max(3.6vh,env(safe-area-inset-top),12px);bottom:auto;color:white;gap:6px;
+  text-shadow:0 1px 3px #061f38,0 1px 8px #071f38c9;
+}
+.touch #speed{font-size:clamp(29px,5vw,38px)}
+
+/* Foldable trick guide. */
 #moves,#unfold{
   right:var(--right);top:50%;transform:translateY(-50%);color:white;
   background:linear-gradient(115deg,#09233bc4,#0a2c49a1);border:1px solid #ffffff4d;
@@ -86,13 +99,6 @@ button svg{display:block;width:20px;height:20px;stroke:currentColor;stroke-width
 @media(max-height:480px){#touch{--size:44px}}
 @media(max-width:290px){#touch{--size:38px}}
 
-/* Score and the secondary controls only appear on pause. */
-#guide{inset:0;background:#081d3469;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:white}
-#points{font:italic 900 clamp(25px,4vw,48px)/1.15 var(--display);text-shadow:0 2px 6px #112c4780}
-.options{display:flex;gap:12px}
-.options button{display:grid;place-items:center;background:#0d2d47a8;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff78}
-.options button:hover{background:#0d2d47ec}
-#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
 #error{inset:25% 10% auto;background:white;padding:20px}
 
 #rewards{inset:0;pointer-events:none;overflow:hidden}

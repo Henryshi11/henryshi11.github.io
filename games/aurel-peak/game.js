@@ -22,7 +22,6 @@
     const weather=PeakWeather.create(T,scene,cam,matchMedia('(pointer: coarse)').matches||reduced);
     let readyTurn=-2.22;
     const noonTone=0xffeacb,coldTone=new T.Color(0xc2dbff),sunlit=new T.Color(noonTone);
-    const format=n=>n.toLocaleString('en-CA');
     const pops=$('rewards'),popups=[];
     function clearRewards(){
       pops.replaceChildren();popups.length=0;
@@ -61,7 +60,13 @@
     const keys=new Set(),orbit={yaw:0,pitch:0,active:false,id:null,x:0,y:0,last:-10};
     const orient=new T.Vector3(),look=new T.Vector3(),camTarget=new T.Vector3();
     let wipeCam=0,yaw=0,side=0,airCam=0,slopeCam=0,boostCam=0,ready=false,lastNow=0,accum=0,pad=null,jumpPointer=null,grabPointer=null;
-    const glass=$('stormGlass'),wait=$('start'),pause=$('guide');
+    const glass=$('stormGlass'),wait=$('start');
+    const speed=$('speed');
+    let shownSpeed=-1;
+    function updateSpeed(){
+      const kmh=Math.round(state.speed*3.6);
+      if(kmh!==shownSpeed){speed.textContent=String(kmh);shownSpeed=kmh;}
+    }
     let mist=0;
     function powder(count,intensity){effects.burst(state.x,state.y+.33*origin+.05,state.z+origin,count,intensity,.90,-Math.sin(state.heading)*state.speed*.40,-Math.cos(state.heading)*state.speed*.40);}
     function onAward(data){
@@ -98,7 +103,7 @@
     function start(){
       if(!ready||state.mode!=='intro')return;
       descent.reset();pack.reset();clearRewards();ride.start();
-      document.body.dataset.mode='ride';audio.resume();
+      updateSpeed();document.body.dataset.mode='ride';audio.resume();
       canvas.focus({preventScroll:true});
     }
     function clearInput(){
@@ -106,34 +111,14 @@
       keys.clear();pad=null;jumpPointer=null;grabPointer=null;orbit.active=false;
       Object.assign(input,{held:false,grab:false,side:0,tuck:false,brake:false});$('pad').firstElementChild.style.transform='';
     }
-    function summit(){
+    function restart(){
       if(!ready)return;
-      guide(false);clearInput();ride.reset();descent.reset();clearRewards();pack.reset();
-      document.body.dataset.mode='intro';
+      clearInput();ride.reset();
       wipeCam=orbit.yaw=orbit.pitch=0;orbit.last=-10;yaw=side=airCam=slopeCam=boostCam=0;
       lastNow=accum=0;readyTurn=-2.22;
       syncView();effects.clearTrail(view.x,view.y,view.z);
-      cameraStep(.016,true);wait.focus({preventScroll:true});
+      cameraStep(.016,true);start();
     }
-    function restart(){summit();start();}
-    function guide(open){
-      if(state.mode!=='ride'||pause.hidden!==open)return;
-      pause.hidden=!open;
-      document.body.classList.toggle('reading',open);
-      canvas.inert=$('touch').inert=open;
-      clearInput();lastNow=accum=0;
-      if(open){
-        $('points').textContent=format(run.score)+' pts';
-        descent.save();audio.update(state,false);
-        $('close').focus({preventScroll:true});
-      }else canvas.focus({preventScroll:true});
-    }
-    function sound(){
-      audio.setEnabled(!audio.enabled);
-      $('sound').setAttribute('aria-pressed',String(audio.enabled));
-    }
-    $('summit').onclick=summit;$('close').onclick=()=>guide(false);
-    $('sound').onclick=sound;$('restart').onclick=restart;
     wait.onclick=start;
     function pressJump(){ride.press();}
     function releaseJump(){
@@ -143,13 +128,8 @@
     const playKeys=['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyS','KeyA','KeyD','KeyZ','KeyX','KeyC','KeyF'];
     window.addEventListener('keydown',e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;
-      if(e.code==='KeyH'||e.code==='Escape'){
-        if(!e.repeat)guide(pause.hidden);
-        return;
-      }
-      if(e.code==='KeyM'&&!e.repeat){sound();return;}
+      if(e.code==='KeyM'&&!e.repeat){audio.setEnabled(!audio.enabled);return;}
       if(e.code==='KeyR'&&!e.repeat&&state.mode==='ride'){restart();return;}
-      if(!pause.hidden)return;
       if(state.mode==='ride'&&!e.repeat){
         if(e.code==='KeyG'){coach.toggle();return;}
         if(e.code==='KeyV'){document.body.classList.toggle('quiet');return;}
@@ -167,10 +147,9 @@
     window.addEventListener('keyup',e=>{const down=keys.delete(e.code);if(e.code==='Space'&&down)releaseJump();});
     window.addEventListener('blur',clearInput);
     document.addEventListener('visibilitychange',()=>{
-      clearInput();lastNow=accum=0;audio.update(state,false);
-      if(document.hidden&&state.mode==='ride')guide(true);
+      clearInput();lastNow=accum=0;
+      if(document.hidden){descent.save();audio.update(state,false);}
     });
-    // Tap once to pause. Orbit gestures and the touch pad never open the menu.
     canvas.addEventListener('pointerdown',e=>{
       if(orbit.active||e.button!==0)return;
       Object.assign(orbit,{active:true,id:e.pointerId,x:e.clientX,y:e.clientY,moved:0});
@@ -184,10 +163,6 @@
       if(orbit.moved<6)return;
       orbit.yaw-=dx*.005;orbit.yaw=Math.atan2(Math.sin(orbit.yaw),Math.cos(orbit.yaw));
       orbit.pitch=Course.clamp(orbit.pitch+dy*.003,-.13,.58);orbit.last=state.time;
-    });
-    // Wait for the click so the same tap cannot also activate Resume.
-    canvas.addEventListener('click',()=>{
-      if(orbit.moved<6&&state.mode==='ride'&&!pad&&jumpPointer===null&&grabPointer===null)guide(true);
     });
     canvas.addEventListener('lostpointercapture',e=>{if(orbit.id===e.pointerId)orbit.active=false;});
     if(matchMedia('(pointer: coarse)').matches)document.body.classList.add('touch');
@@ -261,23 +236,16 @@
       const fov=51+(intro?5:reduced?6:1+10*Course.smooth(12,40,state.speed)+airCam*1.7+boostCam*4.4-focus*4.2);
       cam.fov=snap?fov:ease(cam.fov,fov,boostCam>.12?9:4.8,dt);cam.updateProjectionMatrix();
     }
-    let needsDraw=true;
     function resize(){
       const pixelBudget=document.body.classList.contains('touch')?1230000:2050000;
       renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.45,Math.sqrt(pixelBudget/(innerWidth*innerHeight))));
       renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
-      needsDraw=true;
     }
     window.addEventListener('resize',resize);resize();syncView();cameraStep(.016,true);
     function frame(now){
-      if(!pause.hidden&&!needsDraw){
-        if(lastNow)audio.update(state,false);
-        lastNow=0;requestAnimationFrame(frame);return;
-      }
-      needsDraw=false;
       const dt=lastNow?Math.min(.09,(now-lastNow)/1000):1/60;lastNow=now;
-      const active=state.mode==='ride'&&pause.hidden&&!document.hidden;
-      if(!document.hidden&&pause.hidden)state.time+=dt;
+      const active=state.mode==='ride';
+      state.time+=dt;
       if(active){
         sampleInput();accum+=dt;
         while(accum>=1/120){
@@ -301,8 +269,8 @@
       art.update(state,descent.coins,origin,state.mode==='ride');
       pack.render(active?dt:0,state,origin,state.mode==='ride',!active||document.body.classList.contains('quiet'));
       updateRewards();
-      effects.update(active?dt:0,view,cam.position,cam.quaternion,dusk);audio.update(state,active);
-      if(active)coach.update();
+      effects.update(active?dt:0,view,cam.position,cam.quaternion,dusk);audio.update(state,active&&!document.hidden);
+      if(active){updateSpeed();coach.update();}
       renderer.render(scene,cam);requestAnimationFrame(frame);
     }
     sky.ready.then(()=>{ready=true;wait.disabled=false;});

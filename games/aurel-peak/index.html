@@ -7,7 +7,7 @@
   <meta name="description" content="Ride an endless mountain through powder and snowstorms. Collect coins, spin, flip and grab your board on the way down.">
   <title>Aurel Peak · Snowboarding</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173143'/%3E%3Cpath d='M3 23L13 7L23 23ZM18 15L22 9L30 23H23' stroke='%23ffd084' fill='none' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=clear8">
+  <link rel="stylesheet" href="style.css?v=ride9">
 </head>
 <body data-mode="intro">
 <main>
@@ -16,6 +16,7 @@
   <div id="intro">
     <button class="primary" id="start" disabled>Start riding</button>
   </div>
+  <div id="pace"><strong id="speed">0</strong> km/h</div>
   <div id="remark" hidden><b></b><span></span></div>
   <div id="rewards" aria-hidden="true"></div>
   <aside id="moves" aria-label="Air tricks">
@@ -32,19 +33,6 @@
   <button id="unfold" hidden aria-label="Show trick guide (G)" title="Show trick guide (G)" aria-controls="moves">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
   </button>
-  <section id="guide" hidden role="dialog" aria-label="Paused" aria-modal="true">
-    <output id="points" aria-label="Score"></output>
-    <button class="primary" id="close">Resume</button>
-    <div class="options">
-      <button id="sound" title="Toggle sound (M)" aria-label="Sound" aria-pressed="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mute" d="m17 10 5 5m0-5-5 5"/></svg>
-      </button>
-      <button id="restart" title="Restart run (R)" aria-label="Restart run"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
-      <button id="summit" aria-label="Return to start" title="Return to start">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>
-      </button>
-    </div>
-  </section>
   <div id="touch">
     <div class="pad" id="pad" aria-label="Drag to steer, tuck or brake"><i></i></div>
     <div class="actions"><button id="tcompact" aria-label="Hide aerial moves" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button id="tgrab">Grab</button><button id="tspin">Spin</button><button id="tflip">Flip</button><button id="tcork">Cork</button><button id="tjump">Jump</button></div>
@@ -52,24 +40,24 @@
   <p id="error" hidden role="alert"></p>
 </main>
 <script src="vendor/three.min.js"></script>
-<script src="course.js?v=clear8"></script>
-<script src="toon.js?v=clear8"></script>
-<script src="mountain.js?v=clear8"></script>
-<script src="sky.js?v=clear8"></script>
-<script src="outfit.js?v=clear8"></script>
-<script src="garment.js?v=clear8"></script>
-<script src="rider-shadow.js?v=clear8"></script>
-<script src="boarder.js?v=clear8"></script>
-<script src="effects.js?v=clear8"></script>
-<script src="sound.js?v=clear8"></script>
-<script src="ride.js?v=clear8"></script>
-<script src="endless.js?v=clear8"></script>
-<script src="coin-art.js?v=clear8"></script>
-<script src="atmosphere.js?v=clear8"></script>
-<script src="coach.js?v=clear8"></script>
-<script src="skier.js?v=clear8"></script>
-<script src="pack.js?v=clear8"></script>
-<script src="snowcoat.js?v=clear8"></script>
-<script src="game.js?v=clear8"></script>
+<script src="course.js?v=ride9"></script>
+<script src="toon.js?v=ride9"></script>
+<script src="mountain.js?v=ride9"></script>
+<script src="sky.js?v=ride9"></script>
+<script src="outfit.js?v=ride9"></script>
+<script src="garment.js?v=ride9"></script>
+<script src="rider-shadow.js?v=ride9"></script>
+<script src="boarder.js?v=ride9"></script>
+<script src="effects.js?v=ride9"></script>
+<script src="sound.js?v=ride9"></script>
+<script src="ride.js?v=ride9"></script>
+<script src="endless.js?v=ride9"></script>
+<script src="coin-art.js?v=ride9"></script>
+<script src="atmosphere.js?v=ride9"></script>
+<script src="coach.js?v=ride9"></script>
+<script src="skier.js?v=ride9"></script>
+<script src="pack.js?v=ride9"></script>
+<script src="snowcoat.js?v=ride9"></script>
+<script src="game.js?v=ride9"></script>
 </body>
 </html>
