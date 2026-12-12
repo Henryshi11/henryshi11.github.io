@@ -1,95 +1,95 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-11T14:05:31Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-11T23:58:53Z",
   "stories": [
     {
       "id": "us-federal-funding-deadline-december-2026",
       "topic": "U.S.",
-      "headline": "U.S. Senate sets Friday vote to advance funding bill before midnight deadline",
-      "summary": "The Senate scheduled an 11:45 a.m. Eastern procedural vote on December 11 to advance the House-passed funding bill. Existing funding expires at midnight Eastern at the end of Friday.",
-      "impact": "Some federal services could be interrupted if the bill does not become law before funding lapses.",
-      "detail": "The House passed the bill 344–74 on December 9. It would fund most agencies through March 19, 2027, with full-year funding for veterans affairs, military construction and Congress. The scheduled vote is not final passage.",
+      "headline": "U.S. Senate advances funding bill 85–14 as shutdown deadline nears",
+      "summary": "The Senate voted on December 11 to limit debate on the House-passed funding bill. The procedural vote did not pass the bill, which still needs final Senate approval and the president’s signature.",
+      "impact": "Some federal services could be interrupted if funding lapses at midnight Eastern at the end of Friday.",
+      "detail": "The measure would fund most agencies through March 19, 2027, with full-year funding for veterans affairs, military construction and Congress. The House approved it 344–74 on December 9.",
       "sources": [
         {
-          "name": "U.S. Senate Daily Press Gallery",
-          "url": "https://www.dailypress.senate.gov/thursday-december-10-2026/",
-          "publishedAt": "2026-12-10"
+          "name": "U.S. Senate Periodical Press Gallery",
+          "url": "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+          "publishedAt": "2026-12-11"
         },
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/shutdown-spending-bill-house-senate-ca5c089ce4addfb8ec981a7be23ebddd",
-          "publishedAt": "2026-12-10T20:02:46Z"
+          "url": "https://apnews.com/article/shutdown-senate-house-spending-trump-government-f9c60caef79b0dda325e992fea08aa74",
+          "publishedAt": "2026-12-11T17:02:21Z"
         },
         {
-          "name": "U.S. House Clerk",
-          "url": "https://clerk.house.gov/Votes/2026343",
-          "publishedAt": "2026-12-09"
+          "name": "AFP",
+          "url": "https://www.afp.com/en/us-senate-clears-key-hurdle-avert-christmas-shutdown",
+          "publishedAt": "2026-12-11"
         }
       ],
-      "updatedAt": "2026-12-11T14:05:31Z"
+      "updatedAt": "2026-12-11T23:58:53Z"
     },
     {
-      "id": "us-ai-stock-selloff-december-2026",
-      "topic": "Markets",
-      "headline": "U.S. indexes fall about 3% as investors question AI financing",
-      "summary": "The S&P 500 fell 2.9% and the Nasdaq Composite fell 3.0% on December 10. AI-related stocks led the decline, and some chipmakers regained ground before the U.S. market opened on December 11.",
-      "impact": "The selloff spread beyond chipmakers to the broader market as investors weighed the cost of data-centre expansion and the prospect of higher interest rates.",
-      "detail": "Reuters reported that Nscale paused construction at a West Virginia data centre intended to supply Anthropic. The Federal Reserve raised its benchmark interest rate by a quarter point on December 9.",
+      "id": "ukraine-holiday-truce-proposal-december-2026",
+      "topic": "Ukraine",
+      "headline": "Russia backs holiday truce proposal; Ukraine says details still need work",
+      "summary": "U.S. President Donald Trump said on December 11 that Russia’s Vladimir Putin had agreed to proposed holiday pauses. Moscow confirmed its support, and Ukrainian President Volodymyr Zelenskyy backed the proposal while calling for the details to be worked out.",
+      "impact": "A truce could briefly ease fighting over the holidays, but it is not a lasting peace agreement and has not begun.",
+      "detail": "Trump cited proposed pauses around New Year and Orthodox Christmas. Zelenskyy also confirmed Kyiv agreed to a prisoner exchange; Trump said it would bring back 3,404 prisoners across both sides.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
-          "publishedAt": "2026-12-11T10:46:37Z"
+          "url": "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
+          "publishedAt": "2026-12-11T17:13:01Z"
         },
         {
-          "name": "Charles Schwab",
-          "url": "https://www.schwab.com/learn/story/market-volatility?msockid=0971c25da7ee621f2dfdda44a66d630a",
-          "publishedAt": "2026-12-10"
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/",
+          "publishedAt": "2026-12-11T13:15:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-11T14:05:31Z"
+      "updatedAt": "2026-12-11T23:58:53Z"
     },
     {
       "id": "canada-india-intelligence-pact-december-2026",
       "topic": "Canada",
-      "headline": "Modi’s Canada visit puts trade talks in the final stretch",
-      "summary": "Indian Prime Minister Narendra Modi is due in Toronto on December 11 and Ottawa on December 12. Canadian officials told Reuters that talks on a trade deal are in their final stages, but no agreement has been announced.",
-      "impact": "A deal could give Canadian exporters more access to India as Ottawa seeks to diversify trade away from the United States.",
-      "detail": "It is the first bilateral visit to Canada by an Indian prime minister since 2015. Carney will skip Modi’s Toronto rally, where Sikh groups plan to protest. Defence and technology cooperation are also on the agenda.",
+      "headline": "Modi arrives in Toronto ahead of trade talks with Carney",
+      "summary": "Indian Prime Minister Narendra Modi arrived in Toronto on December 11. He is scheduled to meet Prime Minister Mark Carney in Ottawa on December 12, with trade talks high on the agenda.",
+      "impact": "A trade agreement could open more of India’s market to Canadian exporters, but no deal has been announced.",
+      "detail": "Foreign Affairs Minister Anita Anand and International Trade Minister Maninder Sidhu greeted Modi at Pearson airport. Carney is not attending the Toronto rally, which drew both supporters and protesters. His office has scheduled a formal welcome on Parliament Hill on Saturday.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/americas/modi-seek-trade-deal-canada-carney-skips-rally-sikhs-plan-protests-2026-12-11/",
-          "publishedAt": "2026-12-11T11:05:04Z"
+          "name": "The Canadian Press via CityNews",
+          "url": "https://toronto.citynews.ca/2026/12/11/thousands-expected-to-attend-rally-for-indian-pm-modi-at-torontos-rogers-centre/",
+          "publishedAt": "2026-12-11T04:00:00-05:00"
         },
         {
           "name": "Prime Minister of Canada",
-          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/04/prime-minister-carney-welcome-prime-minister-india-narendra-modi",
-          "publishedAt": "2026-12-04"
+          "url": "https://www.pm.gc.ca/en/news/media-advisories/2026/12/11/saturday-december-12-2026",
+          "publishedAt": "2026-12-11"
         }
       ],
-      "updatedAt": "2026-12-11T14:05:31Z"
+      "updatedAt": "2026-12-11T23:58:53Z"
     },
     {
-      "id": "calgary-four-year-budget-december-2026",
-      "topic": "Calgary",
-      "headline": "Calgary approves four-year budget in 8–7 vote",
-      "summary": "Calgary City Council approved its 2027–2030 budget on December 10. The city expects to collect 12.9% more municipal property tax revenue from existing properties in 2027.",
-      "impact": "After a reduction in the provincial share, the city estimates the combined property tax bill will rise 6.1%; the amount varies by property.",
-      "detail": "The city estimates a typical home will pay about C$21 more per month in property tax and C$16 more for water, waste and recycling. Assessments are due to be mailed January 13 and tax bills in May.",
+      "id": "us-ai-stock-selloff-december-2026",
+      "topic": "Markets",
+      "headline": "Nasdaq rebounds 1.1%, but U.S. stocks still end the week lower",
+      "summary": "On December 11, the Nasdaq Composite rose 1.1% and the S&P 500 gained 0.3% after the previous day’s sharp decline. The Dow fell 0.3%.",
+      "impact": "Friday’s gains did not erase the week’s losses: the Nasdaq fell 2.5% and the S&P 500 fell 3.2%.",
+      "detail": "The Philadelphia semiconductor index rose 4.2% on Friday, but shares of AI cloud providers including CoreWeave and Nebius continued to fall. Brent crude fell 6%, helping lift airline shares.",
       "sources": [
         {
-          "name": "City of Calgary",
-          "url": "https://newsroom.calgary.ca/council-approves-20272030-budget-focused-on-calgarians-priorities/",
-          "publishedAt": "2026-12-10"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-33be69a04075b597a0b49321d8698ea1",
+          "publishedAt": "2026-12-11"
         },
         {
-          "name": "LiveWire Calgary",
-          "url": "https://livewirecalgary.com/2026/12/10/calgary-city-council-approves-12-86-per-cent-property-tax-hike-for-2027/",
-          "publishedAt": "2026-12-10"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
+          "publishedAt": "2026-12-11T10:46:37Z"
         }
       ],
-      "updatedAt": "2026-12-11T14:05:31Z"
+      "updatedAt": "2026-12-11T23:58:53Z"
     }
   ]
 }
