@@ -4,69 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#234253">
-  <meta name="description" content="Ride an endless mountain through powder and snowstorms. Collect coins, spin, flip and grab your board to beat your best score.">
+  <meta name="description" content="Ride an endless mountain through powder and snowstorms. Collect coins, spin, flip and grab your board on the way down.">
   <title>Aurel Peak · Snowboarding</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173143'/%3E%3Cpath d='M3 23L13 7L23 23ZM18 15L22 9L30 23H23' stroke='%23ffd084' fill='none' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=drift7">
+  <link rel="stylesheet" href="style.css?v=clear8">
 </head>
 <body data-mode="intro">
 <main>
-  <canvas id="world" tabindex="0" aria-label="Snowboard on Crown Ridge"></canvas>
+  <canvas id="world" tabindex="-1" aria-label="Aurel Peak snowboarding"></canvas>
   <div id="stormGlass" aria-hidden="true"></div>
-  <header class="top">
-    <div class="brand"><svg width="41" height="31" viewBox="0 0 44 32" aria-hidden="true"><path d="M0 29 18 1l17 28h-8L17.8 13.8 8 29zm13 0 5-8 5 8zm12-24h6l13 24h-6z" fill="currentColor"/></svg><div>Crown Ridge<span>Snowboarding</span></div></div>
-    <div class="tools">
-      <button id="sound" title="Toggle sound (M)" aria-label="Sound" aria-pressed="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mute" d="m17 10 5 5m0-5-5 5"/></svg>
-      </button>
-      <button id="help" aria-label="Controls and pause" title="Controls and pause (H)" aria-expanded="false" aria-controls="guide"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M3 5h12M3 9h12M3 13h12"/></svg><span>Controls</span></button>
-      <button id="restart" title="Restart run (R)" aria-label="Restart run"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
-    </div>
-  </header>
-  <section id="intro">
-    <h1 aria-label="Aurel Peak"><svg viewBox="0 0 403 181" aria-hidden="true">
-      <g transform="translate(39 1) skewX(-12)" fill="currentColor" fill-rule="evenodd">
-        <path d="M0 82 21 0h40l20 82H53l-3-16H30l-3 16ZM34 47h12L40 16Z"/>
-        <path d="M82 0h27v59h17V0h27v67l-15 15H96L82 68Z"/>
-        <path d="M160 0h61l12 12v31l-12 11 14 28h-29l-12-26h-7v26h-27ZM187 21v16h19V21Z"/>
-        <path d="M240 0h65v21h-38v10h31v19h-31v11h38v21h-65Z"/>
-        <path d="M312 0h27v60h31l-6 22h-52Z"/>
-        <g transform="translate(0 89) scale(1.077 1.07)">
-          <path d="M0 0h60l13 13v34L60 60H27v22H0ZM27 21v18h19V21Z"/>
-          <path d="M79 0h65v21h-38v10h31v19h-31v11h38v21H79Z"/>
-          <path d="M146 82 167 0h40l20 82h-28l-3-16h-20l-3 16ZM180 47h12l-6-31Z"/>
-          <path d="M230 0h27v33l19-33h30l-27 39 28 43h-33l-17-32v32h-27Z"/>
-          <path fill="#ef4b26" d="M311 58h25v24h-25Z"/>
-        </g>
-      </g>
-    </svg></h1>
-    <p id="objective">Pass other skiers, grab coins and land tricks.</p>
-    <div class="choices">
-      <button class="primary" id="start" disabled>Loading ridge…</button>
-      <button class="alt" id="school" disabled><svg viewBox="0 0 24 24"><path d="M2 20h20M4 16q9 0 14-11l3 1M10 5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>Trick school</button>
-    </div>
-    <div class="secondary"><span class="coin-key"><i class="medal" aria-hidden="true"></i> +10 per coin</span><p id="best" hidden></p></div>
-  </section>
-  <div id="startKeys">
-    <div><kbd>A</kbd><kbd>D</kbd> Carve</div><div><kbd>Space</kbd> Hold &amp; release to jump</div>
-    <span>In air</span><div><kbd>Z</kbd> Grab</div><div><kbd>X</kbd> Spin</div><div><kbd>C</kbd> Flip</div><div><kbd>F</kbd> Cork</div>
-  </div>
-  <div id="rideHud">
-    <div class="eyebrow" id="sector">Crown Ridge</div>
-    <div class="speed"><strong id="speed">0</strong> km/h</div>
-    <div id="charge"><i></i></div>
-  </div>
-  <div id="scoreboard" hidden>
-    <div id="runLabel">Score</div>
-    <strong id="points">0</strong>
-    <div id="collection"><i class="medal" aria-hidden="true"></i><strong id="coinCount" aria-label="Coins">0</strong><span id="travel"></span></div>
+  <div id="intro">
+    <button class="primary" id="start" disabled>Start riding</button>
   </div>
   <div id="remark" hidden><b></b><span></span></div>
   <div id="rewards" aria-hidden="true"></div>
-  <div id="trick" role="status" aria-live="polite"><strong></strong><small></small></div>
-  <div id="conditions" hidden><svg viewBox="0 0 24 24"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h8a3 3 0 1 1-3 3"/></svg><span></span></div>
   <aside id="moves" aria-label="Air tricks">
-    <div><span>Air tricks</span><button id="fold" title="Hide trick guide (G)" aria-label="Hide trick guide">−</button></div>
+    <div><span>Air tricks</span><button id="fold" title="Hide trick guide (G)" aria-label="Hide trick guide" aria-controls="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
     <ul>
       <li data-act="method"><kbd>Z</kbd><span>Method grab</span></li>
       <li data-act="nose"><kbd>W + Z</kbd><span>Nose grab</span></li>
@@ -76,73 +29,47 @@
     </ul>
     <footer><kbd>Space</kbd> <span id="jumpLabel">Jump</span></footer>
   </aside>
-  <button id="unfold" hidden aria-label="Show trick guide (G)">Air tricks +</button>
-  <div id="coach" hidden>
-    <div id="lesson" hidden></div>
-    <div id="cue"><b></b><span></span></div>
-    <div id="landing" hidden aria-hidden="true"><i></i></div>
-  </div>
-  <div id="profile"><div><span id="dist">0 m</span><span>Ahead</span></div><canvas width="364" height="50" aria-label="Upcoming snow profile"></canvas></div>
-  <aside id="guide" hidden aria-labelledby="guideTitle">
-    <div class="guide-head"><h2 id="guideTitle">Controls</h2><button id="close" aria-label="Close controls">×</button></div>
-    <dl>
-      <dt>A / D &nbsp; ← / →</dt><dd>Carve left or right</dd>
-      <dt>W / S &nbsp; ↑ / ↓</dt><dd>Tuck or brake</dd>
-      <dt>Space</dt><dd>Hold low, release to jump</dd>
-      <dt>Z</dt><dd>Grab the board. Hold to extend.</dd>
-      <dt>W + Z</dt><dd>Tuck and grab the nose</dd>
-      <dt>X</dt><dd>Spin 360°. Steer to choose a side.</dd>
-      <dt>C</dt><dd>Backflip</dd>
-      <dt>F</dt><dd>Cork 720° on a big jump</dd>
-      <dt>H / R</dt><dd>Pause or restart</dd>
-      <dt>Drag</dt><dd>Look around</dd>
-    </dl>
-    <p class="touch-note">Steer with the pad. Push up to tuck or pull back to brake. Hold Jump and release. In the air, tap Spin, Flip or Cork. Hold Grab for a Method, or push up with Grab for a Nose grab.</p>
-    <p class="guide-note">Ride between flags to launch automatically. Link tricks on high jumps. Tap <b class="key">Space</b><b class="tap">Jump</b> as the bar turns gold for a landing boost.</p>
-    <p class="guide-note">Turn early on blue ice. Lean against crosswinds. Straighten after a long carve to release a burst of speed.</p>
-    <p class="guide-note">Each coin earns 10 points. Complete a spin for 250, a flip for 300 or a cork for 500. Your first grab per jump earns 100 for a Method or 150 for a Nose grab. A landing boost adds 50.</p>
-    <div class="settings">
-      <button id="captions" aria-pressed="true" title="Toggle trick captions (V)">Captions on</button>
-      <button id="hints" aria-pressed="true" title="Toggle hints (G)">Hints on</button>
-    </div>
-    <button id="summit" hidden>Back to summit</button>
-  </aside>
-  <section id="result" hidden aria-labelledby="resultTitle" role="dialog" aria-modal="true">
-    <div class="finish-card">
-      <div class="eyebrow" id="award"></div>
-      <h2 id="resultTitle">Trick school</h2>
-      <div id="finalPoints"></div>
-      <div id="breakdown"></div>
-      <dl id="stats"></dl>
-      <p id="personal"></p>
-      <div class="choices"><button id="retry" class="primary">Ride again</button><button id="finishHome" class="alt">Summit</button></div>
+  <button id="unfold" hidden aria-label="Show trick guide (G)" title="Show trick guide (G)" aria-controls="moves">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+  </button>
+  <section id="guide" hidden role="dialog" aria-label="Paused" aria-modal="true">
+    <output id="points" aria-label="Score"></output>
+    <button class="primary" id="close">Resume</button>
+    <div class="options">
+      <button id="sound" title="Toggle sound (M)" aria-label="Sound" aria-pressed="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mute" d="m17 10 5 5m0-5-5 5"/></svg>
+      </button>
+      <button id="restart" title="Restart run (R)" aria-label="Restart run"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+      <button id="summit" aria-label="Return to start" title="Return to start">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>
+      </button>
     </div>
   </section>
   <div id="touch">
     <div class="pad" id="pad" aria-label="Drag to steer, tuck or brake"><i></i></div>
-    <div class="actions"><button id="tgrab">Grab</button><button id="tspin">Spin</button><button id="tflip">Flip</button><button id="tcork">Cork</button><button id="tjump">Jump</button></div>
+    <div class="actions"><button id="tcompact" aria-label="Hide aerial moves" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button id="tgrab">Grab</button><button id="tspin">Spin</button><button id="tflip">Flip</button><button id="tcork">Cork</button><button id="tjump">Jump</button></div>
   </div>
   <p id="error" hidden role="alert"></p>
 </main>
 <script src="vendor/three.min.js"></script>
-<script src="course.js?v=drift7"></script>
-<script src="toon.js?v=drift7"></script>
-<script src="mountain.js?v=drift7"></script>
-<script src="sky.js?v=drift7"></script>
-<script src="outfit.js?v=drift7"></script>
-<script src="garment.js?v=drift7"></script>
-<script src="rider-shadow.js?v=drift7"></script>
-<script src="boarder.js?v=drift7"></script>
-<script src="effects.js?v=drift7"></script>
-<script src="sound.js?v=drift7"></script>
-<script src="ride.js?v=drift7"></script>
-<script src="endless.js?v=drift7"></script>
-<script src="coin-art.js?v=drift7"></script>
-<script src="atmosphere.js?v=drift7"></script>
-<script src="coach.js?v=drift7"></script>
-<script src="skier.js?v=drift7"></script>
-<script src="pack.js?v=drift7"></script>
-<script src="snowcoat.js?v=drift7"></script>
-<script src="game.js?v=drift7"></script>
+<script src="course.js?v=clear8"></script>
+<script src="toon.js?v=clear8"></script>
+<script src="mountain.js?v=clear8"></script>
+<script src="sky.js?v=clear8"></script>
+<script src="outfit.js?v=clear8"></script>
+<script src="garment.js?v=clear8"></script>
+<script src="rider-shadow.js?v=clear8"></script>
+<script src="boarder.js?v=clear8"></script>
+<script src="effects.js?v=clear8"></script>
+<script src="sound.js?v=clear8"></script>
+<script src="ride.js?v=clear8"></script>
+<script src="endless.js?v=clear8"></script>
+<script src="coin-art.js?v=clear8"></script>
+<script src="atmosphere.js?v=clear8"></script>
+<script src="coach.js?v=clear8"></script>
+<script src="skier.js?v=clear8"></script>
+<script src="pack.js?v=clear8"></script>
+<script src="snowcoat.js?v=clear8"></script>
+<script src="game.js?v=clear8"></script>
 </body>
 </html>
