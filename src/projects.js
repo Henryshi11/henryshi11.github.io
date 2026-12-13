@@ -6,6 +6,12 @@ window.portfolioCatalog = {
   ],
   projects: [
     {
+      id: "calgary-city", title: "Calgary City", categories: ["games"], stage: "browser",
+      cover: "./games/calgary-city/cover.webp", link: "./games/calgary-city/",
+      action: "Play Calgary City",
+      summary: "Drive north across the Centre Street Bridge, follow the Bow River or park downtown and explore Stephen Avenue on foot. Play on a desktop with a keyboard and mouse."
+    },
+    {
       id: "qingming-scroll", title: "Along the Bian River", categories: ["worlds"], stage: "browser",
       cover: "./games/qingming-scroll/cover.webp?v=e9b8f124", link: "./games/qingming-scroll/?lang=en",
       action: "Walk in English", alternate: {link: "./games/qingming-scroll/?lang=zh", label: "汴河入画 · 中文游览", lang: "zh-CN"},

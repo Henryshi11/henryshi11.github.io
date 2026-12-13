@@ -26,6 +26,7 @@
   add("The paperwork I’d save before the year ends", "./blog/#year-end-paperwork", "Blog", "receipts Canada taxes documents");
   add("AI Did Something Dumb Again", "./blog/#ai-did-something-dumb", "Blog", "reflections");
   const projectAliases = {
+    "calgary-city": "Calgary Alberta YYC driving game simulator downtown Bow River Centre Street Deerfoot 卡尔加里 卡尔加里市中心 驾驶 开车 城市模拟",
     "milkfrog-ai":"奶蛙 奶蛙AI frog chat memes",
     "qingming-scroll": "清明上河图 汴河入画 张择端 汴京 虹桥 Qingming Scroll Festival Bianjing Rainbow Bridge Song dynasty handscroll",
     aurelride: "骑行 自行车 bike biking cycling bicycle fantasy Aurel Ride",

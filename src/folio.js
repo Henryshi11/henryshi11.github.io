@@ -2,7 +2,7 @@
   const $ = s => document.querySelector(s);
   const projects = window.portfolioCatalog.projects;
   const lookup = Object.fromEntries(projects.map(p=>[p.id,p]));
-  const cards = ['teris','snowboard','livingpond','photon-maze','qingming-scroll','aurelride','milkfrog-ai'];
+  const cards = ['calgary-city','teris','snowboard','livingpond','photon-maze','qingming-scroll','aurelride','milkfrog-ai'];
   const rail = $('#home-rail');
   rail.innerHTML=cards.map(id=>window.projectCards.card(lookup[id],true)).join('');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,6 +28,7 @@
   position();
   const featured=[
     ['aurelride','./assets/covers/aurelride-wide.webp','50% 50%'],
+    ['calgary-city','./games/calgary-city/downtown.webp','50% 58%'],
     ['snowboard','./assets/work/snowboard.webp?v=summit5','50% 51%'],
     ['qingming-scroll','./games/qingming-scroll/assets/bridge-d27becdc96a9.webp','50% 46%'],
     ['livingpond','./assets/covers/livingpond.webp','50% 45%'],
