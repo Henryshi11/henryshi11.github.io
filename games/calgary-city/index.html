@@ -7512,6 +7512,10 @@ window.makeWalker=function({scene,keys,ground=()=>0,blocked=()=>false,cameraBloc
   const s={x:0,z:0,controlled:true,gloved:true,color:0x38546b,scale:1,groundOffset:0};
   const model=scene?makeStreetFigures(scene,[s]):null;
   const floor=(x,z)=>ground(x,z)||0;
+  // The footprint must stay the same when a punch or knockback hands
+  // movement back to the walking controller.
+  const radius=.42;
+  const bodyBlocked=(x,z,w)=>blocked(x,z,radius,w);
   let lastX,lastZ,hands,eyeOnly=false,lean,flight=null,landing=0;
   function reset(w){
     Object.assign(s,{yaw:w.yaw,phase:0,run:0,speed:0,vx:0,vz:0,cycleMetres:1.48,stance:.52,motion:null,
@@ -7595,7 +7599,7 @@ window.makeWalker=function({scene,keys,ground=()=>0,blocked=()=>false,cameraBloc
     if(!f&&!r&&Math.hypot(s.vx,s.vz)<.012)s.vx=s.vz=0;
 
     const ox=w.x,oz=w.z,x=ox+h*s.vx,z=oz+h*s.vz;
-    const impassable=(X,Z)=>blocked(X,Z,.42)||(air&&floor(X,Z)>flight.y+.30);
+    const impassable=(X,Z)=>bodyBlocked(X,Z,w)||(air&&floor(X,Z)>flight.y+.30);
     if((x!==ox||z!==oz)&&impassable(x,z)){
       if(x!==ox&&!impassable(x,oz))w.x=x;
       else s.vx=0;
@@ -7688,7 +7692,7 @@ window.makeWalker=function({scene,keys,ground=()=>0,blocked=()=>false,cameraBloc
     }
     hands.draw(cam,w,true,s);
   }
-  return {reset,step,jump,eyeHeight,get airborne(){return !!flight},draw,camera,firstPerson,state:s,
+  return {reset,step,jump,eyeHeight,radius,bodyBlocked,get airborne(){return !!flight},draw,camera,firstPerson,state:s,
     root:model?.root,dispose(){hands?.dispose();model?.dispose()}};
 };
 })();
@@ -24111,13 +24115,23 @@ window.northStream=function(grid,mesh){
    if(window.CityRiver)a.push(...(window.CityLower?.limit(x,z)??CityRiver.limit(x,z)));
    return a;
  }
- function blocked(x,z,r=.38,deck=active?.deck){
+ function blocksBox(x,z,r,b,from){
+   const dx=x-b.x,dz=z-b.z;
+   const side=abs(dx*b.rx+dz*b.rz)-b.w,along=abs(dx*b.fx+dz*b.fz)-b.h;
+   if(side>=r||along>=r)return false;
+   if(!from)return true;
+   // A moving car or a newly streamed parking bay may already touch
+   // the player. Permit only steps reducing that specific overlap.
+   const u=from.x-b.x,v=from.z-b.z;
+   const before=max(abs(u*b.rx+v*b.rz)-b.w,abs(u*b.fx+v*b.fz)-b.h);
+   return max(side,along)<=before+1e-9;
+ }
+ function blocked(x,z,r=.38,deck=active?.deck,from=null){
    if(limits(x,z).some(a=>a.d<r))return true;
    const set=nearby(x,z,deck);if(!set)return false;
    for(const a of set){
      if(!a.box){const {polygon,frame}=CG.vehicleDynamics;if(polygon(frame({x,z,yaw:0},r,r),a))return true;continue}
-     const b=a.box,dx=x-b.x,dz=z-b.z;
-     if(abs(dx*b.rx+dz*b.rz)<r+b.w&&abs(dx*b.fx+dz*b.fz)<r+b.h)return true;
+     if(blocksBox(x,z,r,a.box,a.slot||a.ride?from:null))return true;
    }
    return false;
  }
@@ -24261,7 +24275,7 @@ window.northStream=function(grid,mesh){
    const h=height(x,z),kind=grass?(NorthParks.contains(x,z)?'grass':'paving'):n.dist<=n.s.r.width*.5?'road':'curb';
    return {kind,ground:h,height:h+(kind==='curb'?.048:0)};
  }
- return {update,stats,blocked,nearby,limits,sample,takeSlot,resetSlots,leaveCar,retakeCar,
+ return {update,stats,blocked,blocksBox,nearby,limits,sample,takeSlot,resetSlots,leaveCar,retakeCar,
     layer(p){window.NorthBridges?.follow(p)},consume(){const t=dirty;dirty=false;return t}};
 };
 })();
@@ -26690,7 +26704,7 @@ const dist=(a,b)=>hypot(a.x-b.x,a.z-b.z);
 const facing=(a,b)=>atan2(a.x-b.x,a.z-b.z);
 const rotate=(a,v,w)=>a+clamp(wrap(v-a),-w,w);
 const actions={jab:{seconds:.34,contact:.42,reach:1.94,angle:.75},hook:{seconds:.82,contact:.58,reach:2.23,angle:1.08}};
-function makeCombat({walker:w,people,car,cars,stream,ground,walking,resetFeet,show,boarding=()=>false,strikeCar=()=>false,airborne=()=>false,velocity=()=>w,emit=()=>{}}){
+function makeCombat({walker:w,people,car,cars,stream,ground,walking,resetFeet,show,playerBlocked,boarding=()=>false,strikeCar=()=>false,airborne=()=>false,velocity=()=>w,emit=()=>{}}){
  const foes=new Map();
  let action=null,launch=null,dead=false,hits=0,grace=0,hold=0,guard=0,buffer=null;
  let shake=0,shock=0,elapsed=0,zoom=0,desired=0,mark=null,markerAge=0,burst=0,distance=0;
@@ -26715,13 +26729,14 @@ function makeCombat({walker:w,people,car,cars,stream,ground,walking,resetFeet,sh
    for(let i=1;i<n;i++)if(blocked(a,a.x+(b.x-a.x)*i/n,a.z+(b.z-a.z)*i/n,r))return false;
    return true;
  }
- function move(a,dx,dz,r=.35){
+ function move(a,dx,dz){
+   const stops=(x,z)=>a===w&&playerBlocked?playerBlocked(x,z,w):blocked(a,x,z,a===w?.42:.35);
    const x=a.x,z=a.z,n=max(1,ceil(hypot(dx,dz)/.16));
    for(let i=0;i<n;i++){
      const X=a.x+dx/n,Z=a.z+dz/n;
-     if(!blocked(a,X,Z,r)){a.x=X;a.z=Z}
-     else if(abs(dx)>.0001&&!blocked(a,X,a.z,r))a.x=X;
-     else if(abs(dz)>.0001&&!blocked(a,a.x,Z,r))a.z=Z;
+     if(!stops(X,Z)){a.x=X;a.z=Z}
+     else if(abs(dx)>.0001&&!stops(X,a.z))a.x=X;
+     else if(abs(dz)>.0001&&!stops(a.x,Z))a.z=Z;
      else break;
    }
    return hypot(a.x-x,a.z-z);
@@ -26805,7 +26820,7 @@ function makeCombat({walker:w,people,car,cars,stream,ground,walking,resetFeet,sh
      (heavy?swing(t)-swing(last):.18*(smooth(.11,.45,t)-smooth(.11,.45,last)));
    const target=action.aim;
    const step=d<=0||!target||disabled(target)?d:min(d,max(0,dist(w,target)-1.015));
-   if(step)move(w,-sin(action.heading)*step,-cos(action.heading)*step,.39);
+   if(step)move(w,-sin(action.heading)*step,-cos(action.heading)*step);
    w.motion=status(kind,t,heavy?1:-1);
    if(heavy)desired=-.055*smooth(.01,.37,t)+.091*smooth(.37,.59,t)-.036*smooth(.62,1,t);
    if(last<spec.contact-.125&&t>=spec.contact-.125)emit(heavy?'whoosh':'swish',w);
@@ -26832,7 +26847,7 @@ function makeCombat({walker:w,people,car,cars,stream,ground,walking,resetFeet,sh
    l.age+=dt;
    if(!l.landed){
      const travel=l.speed*dt;
-     const actual=move(w,l.dx*travel,l.dz*travel,.38);
+     const actual=move(w,l.dx*travel,l.dz*travel);
      distance+=actual;
      if(actual<travel*.42&&l.speed>2){l.speed=0;shake=max(shake,.06)}
      l.speed*=exp(-.39*dt);
@@ -26849,7 +26864,7 @@ function makeCombat({walker:w,people,car,cars,stream,ground,walking,resetFeet,sh
    }
    if(l.age<.4){
      const d=l.speed*dt*exp(-8*l.age);
-     distance+=move(w,l.dx*d,l.dz*d,.39);w.motion=status('down',l.age/.4);return;
+     distance+=move(w,l.dx*d,l.dz*d);w.motion=status('down',l.age/.4);return;
    }
    if(hits>=3){
      dead=true;launch=null;w.motion=status('down',1);emit('wasted',w);return;
@@ -27111,17 +27126,17 @@ window.startNorthernCalgary=function({$,icon,notify}){
    fx.impact(e,car);
  }});
  const show=window.makePlazaShow?.(scene,base,stream);
- function blocked(x,z,r=.35){
+ function blocked(x,z,r=.35,from=null){
    if(walking&&show?.blocks(walker,x,z,r))return true;
-   if(stream.blocked(x,z,r))return true;
+   if(stream.blocked(x,z,r,(walking?walker:car).deck||null,from))return true;
    for(const v of [car,...cars.nearby(x,z,8)]){
      if(v.foot){
        if(walking&&!v.prone&&!v.hidden&&(v.deck||null)===(walker.deck||null)&&hypot(v.x-x,v.z-z)<r+.23&&hypot(v.x-x,v.z-z)<hypot(v.x-walker.x,v.z-walker.z))return true;
        continue;
      }
      if((v.deck||null)!==((walking?walker:car).deck||null))continue;
-     const dx=x-v.x,dz=z-v.z,c=cos(v.yaw),s=sin(v.yaw);
-     if(abs(c*dx-s*dz)<(v.halfWidth??.996)+r&&abs(s*dx+c*dz)<(v.halfLength??2.34)+r)return true;
+     const body=CG.vehicleDynamics.frame(v,v.halfWidth??.996,v.halfLength??2.34);
+     if(stream.blocksBox(x,z,r,body,from))return true;
    }
    return false;
  }
@@ -27133,7 +27148,7 @@ window.startNorthernCalgary=function({$,icon,notify}){
  let walking=false,first=false,paused=false,drag=null,yaw=0,pitch=0,zoom=1,delay=0,time=performance.now(),hudTime=-Infinity,tipTime,spawn,maps;
  people.boarding=()=>fleet.busy;
  const combat=makeStreetCombat({walker,people,car,cars,stream,ground,show,walking:()=>walking,
-   boarding:people.boarding,strikeCar:event=>dynamics.punch(event),
+   playerBlocked:pedestrian.bodyBlocked,boarding:people.boarding,strikeCar:event=>dynamics.punch(event),
    resetFeet:()=>pedestrian.reset(walker),velocity:()=>pedestrian.state,airborne:()=>pedestrian.airborne,
    emit:(kind,a)=>{fx.punch?.(kind);people.alert?.(kind,a)}});
  people.onProvoke=a=>combat.provoke(a);
@@ -27189,7 +27204,7 @@ window.startNorthernCalgary=function({$,icon,notify}){
      let found=false;
      for(const side of [-1,1])for(const d of [car.truck||car.bus?1.9-car.halfLength:0,0,.8,-.86]){
        const x=car.x+((car.halfWidth??.97)+.87)*side*cos(car.yaw)+d*sin(car.yaw),z=car.z-((car.halfWidth??.97)+.87)*side*sin(car.yaw)+d*cos(car.yaw);
-       if(!found&&!blocked(x,z,.41)){Object.assign(walker,{x,z,yaw:car.yaw,deck:car.deck});found=true}
+       if(!found&&!blocked(x,z,pedestrian.radius)){Object.assign(walker,{x,z,yaw:car.yaw,deck:car.deck});found=true}
      }
      if(!found){notify('Both doors are blocked. Move the vehicle first.');return false}
      combat.board();walking=true;pedestrian.reset(walker);
