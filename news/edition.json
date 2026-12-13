@@ -1,14 +1,66 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-13T00:00:55Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-13T14:00:22Z",
   "stories": [
+    {
+      "id": "g20-miami-summit-december-2026",
+      "topic": "G20",
+      "headline": "Carney heads to Miami as G20 leaders prepare for trade talks",
+      "summary": "Prime Minister Mark Carney is scheduled to travel to Miami on December 13 ahead of the December 14–15 G20 summit. U.S. President Donald Trump and Chinese President Xi Jinping are expected to discuss extending their trade truce.",
+      "impact": "An extension could reduce tariff uncertainty for businesses trading between the two countries; the current truce is due to expire January 10.",
+      "detail": "Canada’s prime minister’s office says Carney will take part in meetings on growth, energy and AI, and hold talks with other leaders. No extension of the U.S.–China truce has been announced.",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/what-expect-this-weeks-g20-summit-2026-12-13/",
+          "publishedAt": "2026-12-13T11:02:38Z"
+        },
+        {
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/media-advisories/2026/12/12/sunday-december-13-2026",
+          "publishedAt": "2026-12-12"
+        },
+        {
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/08/prime-minister-carney-attend-g20-leaders-summit-miami-strengthen",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "updatedAt": "2026-12-13T14:00:22Z"
+    },
+    {
+      "id": "ukraine-winter-outages-december-2026",
+      "topic": "Ukraine",
+      "headline": "Ukraine reports infrastructure damage in six regions",
+      "summary": "President Volodymyr Zelenskyy said on December 13 that Russian strikes damaged critical infrastructure in six Ukrainian regions. Authorities reported a citywide blackout in Zhytomyr and localized outages elsewhere.",
+      "impact": "The outages deepen the strain on households already facing repeated interruptions in freezing weather.",
+      "detail": "The UN Human Rights Office said in a December 9 report that near-daily attacks on energy facilities since late September had brought earlier and more extensive outages than in previous years.",
+      "sources": [
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/russia-ukraine-putin-trump-zelenskyy-g20-545cf38e4968ca9689ce69ba973835df",
+          "publishedAt": "2026-12-13T11:40:33Z"
+        },
+        {
+          "name": "Reuters via Investing.com",
+          "url": "https://www.investing.com/news/world-news/ukraines-zelenskiy-urges-allies-not-to-ignore-intensifying-russian-attacks-5083942",
+          "publishedAt": "2026-12-13"
+        },
+        {
+          "name": "UN Human Rights Monitoring Mission in Ukraine",
+          "url": "https://ukraine.ohchr.org/en/In-Ukraine-Civilian-Harm-Highest-since-2022-New-UN-Human-Rights-Report-Finds",
+          "publishedAt": "2026-12-09"
+        }
+      ],
+      "updatedAt": "2026-12-13T14:00:22Z"
+    },
     {
       "id": "canada-india-intelligence-pact-december-2026",
       "topic": "Canada",
       "headline": "Canada and India conclude trade deal negotiations",
-      "summary": "Prime Ministers Mark Carney and Narendra Modi announced on December 12 in Ottawa that talks on a comprehensive trade agreement had concluded. The agreement is not yet in force.",
-      "impact": "Lower tariffs could expand access for Canadian and Indian exporters once the agreement takes effect.",
-      "detail": "Carney said the deal would lower or eliminate tariffs on 95% of bilateral trade. Legal review and ratification are still ahead. The two countries also announced separate agreements covering areas including defence, food safety and civil aviation.",
+      "summary": "Prime Ministers Mark Carney and Narendra Modi announced on December 12 that Canada and India had concluded talks on a Comprehensive Economic Partnership Agreement. The agreement is not yet in force.",
+      "impact": "The deal could widen access for exporters in both countries by cutting tariffs and other barriers once it takes effect.",
+      "detail": "Canada’s prime minister’s office says the agreement would eliminate or reduce tariff and non-tariff barriers on more than 95% of bilateral trade when fully implemented. The joint statement also calls for stronger cooperation on investment, supply chains and security.",
       "sources": [
         {
           "name": "Prime Minister of Canada",
@@ -16,75 +68,32 @@
           "publishedAt": "2026-12-12"
         },
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/americas/canada-concludes-trade-deal-talks-with-india-carney-says-2026-12-12/",
-          "publishedAt": "2026-12-12T22:12:14Z"
+          "name": "Prime Minister of India · Joint statement",
+          "url": "https://www.pmindia.gov.in/en/news_updates/india-canada-joint-statement/"
         }
       ],
-      "updatedAt": "2026-12-13T00:00:55Z"
+      "updatedAt": "2026-12-13T14:00:22Z"
     },
     {
-      "id": "us-federal-funding-deadline-december-2026",
-      "topic": "U.S.",
-      "headline": "Trump signs funding bill, moving U.S. shutdown deadline to March 19",
-      "summary": "President Donald Trump signed H.R. 1520 on December 12, one day after the Senate passed the measure.",
-      "impact": "Most federal agencies can keep operating through March 19, 2027, while Congress works on full-year budgets.",
-      "detail": "The law funds veterans affairs, military construction and the legislative branch for the full fiscal year. It also extends several programs that were due to expire.",
+      "id": "belgium-de-wever-resignation-december-2026",
+      "topic": "Belgium",
+      "headline": "Belgian prime minister resigns after budget talks fail",
+      "summary": "King Philippe accepted Prime Minister Bart De Wever’s resignation on December 12 after Belgium’s five-party coalition failed to agree on next year’s budget.",
+      "impact": "A caretaker government will handle routine business while Belgium faces uncertainty over its next budget and government.",
+      "detail": "De Wever had previously offered to resign over the budget dispute, but the king had asked him to resume talks. It was not immediately clear whether a new election would be called.",
       "sources": [
         {
-          "name": "The White House",
-          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
-          "publishedAt": "2026-12-12"
+          "name": "Euronews",
+          "url": "https://www.euronews.com/2026/12/12/belgian-government-collapses-as-king-accepts-pm-bart-de-wevers-resignation",
+          "publishedAt": "2026-12-12T15:56:00+01:00"
         },
         {
-          "name": "Associated Press via The Washington Post",
-          "url": "https://www.washingtonpost.com/business/2026/12/12/trump-government-shutdown-funding-march-deadline/e2a54f0c-f655-11f1-86fa-1c77a3d526b5_story.html",
-          "publishedAt": "2026-12-12T15:21:00-05:00"
+          "name": "Reuters via MarketScreener",
+          "url": "https://www.marketscreener.com/news/belgian-government-collapses-premier-de-wever-quits-amid-budget-spat-ce7850d9db81f320",
+          "publishedAt": "2026-12-12T09:40:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-13T00:00:55Z"
-    },
-    {
-      "id": "serbia-baric-factory-explosions-december-2026",
-      "topic": "Serbia",
-      "headline": "Serbia declares three days of mourning after Barič factory blasts",
-      "summary": "Serbia’s government confirmed 11 deaths after explosions damaged homes in Barič on December 12. The country will observe three days of mourning from December 13 to 15.",
-      "impact": "Authorities ordered the town evacuated, and more than 1,700 people sought medical help, according to the head of Serbia’s emergency services.",
-      "detail": "Firefighters contained the blaze. Prosecutors said they were investigating with police and the military; the cause has not been established.",
-      "sources": [
-        {
-          "name": "Government of Serbia",
-          "url": "https://www.srbija.gov.rs/vest/en/291774/three-days-of-mourning-to-be-observed-in-serbia-following-tragedy-in-baric.php",
-          "publishedAt": "2026-12-12"
-        },
-        {
-          "name": "CBS News and Associated Press",
-          "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
-          "publishedAt": "2026-12-12"
-        }
-      ],
-      "updatedAt": "2026-12-13T00:00:55Z"
-    },
-    {
-      "id": "nasdaq-100-rebalance-december-2026",
-      "topic": "Markets",
-      "headline": "Nasdaq-100 reshuffle adds Anthropic and drops CoreWeave on December 21",
-      "summary": "Nasdaq announced five additions and five removals on December 11. AI developer Anthropic will enter the Nasdaq-100, while cloud computing company CoreWeave will leave it.",
-      "impact": "Funds that track the Nasdaq-100 will adjust their holdings to reflect the new lineup.",
-      "detail": "General Motors, Hilton, Kimberly-Clark and Medline are also joining. The changes take effect before the market opens on December 21.",
-      "sources": [
-        {
-          "name": "Nasdaq via GlobeNewswire",
-          "url": "https://www.stocktitan.net/news/ANT/nasdaq-announces-annual-reconstitution-of-the-nasdaq-100-tcw8m6ru504j.html",
-          "publishedAt": "2026-12-11T20:00:00-05:00"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/business/autos-transportation/anthropic-join-tech-heavyweights-nasdaq-100-december-21-2026-12-12/",
-          "publishedAt": "2026-12-12"
-        }
-      ],
-      "updatedAt": "2026-12-13T00:00:55Z"
+      "updatedAt": "2026-12-13T14:00:22Z"
     }
   ]
 }
