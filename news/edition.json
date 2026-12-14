@@ -1,103 +1,99 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-14T00:05:11Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-14T14:00:01Z",
   "stories": [
     {
       "id": "g20-miami-summit-december-2026",
       "topic": "G20",
-      "headline": "Carney and Xi arrive in Miami ahead of the G20 summit",
-      "summary": "Canadian Prime Minister Mark Carney and Chinese President Xi Jinping arrived in Miami on December 13. Carney is pressing for international cooperation on AI safeguards at the December 14–15 summit.",
-      "impact": "Any agreement on AI safety would give governments a shared starting point for managing risks from advanced systems.",
-      "detail": "The Canadian Press reported that an official described stronger language on AI security in a draft joint statement. No final agreement has been announced. U.S. President Donald Trump is expected to host Xi for a separate dinner after the summit.",
+      "headline": "Carney heads into G20 talks with no Trump meeting on his schedule",
+      "summary": "At the December 14–15 summit in Miami, Prime Minister Mark Carney is scheduled to meet the leaders of Australia and India, EU officials and German Chancellor Friedrich Merz. No formal one-on-one with U.S. President Donald Trump is on the published schedule.",
+      "impact": "Canada is using the summit to broaden trade and supply-chain ties while talks with its largest trading partner remain unresolved.",
+      "detail": "Carney and Trump are expected to attend a group working session, so an informal conversation remains possible. The Canadian Press reported that officials on both sides have played down the prospect of an interim trade deal at the summit. Leaders are also due to discuss AI and energy.",
       "sources": [
         {
-          "name": "The Canadian Press via Lethbridge Herald",
-          "url": "https://lethbridgeherald.com/news/national-news/2026/12/13/carney-arrives-in-miami-for-trumps-g20-summit-as-he-pushes-for-ai-safeguards/",
+          "name": "The Canadian Press via CityNews",
+          "url": "https://toronto.citynews.ca/2026/12/14/carney-has-one-on-one-time-with-several-world-leaders-at-g20-but-not-with-trump/",
+          "publishedAt": "2026-12-14T04:00:00-05:00"
+        },
+        {
+          "name": "Prime Minister of Canada · Official itinerary",
+          "url": "https://www.pm.gc.ca/en/news/media-advisories/2026/12/13/monday-december-14-2026",
           "publishedAt": "2026-12-13"
         },
         {
-          "name": "Xinhua via State Council of China",
-          "url": "https://english.www.gov.cn/news/202612/14/content_WS6b1ec6efc6d00ca5f9a0edc4.html"
-        },
-        {
-          "name": "AFP via CNA",
-          "url": "https://www.channelnewsasia.com/world/world-leaders-arrive-g20-summit-trump-6713701"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us/trump-gathers-world-leaders-south-florida-g20-summit-2026-12-14/",
+          "publishedAt": "2026-12-14T06:34:28Z"
         }
       ],
-      "updatedAt": "2026-12-14T00:05:11Z"
+      "updatedAt": "2026-12-14T14:00:01Z"
     },
     {
-      "id": "ukraine-winter-outages-december-2026",
-      "topic": "Ukraine",
-      "headline": "Zelenskyy urges allies to keep pressure on Russia as outages spread",
-      "summary": "President Volodymyr Zelenskyy said on December 13 that Russian strikes damaged critical infrastructure in six Ukrainian regions. Authorities reported a blackout across Zhytomyr and localized outages elsewhere.",
-      "impact": "Repeated power cuts are straining households in freezing weather, even as leaders discuss short holiday ceasefires.",
-      "detail": "Ahead of the G20, Zelenskyy urged partners not to normalize ties with Moscow while the attacks continue. The UN human rights office says strikes on energy facilities since late September brought earlier and more extensive outages than in previous years.",
+      "id": "canada-november-inflation-december-2026",
+      "topic": "Canada’s economy",
+      "headline": "Canada’s inflation rate falls to 2.4% as gasoline pressures ease",
+      "summary": "Consumer prices were 2.4% higher than a year earlier in November, down from 3.1% in October, according to Statistics Canada figures reported on December 14. Gasoline prices were still up 11.1% year over year, compared with 30.9% in October.",
+      "impact": "Headline inflation is back inside the Bank of Canada’s 1% to 3% control range, though households are still paying more for many items than a year ago.",
+      "detail": "The overall index fell 0.6% from October. Grocery prices rose 1.5% from a year earlier, down from 2.0% in October, while airfares rose 26%.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/russia-says-it-struck-three-cargo-ships-near-ukraines-odesa-2026-12-13/",
-          "publishedAt": "2026-12-13T07:39:06Z"
+          "url": "https://www.reuters.com/world/americas/canadas-annual-inflation-rate-falls-sharply-24-november-2026-12-14/",
+          "publishedAt": "2026-12-14T13:35:33Z"
+        },
+        {
+          "name": "The Wall Street Journal",
+          "url": "https://www.wsj.com/economy/central-banking/canada-inflation-cools-to-2-4-in-november-6a99997c",
+          "publishedAt": "2026-12-14T13:52:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-14T14:00:01Z"
+    },
+    {
+      "id": "gansu-ningxia-earthquake-december-2026",
+      "topic": "China",
+      "headline": "Earthquake in northwest China kills at least 62",
+      "summary": "A shallow earthquake struck Huining County in Gansu early on December 14 local time. Authorities reported 60 deaths in Gansu and two in neighbouring Ningxia, and China raised its emergency response to the second-highest level.",
+      "impact": "Residents displaced by damage to rural homes need warm shelter as relief crews work in freezing conditions.",
+      "detail": "China’s earthquake monitors reported magnitude 5.8; the U.S. Geological Survey put it at 5.4. Authorities sent winter tents, stoves and warm clothing to the affected area.",
+      "sources": [
+        {
+          "name": "Xinhua · Local emergency management update",
+          "url": "https://english.news.cn/20261214/33524bd88dd44a5f938473a300b5b401/c.html",
+          "publishedAt": "2026-12-14T18:33:00+08:00"
         },
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/russia-ukraine-putin-trump-zelenskyy-g20-545cf38e4968ca9689ce69ba973835df",
-          "publishedAt": "2026-12-13T11:40:33Z"
-        },
-        {
-          "name": "UN Human Rights Monitoring Mission in Ukraine",
-          "url": "https://ukraine.ohchr.org/en/In-Ukraine-Civilian-Harm-Highest-since-2022-New-UN-Human-Rights-Report-Finds",
-          "publishedAt": "2026-12-09"
+          "url": "https://apnews.com/article/china-earthquake-gansu-17c515ea2df9f7b137cbeb358d00471f",
+          "publishedAt": "2026-12-14T01:32:03Z"
         }
       ],
-      "updatedAt": "2026-12-14T00:05:11Z"
+      "updatedAt": "2026-12-14T14:00:01Z"
     },
     {
-      "id": "canada-india-intelligence-pact-december-2026",
-      "topic": "Trade",
-      "headline": "Canada and India target 2027 signing for trade agreement",
-      "summary": "Canada and India concluded trade negotiations on December 12 after seven rounds. A joint statement says the governments are working toward signing in 2027; the agreement is not yet in force.",
-      "impact": "Once implemented, the deal could make it easier for businesses in both countries to sell goods and services across the border.",
-      "detail": "Ottawa says the agreement would cut or remove tariff and non-tariff barriers on more than 95% of bilateral trade when fully implemented. The joint statement says the deal covers services, digital trade and investment as well as goods, while protecting Canada’s supply-management system and India’s sensitivities on agriculture and dairy.",
+      "id": "us-quantum-semiconductor-export-controls-december-2026",
+      "topic": "Technology trade",
+      "headline": "Beijing says it will assess new U.S. quantum and chip export controls",
+      "summary": "China’s commerce ministry said on December 14 that it would assess the impact of new U.S. restrictions and respond as needed. The U.S. rule sets worldwide licensing requirements for selected quantum and semiconductor technologies.",
+      "impact": "The requirements affect suppliers of specialized research and chipmaking tools, not just exporters selling to China.",
+      "detail": "The rule covers four categories, including certain ultra-cold cooling systems and chip-design tools. The U.S. notice lists December 15 as the scheduled publication date; Beijing did not name a specific countermeasure.",
       "sources": [
         {
-          "name": "Global Affairs Canada · Joint statement",
-          "url": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/india-inde/cepa-apeg/2026-12-12-joint-statement.aspx?lang=eng",
-          "publishedAt": "2026-12-12"
+          "name": "China Ministry of Commerce",
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_918a14a120f246fd8a63bbf8f20200df.html",
+          "publishedAt": "2026-12-14T21:00:00+08:00"
         },
         {
-          "name": "Prime Minister of Canada",
-          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security",
-          "publishedAt": "2026-12-12"
-        }
-      ],
-      "updatedAt": "2026-12-14T00:05:11Z"
-    },
-    {
-      "id": "canada-paul-martin-death-december-2026",
-      "topic": "Canada",
-      "headline": "Former Canadian prime minister Paul Martin dies at 88",
-      "summary": "Paul Martin, Canada’s 21st prime minister, died on December 13 at age 88. His family confirmed his death, and Prime Minister Mark Carney issued a statement of condolence.",
-      "impact": "Martin helped balance Canada’s federal budget as finance minister and helped establish the G20, whose leaders are gathering in Miami this week.",
-      "detail": "Martin became prime minister in 2003 and served until 2006. His family said it would hold a private ceremony and announce public arrangements later.",
-      "sources": [
-        {
-          "name": "Office of Paul Martin via Canada Newswire",
-          "url": "https://www.newswire.ca/news-releases/a-statement-on-the-passing-of-the-right-honourable-paul-martin-871491535.html",
-          "publishedAt": "2026-12-13T16:18:00-05:00"
-        },
-        {
-          "name": "Prime Minister of Canada",
-          "url": "https://www.pm.gc.ca/en/news/statements/2026/12/13/statement-prime-minister-carney-passing-right-honourable-paul-martin",
-          "publishedAt": "2026-12-13"
+          "name": "U.S. Bureau of Industry and Security · Public inspection rule",
+          "url": "https://public-inspection.federalregister.gov/2026-25447.pdf#page=1"
         },
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/americas/former-canadian-prime-minister-paul-martin-dies-2026-12-13/",
-          "publishedAt": "2026-12-13T21:56:10Z"
+          "url": "https://www.reuters.com/world/china/china-vows-protect-interests-over-new-us-quantum-chip-export-curbs-2026-12-14/",
+          "publishedAt": "2026-12-14T13:24:10Z"
         }
       ],
-      "updatedAt": "2026-12-14T00:05:11Z"
+      "updatedAt": "2026-12-14T14:00:01Z"
     }
   ]
 }
