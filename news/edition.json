@@ -1,50 +1,48 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-13T14:00:22Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-14T00:05:11Z",
   "stories": [
     {
       "id": "g20-miami-summit-december-2026",
       "topic": "G20",
-      "headline": "Carney heads to Miami as G20 leaders prepare for trade talks",
-      "summary": "Prime Minister Mark Carney is scheduled to travel to Miami on December 13 ahead of the December 14–15 G20 summit. U.S. President Donald Trump and Chinese President Xi Jinping are expected to discuss extending their trade truce.",
-      "impact": "An extension could reduce tariff uncertainty for businesses trading between the two countries; the current truce is due to expire January 10.",
-      "detail": "Canada’s prime minister’s office says Carney will take part in meetings on growth, energy and AI, and hold talks with other leaders. No extension of the U.S.–China truce has been announced.",
+      "headline": "Carney and Xi arrive in Miami ahead of the G20 summit",
+      "summary": "Canadian Prime Minister Mark Carney and Chinese President Xi Jinping arrived in Miami on December 13. Carney is pressing for international cooperation on AI safeguards at the December 14–15 summit.",
+      "impact": "Any agreement on AI safety would give governments a shared starting point for managing risks from advanced systems.",
+      "detail": "The Canadian Press reported that an official described stronger language on AI security in a draft joint statement. No final agreement has been announced. U.S. President Donald Trump is expected to host Xi for a separate dinner after the summit.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/china/what-expect-this-weeks-g20-summit-2026-12-13/",
-          "publishedAt": "2026-12-13T11:02:38Z"
+          "name": "The Canadian Press via Lethbridge Herald",
+          "url": "https://lethbridgeherald.com/news/national-news/2026/12/13/carney-arrives-in-miami-for-trumps-g20-summit-as-he-pushes-for-ai-safeguards/",
+          "publishedAt": "2026-12-13"
         },
         {
-          "name": "Prime Minister of Canada",
-          "url": "https://www.pm.gc.ca/en/news/media-advisories/2026/12/12/sunday-december-13-2026",
-          "publishedAt": "2026-12-12"
+          "name": "Xinhua via State Council of China",
+          "url": "https://english.www.gov.cn/news/202612/14/content_WS6b1ec6efc6d00ca5f9a0edc4.html"
         },
         {
-          "name": "Prime Minister of Canada",
-          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/08/prime-minister-carney-attend-g20-leaders-summit-miami-strengthen",
-          "publishedAt": "2026-12-08"
+          "name": "AFP via CNA",
+          "url": "https://www.channelnewsasia.com/world/world-leaders-arrive-g20-summit-trump-6713701"
         }
       ],
-      "updatedAt": "2026-12-13T14:00:22Z"
+      "updatedAt": "2026-12-14T00:05:11Z"
     },
     {
       "id": "ukraine-winter-outages-december-2026",
       "topic": "Ukraine",
-      "headline": "Ukraine reports infrastructure damage in six regions",
-      "summary": "President Volodymyr Zelenskyy said on December 13 that Russian strikes damaged critical infrastructure in six Ukrainian regions. Authorities reported a citywide blackout in Zhytomyr and localized outages elsewhere.",
-      "impact": "The outages deepen the strain on households already facing repeated interruptions in freezing weather.",
-      "detail": "The UN Human Rights Office said in a December 9 report that near-daily attacks on energy facilities since late September had brought earlier and more extensive outages than in previous years.",
+      "headline": "Zelenskyy urges allies to keep pressure on Russia as outages spread",
+      "summary": "President Volodymyr Zelenskyy said on December 13 that Russian strikes damaged critical infrastructure in six Ukrainian regions. Authorities reported a blackout across Zhytomyr and localized outages elsewhere.",
+      "impact": "Repeated power cuts are straining households in freezing weather, even as leaders discuss short holiday ceasefires.",
+      "detail": "Ahead of the G20, Zelenskyy urged partners not to normalize ties with Moscow while the attacks continue. The UN human rights office says strikes on energy facilities since late September brought earlier and more extensive outages than in previous years.",
       "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/russia-says-it-struck-three-cargo-ships-near-ukraines-odesa-2026-12-13/",
+          "publishedAt": "2026-12-13T07:39:06Z"
+        },
         {
           "name": "Associated Press",
           "url": "https://apnews.com/article/russia-ukraine-putin-trump-zelenskyy-g20-545cf38e4968ca9689ce69ba973835df",
           "publishedAt": "2026-12-13T11:40:33Z"
-        },
-        {
-          "name": "Reuters via Investing.com",
-          "url": "https://www.investing.com/news/world-news/ukraines-zelenskiy-urges-allies-not-to-ignore-intensifying-russian-attacks-5083942",
-          "publishedAt": "2026-12-13"
         },
         {
           "name": "UN Human Rights Monitoring Mission in Ukraine",
@@ -52,48 +50,54 @@
           "publishedAt": "2026-12-09"
         }
       ],
-      "updatedAt": "2026-12-13T14:00:22Z"
+      "updatedAt": "2026-12-14T00:05:11Z"
     },
     {
       "id": "canada-india-intelligence-pact-december-2026",
-      "topic": "Canada",
-      "headline": "Canada and India conclude trade deal negotiations",
-      "summary": "Prime Ministers Mark Carney and Narendra Modi announced on December 12 that Canada and India had concluded talks on a Comprehensive Economic Partnership Agreement. The agreement is not yet in force.",
-      "impact": "The deal could widen access for exporters in both countries by cutting tariffs and other barriers once it takes effect.",
-      "detail": "Canada’s prime minister’s office says the agreement would eliminate or reduce tariff and non-tariff barriers on more than 95% of bilateral trade when fully implemented. The joint statement also calls for stronger cooperation on investment, supply chains and security.",
+      "topic": "Trade",
+      "headline": "Canada and India target 2027 signing for trade agreement",
+      "summary": "Canada and India concluded trade negotiations on December 12 after seven rounds. A joint statement says the governments are working toward signing in 2027; the agreement is not yet in force.",
+      "impact": "Once implemented, the deal could make it easier for businesses in both countries to sell goods and services across the border.",
+      "detail": "Ottawa says the agreement would cut or remove tariff and non-tariff barriers on more than 95% of bilateral trade when fully implemented. The joint statement says the deal covers services, digital trade and investment as well as goods, while protecting Canada’s supply-management system and India’s sensitivities on agriculture and dairy.",
       "sources": [
+        {
+          "name": "Global Affairs Canada · Joint statement",
+          "url": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/india-inde/cepa-apeg/2026-12-12-joint-statement.aspx?lang=eng",
+          "publishedAt": "2026-12-12"
+        },
         {
           "name": "Prime Minister of Canada",
           "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security",
           "publishedAt": "2026-12-12"
-        },
-        {
-          "name": "Prime Minister of India · Joint statement",
-          "url": "https://www.pmindia.gov.in/en/news_updates/india-canada-joint-statement/"
         }
       ],
-      "updatedAt": "2026-12-13T14:00:22Z"
+      "updatedAt": "2026-12-14T00:05:11Z"
     },
     {
-      "id": "belgium-de-wever-resignation-december-2026",
-      "topic": "Belgium",
-      "headline": "Belgian prime minister resigns after budget talks fail",
-      "summary": "King Philippe accepted Prime Minister Bart De Wever’s resignation on December 12 after Belgium’s five-party coalition failed to agree on next year’s budget.",
-      "impact": "A caretaker government will handle routine business while Belgium faces uncertainty over its next budget and government.",
-      "detail": "De Wever had previously offered to resign over the budget dispute, but the king had asked him to resume talks. It was not immediately clear whether a new election would be called.",
+      "id": "canada-paul-martin-death-december-2026",
+      "topic": "Canada",
+      "headline": "Former Canadian prime minister Paul Martin dies at 88",
+      "summary": "Paul Martin, Canada’s 21st prime minister, died on December 13 at age 88. His family confirmed his death, and Prime Minister Mark Carney issued a statement of condolence.",
+      "impact": "Martin helped balance Canada’s federal budget as finance minister and helped establish the G20, whose leaders are gathering in Miami this week.",
+      "detail": "Martin became prime minister in 2003 and served until 2006. His family said it would hold a private ceremony and announce public arrangements later.",
       "sources": [
         {
-          "name": "Euronews",
-          "url": "https://www.euronews.com/2026/12/12/belgian-government-collapses-as-king-accepts-pm-bart-de-wevers-resignation",
-          "publishedAt": "2026-12-12T15:56:00+01:00"
+          "name": "Office of Paul Martin via Canada Newswire",
+          "url": "https://www.newswire.ca/news-releases/a-statement-on-the-passing-of-the-right-honourable-paul-martin-871491535.html",
+          "publishedAt": "2026-12-13T16:18:00-05:00"
         },
         {
-          "name": "Reuters via MarketScreener",
-          "url": "https://www.marketscreener.com/news/belgian-government-collapses-premier-de-wever-quits-amid-budget-spat-ce7850d9db81f320",
-          "publishedAt": "2026-12-12T09:40:00-05:00"
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/statements/2026/12/13/statement-prime-minister-carney-passing-right-honourable-paul-martin",
+          "publishedAt": "2026-12-13"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/former-canadian-prime-minister-paul-martin-dies-2026-12-13/",
+          "publishedAt": "2026-12-13T21:56:10Z"
         }
       ],
-      "updatedAt": "2026-12-13T14:00:22Z"
+      "updatedAt": "2026-12-14T00:05:11Z"
     }
   ]
 }
