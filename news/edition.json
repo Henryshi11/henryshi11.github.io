@@ -1,90 +1,90 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-14T23:59:34.322Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-15T14:04:01.245Z",
   "stories": [
     {
       "id": "g20-miami-summit-december-2026",
       "topic": "G20",
-      "headline": "European leaders press Putin on Ukraine as the G20 opens in Miami",
-      "summary": "European leaders challenged Russian President Vladimir Putin over the war in Ukraine on December 14. Putin addressed the summit by video, while Ukrainian President Volodymyr Zelenskyy was not invited.",
-      "impact": "The opening session exposed the gap between European leaders, who pressed Russia to end the war, and President Donald Trump, who said both sides needed to agree.",
-      "detail": "Canadian Prime Minister Mark Carney met European Union leaders on the sidelines and said defence, education and research were on the agenda. Separately, U.S. and Canadian officials told The Washington Post that their trade deal was not ready to sign.",
+      "headline": "Trump and Xi are set to meet as the G20 wraps up in Miami",
+      "summary": "The G20’s final day on December 15 is focused on energy and artificial intelligence. U.S. President Donald Trump is due to host Chinese President Xi Jinping after the summit.",
+      "impact": "The meeting is a chance for the two largest economies to address trade tensions, but no new agreement has been announced.",
+      "detail": "European leaders pressed Russian President Vladimir Putin over Ukraine on the opening day. Canadian Prime Minister Mark Carney’s published schedule lists meetings with the leaders of Brazil, Mexico and South Korea for the final day.",
+      "sources": [
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/trump-g20-energy-production-ai-352bf4ae9f84a5f7ffdd1d71f727cd84",
+          "publishedAt": "2026-12-15T05:01:53Z"
+        },
+        {
+          "name": "Reuters via Investing.com",
+          "url": "https://www.investing.com/news/world-news/trump-xi-take-centre-stage-at-g20-as-trade-truce-nears-expiry-5086557",
+          "publishedAt": "2026-12-15"
+        },
+        {
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/media-advisories/2026/12/14/tuesday-december-15-2026",
+          "publishedAt": "2026-12-14"
+        }
+      ],
+      "updatedAt": "2026-12-15T14:04:01.245Z"
+    },
+    {
+      "id": "nvidia-china-chip-shipments-december-2026",
+      "topic": "AI chips",
+      "headline": "Nvidia pauses China shipments of some AI chips, Reuters reports",
+      "summary": "Nvidia told Chinese customers it was suspending shipments of several AI chips that U.S. rules still allow it to sell there, Reuters reported on December 15, citing two people familiar with the matter.",
+      "impact": "The reported pause could narrow the options for Chinese companies that use those chips to run AI models, even without a change in U.S. export rules.",
+      "detail": "Reuters named the L20, RTX Pro 5000 and RTX Pro 6000D among the affected products. Its sources did not give a reason or say how long the pause would last. Nvidia did not immediately respond to Reuters.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/us/trump-gathers-world-leaders-south-florida-g20-summit-2026-12-14/",
-          "publishedAt": "2026-12-14T06:34:28Z"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/c8c425776213ff2c2cdde0eba92aeed1",
-          "publishedAt": "2026-12-14"
-        },
-        {
-          "name": "The Washington Post",
-          "url": "https://www.washingtonpost.com/politics/2026/12/14/us-canada-unfinished-trade-deal-highlights-lack-g-20-agreements/",
-          "publishedAt": "2026-12-14T12:40:00-05:00"
+          "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/",
+          "publishedAt": "2026-12-15T05:09:29Z"
         }
       ],
-      "updatedAt": "2026-12-14T23:59:34.322Z"
+      "updatedAt": "2026-12-15T14:04:01.245Z"
     },
     {
-      "id": "us-india-trade-deal-december-2026",
+      "id": "us-vietnam-trade-agreement-december-2026",
       "topic": "Trade",
-      "headline": "U.S. and India sign trade deal; final tariff rates are still unclear",
-      "summary": "U.S. President Donald Trump and Indian Prime Minister Narendra Modi signed a trade agreement on the sidelines of the G20 on December 14. India’s government said the deal aims to raise annual two-way trade to US$500 billion by 2030.",
-      "impact": "The signing moves the two economies closer after months of tariff tensions, but Indian exporters still do not have a final U.S. tariff rate.",
-      "detail": "The US$500 billion figure is a target for annual trade, not the value of completed purchases. Reuters reported that final U.S. duties on Indian goods depend in part on a separate U.S. trade investigation.",
+      "headline": "U.S. and Vietnam wrap up most trade talks, but the deal is not yet in force",
+      "summary": "The U.S. and Vietnam signed a joint statement on December 14 saying they had substantially concluded trade negotiations. Both governments still need to complete internal steps before the agreement can be signed and take effect.",
+      "impact": "The White House says the planned deal would remove Vietnamese tariffs on nearly all U.S. farm and industrial exports, but businesses cannot treat that change as effective yet.",
+      "detail": "Separately, the White House said Boeing finalized a US$13.2 billion sale of up to 20 Boeing 777-9s to Sun PhuQuoc Airways.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/",
+          "name": "White House · Joint statement",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/",
           "publishedAt": "2026-12-14"
         },
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/c8c425776213ff2c2cdde0eba92aeed1",
+          "name": "White House · Fact sheet",
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
           "publishedAt": "2026-12-14"
         }
       ],
-      "updatedAt": "2026-12-14T23:59:34.322Z"
+      "updatedAt": "2026-12-15T14:04:01.245Z"
     },
     {
-      "id": "gansu-ningxia-earthquake-december-2026",
-      "topic": "China",
-      "headline": "Gansu shifts to relief after earthquake kills at least 62",
-      "summary": "Search-and-rescue work in Gansu largely concluded on December 14 after a shallow earthquake struck Huining County. Local authorities reported 60 deaths in Gansu and two in neighbouring Ningxia.",
-      "impact": "Thousands of residents in Gansu have been relocated, and displaced families need heated shelter as temperatures stay below freezing.",
-      "detail": "Reuters reported that authorities in Gansu had resettled more than 7,500 people. Xinhua reported that roads in affected areas of Gansu had reopened and that electricity and communications had largely been restored.",
+      "id": "china-november-output-retail-december-2026",
+      "topic": "China’s economy",
+      "headline": "China’s industrial growth slows as retail sales rise just 0.5%",
+      "summary": "China’s statistics bureau reported on December 15 that industrial output rose 4.6% year over year in November, down from 4.8% in October. Retail sales increased 0.5% from a year earlier.",
+      "impact": "The figures show a gap between factory output and domestic spending, with retail sales growing much more slowly than exports.",
+      "detail": "Goods exports rose 23.4% year over year in November. Fixed-asset investment fell 8.9% in the first 11 months of 2026 compared with the same period a year earlier.",
       "sources": [
         {
-          "name": "Xinhua · Local emergency management update",
-          "url": "https://english.news.cn/20261215/b1c1d1400019450987a83e31572493f7/c.html",
-          "publishedAt": "2026-12-15T00:40:16+08:00"
+          "name": "National Bureau of Statistics of China",
+          "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html",
+          "publishedAt": "2026-12-15"
         },
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
-          "publishedAt": "2026-12-14T01:04:16Z"
+          "name": "Reuters via Investing.com",
+          "url": "https://www.investing.com/news/economy-news/chinas-factory-output-slows-in-november-retail-sales-pick-up-slightly-5086103",
+          "publishedAt": "2026-12-15"
         }
       ],
-      "updatedAt": "2026-12-14T23:59:34.322Z"
-    },
-    {
-      "id": "canada-november-inflation-december-2026",
-      "topic": "Canada’s economy",
-      "headline": "Canada’s inflation falls to 2.4% as gasoline prices ease",
-      "summary": "Statistics Canada reported on December 14 that consumer prices were up 2.4% from a year earlier in November, down from 3.1% in October. Gasoline prices fell 13.6% from October but were still up 11.1% from a year earlier.",
-      "impact": "The national price index fell from October, but groceries and many other purchases still cost more than a year ago.",
-      "detail": "The overall index fell 0.6% from October before seasonal adjustment. Grocery prices rose 1.5% year over year, while airfares rose 26%. Excluding gasoline, annual inflation eased from 2.2% to 2.0%.",
-      "sources": [
-        {
-          "name": "Statistics Canada",
-          "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm",
-          "publishedAt": "2026-12-14"
-        }
-      ],
-      "updatedAt": "2026-12-14T23:59:34.322Z"
+      "updatedAt": "2026-12-15T14:04:01.245Z"
     }
   ]
 }
