@@ -1,32 +1,84 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-15T14:04:01.245Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-15T23:58:29.947Z",
   "stories": [
     {
       "id": "g20-miami-summit-december-2026",
       "topic": "G20",
-      "headline": "Trump and Xi are set to meet as the G20 wraps up in Miami",
-      "summary": "The G20’s final day on December 15 is focused on energy and artificial intelligence. U.S. President Donald Trump is due to host Chinese President Xi Jinping after the summit.",
-      "impact": "The meeting is a chance for the two largest economies to address trade tensions, but no new agreement has been announced.",
-      "detail": "European leaders pressed Russian President Vladimir Putin over Ukraine on the opening day. Canadian Prime Minister Mark Carney’s published schedule lists meetings with the leaders of Brazil, Mexico and South Korea for the final day.",
+      "headline": "G20 ends with a declaration on growth and AI that Brazil rejects",
+      "summary": "The White House released the Doral Declaration on December 15 as the G20 summit near Miami ended. It set out priorities on energy, trade and AI. Brazil said it did not recognize the document, citing omissions including climate change and renewable energy.",
+      "impact": "The split shows that the leaders did not reach a common position on how to address climate and the energy transition.",
+      "detail": "The text backs innovation in AI, while the United Kingdom says it will seek a global AI pact during its 2027 G20 presidency. French President Emmanuel Macron also criticized the declaration’s omission of Russia’s war in Ukraine.",
       "sources": [
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/trump-g20-energy-production-ai-352bf4ae9f84a5f7ffdd1d71f727cd84",
-          "publishedAt": "2026-12-15T05:01:53Z"
-        },
-        {
-          "name": "Reuters via Investing.com",
-          "url": "https://www.investing.com/news/world-news/trump-xi-take-centre-stage-at-g20-as-trade-truce-nears-expiry-5086557",
+          "name": "White House",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
           "publishedAt": "2026-12-15"
         },
         {
-          "name": "Prime Minister of Canada",
-          "url": "https://www.pm.gc.ca/en/news/media-advisories/2026/12/14/tuesday-december-15-2026",
-          "publishedAt": "2026-12-14"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/f8d79142d5e13539b1661991a771e148",
+          "publishedAt": "2026-12-15"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/g20-trump-xi-putin-ai-doral-82bb74d00ac9029900fabd2302971d4e",
+          "publishedAt": "2026-12-15T21:55:21Z"
         }
       ],
-      "updatedAt": "2026-12-15T14:04:01.245Z"
+      "updatedAt": "2026-12-15T23:58:29.947Z"
+    },
+    {
+      "id": "russia-ukraine-prisoner-exchange-december-2026",
+      "topic": "Ukraine",
+      "headline": "Russia and Ukraine exchange 1,000 prisoners of war",
+      "summary": "Russia and Ukraine each returned 500 prisoners of war on December 15 in the first stage of a U.S.-mediated exchange. The handover took place in Belarus, according to the country’s state news agency.",
+      "impact": "The exchange brings home people who have been held for years, even as the two governments remain far apart on a peace deal.",
+      "detail": "Ukrainian President Volodymyr Zelenskyy said he expected the second stage on December 16. U.S. President Donald Trump previously said the plan called for about 1,702 prisoners from each side; that is not the number returned so far.",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/russia-ukraine-hold-major-pow-exchange-belarus-tuesday-wednesday-belta-reports-2026-12-15/",
+          "publishedAt": "2026-12-15T06:14:08Z"
+        },
+        {
+          "name": "President of Ukraine",
+          "url": "https://www.president.gov.ua/en/news/zavtra-ochikuyemo-na-drugij-etap-obminu-zvernennya-prezident-107837",
+          "publishedAt": "2026-12-15T20:32:00+02:00"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/russia-ukraine-belarus-prisoner-exchange-80cd80e16240f05f9f13f17ba5768142",
+          "publishedAt": "2026-12-15T08:21:04Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T23:58:29.947Z"
+    },
+    {
+      "id": "canada-brazil-trade-talks-december-2026",
+      "topic": "Canadian trade",
+      "headline": "Canada and Brazil launch free-trade negotiations",
+      "summary": "Canadian Prime Minister Mark Carney and Brazilian President Luiz Inácio Lula da Silva launched bilateral trade talks on December 15 at the G20 summit in Florida. They have not signed a trade agreement.",
+      "impact": "A deal could give Canadian businesses better access to their largest market in South America, but the launch does not change tariffs.",
+      "detail": "Canada, Brazil and Mexico also agreed to draw up a plan for closer cooperation on critical minerals, food security and other priorities, and to meet again in 2027. Separately, U.S. Trade Representative Jamieson Greer told Reuters that talks with Canada and Mexico would continue, with no deal announcement expected that day.",
+      "sources": [
+        {
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/15/prime-minister-carney-strengthens-economic-partnerships-and-attracts",
+          "publishedAt": "2026-12-15"
+        },
+        {
+          "name": "Prime Minister of Canada · Trilateral readout",
+          "url": "https://www.pm.gc.ca/en/news/readouts/2026/12/15/prime-minister-carney-meets-president-mexico-claudia-sheinbaum-and",
+          "publishedAt": "2026-12-15"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/greer-says-brazil-canada-mexico-pact-will-not-sway-us-2026-12-15/",
+          "publishedAt": "2026-12-15T22:26:16Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T23:58:29.947Z"
     },
     {
       "id": "nvidia-china-chip-shipments-december-2026",
@@ -40,48 +92,6 @@
           "name": "Reuters",
           "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/",
           "publishedAt": "2026-12-15T05:09:29Z"
-        }
-      ],
-      "updatedAt": "2026-12-15T14:04:01.245Z"
-    },
-    {
-      "id": "us-vietnam-trade-agreement-december-2026",
-      "topic": "Trade",
-      "headline": "U.S. and Vietnam wrap up most trade talks, but the deal is not yet in force",
-      "summary": "The U.S. and Vietnam signed a joint statement on December 14 saying they had substantially concluded trade negotiations. Both governments still need to complete internal steps before the agreement can be signed and take effect.",
-      "impact": "The White House says the planned deal would remove Vietnamese tariffs on nearly all U.S. farm and industrial exports, but businesses cannot treat that change as effective yet.",
-      "detail": "Separately, the White House said Boeing finalized a US$13.2 billion sale of up to 20 Boeing 777-9s to Sun PhuQuoc Airways.",
-      "sources": [
-        {
-          "name": "White House · Joint statement",
-          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/",
-          "publishedAt": "2026-12-14"
-        },
-        {
-          "name": "White House · Fact sheet",
-          "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
-          "publishedAt": "2026-12-14"
-        }
-      ],
-      "updatedAt": "2026-12-15T14:04:01.245Z"
-    },
-    {
-      "id": "china-november-output-retail-december-2026",
-      "topic": "China’s economy",
-      "headline": "China’s industrial growth slows as retail sales rise just 0.5%",
-      "summary": "China’s statistics bureau reported on December 15 that industrial output rose 4.6% year over year in November, down from 4.8% in October. Retail sales increased 0.5% from a year earlier.",
-      "impact": "The figures show a gap between factory output and domestic spending, with retail sales growing much more slowly than exports.",
-      "detail": "Goods exports rose 23.4% year over year in November. Fixed-asset investment fell 8.9% in the first 11 months of 2026 compared with the same period a year earlier.",
-      "sources": [
-        {
-          "name": "National Bureau of Statistics of China",
-          "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html",
-          "publishedAt": "2026-12-15"
-        },
-        {
-          "name": "Reuters via Investing.com",
-          "url": "https://www.investing.com/news/economy-news/chinas-factory-output-slows-in-november-retail-sales-pick-up-slightly-5086103",
-          "publishedAt": "2026-12-15"
         }
       ],
       "updatedAt": "2026-12-15T14:04:01.245Z"
