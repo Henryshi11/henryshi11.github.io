@@ -1,100 +1,89 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-15T23:58:29.947Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-16T14:05:15.831Z",
   "stories": [
     {
       "id": "g20-miami-summit-december-2026",
       "topic": "G20",
-      "headline": "G20 ends with a declaration on growth and AI that Brazil rejects",
-      "summary": "The White House released the Doral Declaration on December 15 as the G20 summit near Miami ended. It set out priorities on energy, trade and AI. Brazil said it did not recognize the document, citing omissions including climate change and renewable energy.",
-      "impact": "The split shows that the leaders did not reach a common position on how to address climate and the energy transition.",
-      "detail": "The text backs innovation in AI, while the United Kingdom says it will seek a global AI pact during its 2027 G20 presidency. French President Emmanuel Macron also criticized the declaration’s omission of Russia’s war in Ukraine.",
+      "headline": "China says Trump and Xi agreed to work together on chips",
+      "summary": "China’s foreign ministry said on December 16 that President Donald Trump told President Xi Jinping the United States was willing to export more chips to China. The two met over dinner on December 15 after the G20 summit in Florida.",
+      "impact": "The readout signals room for cooperation on a major trade dispute, but names no chips, licenses or changes to U.S. export rules.",
+      "detail": "Before dinner, Trump said he was open to AI safeguards if China adopted them too. That was a proposal, not an agreement on AI rules.",
       "sources": [
         {
-          "name": "White House",
-          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
-          "publishedAt": "2026-12-15"
+          "name": "Chinese Ministry of Foreign Affairs",
+          "url": "https://www.fmprc.gov.cn/mfa_eng/xw/zyxw/202612/t20261216_12080827.html",
+          "publishedAt": "2026-12-16"
         },
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/f8d79142d5e13539b1661991a771e148",
-          "publishedAt": "2026-12-15"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/g20-trump-xi-putin-ai-doral-82bb74d00ac9029900fabd2302971d4e",
-          "publishedAt": "2026-12-15T21:55:21Z"
+          "name": "Agence France-Presse",
+          "url": "https://www.afp.com/en/trump-open-ai-guardrails-only-china-other-leaders-voice-concerns",
+          "publishedAt": "2026-12-16"
         }
       ],
-      "updatedAt": "2026-12-15T23:58:29.947Z"
+      "updatedAt": "2026-12-16T14:05:15.831Z"
     },
     {
       "id": "russia-ukraine-prisoner-exchange-december-2026",
       "topic": "Ukraine",
-      "headline": "Russia and Ukraine exchange 1,000 prisoners of war",
-      "summary": "Russia and Ukraine each returned 500 prisoners of war on December 15 in the first stage of a U.S.-mediated exchange. The handover took place in Belarus, according to the country’s state news agency.",
-      "impact": "The exchange brings home people who have been held for years, even as the two governments remain far apart on a peace deal.",
-      "detail": "Ukrainian President Volodymyr Zelenskyy said he expected the second stage on December 16. U.S. President Donald Trump previously said the plan called for about 1,702 prisoners from each side; that is not the number returned so far.",
+      "headline": "Russia and Ukraine release another 1,004 prisoners in second exchange",
+      "summary": "Russia and Ukraine exchanged 502 prisoners each on December 16 in a U.S.-mediated handover in Belarus, officials told the Associated Press. It followed the return of 500 prisoners on each side the previous day.",
+      "impact": "More than 2,000 people were released over two days, but the exchange did not resolve the dispute over ending the war.",
+      "detail": "The Associated Press described it as the largest prisoner exchange of the war. Russia’s ambassador to Belarus said another exchange was planned before year-end; it has not taken place.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/russia-ukraine-hold-major-pow-exchange-belarus-tuesday-wednesday-belta-reports-2026-12-15/",
-          "publishedAt": "2026-12-15T06:14:08Z"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968",
+          "publishedAt": "2026-12-16T08:13:20Z"
         },
         {
-          "name": "President of Ukraine",
-          "url": "https://www.president.gov.ua/en/news/zavtra-ochikuyemo-na-drugij-etap-obminu-zvernennya-prezident-107837",
-          "publishedAt": "2026-12-15T20:32:00+02:00"
+          "name": "Ukraine Ministry of Defence",
+          "url": "https://mod.gov.ua/en/news/pow-exchange-500-ukrainian-service-members-freed",
+          "publishedAt": "2026-12-15"
+        }
+      ],
+      "updatedAt": "2026-12-16T14:05:15.831Z"
+    },
+    {
+      "id": "uk-inflation-november-2026",
+      "topic": "UK economy",
+      "headline": "UK inflation holds at 3.6% ahead of Bank of England decision",
+      "summary": "Britain’s consumer price index rose 3.6% in the year to November, the same pace as in October, the Office for National Statistics said on December 16.",
+      "impact": "Prices are still rising faster than the Bank of England’s 2% target ahead of its December 17 rate decision, which matters for borrowers and savers.",
+      "detail": "Prices fell 0.3% from October to November. The annual rate can stay unchanged even when prices fall in a single month, because it compares prices with the same month a year earlier.",
+      "sources": [
+        {
+          "name": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026",
+          "publishedAt": "2026-12-16"
+        },
+        {
+          "name": "Bank of England",
+          "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+        }
+      ],
+      "updatedAt": "2026-12-16T14:05:15.831Z"
+    },
+    {
+      "id": "us-argentina-currency-swap-renewal-2026",
+      "topic": "International finance",
+      "headline": "U.S. confirms renewal of $20 billion Argentina currency swap",
+      "summary": "U.S. Treasury Secretary Scott Bessent and Argentine Economy Minister Luis Caputo confirmed on December 15 that the two governments renewed their currency swap line in October. Caputo said the extension runs through Argentina’s election in October 2027.",
+      "impact": "The arrangement gives Argentina a way to seek dollars if the peso comes under pressure, but it is not a new $20 billion payment.",
+      "detail": "Argentina’s central bank still needs Washington’s approval to draw from the line. The renewal comes as Argentina faces debt payments in 2027 and is looking for ways to manage them.",
+      "sources": [
+        {
+          "name": "U.S. Treasury",
+          "url": "https://home.treasury.gov/news/press-releases/sb0713",
+          "publishedAt": "2026-12-15"
         },
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/russia-ukraine-belarus-prisoner-exchange-80cd80e16240f05f9f13f17ba5768142",
-          "publishedAt": "2026-12-15T08:21:04Z"
+          "url": "https://apnews.com/article/argentina-milei-bessent-trump-g20-currency-swap-505ec57703a9aa1d2c2bafaa361a46d8",
+          "publishedAt": "2026-12-16T02:48:59Z"
         }
       ],
-      "updatedAt": "2026-12-15T23:58:29.947Z"
-    },
-    {
-      "id": "canada-brazil-trade-talks-december-2026",
-      "topic": "Canadian trade",
-      "headline": "Canada and Brazil launch free-trade negotiations",
-      "summary": "Canadian Prime Minister Mark Carney and Brazilian President Luiz Inácio Lula da Silva launched bilateral trade talks on December 15 at the G20 summit in Florida. They have not signed a trade agreement.",
-      "impact": "A deal could give Canadian businesses better access to their largest market in South America, but the launch does not change tariffs.",
-      "detail": "Canada, Brazil and Mexico also agreed to draw up a plan for closer cooperation on critical minerals, food security and other priorities, and to meet again in 2027. Separately, U.S. Trade Representative Jamieson Greer told Reuters that talks with Canada and Mexico would continue, with no deal announcement expected that day.",
-      "sources": [
-        {
-          "name": "Prime Minister of Canada",
-          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/15/prime-minister-carney-strengthens-economic-partnerships-and-attracts",
-          "publishedAt": "2026-12-15"
-        },
-        {
-          "name": "Prime Minister of Canada · Trilateral readout",
-          "url": "https://www.pm.gc.ca/en/news/readouts/2026/12/15/prime-minister-carney-meets-president-mexico-claudia-sheinbaum-and",
-          "publishedAt": "2026-12-15"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/greer-says-brazil-canada-mexico-pact-will-not-sway-us-2026-12-15/",
-          "publishedAt": "2026-12-15T22:26:16Z"
-        }
-      ],
-      "updatedAt": "2026-12-15T23:58:29.947Z"
-    },
-    {
-      "id": "nvidia-china-chip-shipments-december-2026",
-      "topic": "AI chips",
-      "headline": "Nvidia pauses China shipments of some AI chips, Reuters reports",
-      "summary": "Nvidia told Chinese customers it was suspending shipments of several AI chips that U.S. rules still allow it to sell there, Reuters reported on December 15, citing two people familiar with the matter.",
-      "impact": "The reported pause could narrow the options for Chinese companies that use those chips to run AI models, even without a change in U.S. export rules.",
-      "detail": "Reuters named the L20, RTX Pro 5000 and RTX Pro 6000D among the affected products. Its sources did not give a reason or say how long the pause would last. Nvidia did not immediately respond to Reuters.",
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/",
-          "publishedAt": "2026-12-15T05:09:29Z"
-        }
-      ],
-      "updatedAt": "2026-12-15T14:04:01.245Z"
+      "updatedAt": "2026-12-16T14:05:15.831Z"
     }
   ]
 }
