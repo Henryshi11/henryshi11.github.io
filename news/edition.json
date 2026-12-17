@@ -1,48 +1,59 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-16T14:05:15.831Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-16T23:57:15Z",
   "stories": [
     {
       "id": "g20-miami-summit-december-2026",
       "topic": "G20",
-      "headline": "China says Trump and Xi agreed to work together on chips",
-      "summary": "China’s foreign ministry said on December 16 that President Donald Trump told President Xi Jinping the United States was willing to export more chips to China. The two met over dinner on December 15 after the G20 summit in Florida.",
-      "impact": "The readout signals room for cooperation on a major trade dispute, but names no chips, licenses or changes to U.S. export rules.",
-      "detail": "Before dinner, Trump said he was open to AI safeguards if China adopted them too. That was a proposal, not an agreement on AI rules.",
+      "headline": "Trump signals openness to selling China less advanced chips",
+      "summary": "In a December 16 interview with Reuters, President Donald Trump said he was open to selling less advanced U.S. chips to China after meeting President Xi Jinping in Florida the night before.",
+      "impact": "The comments signal room for some chip sales, but Trump did not identify eligible products, announce new licenses or say whether the trade truce would be extended.",
+      "detail": "Trump said he would consider safeguards on AI models if China did the same. He did not announce an AI agreement. The trade truce is due to expire January 10.",
       "sources": [
         {
-          "name": "Chinese Ministry of Foreign Affairs",
-          "url": "https://www.fmprc.gov.cn/mfa_eng/xw/zyxw/202612/t20261216_12080827.html",
-          "publishedAt": "2026-12-16"
-        },
-        {
-          "name": "Agence France-Presse",
-          "url": "https://www.afp.com/en/trump-open-ai-guardrails-only-china-other-leaders-voice-concerns",
-          "publishedAt": "2026-12-16"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/trump-tells-reuters-that-he-xi-discussed-ai-guardrails-2026-12-16/",
+          "publishedAt": "2026-12-16T21:20:20Z"
         }
       ],
-      "updatedAt": "2026-12-16T14:05:15.831Z"
+      "updatedAt": "2026-12-16T23:57:15Z"
+    },
+    {
+      "id": "canada-us-trade-talks-december-2026",
+      "topic": "Canada trade",
+      "headline": "Carney says Canada and U.S. will hold more trade talks",
+      "summary": "Prime Minister Mark Carney said on December 16 that Canadian and American officials would continue talks in the coming days. Negotiators met at the G20 summit in Florida on December 15, but Carney said there was no new agreement.",
+      "impact": "For Canadian steel, aluminum and auto exporters, U.S. tariffs remain in place while negotiators discuss possible relief.",
+      "detail": "Canadian minister Dominic LeBlanc and chief negotiator Janice Charette met U.S. Trade Representative Jamieson Greer in Florida. Carney said he also spoke briefly with President Donald Trump.",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/us/carney-says-canada-us-will-have-talks-trade-deal-coming-days-2026-12-16/",
+          "publishedAt": "2026-12-16T20:53:59Z"
+        }
+      ],
+      "updatedAt": "2026-12-16T23:57:15Z"
     },
     {
       "id": "russia-ukraine-prisoner-exchange-december-2026",
       "topic": "Ukraine",
-      "headline": "Russia and Ukraine release another 1,004 prisoners in second exchange",
-      "summary": "Russia and Ukraine exchanged 502 prisoners each on December 16 in a U.S.-mediated handover in Belarus, officials told the Associated Press. It followed the return of 500 prisoners on each side the previous day.",
-      "impact": "More than 2,000 people were released over two days, but the exchange did not resolve the dispute over ending the war.",
-      "detail": "The Associated Press described it as the largest prisoner exchange of the war. Russia’s ambassador to Belarus said another exchange was planned before year-end; it has not taken place.",
+      "headline": "Russia and Ukraine complete second day of major prisoner exchange",
+      "summary": "Ukraine’s defence ministry confirmed that 502 Ukrainian service members returned on December 16, after 500 came home the previous day. Reuters reported that roughly 2,000 prisoners were exchanged across both sides over the two days.",
+      "impact": "The U.S.-backed exchange returned prisoners to their families while major disagreements over ending the war remained unresolved.",
+      "detail": "Ukrainian delegation member Davyd Arakhamia said on Telegram that a further exchange of about 700 people had been agreed in principle for later this year, Reuters reported. That exchange has not taken place.",
       "sources": [
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968",
-          "publishedAt": "2026-12-16T08:13:20Z"
+          "name": "Ukraine Ministry of Defence",
+          "url": "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali",
+          "publishedAt": "2026-12-16T16:12:00+02:00"
         },
         {
-          "name": "Ukraine Ministry of Defence",
-          "url": "https://mod.gov.ua/en/news/pow-exchange-500-ukrainian-service-members-freed",
-          "publishedAt": "2026-12-15"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/europe/us-envoys-arrive-belarus-second-day-major-prisoner-swap-2026-12-16/",
+          "publishedAt": "2026-12-16T08:57:54Z"
         }
       ],
-      "updatedAt": "2026-12-16T14:05:15.831Z"
+      "updatedAt": "2026-12-16T23:57:15Z"
     },
     {
       "id": "uk-inflation-november-2026",
@@ -62,28 +73,7 @@
           "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
         }
       ],
-      "updatedAt": "2026-12-16T14:05:15.831Z"
-    },
-    {
-      "id": "us-argentina-currency-swap-renewal-2026",
-      "topic": "International finance",
-      "headline": "U.S. confirms renewal of $20 billion Argentina currency swap",
-      "summary": "U.S. Treasury Secretary Scott Bessent and Argentine Economy Minister Luis Caputo confirmed on December 15 that the two governments renewed their currency swap line in October. Caputo said the extension runs through Argentina’s election in October 2027.",
-      "impact": "The arrangement gives Argentina a way to seek dollars if the peso comes under pressure, but it is not a new $20 billion payment.",
-      "detail": "Argentina’s central bank still needs Washington’s approval to draw from the line. The renewal comes as Argentina faces debt payments in 2027 and is looking for ways to manage them.",
-      "sources": [
-        {
-          "name": "U.S. Treasury",
-          "url": "https://home.treasury.gov/news/press-releases/sb0713",
-          "publishedAt": "2026-12-15"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/argentina-milei-bessent-trump-g20-currency-swap-505ec57703a9aa1d2c2bafaa361a46d8",
-          "publishedAt": "2026-12-16T02:48:59Z"
-        }
-      ],
-      "updatedAt": "2026-12-16T14:05:15.831Z"
+      "updatedAt": "2026-12-16T23:57:15Z"
     }
   ]
 }
