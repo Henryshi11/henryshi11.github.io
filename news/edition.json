@@ -1,79 +1,80 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-16T23:57:15Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-17T13:59:31Z",
   "stories": [
     {
       "id": "g20-miami-summit-december-2026",
-      "topic": "G20",
-      "headline": "Trump signals openness to selling China less advanced chips",
-      "summary": "In a December 16 interview with Reuters, President Donald Trump said he was open to selling less advanced U.S. chips to China after meeting President Xi Jinping in Florida the night before.",
-      "impact": "The comments signal room for some chip sales, but Trump did not identify eligible products, announce new licenses or say whether the trade truce would be extended.",
-      "detail": "Trump said he would consider safeguards on AI models if China did the same. He did not announce an AI agreement. The trade truce is due to expire January 10.",
+      "topic": "AI chips",
+      "headline": "Bessent says Nvidia’s H200 is the ceiling for U.S. chip sales to China",
+      "summary": "U.S. Treasury Secretary Scott Bessent said on December 16 that Washington would not sell China AI chips more advanced than Nvidia’s H200. He said the ceiling could rise as newer processors come to market.",
+      "impact": "The remarks clarify which generation Washington is willing to sell, but do not mean shipments have resumed or that new licenses were issued.",
+      "detail": "Reuters reported the remarks on December 17. Nvidia has said it stopped shipping H200 chips to China, even though Washington had approved exports subject to conditions.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/trump-tells-reuters-that-he-xi-discussed-ai-guardrails-2026-12-16/",
-          "publishedAt": "2026-12-16T21:20:20Z"
+          "url": "https://www.reuters.com/legal/government/nvidias-h200-is-most-advanced-chip-us-will-sell-china-limit-will-rise-bessent-2026-12-17/",
+          "publishedAt": "2026-12-17T09:33:49Z"
         }
       ],
-      "updatedAt": "2026-12-16T23:57:15Z"
-    },
-    {
-      "id": "canada-us-trade-talks-december-2026",
-      "topic": "Canada trade",
-      "headline": "Carney says Canada and U.S. will hold more trade talks",
-      "summary": "Prime Minister Mark Carney said on December 16 that Canadian and American officials would continue talks in the coming days. Negotiators met at the G20 summit in Florida on December 15, but Carney said there was no new agreement.",
-      "impact": "For Canadian steel, aluminum and auto exporters, U.S. tariffs remain in place while negotiators discuss possible relief.",
-      "detail": "Canadian minister Dominic LeBlanc and chief negotiator Janice Charette met U.S. Trade Representative Jamieson Greer in Florida. Carney said he also spoke briefly with President Donald Trump.",
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/markets/us/carney-says-canada-us-will-have-talks-trade-deal-coming-days-2026-12-16/",
-          "publishedAt": "2026-12-16T20:53:59Z"
-        }
-      ],
-      "updatedAt": "2026-12-16T23:57:15Z"
-    },
-    {
-      "id": "russia-ukraine-prisoner-exchange-december-2026",
-      "topic": "Ukraine",
-      "headline": "Russia and Ukraine complete second day of major prisoner exchange",
-      "summary": "Ukraine’s defence ministry confirmed that 502 Ukrainian service members returned on December 16, after 500 came home the previous day. Reuters reported that roughly 2,000 prisoners were exchanged across both sides over the two days.",
-      "impact": "The U.S.-backed exchange returned prisoners to their families while major disagreements over ending the war remained unresolved.",
-      "detail": "Ukrainian delegation member Davyd Arakhamia said on Telegram that a further exchange of about 700 people had been agreed in principle for later this year, Reuters reported. That exchange has not taken place.",
-      "sources": [
-        {
-          "name": "Ukraine Ministry of Defence",
-          "url": "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali",
-          "publishedAt": "2026-12-16T16:12:00+02:00"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/us-envoys-arrive-belarus-second-day-major-prisoner-swap-2026-12-16/",
-          "publishedAt": "2026-12-16T08:57:54Z"
-        }
-      ],
-      "updatedAt": "2026-12-16T23:57:15Z"
+      "updatedAt": "2026-12-17T13:59:31Z"
     },
     {
       "id": "uk-inflation-november-2026",
-      "topic": "UK economy",
-      "headline": "UK inflation holds at 3.6% ahead of Bank of England decision",
-      "summary": "Britain’s consumer price index rose 3.6% in the year to November, the same pace as in October, the Office for National Statistics said on December 16.",
-      "impact": "Prices are still rising faster than the Bank of England’s 2% target ahead of its December 17 rate decision, which matters for borrowers and savers.",
-      "detail": "Prices fell 0.3% from October to November. The annual rate can stay unchanged even when prices fall in a single month, because it compares prices with the same month a year earlier.",
+      "topic": "Interest rates",
+      "headline": "ECB raises its deposit rate to 2.75% as Bank of England holds at 4%",
+      "summary": "The European Central Bank raised its deposit rate by a quarter point on December 17. The Bank of England kept its benchmark at 4% in a 5–4 vote, with four members favoring an increase.",
+      "impact": "The ECB move tightens financing in the euro area, while the UK decision leaves its benchmark borrowing rate unchanged.",
+      "detail": "Reuters reported that persistent energy-price pressure drove the ECB’s third increase this year. The Bank of England said UK inflation was 3.6% in November and projected that it could reach around 4% by mid-2027.",
       "sources": [
         {
-          "name": "Office for National Statistics",
-          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026",
-          "publishedAt": "2026-12-16"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/europe/view-ecb-raises-rates-third-time-this-year-2026-12-17/",
+          "publishedAt": "2026-12-17T13:36:19Z"
         },
         {
           "name": "Bank of England",
-          "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+          "publishedAt": "2026-12-17"
         }
       ],
-      "updatedAt": "2026-12-16T23:57:15Z"
+      "updatedAt": "2026-12-17T13:59:31Z"
+    },
+    {
+      "id": "tsmc-texas-fab-december-2026",
+      "topic": "Semiconductors",
+      "headline": "TSMC plans $22.6 billion advanced chip plant in Texas",
+      "summary": "Taiwan Semiconductor Manufacturing Company said on December 17 that it plans to build a plant in Brazos County, Texas, using its 2-nanometer chipmaking technology.",
+      "impact": "If built, the plant would expand advanced U.S. chipmaking capacity. TSMC expects it to directly create more than 2,000 high-tech jobs.",
+      "detail": "The $22.6 billion is the company’s estimate for capital spending. TSMC says it has begun buying land and ordering long-lead equipment; the plant is not operating.",
+      "sources": [
+        {
+          "name": "TSMC",
+          "url": "https://pr.tsmc.com/english/news/3364",
+          "publishedAt": "2026-12-17"
+        }
+      ],
+      "updatedAt": "2026-12-17T13:59:31Z"
+    },
+    {
+      "id": "us-epstein-disclosure-veto-december-2026",
+      "topic": "U.S. government",
+      "headline": "Trump vetoes bill requiring release of more Epstein records",
+      "summary": "President Donald Trump vetoed H.R. 185 on December 16. The bill would have required the Justice Department to release more records related to Jeffrey Epstein.",
+      "impact": "The bill cannot take effect unless two-thirds of both the House and Senate vote to override the veto.",
+      "detail": "The measure passed the House 419–4 and cleared the Senate unanimously before the veto, Reuters reported. Those votes were on the bill, not on overriding the veto.",
+      "sources": [
+        {
+          "name": "White House",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/",
+          "publishedAt": "2026-12-16"
+        },
+        {
+          "name": "Reuters via Investing.com",
+          "url": "https://www.investing.com/news/politics-news/trump-vetoes-new-bill-requiring-release-of-epstein-files-5091637",
+          "publishedAt": "2026-12-17"
+        }
+      ],
+      "updatedAt": "2026-12-17T13:59:31Z"
     }
   ]
 }
