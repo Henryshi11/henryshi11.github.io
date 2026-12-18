@@ -1,94 +1,85 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-18T00:02:21Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-18T14:00:44Z",
   "stories": [
     {
-      "id": "us-epstein-disclosure-veto-december-2026",
-      "topic": "U.S. government",
-      "headline": "Congress overrides Trump’s veto of Epstein records bill",
-      "summary": "The U.S. House voted 415–5 and the Senate voted 98–1 on December 17 to override President Donald Trump’s veto of H.R. 185. The measure became law.",
-      "impact": "Survivors, state attorneys general and members of Congress can challenge the Justice Department in court over records they contend were improperly withheld or redacted.",
-      "detail": "The law strengthens the process for enforcing a 2025 disclosure law. It does not itself release new records. Attorney General Todd Blanche said the department could challenge aspects of the law in court.",
+      "id": "eu-accession-ukraine-moldova-december-2026",
+      "topic": "Europe",
+      "headline": "EU opens the final areas of membership talks with Ukraine and Moldova",
+      "summary": "The EU opened the last two groups of accession negotiations with both countries on December 18. Talks now cover all six policy groups.",
+      "impact": "Both countries can now negotiate the full range of EU policy requirements, but opening talks neither grants membership nor sets a date for joining.",
+      "detail": "The latest groups cover areas such as energy, transport, climate, agriculture and regional funding. The EU set benchmarks for provisionally closing the chapters and will monitor whether both countries put the required reforms into practice.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/legal/government/congress-overrode-trumps-veto-epstein-transparency-bill-now-what-2026-12-17/",
-          "publishedAt": "2026-12-17T23:11:01Z"
+          "name": "Council of the EU: Ukraine",
+          "url": "https://www.consilium.europa.eu/et/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/",
+          "publishedAt": "2026-12-18T10:30:00+01:00"
         },
         {
-          "name": "U.S. Senate Daily Press",
-          "url": "https://www.dailypress.senate.gov/?gsid=22e2f88c-9987-408c-b942-0be9afee808a",
-          "publishedAt": "2026-12-17"
-        },
-        {
-          "name": "Office of U.S. Senator Jack Reed",
-          "url": "https://www.reed.senate.gov/news/releases/in-rebuke-to-white-house-congress-overrides-trumps-epstein-files-veto",
-          "publishedAt": "2026-12-17"
+          "name": "Council of the EU: Moldova",
+          "url": "https://www.consilium.europa.eu/da/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/",
+          "publishedAt": "2026-12-18T12:15:00+01:00"
         }
       ],
-      "updatedAt": "2026-12-18T00:02:21Z"
+      "updatedAt": "2026-12-18T14:00:44Z"
     },
     {
-      "id": "g20-miami-summit-december-2026",
-      "topic": "AI chips",
-      "headline": "Lutnick says U.S. is drafting AI chip location rules",
-      "summary": "Commerce Secretary Howard Lutnick told senators on December 17 that his department is drafting a rule requiring chipmakers to add software that verifies where their chips are being used.",
-      "impact": "A final rule could impose new obligations on chipmakers and cloud operators. Lutnick described a draft, not a rule in force.",
-      "detail": "At a Senate Banking Committee hearing on export controls, Lutnick said companies would have to disable chips that arrive in China. The details of any exceptions for authorized sales remain unclear. The day before, Treasury Secretary Scott Bessent said Nvidia’s H200 was the most advanced chip the U.S. would sell to China.",
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/lutnick-says-chip-tracking-requirement-works-2026-12-17/",
-          "publishedAt": "2026-12-17T21:28:11Z"
-        },
-        {
-          "name": "U.S. Senate Banking Committee",
-          "url": "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/legal/government/nvidias-h200-is-most-advanced-chip-us-will-sell-china-limit-will-rise-bessent-2026-12-17/",
-          "publishedAt": "2026-12-17T09:33:49Z"
-        }
-      ],
-      "updatedAt": "2026-12-18T00:02:21Z"
-    },
-    {
-      "id": "uk-inflation-november-2026",
+      "id": "bank-of-japan-policy-rate-december-2026",
       "topic": "Interest rates",
-      "headline": "ECB announces rate rise to 2.75% as Bank of England holds at 4%",
-      "summary": "The European Central Bank announced a quarter-point rise in its deposit rate on December 17, effective December 23. The Bank of England kept its benchmark at 4% in a 5–4 vote.",
-      "impact": "The ECB move tightens financing in the euro area, while the UK decision leaves its benchmark borrowing rate unchanged.",
-      "detail": "The ECB cited persistent energy-price pressure. Four Bank of England policymakers favored a rise; the bank said UK inflation was 3.6% in November and could reach around 4% by mid-2027.",
+      "headline": "Bank of Japan raises its policy rate to 1.5%",
+      "summary": "Japan’s central bank voted 7–2 on December 18 to raise its short-term policy rate by a quarter point. The new rate takes effect December 21.",
+      "impact": "The decision raises the benchmark for short-term yen borrowing, with further moves dependent on inflation and the economy.",
+      "detail": "The bank said higher oil prices and a weaker yen were adding to price pressures. Both dissenting board members wanted more time to assess the effects of earlier increases.",
       "sources": [
         {
-          "name": "European Central Bank",
-          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
-          "publishedAt": "2026-12-17"
+          "name": "Bank of Japan",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1",
+          "publishedAt": "2026-12-18"
         },
         {
-          "name": "Bank of England",
-          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
-          "publishedAt": "2026-12-17"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/asia/yen-pares-advance-nikkei-futures-extend-gains-slightly-after-boj-rate-hike-2026-12-18/",
+          "publishedAt": "2026-12-18T03:15:13Z"
         }
       ],
-      "updatedAt": "2026-12-18T00:02:21Z"
+      "updatedAt": "2026-12-18T14:00:44Z"
     },
     {
-      "id": "tsmc-texas-fab-december-2026",
+      "id": "micron-new-york-memory-packaging-december-2026",
       "topic": "Semiconductors",
-      "headline": "TSMC plans $22.6 billion advanced chip plant in Texas",
-      "summary": "Taiwan Semiconductor Manufacturing Company said on December 17 that it plans to build a plant in Brazos County, Texas, using its 2-nanometer chipmaking technology.",
-      "impact": "If built, the plant would expand advanced U.S. chipmaking capacity. TSMC expects it to directly create more than 2,000 high-tech jobs.",
-      "detail": "The $22.6 billion is the company’s estimate for capital spending. TSMC says it has begun buying land and ordering long-lead equipment; the plant is not operating.",
+      "headline": "Micron plans a $25 billion AI memory packaging site in New York",
+      "summary": "Micron said on December 17 it plans to build its first U.S. advanced packaging site for high-bandwidth memory in Marcy, New York.",
+      "impact": "If built, the site would bring a key step in making memory for AI accelerators closer to Micron’s planned chip factories in New York.",
+      "detail": "Micron aims to support high-bandwidth memory production there starting in 2031. It plans a smaller pilot line at an existing Wolfspeed site by 2028 and projects about 3,000 direct Micron jobs at full buildout.",
       "sources": [
         {
-          "name": "TSMC",
-          "url": "https://pr.tsmc.com/english/news/3364",
+          "name": "Micron",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx",
           "publishedAt": "2026-12-17"
         }
       ],
-      "updatedAt": "2026-12-17T13:59:31Z"
+      "updatedAt": "2026-12-18T14:00:44Z"
+    },
+    {
+      "id": "berlin-shipping-security-talks-december-2026",
+      "topic": "Trade routes",
+      "headline": "Germany convenes eight nations for shipping security talks",
+      "summary": "Germany called a December 18 meeting in Berlin with seven other countries to discuss threats to shipping in the Black Sea, the Strait of Hormuz and the Red Sea.",
+      "impact": "Disruptions on these routes can raise shipping costs and threaten supplies of grain and energy well beyond the regions involved.",
+      "detail": "Germany’s foreign minister said the agenda included steps toward a Black Sea ceasefire and reducing tensions in the Strait of Hormuz. That was the agenda, not an announcement that a new agreement had been reached.",
+      "sources": [
+        {
+          "name": "German Federal Foreign Office",
+          "url": "https://www.auswaertiges-amt.de/en/newsroom/news/2815898-2815898",
+          "publishedAt": "2026-12-18"
+        },
+        {
+          "name": "Italian Ministry of Foreign Affairs",
+          "url": "https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/12/tajani-oggi-a-berlino-per-discutere-di-iran-stretto-di-hormuz-e-mar-nero-nella-riunione-e4-r4/",
+          "publishedAt": "2026-12-18"
+        }
+      ],
+      "updatedAt": "2026-12-18T14:00:44Z"
     }
   ]
 }
