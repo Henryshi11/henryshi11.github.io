@@ -1,35 +1,70 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-17T13:59:31Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-18T00:02:21Z",
   "stories": [
+    {
+      "id": "us-epstein-disclosure-veto-december-2026",
+      "topic": "U.S. government",
+      "headline": "Congress overrides Trump’s veto of Epstein records bill",
+      "summary": "The U.S. House voted 415–5 and the Senate voted 98–1 on December 17 to override President Donald Trump’s veto of H.R. 185. The measure became law.",
+      "impact": "Survivors, state attorneys general and members of Congress can challenge the Justice Department in court over records they contend were improperly withheld or redacted.",
+      "detail": "The law strengthens the process for enforcing a 2025 disclosure law. It does not itself release new records. Attorney General Todd Blanche said the department could challenge aspects of the law in court.",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/government/congress-overrode-trumps-veto-epstein-transparency-bill-now-what-2026-12-17/",
+          "publishedAt": "2026-12-17T23:11:01Z"
+        },
+        {
+          "name": "U.S. Senate Daily Press",
+          "url": "https://www.dailypress.senate.gov/?gsid=22e2f88c-9987-408c-b942-0be9afee808a",
+          "publishedAt": "2026-12-17"
+        },
+        {
+          "name": "Office of U.S. Senator Jack Reed",
+          "url": "https://www.reed.senate.gov/news/releases/in-rebuke-to-white-house-congress-overrides-trumps-epstein-files-veto",
+          "publishedAt": "2026-12-17"
+        }
+      ],
+      "updatedAt": "2026-12-18T00:02:21Z"
+    },
     {
       "id": "g20-miami-summit-december-2026",
       "topic": "AI chips",
-      "headline": "Bessent says Nvidia’s H200 is the ceiling for U.S. chip sales to China",
-      "summary": "U.S. Treasury Secretary Scott Bessent said on December 16 that Washington would not sell China AI chips more advanced than Nvidia’s H200. He said the ceiling could rise as newer processors come to market.",
-      "impact": "The remarks clarify which generation Washington is willing to sell, but do not mean shipments have resumed or that new licenses were issued.",
-      "detail": "Reuters reported the remarks on December 17. Nvidia has said it stopped shipping H200 chips to China, even though Washington had approved exports subject to conditions.",
+      "headline": "Lutnick says U.S. is drafting AI chip location rules",
+      "summary": "Commerce Secretary Howard Lutnick told senators on December 17 that his department is drafting a rule requiring chipmakers to add software that verifies where their chips are being used.",
+      "impact": "A final rule could impose new obligations on chipmakers and cloud operators. Lutnick described a draft, not a rule in force.",
+      "detail": "At a Senate Banking Committee hearing on export controls, Lutnick said companies would have to disable chips that arrive in China. The details of any exceptions for authorized sales remain unclear. The day before, Treasury Secretary Scott Bessent said Nvidia’s H200 was the most advanced chip the U.S. would sell to China.",
       "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/lutnick-says-chip-tracking-requirement-works-2026-12-17/",
+          "publishedAt": "2026-12-17T21:28:11Z"
+        },
+        {
+          "name": "U.S. Senate Banking Committee",
+          "url": "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
+        },
         {
           "name": "Reuters",
           "url": "https://www.reuters.com/legal/government/nvidias-h200-is-most-advanced-chip-us-will-sell-china-limit-will-rise-bessent-2026-12-17/",
           "publishedAt": "2026-12-17T09:33:49Z"
         }
       ],
-      "updatedAt": "2026-12-17T13:59:31Z"
+      "updatedAt": "2026-12-18T00:02:21Z"
     },
     {
       "id": "uk-inflation-november-2026",
       "topic": "Interest rates",
-      "headline": "ECB raises its deposit rate to 2.75% as Bank of England holds at 4%",
-      "summary": "The European Central Bank raised its deposit rate by a quarter point on December 17. The Bank of England kept its benchmark at 4% in a 5–4 vote, with four members favoring an increase.",
+      "headline": "ECB announces rate rise to 2.75% as Bank of England holds at 4%",
+      "summary": "The European Central Bank announced a quarter-point rise in its deposit rate on December 17, effective December 23. The Bank of England kept its benchmark at 4% in a 5–4 vote.",
       "impact": "The ECB move tightens financing in the euro area, while the UK decision leaves its benchmark borrowing rate unchanged.",
-      "detail": "Reuters reported that persistent energy-price pressure drove the ECB’s third increase this year. The Bank of England said UK inflation was 3.6% in November and projected that it could reach around 4% by mid-2027.",
+      "detail": "The ECB cited persistent energy-price pressure. Four Bank of England policymakers favored a rise; the bank said UK inflation was 3.6% in November and could reach around 4% by mid-2027.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/markets/europe/view-ecb-raises-rates-third-time-this-year-2026-12-17/",
-          "publishedAt": "2026-12-17T13:36:19Z"
+          "name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+          "publishedAt": "2026-12-17"
         },
         {
           "name": "Bank of England",
@@ -37,7 +72,7 @@
           "publishedAt": "2026-12-17"
         }
       ],
-      "updatedAt": "2026-12-17T13:59:31Z"
+      "updatedAt": "2026-12-18T00:02:21Z"
     },
     {
       "id": "tsmc-texas-fab-december-2026",
@@ -50,27 +85,6 @@
         {
           "name": "TSMC",
           "url": "https://pr.tsmc.com/english/news/3364",
-          "publishedAt": "2026-12-17"
-        }
-      ],
-      "updatedAt": "2026-12-17T13:59:31Z"
-    },
-    {
-      "id": "us-epstein-disclosure-veto-december-2026",
-      "topic": "U.S. government",
-      "headline": "Trump vetoes bill requiring release of more Epstein records",
-      "summary": "President Donald Trump vetoed H.R. 185 on December 16. The bill would have required the Justice Department to release more records related to Jeffrey Epstein.",
-      "impact": "The bill cannot take effect unless two-thirds of both the House and Senate vote to override the veto.",
-      "detail": "The measure passed the House 419–4 and cleared the Senate unanimously before the veto, Reuters reported. Those votes were on the bill, not on overriding the veto.",
-      "sources": [
-        {
-          "name": "White House",
-          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/",
-          "publishedAt": "2026-12-16"
-        },
-        {
-          "name": "Reuters via Investing.com",
-          "url": "https://www.investing.com/news/politics-news/trump-vetoes-new-bill-requiring-release-of-epstein-files-5091637",
           "publishedAt": "2026-12-17"
         }
       ],
