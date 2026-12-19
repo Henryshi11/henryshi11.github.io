@@ -1,85 +1,90 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-19T00:01:06Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-19T13:59:00Z",
   "stories": [
     {
       "id": "berlin-shipping-security-talks-december-2026",
-      "topic": "Trade routes",
-      "headline": "Eight nations call for a Black Sea grain ceasefire after Berlin talks",
-      "summary": "Foreign ministers from eight countries called on December 18 for an immediate ceasefire covering Black Sea grain exports and agreed to coordinate efforts to keep those shipments moving.",
-      "impact": "Keeping the routes open would protect food and energy supplies, but the call itself does not establish a ceasefire.",
-      "detail": "The ministers also called for an end to attacks on commercial vessels and backed efforts to protect navigation through the Strait of Hormuz and Bab al-Mandab. They plan to meet again in Egypt in early 2027.",
+      "topic": "Black Sea",
+      "headline": "Romania blames Russia after three merchant ships are struck in the Black Sea",
+      "summary": "Romanian President Nicușor Dan said on December 19 that Russia was behind drone strikes on three merchant ships in or near Romanian waters the previous day.",
+      "impact": "The strikes put crews at risk along a route that carries much of Ukraine’s grain and other exports.",
+      "detail": "The attacks came on the same day that eight countries called in Berlin for a ceasefire covering Black Sea grain exports. That joint statement was a call for action, not an agreement to stop attacks.",
       "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/romanian-president-blames-russia-drone-strikes-ships-black-sea-2026-12-19/",
+          "publishedAt": "2026-12-19T13:11:33Z"
+        },
         {
           "name": "Joint statement via Italy’s foreign ministry",
           "url": "https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/12/dichiarazione-congiunta-e4-r4-berlino-18-dicembre-2026/",
           "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-19T00:01:06Z"
+      "updatedAt": "2026-12-19T13:59:00Z"
     },
     {
-      "id": "eu-accession-ukraine-moldova-december-2026",
-      "topic": "Europe",
-      "headline": "EU opens the final areas of membership talks with Ukraine and Moldova",
-      "summary": "The EU opened the last two groups of membership talks with Ukraine and Moldova on December 18. Negotiations now cover all 33 chapters for both countries.",
-      "impact": "Both countries can now negotiate the full range of EU policy requirements, but opening talks neither grants membership nor sets a date for joining.",
-      "detail": "The new talks cover areas including transport, energy, climate, agriculture and regional funding. The EU will continue to check whether both countries put the required reforms into practice.",
+      "id": "unifil-withdrawal-december-2026",
+      "topic": "Lebanon",
+      "headline": "UN Security Council sets terms for peacekeepers’ exit from Lebanon",
+      "summary": "The Security Council adopted a resolution on December 18 setting out how UN peacekeepers will leave southern Lebanon in stages during 2027. The mission’s mandate ends on December 31, 2026.",
+      "impact": "The force can still help clear mines and keep military communication open during the withdrawal, but the Council has not settled what support will follow.",
+      "detail": "The mission began in 1978. The Council aims to decide by the end of March what further international support Lebanon should receive.",
       "sources": [
         {
-          "name": "Council of the EU",
-          "url": "https://www.consilium.europa.eu/en/press/news/20261218-moldova-and-ukraine-accession-conferences/",
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/un-security-council-backs-phased-unifil-exit-lebanon-2026-12-18/",
+          "publishedAt": "2026-12-18T18:23:39Z"
+        },
+        {
+          "name": "UK statement to the Security Council",
+          "url": "https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council",
           "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-19T00:01:06Z"
+      "updatedAt": "2026-12-19T13:59:00Z"
     },
     {
-      "id": "us-farm-bill-senate-passage-december-2026",
-      "topic": "U.S. agriculture",
-      "headline": "U.S. Senate sends five-year farm bill to the president",
-      "summary": "The Senate passed the farm bill 88–9 on December 18, clearing it for President Donald Trump, who says he will sign it.",
-      "impact": "If signed, it would update farmers’ federal support and allow nationwide year-round sales of gasoline blended with 15% ethanol.",
-      "detail": "The bill also delays for two years a requirement that some states begin paying a share of federal food-assistance benefit costs. The Senate vote did not itself make the bill law.",
+      "id": "japan-security-strategy-december-2026",
+      "topic": "Japan",
+      "headline": "Japan approves a defense strategy built for a prolonged conflict",
+      "summary": "Japan’s cabinet approved three security and defense plans on December 18. They call for more than ¥66 trillion in defense spending over five years and greater domestic production capacity.",
+      "impact": "The plans would shift more public spending toward defense and put more of the responsibility for maintaining supplies on Japanese industry.",
+      "detail": "The government cited lessons from Russia’s war in Ukraine, including the need to keep production running during a prolonged conflict. The new documents replace the strategy adopted in 2022.",
       "sources": [
         {
-          "name": "U.S. Senate Agriculture Committee",
-          "url": "https://www.agriculture.senate.gov/newsroom/rep/press/release/boozman-klobuchar-applaud-senate-passage-of-the-farm-bill",
-          "publishedAt": "2026-12-18"
-        },
-        {
-          "name": "U.S. Senate roll call",
-          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00317.htm",
+          "name": "Japan Ministry of Defense",
+          "url": "https://www.mod.go.jp/en/d_policy/basis/index.html",
           "publishedAt": "2026-12-18"
         },
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/farm-bill-ethanol-beef-labeling-snap-b66ccf5bf06ad3c5d432c1cedb57c8aa",
-          "publishedAt": "2026-12-18T15:14:27Z"
+          "url": "https://apnews.com/article/japan-security-strategy-china-nuclear-submarine-drone-21a2c3c076ff168d44835b94b8f86406",
+          "publishedAt": "2026-12-18T13:22:35Z"
         }
       ],
-      "updatedAt": "2026-12-19T00:01:06Z"
+      "updatedAt": "2026-12-19T13:59:00Z"
     },
     {
-      "id": "france-budget-2027-adopted-december-2026",
-      "topic": "France",
-      "headline": "France’s 2027 budgets clear parliament after final confidence votes",
-      "summary": "France’s National Assembly rejected four final no-confidence motions on December 18, completing parliamentary passage of the state and social security budgets.",
-      "impact": "The votes keep Prime Minister Sébastien Lecornu’s government in office and clear a legislative hurdle for next year’s spending and tax plans.",
-      "detail": "The government relied on a constitutional procedure that allows legislation to pass without a direct vote unless lawmakers bring down the government. The budgets still face constitutional review before promulgation.",
+      "id": "canada-russian-metal-surtax-december-2026",
+      "topic": "Canadian trade",
+      "headline": "Canada extends 25% tariff to some imports containing Russian metals",
+      "summary": "Canada announced on December 18 that it had extended a 25% tariff to certain non-U.S. imports containing Russian steel or aluminum. The change took effect on December 17.",
+      "impact": "Importers of affected goods may owe the tariff even when the metal was processed into the final product in another country.",
+      "detail": "Canada has banned direct imports of Russian steel and aluminum since 2023. Existing exemptions for U.S. imports and qualifying imports valued below C$5,000 still apply.",
       "sources": [
         {
-          "name": "LCP–Assemblée nationale",
-          "url": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d",
-          "publishedAt": "2026-12-18T21:20:00+01:00"
+          "name": "Department of Finance Canada",
+          "url": "https://www.canada.ca/en/department-finance/news/2026/12/government-of-canada-announces-surtax-expansion-to-protect-canadas-steel-and-aluminum-industries.html",
+          "publishedAt": "2026-12-18"
         },
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/french-government-passes-budget-after-surviving-all-no-confidence-votes-2026-12-18/",
-          "publishedAt": "2026-12-18T20:23:27Z"
+          "name": "Order in Council 2026-1269",
+          "url": "https://orders-in-council.canada.ca/attachment.php?attach=49480&lang=en&pc-number=2026-1269",
+          "publishedAt": "2026-12-17"
         }
       ],
-      "updatedAt": "2026-12-19T00:01:06Z"
+      "updatedAt": "2026-12-19T13:59:00Z"
     }
   ]
 }
