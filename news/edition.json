@@ -1,85 +1,85 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-18T14:00:44Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-19T00:01:06Z",
   "stories": [
+    {
+      "id": "berlin-shipping-security-talks-december-2026",
+      "topic": "Trade routes",
+      "headline": "Eight nations call for a Black Sea grain ceasefire after Berlin talks",
+      "summary": "Foreign ministers from eight countries called on December 18 for an immediate ceasefire covering Black Sea grain exports and agreed to coordinate efforts to keep those shipments moving.",
+      "impact": "Keeping the routes open would protect food and energy supplies, but the call itself does not establish a ceasefire.",
+      "detail": "The ministers also called for an end to attacks on commercial vessels and backed efforts to protect navigation through the Strait of Hormuz and Bab al-Mandab. They plan to meet again in Egypt in early 2027.",
+      "sources": [
+        {
+          "name": "Joint statement via Italy’s foreign ministry",
+          "url": "https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/12/dichiarazione-congiunta-e4-r4-berlino-18-dicembre-2026/",
+          "publishedAt": "2026-12-18"
+        }
+      ],
+      "updatedAt": "2026-12-19T00:01:06Z"
+    },
     {
       "id": "eu-accession-ukraine-moldova-december-2026",
       "topic": "Europe",
       "headline": "EU opens the final areas of membership talks with Ukraine and Moldova",
-      "summary": "The EU opened the last two groups of accession negotiations with both countries on December 18. Talks now cover all six policy groups.",
+      "summary": "The EU opened the last two groups of membership talks with Ukraine and Moldova on December 18. Negotiations now cover all 33 chapters for both countries.",
       "impact": "Both countries can now negotiate the full range of EU policy requirements, but opening talks neither grants membership nor sets a date for joining.",
-      "detail": "The latest groups cover areas such as energy, transport, climate, agriculture and regional funding. The EU set benchmarks for provisionally closing the chapters and will monitor whether both countries put the required reforms into practice.",
+      "detail": "The new talks cover areas including transport, energy, climate, agriculture and regional funding. The EU will continue to check whether both countries put the required reforms into practice.",
       "sources": [
         {
-          "name": "Council of the EU: Ukraine",
-          "url": "https://www.consilium.europa.eu/et/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/",
-          "publishedAt": "2026-12-18T10:30:00+01:00"
-        },
-        {
-          "name": "Council of the EU: Moldova",
-          "url": "https://www.consilium.europa.eu/da/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/",
-          "publishedAt": "2026-12-18T12:15:00+01:00"
+          "name": "Council of the EU",
+          "url": "https://www.consilium.europa.eu/en/press/news/20261218-moldova-and-ukraine-accession-conferences/",
+          "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-18T14:00:44Z"
+      "updatedAt": "2026-12-19T00:01:06Z"
     },
     {
-      "id": "bank-of-japan-policy-rate-december-2026",
-      "topic": "Interest rates",
-      "headline": "Bank of Japan raises its policy rate to 1.5%",
-      "summary": "Japan’s central bank voted 7–2 on December 18 to raise its short-term policy rate by a quarter point. The new rate takes effect December 21.",
-      "impact": "The decision raises the benchmark for short-term yen borrowing, with further moves dependent on inflation and the economy.",
-      "detail": "The bank said higher oil prices and a weaker yen were adding to price pressures. Both dissenting board members wanted more time to assess the effects of earlier increases.",
+      "id": "us-farm-bill-senate-passage-december-2026",
+      "topic": "U.S. agriculture",
+      "headline": "U.S. Senate sends five-year farm bill to the president",
+      "summary": "The Senate passed the farm bill 88–9 on December 18, clearing it for President Donald Trump, who says he will sign it.",
+      "impact": "If signed, it would update farmers’ federal support and allow nationwide year-round sales of gasoline blended with 15% ethanol.",
+      "detail": "The bill also delays for two years a requirement that some states begin paying a share of federal food-assistance benefit costs. The Senate vote did not itself make the bill law.",
       "sources": [
         {
-          "name": "Bank of Japan",
-          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1",
+          "name": "U.S. Senate Agriculture Committee",
+          "url": "https://www.agriculture.senate.gov/newsroom/rep/press/release/boozman-klobuchar-applaud-senate-passage-of-the-farm-bill",
           "publishedAt": "2026-12-18"
+        },
+        {
+          "name": "U.S. Senate roll call",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00317.htm",
+          "publishedAt": "2026-12-18"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/farm-bill-ethanol-beef-labeling-snap-b66ccf5bf06ad3c5d432c1cedb57c8aa",
+          "publishedAt": "2026-12-18T15:14:27Z"
+        }
+      ],
+      "updatedAt": "2026-12-19T00:01:06Z"
+    },
+    {
+      "id": "france-budget-2027-adopted-december-2026",
+      "topic": "France",
+      "headline": "France’s 2027 budgets clear parliament after final confidence votes",
+      "summary": "France’s National Assembly rejected four final no-confidence motions on December 18, completing parliamentary passage of the state and social security budgets.",
+      "impact": "The votes keep Prime Minister Sébastien Lecornu’s government in office and clear a legislative hurdle for next year’s spending and tax plans.",
+      "detail": "The government relied on a constitutional procedure that allows legislation to pass without a direct vote unless lawmakers bring down the government. The budgets still face constitutional review before promulgation.",
+      "sources": [
+        {
+          "name": "LCP–Assemblée nationale",
+          "url": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d",
+          "publishedAt": "2026-12-18T21:20:00+01:00"
         },
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/markets/asia/yen-pares-advance-nikkei-futures-extend-gains-slightly-after-boj-rate-hike-2026-12-18/",
-          "publishedAt": "2026-12-18T03:15:13Z"
+          "url": "https://www.reuters.com/world/europe/french-government-passes-budget-after-surviving-all-no-confidence-votes-2026-12-18/",
+          "publishedAt": "2026-12-18T20:23:27Z"
         }
       ],
-      "updatedAt": "2026-12-18T14:00:44Z"
-    },
-    {
-      "id": "micron-new-york-memory-packaging-december-2026",
-      "topic": "Semiconductors",
-      "headline": "Micron plans a $25 billion AI memory packaging site in New York",
-      "summary": "Micron said on December 17 it plans to build its first U.S. advanced packaging site for high-bandwidth memory in Marcy, New York.",
-      "impact": "If built, the site would bring a key step in making memory for AI accelerators closer to Micron’s planned chip factories in New York.",
-      "detail": "Micron aims to support high-bandwidth memory production there starting in 2031. It plans a smaller pilot line at an existing Wolfspeed site by 2028 and projects about 3,000 direct Micron jobs at full buildout.",
-      "sources": [
-        {
-          "name": "Micron",
-          "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx",
-          "publishedAt": "2026-12-17"
-        }
-      ],
-      "updatedAt": "2026-12-18T14:00:44Z"
-    },
-    {
-      "id": "berlin-shipping-security-talks-december-2026",
-      "topic": "Trade routes",
-      "headline": "Germany convenes eight nations for shipping security talks",
-      "summary": "Germany called a December 18 meeting in Berlin with seven other countries to discuss threats to shipping in the Black Sea, the Strait of Hormuz and the Red Sea.",
-      "impact": "Disruptions on these routes can raise shipping costs and threaten supplies of grain and energy well beyond the regions involved.",
-      "detail": "Germany’s foreign minister said the agenda included steps toward a Black Sea ceasefire and reducing tensions in the Strait of Hormuz. That was the agenda, not an announcement that a new agreement had been reached.",
-      "sources": [
-        {
-          "name": "German Federal Foreign Office",
-          "url": "https://www.auswaertiges-amt.de/en/newsroom/news/2815898-2815898",
-          "publishedAt": "2026-12-18"
-        },
-        {
-          "name": "Italian Ministry of Foreign Affairs",
-          "url": "https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/12/tajani-oggi-a-berlino-per-discutere-di-iran-stretto-di-hormuz-e-mar-nero-nella-riunione-e4-r4/",
-          "publishedAt": "2026-12-18"
-        }
-      ],
-      "updatedAt": "2026-12-18T14:00:44Z"
+      "updatedAt": "2026-12-19T00:01:06Z"
     }
   ]
 }
