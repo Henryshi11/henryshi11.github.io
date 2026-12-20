@@ -1,99 +1,95 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-20T00:02:47Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-20T14:02:59.342Z",
   "stories": [
     {
+      "id": "south-sudan-famine-risk-december-2026",
+      "topic": "South Sudan",
+      "headline": "Parts of South Sudan could face famine this month, Reuters reports",
+      "summary": "A review by UN-backed food security experts projects that famine could reach three areas of Jonglei state as soon as December, Reuters reported on December 20, citing four people familiar with the findings.",
+      "impact": "The reported outlook brings the danger forward by months for communities where fighting has displaced families and restricted aid.",
+      "detail": "The findings have not yet been made public. A separate December 10 assessment projected that about 8.7 million people across South Sudan would face crisis levels of hunger or worse between April and July 2027.",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/environment/parts-south-sudan-could-face-famine-early-this-month-sources-say-2026-12-20/",
+          "publishedAt": "2026-12-20T12:22:37Z"
+        },
+        {
+          "name": "FAO, UNICEF and WFP",
+          "url": "https://www.fao.org/south-sudan/news/detail/a-record-8.7-million-people-in-south-sudan-face-severe-food-insecurity-as-hunger-and-child-malnutrition-are-set-to-worsen-in-2027-unless-urgent-action-is-taken/en",
+          "publishedAt": "2026-12-10"
+        }
+      ],
+      "updatedAt": "2026-12-20T14:02:59.342Z"
+    },
+    {
       "id": "berlin-shipping-security-talks-december-2026",
-      "topic": "Black Sea",
-      "headline": "Romania blames Russia after three merchant ships are struck in the Black Sea",
-      "summary": "Romanian President Nicușor Dan said on December 19 that Russia was behind drone strikes on three merchant ships in or near Romanian waters the previous day.",
-      "impact": "Three planned holiday pauses could offer shipping crews temporary relief on an export route that carries Ukrainian grain. The first pause is due to start December 24.",
-      "detail": "Russia and Ukraine are due to observe three separate pauses that are expected to cover the Black Sea. Ukrainian President Volodymyr Zelenskyy said on December 18 that he asked the United States to seek an extension beyond January 8. Moscow has not agreed to an extension.",
+      "topic": "Ukraine",
+      "headline": "Rubio says Ukraine and Russia remain apart on a peace deal",
+      "summary": "U.S. Secretary of State Marco Rubio said in a Fox News interview reported on December 20 that Ukraine and Russia were not ready for a final agreement, despite plans for temporary holiday ceasefires.",
+      "impact": "The pauses could give civilians temporary relief, but they do not settle the terms of a lasting peace.",
+      "detail": "Three U.S.-brokered 48-hour ceasefires are planned between December 24 and January 8. Pope Leo XIV said on December 20 that he hoped the pauses would lead to a permanent ceasefire.",
+      "sources": [
+        {
+          "name": "RBC-Ukraine",
+          "url": "https://newsukraine.rbc.ua/news/ukraine-and-russia-are-not-yet-ready-to-reach-1797748221.html",
+          "publishedAt": "2026-12-20"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/pope-welcomes-christmas-ceasefires-ukraine-urges-just-lasting-peace-2026-12-20/",
+          "publishedAt": "2026-12-20T11:39:10Z"
+        }
+      ],
+      "updatedAt": "2026-12-20T14:02:59.342Z"
+    },
+    {
+      "id": "chinakuri-coal-mine-rescue-december-2026",
+      "topic": "India",
+      "headline": "Army divers join final phase of search at West Bengal coal mine",
+      "summary": "Army divers joined the search on December 20 at the Chinakuri coal mine, a week after an underground explosion. The chair of Eastern Coalfields told Reuters that rescuers were still searching for about eight people.",
+      "impact": "Families are still waiting for answers, and the mine owner says it plans fresh safety audits across its underground mines.",
+      "detail": "Water in the deepest sections is hampering the search, the company chair said. India’s Coal Ministry has appointed an inquiry to examine the cause, ventilation, gas monitoring, and the emergency response.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/romanian-president-blames-russia-drone-strikes-ships-black-sea-2026-12-19/",
-          "publishedAt": "2026-12-19T13:11:33Z"
+          "url": "https://www.reuters.com/world/india/army-divers-join-india-coal-mine-rescue-scant-hope-survivors-week-2026-12-20/",
+          "publishedAt": "2026-12-20T03:44:32Z"
         },
         {
-          "name": "Reuters on the planned maritime pauses",
-          "url": "https://www.reuters.com/world/russia-says-holiday-ceasefires-with-ukraine-will-extend-black-sea-2026-12-17/",
-          "publishedAt": "2026-12-17T17:05:34Z"
+          "name": "Reuters on the planned safety audits",
+          "url": "https://www.reuters.com/world/india/india-coal-mine-disaster-prompts-review-private-mining-contract-safety-audits-2026-12-19/",
+          "publishedAt": "2026-12-19T17:12:36Z"
         },
         {
-          "name": "The Kyiv Independent",
-          "url": "https://kyivindependent.com/ukraine-proposes-extending-holiday-ceasefires-with-russia-to-prevent-war-from-resuming-zelensky-says/",
-          "publishedAt": "2026-12-18"
+          "name": "India’s Ministry of Coal",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351340&V=8&lang=2&reg=48",
+          "publishedAt": "2026-12-18T13:53:00+05:30"
         }
       ],
-      "updatedAt": "2026-12-20T00:02:47Z"
+      "updatedAt": "2026-12-20T14:02:59.342Z"
     },
     {
-      "id": "taiwan-chip-export-probe-december-2026",
-      "topic": "Chip exports",
-      "headline": "Taiwan to investigate firms added to U.S. export blacklist",
-      "summary": "Taiwan’s economy ministry said on December 19 that it would review export records and visit companies named in new U.S. trade restrictions. The U.S. added 47 parties to its Entity List, including 10 companies and two individuals from Taiwan.",
-      "impact": "The listings put new licensing requirements on covered exports and transfers involving those parties, while Taiwan checks whether its own rules were broken.",
-      "detail": "The U.S. rule took effect December 18. U.S. officials cited concerns about diversion of advanced computing products. Taiwan said it would continue working with the United States to prevent illegal transshipment.",
+      "id": "nvidia-board-huang-reinstatement-december-2026",
+      "topic": "AI chips",
+      "headline": "Nvidia board says it spoke with U.S. officials before Huang’s return",
+      "summary": "Nvidia told Senator Cory Booker that board members or representatives spoke with senior U.S. officials before reinstating CEO Jensen Huang in November, Reuters reported on December 18 after reviewing the letter.",
+      "impact": "The disclosures raise questions about what role the administration played in the chipmaker’s leadership decision; they do not announce any change to export rules.",
+      "detail": "Booker has asked Nvidia to respond by January 3, including about any contacts with President Donald Trump and whether officials discussed export controls in their conversations with the board.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/asia-pacific/taiwan-investigate-companies-named-new-us-tech-blacklist-2026-12-19/",
-          "publishedAt": "2026-12-19T13:29:50Z"
+          "url": "https://www.reuters.com/world/china/nvidia-board-consulted-us-national-security-officials-before-huangs-return-2026-12-18/",
+          "publishedAt": "2026-12-18T23:25:18Z"
         },
         {
-          "name": "U.S. Bureau of Industry and Security rule",
-          "url": "https://public-inspection.federalregister.gov/2026-26009.pdf"
-        },
-        {
-          "name": "Focus Taiwan",
-          "url": "https://focustaiwan.tw/business/202612190006",
-          "publishedAt": "2026-12-19T15:27:00+08:00"
+          "name": "Senator Cory Booker’s follow-up letter",
+          "url": "https://www.booker.senate.gov/imo/media/doc/12172026_sen_bookers_reply_to_121626_response_to_112526preserverationrequestfinal.pdf#page=6",
+          "publishedAt": "2026-12-17"
         }
       ],
-      "updatedAt": "2026-12-20T00:02:47Z"
-    },
-    {
-      "id": "unifil-withdrawal-december-2026",
-      "topic": "Lebanon",
-      "headline": "UN Security Council sets terms for peacekeepers’ exit from Lebanon",
-      "summary": "The Security Council adopted a resolution on December 18 setting out how UN peacekeepers will leave southern Lebanon in stages during 2027. The mission’s mandate ends on December 31, 2026.",
-      "impact": "The force can still help clear mines and keep military communication open during the withdrawal, but the Council has not settled what support will follow.",
-      "detail": "The mission began in 1978. In its explanation of the vote, the UK said the Council will return to the question of future support in early 2027. The resolution seeks a decision by the end of March.",
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/middle-east/un-security-council-backs-phased-unifil-exit-lebanon-2026-12-18/",
-          "publishedAt": "2026-12-18T18:23:39Z"
-        },
-        {
-          "name": "UK statement to the Security Council",
-          "url": "https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council",
-          "publishedAt": "2026-12-18"
-        }
-      ],
-      "updatedAt": "2026-12-20T00:02:47Z"
-    },
-    {
-      "id": "canada-russian-metal-surtax-december-2026",
-      "topic": "Canadian trade",
-      "headline": "Canada extends 25% tariff to some imports containing Russian metals",
-      "summary": "Canada announced on December 18 that it had extended a 25% tariff to certain non-U.S. imports containing Russian steel or aluminum. The change took effect on December 17.",
-      "impact": "Importers of affected goods may owe the tariff even when the metal was processed into the final product in another country.",
-      "detail": "Canada has banned direct imports of Russian steel and aluminum since 2023. U.S. imports and qualifying imports below C$5,000 remain exempt. The border agency says it can ask importers for certificates showing where the metal was produced.",
-      "sources": [
-        {
-          "name": "Department of Finance Canada",
-          "url": "https://www.canada.ca/en/department-finance/news/2026/12/government-of-canada-announces-surtax-expansion-to-protect-canadas-steel-and-aluminum-industries.html",
-          "publishedAt": "2026-12-18"
-        },
-        {
-          "name": "Canada Border Services Agency",
-          "url": "https://www.cbsa-asfc.gc.ca/publications/cn-ad/cn25-28-eng.html",
-          "publishedAt": "2026-12-18"
-        }
-      ],
-      "updatedAt": "2026-12-20T00:02:47Z"
+      "updatedAt": "2026-12-20T14:02:59.342Z"
     }
   ]
 }
