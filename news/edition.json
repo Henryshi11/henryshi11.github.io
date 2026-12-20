@@ -1,14 +1,14 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-19T13:59:00Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-20T00:02:47Z",
   "stories": [
     {
       "id": "berlin-shipping-security-talks-december-2026",
       "topic": "Black Sea",
       "headline": "Romania blames Russia after three merchant ships are struck in the Black Sea",
       "summary": "Romanian President Nicușor Dan said on December 19 that Russia was behind drone strikes on three merchant ships in or near Romanian waters the previous day.",
-      "impact": "The strikes put crews at risk along a route that carries much of Ukraine’s grain and other exports.",
-      "detail": "The attacks came on the same day that eight countries called in Berlin for a ceasefire covering Black Sea grain exports. That joint statement was a call for action, not an agreement to stop attacks.",
+      "impact": "Three planned holiday pauses could offer shipping crews temporary relief on an export route that carries Ukrainian grain. The first pause is due to start December 24.",
+      "detail": "Russia and Ukraine are due to observe three separate pauses that are expected to cover the Black Sea. Ukrainian President Volodymyr Zelenskyy said on December 18 that he asked the United States to seek an extension beyond January 8. Moscow has not agreed to an extension.",
       "sources": [
         {
           "name": "Reuters",
@@ -16,12 +16,42 @@
           "publishedAt": "2026-12-19T13:11:33Z"
         },
         {
-          "name": "Joint statement via Italy’s foreign ministry",
-          "url": "https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/12/dichiarazione-congiunta-e4-r4-berlino-18-dicembre-2026/",
+          "name": "Reuters on the planned maritime pauses",
+          "url": "https://www.reuters.com/world/russia-says-holiday-ceasefires-with-ukraine-will-extend-black-sea-2026-12-17/",
+          "publishedAt": "2026-12-17T17:05:34Z"
+        },
+        {
+          "name": "The Kyiv Independent",
+          "url": "https://kyivindependent.com/ukraine-proposes-extending-holiday-ceasefires-with-russia-to-prevent-war-from-resuming-zelensky-says/",
           "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-19T13:59:00Z"
+      "updatedAt": "2026-12-20T00:02:47Z"
+    },
+    {
+      "id": "taiwan-chip-export-probe-december-2026",
+      "topic": "Chip exports",
+      "headline": "Taiwan to investigate firms added to U.S. export blacklist",
+      "summary": "Taiwan’s economy ministry said on December 19 that it would review export records and visit companies named in new U.S. trade restrictions. The U.S. added 47 parties to its Entity List, including 10 companies and two individuals from Taiwan.",
+      "impact": "The listings put new licensing requirements on covered exports and transfers involving those parties, while Taiwan checks whether its own rules were broken.",
+      "detail": "The U.S. rule took effect December 18. U.S. officials cited concerns about diversion of advanced computing products. Taiwan said it would continue working with the United States to prevent illegal transshipment.",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/taiwan-investigate-companies-named-new-us-tech-blacklist-2026-12-19/",
+          "publishedAt": "2026-12-19T13:29:50Z"
+        },
+        {
+          "name": "U.S. Bureau of Industry and Security rule",
+          "url": "https://public-inspection.federalregister.gov/2026-26009.pdf"
+        },
+        {
+          "name": "Focus Taiwan",
+          "url": "https://focustaiwan.tw/business/202612190006",
+          "publishedAt": "2026-12-19T15:27:00+08:00"
+        }
+      ],
+      "updatedAt": "2026-12-20T00:02:47Z"
     },
     {
       "id": "unifil-withdrawal-december-2026",
@@ -29,7 +59,7 @@
       "headline": "UN Security Council sets terms for peacekeepers’ exit from Lebanon",
       "summary": "The Security Council adopted a resolution on December 18 setting out how UN peacekeepers will leave southern Lebanon in stages during 2027. The mission’s mandate ends on December 31, 2026.",
       "impact": "The force can still help clear mines and keep military communication open during the withdrawal, but the Council has not settled what support will follow.",
-      "detail": "The mission began in 1978. The Council aims to decide by the end of March what further international support Lebanon should receive.",
+      "detail": "The mission began in 1978. In its explanation of the vote, the UK said the Council will return to the question of future support in early 2027. The resolution seeks a decision by the end of March.",
       "sources": [
         {
           "name": "Reuters",
@@ -42,28 +72,7 @@
           "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-19T13:59:00Z"
-    },
-    {
-      "id": "japan-security-strategy-december-2026",
-      "topic": "Japan",
-      "headline": "Japan approves a defense strategy built for a prolonged conflict",
-      "summary": "Japan’s cabinet approved three security and defense plans on December 18. They call for more than ¥66 trillion in defense spending over five years and greater domestic production capacity.",
-      "impact": "The plans would shift more public spending toward defense and put more of the responsibility for maintaining supplies on Japanese industry.",
-      "detail": "The government cited lessons from Russia’s war in Ukraine, including the need to keep production running during a prolonged conflict. The new documents replace the strategy adopted in 2022.",
-      "sources": [
-        {
-          "name": "Japan Ministry of Defense",
-          "url": "https://www.mod.go.jp/en/d_policy/basis/index.html",
-          "publishedAt": "2026-12-18"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/japan-security-strategy-china-nuclear-submarine-drone-21a2c3c076ff168d44835b94b8f86406",
-          "publishedAt": "2026-12-18T13:22:35Z"
-        }
-      ],
-      "updatedAt": "2026-12-19T13:59:00Z"
+      "updatedAt": "2026-12-20T00:02:47Z"
     },
     {
       "id": "canada-russian-metal-surtax-december-2026",
@@ -71,7 +80,7 @@
       "headline": "Canada extends 25% tariff to some imports containing Russian metals",
       "summary": "Canada announced on December 18 that it had extended a 25% tariff to certain non-U.S. imports containing Russian steel or aluminum. The change took effect on December 17.",
       "impact": "Importers of affected goods may owe the tariff even when the metal was processed into the final product in another country.",
-      "detail": "Canada has banned direct imports of Russian steel and aluminum since 2023. Existing exemptions for U.S. imports and qualifying imports valued below C$5,000 still apply.",
+      "detail": "Canada has banned direct imports of Russian steel and aluminum since 2023. U.S. imports and qualifying imports below C$5,000 remain exempt. The border agency says it can ask importers for certificates showing where the metal was produced.",
       "sources": [
         {
           "name": "Department of Finance Canada",
@@ -79,12 +88,12 @@
           "publishedAt": "2026-12-18"
         },
         {
-          "name": "Order in Council 2026-1269",
-          "url": "https://orders-in-council.canada.ca/attachment.php?attach=49480&lang=en&pc-number=2026-1269",
-          "publishedAt": "2026-12-17"
+          "name": "Canada Border Services Agency",
+          "url": "https://www.cbsa-asfc.gc.ca/publications/cn-ad/cn25-28-eng.html",
+          "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-19T13:59:00Z"
+      "updatedAt": "2026-12-20T00:02:47Z"
     }
   ]
 }
