@@ -1,7 +1,33 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-21T00:04:09.681Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-21T14:04:55.612Z",
   "stories": [
+    {
+      "id": "us-chip-export-modernization-bill-december-2026",
+      "topic": "AI chips",
+      "headline": "U.S. House puts Senate-passed AI chip export bill on its agenda",
+      "summary": "The U.S. Senate passed a package on December 20 to tighten access to advanced AI chips, and the House listed it for consideration the week of December 21. The measure is not yet law.",
+      "impact": "If enacted, the bill could make it harder for Chinese technology companies to obtain high-end U.S. computing power, including through overseas cloud services.",
+      "detail": "The package includes licensing and chip-tracking provisions and calls for closer coordination with allies on semiconductor equipment controls. Reuters reported on December 21 that the scope of some cloud restrictions would depend on thresholds set by the Commerce Department.",
+      "sources": [
+        {
+          "name": "U.S. Senate Banking Committee",
+          "url": "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-passage-of-export-control-bills/",
+          "publishedAt": "2026-12-20"
+        },
+        {
+          "name": "U.S. House floor documents",
+          "url": "https://docs.house.gov/floor/default.aspx?source=post_page---------------------------",
+          "publishedAt": "2026-12-20"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/retail-consumer/how-new-us-bill-aims-limit-chip-access-chinas-ai-giants-2026-12-21/",
+          "publishedAt": "2026-12-21T10:31:56Z"
+        }
+      ],
+      "updatedAt": "2026-12-21T14:04:55.612Z"
+    },
     {
       "id": "south-sudan-famine-risk-december-2026",
       "topic": "South Sudan",
@@ -24,77 +50,46 @@
       "updatedAt": "2026-12-21T00:04:09.681Z"
     },
     {
-      "id": "berlin-shipping-security-talks-december-2026",
+      "id": "ukraine-eastern-territory-claim-december-2026",
       "topic": "Ukraine",
-      "headline": "Ukraine says work continues on another prisoner exchange before New Year",
-      "summary": "President Volodymyr Zelenskyy said on December 20 that Ukraine was working toward another prisoner exchange before New Year and remained in regular contact with U.S. and European representatives. He did not announce a new exchange agreement.",
-      "impact": "An exchange could bring more prisoners home even while a lasting peace agreement remains out of reach.",
-      "detail": "Three U.S.-brokered 48-hour ceasefires are planned between December 24 and January 8. Pope Leo XIV welcomed the planned pauses on December 20 and urged the parties to turn them into a lasting ceasefire.",
+      "headline": "Ukrainian commander says forces regained more ground in the east",
+      "summary": "Brigadier General Andrii Biletskyi said on December 21 that Ukraine had regained about 100 square kilometres in parts of Donetsk and Luhansk in the final phase of a counteroffensive. Reuters could not independently confirm the claim.",
+      "impact": "The reported gains concern territory that remains central to the dispute over terms for ending the war.",
+      "detail": "Biletskyi did not specify when the latest gains occurred. Russia has demanded that Ukraine withdraw from parts of the Donbas that Moscow does not control; Kyiv says it will not give up territory it holds.",
       "sources": [
         {
-          "name": "Office of the President of Ukraine",
-          "url": "https://www.president.gov.ua/en/news/sogodni-zajshla-she-odna-sistema-ppo-vid-nimeckih-partneriv-107893",
-          "publishedAt": "2026-12-20T15:50:00+02:00"
-        },
-        {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/americas/pope-welcomes-christmas-ceasefires-ukraine-urges-just-lasting-peace-2026-12-20/",
-          "publishedAt": "2026-12-20T11:39:10Z"
+          "url": "https://www.reuters.com/business/aerospace-defense/ukraine-regains-another-100-sq-km-east-front-senior-commander-says-2026-12-21/",
+          "publishedAt": "2026-12-21T08:55:59Z"
         },
         {
-          "name": "The Holy See",
-          "url": "https://press.vatican.va/content/leo-xiv/en/angelus/2026/documents/20261220-angelus.html",
-          "publishedAt": "2026-12-20"
+          "name": "ArmyInform",
+          "url": "https://armyinform.com.ua/2026/12/21/likvidovano-vorozhogo-kombata-ta-nyzku-oficzeriv-andrij-bileczkyj-vidzvituvav-pro-zvilnennya-shhe-100-km%C2%B2/",
+          "publishedAt": "2026-12-21T10:01:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-21T00:04:09.681Z"
+      "updatedAt": "2026-12-21T14:04:55.612Z"
     },
     {
-      "id": "lebanon-hezbollah-disarmament-rally-december-2026",
-      "topic": "Lebanon",
-      "headline": "Hezbollah rallies in Beirut as Lebanon’s prime minister floats a referendum",
-      "summary": "Hezbollah staged a major rally near Lebanon’s government headquarters on December 20 to press for reversal of restrictions on its military activities. Prime Minister Nawaf Salam suggested putting the measures to a public vote; no referendum was announced.",
-      "impact": "The rally and Salam’s response show how contested the government’s effort to bring weapons under state control remains.",
-      "detail": "Salam distinguished Hezbollah’s right to political activity from its military role. He also called for an investigation into a shooting in Beirut and said the army and security forces had apprehended a suspect.",
-      "sources": [
-        {
-          "name": "L’Orient Today",
-          "url": "https://today.lorientlejour.com/article/1558332/hezbollah-supporters-begin-flocking-to-downtown-beirut-who-is-threatening-the-existence-of-the-shiites-aoun-asks-qassem-live.html",
-          "publishedAt": "2026-12-20T09:53:00+02:00"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-beirut-2026-12-20/",
-          "publishedAt": "2026-12-20T12:10:54Z"
-        }
-      ],
-      "updatedAt": "2026-12-21T00:04:09.681Z"
-    },
-    {
-      "id": "chinakuri-coal-mine-rescue-december-2026",
-      "topic": "India",
-      "headline": "Army divers join final phase of search at West Bengal coal mine",
-      "summary": "Army divers joined the search on December 20 at the Chinakuri coal mine, a week after an underground explosion. The chair of Eastern Coalfields told Reuters that rescuers were still searching for about eight people.",
-      "impact": "Families are still waiting for answers, and the mine owner says it plans fresh safety audits across its underground mines.",
-      "detail": "Water in the deepest sections is hampering the search, the company chair said. India’s Coal Ministry has appointed an inquiry to examine the cause, ventilation, gas monitoring, and the emergency response.",
+      "id": "china-loan-prime-rates-december-2026",
+      "topic": "China economy",
+      "headline": "China keeps its benchmark lending rates unchanged",
+      "summary": "China kept its one-year loan prime rate at 3.00% and its longer-term benchmark at 3.50% at the December 21 review.",
+      "impact": "Businesses and homebuyers whose borrowing costs are tied to those benchmarks received no relief from this month’s decision.",
+      "detail": "Many mortgage lenders use the longer-term rate as a reference. The decision matched the expectations of all 26 participants in a Reuters survey, even as recent economic data showed weak domestic demand.",
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/india/army-divers-join-india-coal-mine-rescue-scant-hope-survivors-week-2026-12-20/",
-          "publishedAt": "2026-12-20T03:44:32Z"
+          "url": "https://www.reuters.com/markets/asia/china-holds-lending-benchmarks-december-19th-successive-month-2026-12-21/",
+          "publishedAt": "2026-12-21T01:15:46Z"
         },
         {
-          "name": "Reuters on the planned safety audits",
-          "url": "https://www.reuters.com/world/india/india-coal-mine-disaster-prompts-review-private-mining-contract-safety-audits-2026-12-19/",
-          "publishedAt": "2026-12-19T17:12:36Z"
-        },
-        {
-          "name": "India’s Ministry of Coal",
-          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351340&V=8&lang=2&reg=48",
-          "publishedAt": "2026-12-18T13:53:00+05:30"
+          "name": "CCTV",
+          "url": "https://www.cctvplus.com/news/20261221/8513812.shtml",
+          "publishedAt": "2026-12-21T10:59:00+08:00"
         }
       ],
-      "updatedAt": "2026-12-20T14:02:59.342Z"
+      "updatedAt": "2026-12-21T14:04:55.612Z"
     }
   ]
 }
