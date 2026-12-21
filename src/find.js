@@ -32,7 +32,7 @@
     aurelride: "骑行 自行车 bike biking cycling bicycle fantasy Aurel Ride",
     "photon-maze": "光学 迷宫 light laser optics optical mirror glass puzzle",
     livingpond: "荷塘 锦鲤 living pond koi fish lily lotus ripples wallpaper desktop",
-    snowboard: "滑雪 snowboarding snowboard alpine mountain",
+    snowboard: "滑雪 雪境 单板 双板 雪崩 Aurel Peak Boreal ski skiing snowboarding snowboard alpine mountain avalanche",
     teris: "塔防 方块 塔防游戏 tower defence block balance iOS iPhone"
   };
   for (const project of window.portfolioCatalog?.projects || []) {

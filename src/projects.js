@@ -43,12 +43,12 @@ window.portfolioCatalog = {
       summary: "Feed the koi, change the rain and watch fireflies gather at dusk. The desktop download supports Lively Wallpaper and Wallpaper Engine."
     },
     {
-      id: "snowboard", title: "Aurel Peak", categories: ["games"], stage: "browser",
-      cover: "./assets/covers/snowboard.webp", link: "./games/aurel-peak/?v=gems11",
-      gameplayPoster: "./assets/work/snowboard.webp?v=summit5", video: "./games/aurel-peak/ridge-run.mp4?v=gems11",
+      id: "snowboard", title: "Boreal", categories: ["games"], stage: "browser",
+      cover: "./assets/covers/snowboard.webp?v=boreal-air", link: "./games/aurel-peak/?v=boreal-air",
+      gameplayPoster: "./assets/work/snowboard.webp?v=boreal-air", video: "./games/aurel-peak/ridge-run.mp4?v=boreal-air",
       previewTitle: "Watch the descent",
       action: "Start riding",
-      summary: "Race six skiers through shifting weather. Earn 20 coins per trick and turn coins into diamonds, crowns and rarer treasures."
+      summary: "Ski or snowboard down an endless mountain. Carve through powder, race an avalanche or launch off Big Air Ridge. Pause to switch gear and choose a starting point."
     },
     {
       id: "teris", title: "Teris Tower Defense", categories: ["games"], stage: "ios",
