@@ -54,6 +54,10 @@ export function validateEdition(data, now = Date.now()) {
     for (const field of ['topic', 'headline', 'summary', 'impact', 'detail']) {
       if (!hasText(story[field])) errors.push(label + '.' + field + ' must contain text.');
     }
+    if (!isObject(story.zh)) errors.push(label + '.zh must contain Simplified Chinese translations.');
+    else for (const field of ['topic', 'headline', 'summary', 'impact', 'detail']) {
+      if (!hasText(story.zh[field]) || !/\p{Script=Han}/u.test(story.zh[field])) errors.push(label + '.zh.' + field + ' must contain Chinese text.');
+    }
     const storyTime = checkTime(label + '.updatedAt', story.updatedAt, editionTime, 'the edition update');
     if (!Array.isArray(story.sources) || !story.sources.length) {
       errors.push(label + '.sources must include a source.'); continue;

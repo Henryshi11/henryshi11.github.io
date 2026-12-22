@@ -1,35 +1,49 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-22T00:01:27.851Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-22T21:23:41.737Z",
   "stories": [
     {
       "id": "us-chip-export-modernization-bill-december-2026",
       "topic": "AI chips",
-      "headline": "U.S. Congress passes tighter AI chip export controls",
-      "summary": "The House voted 331–0 on December 21 to approve the export-control package the Senate passed a day earlier. The bill goes to President Donald Trump and is not yet law.",
-      "impact": "If enacted, it would tighten access to advanced U.S. AI chips for buyers in China and other countries of concern.",
-      "detail": "The package would require safeguards such as location verification to detect diverted chips, increase penalties for violations, and call for closer coordination with allies on semiconductor manufacturing equipment.",
+      "headline": "China warns of retaliation over U.S. chip bill",
+      "summary": "China’s Commerce Ministry warned on December 22 that it could retaliate after Congress approved stricter controls on exports of advanced AI chips and chipmaking equipment.",
+      "impact": "The bill could strain ties with China and with suppliers in allied countries.",
+      "detail": "The U.S. House approved the package 331–0 on December 21. It still awaits presidential action. European and Japanese officials have also raised concerns about the proposed controls.",
+      "zh": {
+        "topic": "AI 芯片",
+        "headline": "中国警告可能反制美国芯片法案",
+        "summary": "12 月 22 日，中国商务部警告，美国国会通过收紧先进 AI 芯片及芯片制造设备出口管制的法案后，中方可能采取反制措施。",
+        "impact": "该法案可能加剧美国与中国以及盟友国家供应商之间的紧张关系。",
+        "detail": "美国众议院于 12 月 21 日以 331 比 0 通过法案，目前仍待总统处理。欧洲和日本官员也对拟议管制表达了担忧。"
+      },
       "sources": [
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/chips-china-nvidia-export-controls-c9e2cf6aa5d50855eb8328f43faa74f7",
-          "publishedAt": "2026-12-21T21:35:04Z"
+          "url": "https://apnews.com/article/29ab5417399aa13a38c2d23db64baa0e",
+          "publishedAt": "2026-12-22T09:16:59Z"
         },
         {
-          "name": "U.S. House Clerk",
-          "url": "https://clerk.house.gov/Home/ViewBills",
-          "publishedAt": "2026-12-21"
+          "name": "The Washington Post",
+          "url": "https://www.washingtonpost.com/national-security/2026/12/22/china-europe-japan-hit-back-us-over-broad-chip-restrictions/",
+          "publishedAt": "2026-12-22T18:02:12Z"
         }
       ],
-      "updatedAt": "2026-12-22T00:01:27.851Z"
+      "updatedAt": "2026-12-22T21:23:41.737Z"
     },
     {
       "id": "south-sudan-famine-risk-december-2026",
       "topic": "South Sudan",
-      "headline": "Published assessment projects famine in three South Sudan areas",
-      "summary": "A food-security assessment released December 21 projects famine in Nyirol, Uror and Akobo West in South Sudan’s Jonglei state before the end of March 2027. Akobo East faces a separate risk of famine starting this month.",
-      "impact": "UN agencies are calling for immediate funding and safe access to communities where conflict and displacement have made food and aid harder to reach.",
-      "detail": "The assessment finds that nearly 7.3 million people nationwide face crisis-level hunger or worse in the December-to-March period. The three famine findings are projections, not declarations that famine has already begun.",
+      "headline": "UN agencies urge action on South Sudan famine projections",
+      "summary": "An IPC assessment released December 21 projects famine in Nyirol, Uror and Akobo West in Jonglei state by the end of March 2027.",
+      "impact": "Conflict, displacement and restricted humanitarian access are making emergency food assistance more urgent.",
+      "detail": "About 7.3 million people nationwide are projected to face crisis-level hunger or worse between December and March. Famine is projected in the three areas; it has not been confirmed there.",
+      "zh": {
+        "topic": "南苏丹",
+        "headline": "联合国机构呼吁紧急应对南苏丹饥荒风险",
+        "summary": "12 月 21 日公布的粮食安全阶段综合分类（IPC）评估预测，琼莱州的尼罗尔、乌罗尔和阿科博西部可能在 2027 年 3 月底前发生饥荒。",
+        "impact": "冲突、人口流离失所和人道援助通行受限，使紧急粮食援助需求更加迫切。",
+        "detail": "预测显示，12 月至次年 3 月，全国约 730 万人将面临危机级或更严重的粮食短缺。这三个地区的饥荒属于预测，并非已确认发生。"
+      },
       "sources": [
         {
           "name": "IPC",
@@ -42,44 +56,58 @@
           "publishedAt": "2026-12-21"
         }
       ],
-      "updatedAt": "2026-12-22T00:01:27.851Z"
+      "updatedAt": "2026-12-22T21:23:41.737Z"
     },
     {
-      "id": "ukraine-power-cuts-december-21-2026",
+      "id": "eu-ukraine-support-loan-december-2026",
       "topic": "Ukraine",
-      "headline": "Russian strikes cut power across several Ukrainian regions",
-      "summary": "Russian strikes on Ukraine’s energy infrastructure caused widespread power cuts on December 21. The state grid operator reported extensive outages in the Sumy and Ternopil regions.",
-      "impact": "The outages prompted President Volodymyr Zelenskyy to call for more electricity imports to help supply affected regions.",
-      "detail": "Zelenskyy called for faster steps to get more power to central and eastern regions. The regional governor also reported partial mobile service outages in Zaporizhzhia after communications lines were damaged.",
+      "headline": "EU pays Ukraine €9.82 billion under support loan",
+      "summary": "The European Commission confirmed a December 22 payment of €8.37 billion for defence and €1.45 billion for financial assistance.",
+      "impact": "The money helps Ukraine meet wartime funding needs and keep public services operating.",
+      "detail": "The EU says over €44.7 billion of the €45 billion available for 2026 under this loan has now been paid, with another €45 billion available for 2027.",
+      "zh": {
+        "topic": "乌克兰",
+        "headline": "欧盟向乌克兰拨付 98.2 亿欧元贷款援助",
+        "summary": "欧盟委员会确认，12 月 22 日拨付 83.7 亿欧元用于国防，并拨付 14.5 亿欧元用于宏观金融援助。",
+        "impact": "这些资金将帮助乌克兰满足战时财政需求，并维持公共服务运转。",
+        "detail": "欧盟表示，2026 年该贷款计划安排的 450 亿欧元中，已支付超过 447 亿欧元；2027 年还有 450 亿欧元可供使用。"
+      },
       "sources": [
         {
-          "name": "Reuters via Internazionale",
-          "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/21/russian-strikes-cause-power-cuts-across-ukraine",
-          "publishedAt": "2026-12-21"
-        }
-      ],
-      "updatedAt": "2026-12-22T00:01:27.851Z"
-    },
-    {
-      "id": "commerzbank-leadership-unicredit-december-2026",
-      "topic": "European banking",
-      "headline": "Commerzbank CEO and three executives offer to step down",
-      "summary": "Commerzbank said on December 21 that CEO Bettina Orlopp and three other management board members made binding offers to leave. UniCredit withdrew its request for a vote of no confidence.",
-      "impact": "The departures would change the German lender’s leadership as Italy’s UniCredit pushes for more influence over the bank.",
-      "detail": "Commerzbank said the new supervisory board could sign the agreements after the extraordinary general meeting. The four executives are expected to stay until their successors take office.",
-      "sources": [
-        {
-          "name": "Commerzbank regulatory announcement via EQS",
-          "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70443850-commerzbank-ceo-and-three-further-bomd-members-make-binding-offers-to-enter-into-termination-agreements-unicredit-s-supplementary-request-for-a-vot-015.htm",
-          "publishedAt": "2026-12-21T22:23:00+01:00"
+          "name": "European Commission",
+          "url": "https://defence-industry-space.ec.europa.eu/commission-disburses-nearly-eur10-billion-ukraine-under-eur90-billion-ukraine-support-loan-2026-12-22_en?prefLang=hu",
+          "publishedAt": "2026-12-22"
         },
         {
-          "name": "The Wall Street Journal",
-          "url": "https://www.wsj.com/business/commerzbank-ceo-board-members-to-step-down-after-unicredit-push-for-no-confidence-vote-3dc0a68f",
-          "publishedAt": "2026-12-21T22:14:00Z"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/eu-transfers-nearly-10-billion-ukraine-2026-12-22/",
+          "publishedAt": "2026-12-22T11:19:26Z"
         }
       ],
-      "updatedAt": "2026-12-22T00:01:27.851Z"
+      "updatedAt": "2026-12-22T21:23:41.737Z"
+    },
+    {
+      "id": "canada-trade-diversification-december-2026",
+      "topic": "Canada trade",
+      "headline": "Canada finds new commodity buyers, but manufacturers struggle",
+      "summary": "Reuters’ analysis of Statistics Canada figures found that tariff-hit exports recovered only about one fifth of lost U.S. sales through other markets in the first ten months of 2026, compared with 2024.",
+      "impact": "Manufacturers such as steel and vehicle producers remain vulnerable to U.S. trade barriers despite diversification efforts.",
+      "detail": "The U.S. share of Canadian goods exports by value fell from 76.5% to roughly 69% over the same comparison period. Gold, oil and canola accounted for much of the increase in exports elsewhere.",
+      "zh": {
+        "topic": "加拿大贸易",
+        "headline": "加拿大大宗商品出口拓展新市场，制造业仍承压",
+        "summary": "路透社分析加拿大统计局数据发现，与 2024 年同期相比，2026 年前十个月，受关税冲击的出口商品在其他市场新增的销售额，仅弥补了约五分之一的对美销售损失。",
+        "impact": "尽管加拿大努力开拓多元市场，钢铁和汽车等制造业仍易受美国贸易壁垒影响。",
+        "detail": "同期，加拿大商品出口额中美国市场的占比从 76.5% 降至约 69%。黄金、石油和油菜籽贡献了其他市场出口增长的很大一部分。"
+      },
+      "sources": [
+        {
+          "name": "Reuters via Investing.com",
+          "url": "https://ca.investing.com/news/economic-indicators/analysiscanada-diversifies-trade-in-tarifffree-sectors-while-manufacturers-struggle-5025523",
+          "publishedAt": "2026-12-22"
+        }
+      ],
+      "updatedAt": "2026-12-22T21:23:41.737Z"
     }
   ]
 }

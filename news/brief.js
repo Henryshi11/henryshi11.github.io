@@ -3,15 +3,29 @@
 
   const mounts = [...document.querySelectorAll("[data-news-brief]")];
   if (!mounts.length) return;
+  const params = new URL(location.href).searchParams;
+  let preference;
+  try { preference = localStorage.getItem("northworks-news-lang"); } catch {}
+  const lang = ["en", "zh"].includes(params.get("lang")) ? params.get("lang") : preference === "zh" ? "zh" : "en";
+  try { localStorage.setItem("northworks-news-lang", lang); } catch {}
+  const zh = lang === "zh";
+  const locale = zh ? "zh-CN" : "en-CA";
+  const tr = (en, cn) => zh ? cn : en;
+  if (mounts.some(node => node.dataset.newsBrief === "full")) {
+    document.documentElement.lang = locale;
+    document.title = tr("Daily brief · Henry Shi", "每日新闻 · Henry Shi");
+  }
+  const textFields = ["topic", "headline", "summary", "impact", "detail"];
+  const completeZh = story => story.zh && textFields.every(field => hasText(story.zh[field]));
   const directory = new URL("./", document.currentScript.src);
   // Alberta stopped seasonal clock changes in November 2026. Older user devices
   // can still have the former winter rule for America/Edmonton.
   const permanentTime = Date.parse("2026-11-01T06:00:00Z");
   function formatters(timeZone, showZone) {
     return {
-      day: new Intl.DateTimeFormat("en-CA", {timeZone, year: "numeric", month: "2-digit", day: "2-digit"}),
-      date: new Intl.DateTimeFormat("en-CA", {timeZone, year: "numeric", month: "short", day: "numeric"}),
-      clock: new Intl.DateTimeFormat("en-CA", {timeZone, hour: "numeric", minute: "2-digit", ...(showZone && {timeZoneName: "short"})})
+      day: new Intl.DateTimeFormat(locale, {timeZone, year: "numeric", month: "2-digit", day: "2-digit"}),
+      date: new Intl.DateTimeFormat(locale, {timeZone, year: "numeric", month: "short", day: "numeric"}),
+      clock: new Intl.DateTimeFormat(locale, {timeZone, hour: "numeric", minute: "2-digit", ...(showZone && {timeZoneName: "short"})})
     };
   }
   const historical = formatters("America/Edmonton", true);
@@ -62,28 +76,45 @@
     const full = zone.date.format(instant) + " · " + time;
     const node = element("time", "", dayKey(instant) === editionDay ? time : full);
     node.dateTime = value;
-    node.title = full + " · Calgary time";
+    node.title = full + tr(" · Calgary time", " · 卡尔加里时间");
     return node;
   }
 
   function header(full, edition, index) {
     const head = element("header", "nb-header");
-    const title = element(full ? "h1" : "h2", "nb-title", "Daily brief");
+    const title = element(full ? "h1" : "h2", "nb-title", tr("Daily brief", "每日新闻"));
     title.id = "nb-title-" + index;
     head.append(title);
     if (edition) {
       const stamp = element("p", "nb-edition");
-      const period = edition.edition === "morning" ? "Morning" : "Evening";
+      const period = edition.edition === "morning" ? tr("Morning", "早报") : tr("Evening", "晚报");
       const stale = dayKey(new Date(edition.updatedAt)) !== dayKey(new Date());
-      stamp.append(element("span", "nb-period", stale ? "Latest " + period.toLowerCase() + " edition" : period + " edition"),
+      stamp.append(element("span", "nb-period", zh ? (stale ? "最新" : "") + period : stale ? "Latest " + period.toLowerCase() + " edition" : period + " edition"),
         timeLabel(edition.updatedAt));
       head.append(stamp);
     }
-    if (!full) {
-      const link = element("a", "nb-all", "Full brief");
-      link.href = directory.href;
-      head.append(link);
+    const controls = element("div", "nb-controls");
+    const toggle = element("nav", "nb-language");
+    toggle.setAttribute("aria-label", tr("News language", "新闻语言"));
+    for (const [code, label] of [["en", "English"], ["zh", "简体中文"]]) {
+      const choice = element("a", "nb-language-option", label);
+      choice.lang = code === "zh" ? "zh-CN" : "en";
+      const url = new URL(location.href);
+      url.searchParams.set("lang", code);
+      if (!full) url.hash = "";
+      choice.href = url.href;
+      if (lang === code) choice.setAttribute("aria-current", "true");
+      toggle.append(choice);
     }
+    controls.append(toggle);
+    if (!full) {
+      const link = element("a", "nb-all", tr("Full brief", "完整新闻"));
+      const url = new URL(directory.href);
+      url.searchParams.set("lang", lang);
+      link.href = url.href;
+      controls.append(link);
+    }
+    head.append(controls);
     return head;
   }
 
@@ -103,7 +134,7 @@
     const button = card?.querySelector("button.nb-trigger");
     if (!button) {
       const grid = section.querySelector(".nb-grid");
-      if (grid) grid.before(element("p", "nb-rotated", "That story is no longer in the current edition."));
+      if (grid) grid.before(element("p", "nb-rotated", tr("That story is no longer in the current edition.", "该新闻已不在当前版本中。")));
       return;
     }
     setOpen(button, card.querySelector(".nb-detail"), true);
@@ -112,51 +143,54 @@
 
   function storyCard(story, full, editionDay) {
     const id = "story-" + story.id;
+    const copy = zh && completeZh(story) ? story.zh : story;
     const article = element("article", "nb-card");
     if (full) article.id = id;
     const meta = element("div", "nb-meta");
-    if (hasText(story.topic)) meta.append(element("span", "nb-topic", story.topic));
+    if (hasText(copy.topic)) meta.append(element("span", "nb-topic", copy.topic));
     const sources = story.sources.filter(safeSource);
     const reporting = sources.find(source => isTimestamp(source.publishedAt))
       || sources.find(source => calendarDate(source.publishedAt));
     const stamp = element("span", "nb-asof");
-    if (reporting) stamp.append("Reported ", timeLabel(reporting.publishedAt, editionDay));
-    else if (calendarDate(story.eventDate)) stamp.append("Event ", timeLabel(story.eventDate));
-    else stamp.append("Reviewed ", timeLabel(story.updatedAt, editionDay));
+    if (reporting) stamp.append(tr("Reported ", "报道于 "), timeLabel(reporting.publishedAt, editionDay));
+    else if (calendarDate(story.eventDate)) stamp.append(tr("Event ", "事件日期 "), timeLabel(story.eventDate));
+    else stamp.append(tr("Reviewed ", "核实于 "), timeLabel(story.updatedAt, editionDay));
     meta.append(stamp);
     const heading = element(full ? "h2" : "h3", "nb-headline");
-    const trigger = element(full ? "button" : "a", "nb-trigger", story.headline);
+    const trigger = element(full ? "button" : "a", "nb-trigger", copy.headline);
     const mark = element("span", "nb-mark");
     mark.setAttribute("aria-hidden", "true");
     mark.textContent = full ? "+" : "↗";
     trigger.append(mark);
     heading.append(trigger);
     const impact = element("p", "nb-impact");
-    impact.append(element("strong", "", "Impact"), " " + story.impact);
-    article.append(meta, heading, element("p", "nb-summary", story.summary), impact);
+    impact.append(element("strong", "", tr("Impact", "影响")), " " + copy.impact);
+    article.append(meta, heading, element("p", "nb-summary", copy.summary), impact);
     if (!full) {
-      trigger.href = new URL("#" + id, directory).href;
+      const url = new URL("#" + id, directory);
+      url.searchParams.set("lang", lang);
+      trigger.href = url.href;
       return article;
     }
 
     const panel = element("div", "nb-detail");
     panel.id = id + "-detail";
     panel.hidden = true;
-    if (hasText(story.detail)) panel.append(element("p", "", story.detail));
-    const reviewed = element("p", "nb-reviewed", "Reviewed ");
+    if (hasText(copy.detail)) panel.append(element("p", "", copy.detail));
+    const reviewed = element("p", "nb-reviewed", tr("Reviewed ", "核实于 "));
     reviewed.append(timeLabel(story.updatedAt));
     panel.append(reviewed);
     const references = element("ul", "nb-sources");
-    references.setAttribute("aria-label", "Sources");
+    references.setAttribute("aria-label", tr("Sources", "新闻来源"));
     for (const source of sources) {
       const li = element("li", "");
       const link = element("a", "", source.name);
       link.href = source.url;
       li.append(link);
-      if (isTimestamp(source.publishedAt) || calendarDate(source.publishedAt)) li.append(" · Reported ", timeLabel(source.publishedAt));
+      if (isTimestamp(source.publishedAt) || calendarDate(source.publishedAt)) li.append(tr(" · Reported ", " · 报道于 "), timeLabel(source.publishedAt));
       references.append(li);
     }
-    panel.append(element("p", "nb-source-heading", references.children.length === 1 ? "Source" : "Sources"), references);
+    panel.append(element("p", "nb-source-heading", tr(references.children.length === 1 ? "Source" : "Sources", "新闻来源")), references);
     article.append(panel);
     trigger.type = "button";
     trigger.setAttribute("aria-expanded", "false");
@@ -181,25 +215,29 @@
     }).slice(0, 4);
     for (const [index, section] of mounts.entries()) {
       const full = section.dataset.newsBrief === "full";
+      if (!full && !section.id) section.id = "daily-brief";
+      section.lang = locale;
       section.setAttribute("aria-labelledby", "nb-title-" + index);
       section.replaceChildren(header(full, stories.length ? edition : null, index));
       if (!stories.length) {
-        section.append(element("p", "nb-empty", "No verified edition is available yet."));
+        section.append(element("p", "nb-empty", tr("No verified edition is available yet.", "暂无已核实的新闻版本。")));
         continue;
       }
+      if (zh && stories.some(story => !completeZh(story))) section.append(element("p", "nb-translation-note", "部分新闻暂缺中文译文，以下保留英文原文。"));
       const grid = element("div", "nb-grid");
       const editionDay = dayKey(new Date(edition.updatedAt));
       for (const story of stories) grid.append(storyCard(story, full, editionDay));
       section.append(grid);
       if(full){
-        const btn=element("button","nb-all","Show all sources");btn.type="button";
+        const btn=element("button","nb-all",tr("Show all sources", "展开全部来源"));btn.type="button";
         const buttons=()=>[...grid.querySelectorAll("button.nb-trigger")];
-        const sync=()=>{const all=buttons().every(b=>b.getAttribute("aria-expanded")==="true");btn.textContent=all?"Hide all sources":"Show all sources";btn.setAttribute("aria-expanded",String(all))};
+        const sync=()=>{const all=buttons().every(b=>b.getAttribute("aria-expanded")==="true");btn.textContent=all?tr("Hide all sources", "收起全部来源"):tr("Show all sources", "展开全部来源");btn.setAttribute("aria-expanded",String(all))};
         btn.addEventListener("click",()=>{const show=btn.getAttribute("aria-expanded")!=="true";for(const b of buttons())setOpen(b,document.getElementById(b.getAttribute("aria-controls")),show);if(!show&&location.hash.startsWith("#story-"))history.replaceState(history.state,"",location.pathname+location.search);sync()});
-        section.querySelector(".nb-header").append(btn);grid.addEventListener("click",sync);window.addEventListener("hashchange",sync);sync();
+        section.querySelector(".nb-controls").append(btn);grid.addEventListener("click",sync);window.addEventListener("hashchange",sync);sync();
       }
     }
     if (mounts.some(node => node.dataset.newsBrief === "full")) openFromHash();
+    else if (params.has("lang") && !location.hash) mounts[0].scrollIntoView({block: "start"});
   }
 
   window.addEventListener("hashchange", openFromHash);
