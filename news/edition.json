@@ -1,95 +1,85 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-21T14:04:55.612Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-22T00:01:27.851Z",
   "stories": [
     {
       "id": "us-chip-export-modernization-bill-december-2026",
       "topic": "AI chips",
-      "headline": "U.S. House puts Senate-passed AI chip export bill on its agenda",
-      "summary": "The U.S. Senate passed a package on December 20 to tighten access to advanced AI chips, and the House listed it for consideration the week of December 21. The measure is not yet law.",
-      "impact": "If enacted, the bill could make it harder for Chinese technology companies to obtain high-end U.S. computing power, including through overseas cloud services.",
-      "detail": "The package includes licensing and chip-tracking provisions and calls for closer coordination with allies on semiconductor equipment controls. Reuters reported on December 21 that the scope of some cloud restrictions would depend on thresholds set by the Commerce Department.",
+      "headline": "U.S. Congress passes tighter AI chip export controls",
+      "summary": "The House voted 331–0 on December 21 to approve the export-control package the Senate passed a day earlier. The bill goes to President Donald Trump and is not yet law.",
+      "impact": "If enacted, it would tighten access to advanced U.S. AI chips for buyers in China and other countries of concern.",
+      "detail": "The package would require safeguards such as location verification to detect diverted chips, increase penalties for violations, and call for closer coordination with allies on semiconductor manufacturing equipment.",
       "sources": [
         {
-          "name": "U.S. Senate Banking Committee",
-          "url": "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-passage-of-export-control-bills/",
-          "publishedAt": "2026-12-20"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/chips-china-nvidia-export-controls-c9e2cf6aa5d50855eb8328f43faa74f7",
+          "publishedAt": "2026-12-21T21:35:04Z"
         },
         {
-          "name": "U.S. House floor documents",
-          "url": "https://docs.house.gov/floor/default.aspx?source=post_page---------------------------",
-          "publishedAt": "2026-12-20"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/business/retail-consumer/how-new-us-bill-aims-limit-chip-access-chinas-ai-giants-2026-12-21/",
-          "publishedAt": "2026-12-21T10:31:56Z"
+          "name": "U.S. House Clerk",
+          "url": "https://clerk.house.gov/Home/ViewBills",
+          "publishedAt": "2026-12-21"
         }
       ],
-      "updatedAt": "2026-12-21T14:04:55.612Z"
+      "updatedAt": "2026-12-22T00:01:27.851Z"
     },
     {
       "id": "south-sudan-famine-risk-december-2026",
       "topic": "South Sudan",
-      "headline": "Parts of South Sudan could face famine this month, Reuters reports",
-      "summary": "A UN-backed panel projects that famine could reach Nyirol, Uror and Akobo West in South Sudan’s Jonglei state between December and the end of March, Reuters reported on December 20, citing four people familiar with the review.",
-      "impact": "The reported outlook brings the danger forward by months for communities where fighting has displaced families and restricted aid.",
-      "detail": "The panel’s findings have not yet been published, Reuters reported. A separate December 10 assessment by UN agencies projected that 8.7 million people nationwide would face crisis levels of hunger or worse from April through July 2027.",
+      "headline": "Published assessment projects famine in three South Sudan areas",
+      "summary": "A food-security assessment released December 21 projects famine in Nyirol, Uror and Akobo West in South Sudan’s Jonglei state before the end of March 2027. Akobo East faces a separate risk of famine starting this month.",
+      "impact": "UN agencies are calling for immediate funding and safe access to communities where conflict and displacement have made food and aid harder to reach.",
+      "detail": "The assessment finds that nearly 7.3 million people nationwide face crisis-level hunger or worse in the December-to-March period. The three famine findings are projections, not declarations that famine has already begun.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/business/environment/parts-south-sudan-could-face-famine-early-this-month-sources-say-2026-12-20/",
-          "publishedAt": "2026-12-20T12:22:37Z"
+          "name": "IPC",
+          "url": "https://www.ipcinfo.org/ipc-country-analysis/details-map/fi/c/1165514/?iso3=SSD",
+          "publishedAt": "2026-12-21"
         },
         {
           "name": "FAO, UNICEF and WFP",
-          "url": "https://www.fao.org/south-sudan/news/detail/a-record-8.7-million-people-in-south-sudan-face-severe-food-insecurity-as-hunger-and-child-malnutrition-are-set-to-worsen-in-2027-unless-urgent-action-is-taken/en",
-          "publishedAt": "2026-12-10"
+          "url": "https://www.wfp.org/news/famine-projected-three-areas-south-sudan-un-agencies-call-urgent-action",
+          "publishedAt": "2026-12-21"
         }
       ],
-      "updatedAt": "2026-12-21T00:04:09.681Z"
+      "updatedAt": "2026-12-22T00:01:27.851Z"
     },
     {
-      "id": "ukraine-eastern-territory-claim-december-2026",
+      "id": "ukraine-power-cuts-december-21-2026",
       "topic": "Ukraine",
-      "headline": "Ukrainian commander says forces regained more ground in the east",
-      "summary": "Brigadier General Andrii Biletskyi said on December 21 that Ukraine had regained about 100 square kilometres in parts of Donetsk and Luhansk in the final phase of a counteroffensive. Reuters could not independently confirm the claim.",
-      "impact": "The reported gains concern territory that remains central to the dispute over terms for ending the war.",
-      "detail": "Biletskyi did not specify when the latest gains occurred. Russia has demanded that Ukraine withdraw from parts of the Donbas that Moscow does not control; Kyiv says it will not give up territory it holds.",
+      "headline": "Russian strikes cut power across several Ukrainian regions",
+      "summary": "Russian strikes on Ukraine’s energy infrastructure caused widespread power cuts on December 21. The state grid operator reported extensive outages in the Sumy and Ternopil regions.",
+      "impact": "The outages prompted President Volodymyr Zelenskyy to call for more electricity imports to help supply affected regions.",
+      "detail": "Zelenskyy called for faster steps to get more power to central and eastern regions. The regional governor also reported partial mobile service outages in Zaporizhzhia after communications lines were damaged.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/business/aerospace-defense/ukraine-regains-another-100-sq-km-east-front-senior-commander-says-2026-12-21/",
-          "publishedAt": "2026-12-21T08:55:59Z"
-        },
-        {
-          "name": "ArmyInform",
-          "url": "https://armyinform.com.ua/2026/12/21/likvidovano-vorozhogo-kombata-ta-nyzku-oficzeriv-andrij-bileczkyj-vidzvituvav-pro-zvilnennya-shhe-100-km%C2%B2/",
-          "publishedAt": "2026-12-21T10:01:00+02:00"
+          "name": "Reuters via Internazionale",
+          "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/21/russian-strikes-cause-power-cuts-across-ukraine",
+          "publishedAt": "2026-12-21"
         }
       ],
-      "updatedAt": "2026-12-21T14:04:55.612Z"
+      "updatedAt": "2026-12-22T00:01:27.851Z"
     },
     {
-      "id": "china-loan-prime-rates-december-2026",
-      "topic": "China economy",
-      "headline": "China keeps its benchmark lending rates unchanged",
-      "summary": "China kept its one-year loan prime rate at 3.00% and its longer-term benchmark at 3.50% at the December 21 review.",
-      "impact": "Businesses and homebuyers whose borrowing costs are tied to those benchmarks received no relief from this month’s decision.",
-      "detail": "Many mortgage lenders use the longer-term rate as a reference. The decision matched the expectations of all 26 participants in a Reuters survey, even as recent economic data showed weak domestic demand.",
+      "id": "commerzbank-leadership-unicredit-december-2026",
+      "topic": "European banking",
+      "headline": "Commerzbank CEO and three executives offer to step down",
+      "summary": "Commerzbank said on December 21 that CEO Bettina Orlopp and three other management board members made binding offers to leave. UniCredit withdrew its request for a vote of no confidence.",
+      "impact": "The departures would change the German lender’s leadership as Italy’s UniCredit pushes for more influence over the bank.",
+      "detail": "Commerzbank said the new supervisory board could sign the agreements after the extraordinary general meeting. The four executives are expected to stay until their successors take office.",
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/markets/asia/china-holds-lending-benchmarks-december-19th-successive-month-2026-12-21/",
-          "publishedAt": "2026-12-21T01:15:46Z"
+          "name": "Commerzbank regulatory announcement via EQS",
+          "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70443850-commerzbank-ceo-and-three-further-bomd-members-make-binding-offers-to-enter-into-termination-agreements-unicredit-s-supplementary-request-for-a-vot-015.htm",
+          "publishedAt": "2026-12-21T22:23:00+01:00"
         },
         {
-          "name": "CCTV",
-          "url": "https://www.cctvplus.com/news/20261221/8513812.shtml",
-          "publishedAt": "2026-12-21T10:59:00+08:00"
+          "name": "The Wall Street Journal",
+          "url": "https://www.wsj.com/business/commerzbank-ceo-board-members-to-step-down-after-unicredit-push-for-no-confidence-vote-3dc0a68f",
+          "publishedAt": "2026-12-21T22:14:00Z"
         }
       ],
-      "updatedAt": "2026-12-21T14:04:55.612Z"
+      "updatedAt": "2026-12-22T00:01:27.851Z"
     }
   ]
 }
