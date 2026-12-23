@@ -1,34 +1,34 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-22T21:23:41.737Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-23T00:04:25Z",
   "stories": [
     {
       "id": "us-chip-export-modernization-bill-december-2026",
       "topic": "AI chips",
-      "headline": "China warns of retaliation over U.S. chip bill",
-      "summary": "China’s Commerce Ministry warned on December 22 that it could retaliate after Congress approved stricter controls on exports of advanced AI chips and chipmaking equipment.",
-      "impact": "The bill could strain ties with China and with suppliers in allied countries.",
-      "detail": "The U.S. House approved the package 331–0 on December 21. It still awaits presidential action. European and Japanese officials have also raised concerns about the proposed controls.",
+      "headline": "Trump has not committed to signing AI chip restrictions",
+      "summary": "On December 22, President Donald Trump said he was reviewing the export-control legislation approved unanimously by Congress, without saying whether he would sign it.",
+      "impact": "Chip suppliers and countries trading with China face uncertainty over future restrictions.",
+      "detail": "The House passed the bill 331–0 on December 21. China, the EU and Japan have criticized the proposed restrictions; Trump also voiced concern about harm to the U.S. chip industry. The bill is not yet law.",
       "zh": {
         "topic": "AI 芯片",
-        "headline": "中国警告可能反制美国芯片法案",
-        "summary": "12 月 22 日，中国商务部警告，美国国会通过收紧先进 AI 芯片及芯片制造设备出口管制的法案后，中方可能采取反制措施。",
-        "impact": "该法案可能加剧美国与中国以及盟友国家供应商之间的紧张关系。",
-        "detail": "美国众议院于 12 月 21 日以 331 比 0 通过法案，目前仍待总统处理。欧洲和日本官员也对拟议管制表达了担忧。"
+        "headline": "特朗普尚未承诺签署 AI 芯片出口管制法案",
+        "summary": "12 月 22 日，美国总统特朗普表示，正在审阅国会一致通过的出口管制法案，但未表明是否签署。",
+        "impact": "芯片供应商及与中国开展贸易的国家，仍面临未来管制措施的不确定性。",
+        "detail": "众议院于 12 月 21 日以 331 比 0 通过法案。中国、欧盟和日本均批评拟议管制；特朗普也表达了对美国芯片产业可能受损的担忧。该法案尚未成为法律。"
       },
       "sources": [
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/29ab5417399aa13a38c2d23db64baa0e",
-          "publishedAt": "2026-12-22T09:16:59Z"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill-2026-12-22/",
+          "publishedAt": "2026-12-22T23:33:47Z"
         },
         {
-          "name": "The Washington Post",
-          "url": "https://www.washingtonpost.com/national-security/2026/12/22/china-europe-japan-hit-back-us-over-broad-chip-restrictions/",
-          "publishedAt": "2026-12-22T18:02:12Z"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/ba1fe950c5155986810fb0067e1c94e3",
+          "publishedAt": "2026-12-22T08:46:38Z"
         }
       ],
-      "updatedAt": "2026-12-22T21:23:41.737Z"
+      "updatedAt": "2026-12-23T00:04:25Z"
     },
     {
       "id": "south-sudan-famine-risk-december-2026",
@@ -56,35 +56,40 @@
           "publishedAt": "2026-12-21"
         }
       ],
-      "updatedAt": "2026-12-22T21:23:41.737Z"
+      "updatedAt": "2026-12-23T00:04:25Z"
     },
     {
       "id": "eu-ukraine-support-loan-december-2026",
       "topic": "Ukraine",
-      "headline": "EU pays Ukraine €9.82 billion under support loan",
-      "summary": "The European Commission confirmed a December 22 payment of €8.37 billion for defence and €1.45 billion for financial assistance.",
-      "impact": "The money helps Ukraine meet wartime funding needs and keep public services operating.",
-      "detail": "The EU says over €44.7 billion of the €45 billion available for 2026 under this loan has now been paid, with another €45 billion available for 2027.",
+      "headline": "Ukraine secures IMF funding after nearly €10 billion EU payment",
+      "summary": "On December 22, the IMF approved about US$1.6 billion in financing for Ukraine, following a nearly €10 billion EU loan payment announced earlier that day.",
+      "impact": "The funding supports Ukraine’s finances as wartime damage disrupts economic activity.",
+      "detail": "The IMF approval follows two program reviews and brings its total disbursements under the program to about US$3.9 billion. The IMF forecasts economic contraction of 0.8% in 2026 and 1% in 2027.",
       "zh": {
         "topic": "乌克兰",
-        "headline": "欧盟向乌克兰拨付 98.2 亿欧元贷款援助",
-        "summary": "欧盟委员会确认，12 月 22 日拨付 83.7 亿欧元用于国防，并拨付 14.5 亿欧元用于宏观金融援助。",
-        "impact": "这些资金将帮助乌克兰满足战时财政需求，并维持公共服务运转。",
-        "detail": "欧盟表示，2026 年该贷款计划安排的 450 亿欧元中，已支付超过 447 亿欧元；2027 年还有 450 亿欧元可供使用。"
+        "headline": "乌克兰获近百亿欧元欧盟援助后，再获 IMF 资金批准",
+        "summary": "12 月 22 日，国际货币基金组织（IMF）批准向乌克兰提供约 16 亿美元融资；同日早些时候，欧盟已宣布拨付近 100 亿欧元贷款。",
+        "impact": "战时破坏扰乱经济活动，这些资金有助于维持乌克兰的财政稳定。",
+        "detail": "IMF 完成两次项目审查后批准资金，使该项目累计拨款达到约 39 亿美元。IMF 预测乌克兰经济在 2026 年萎缩 0.8%，2027 年再萎缩 1%。"
       },
       "sources": [
         {
-          "name": "European Commission",
-          "url": "https://defence-industry-space.ec.europa.eu/commission-disburses-nearly-eur10-billion-ukraine-under-eur90-billion-ukraine-support-loan-2026-12-22_en?prefLang=hu",
-          "publishedAt": "2026-12-22"
+          "name": "Government of Ukraine",
+          "url": "https://www.kmu.gov.ua/en/news/ukraina-otrymaie-maizhe-16-mlrd-za-rezultatamy-druhoho-ta-tretoho-perehliadiv-prohramy-eff-z-mvf-premier-ministr",
+          "publishedAt": "2026-12-22T21:07:00+02:00"
         },
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/eu-transfers-nearly-10-billion-ukraine-2026-12-22/",
-          "publishedAt": "2026-12-22T11:19:26Z"
+          "url": "https://www.reuters.com/world/europe/imf-approves-16-billion-ukraine-russian-attacks-strain-economy-2026-12-22/",
+          "publishedAt": "2026-12-22"
+        },
+        {
+          "name": "Government of Ukraine",
+          "url": "https://www.kmu.gov.ua/en/news/serhii-koretskyi-ukraina-otrymala-shche-985-mlrd-ievro-vid-ies-v-mezhakh-finansovoho-instrumentu-ukraine-support-loan",
+          "publishedAt": "2026-12-22T13:14:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-22T21:23:41.737Z"
+      "updatedAt": "2026-12-23T00:04:25Z"
     },
     {
       "id": "canada-trade-diversification-december-2026",
@@ -102,12 +107,12 @@
       },
       "sources": [
         {
-          "name": "Reuters via Investing.com",
-          "url": "https://ca.investing.com/news/economic-indicators/analysiscanada-diversifies-trade-in-tarifffree-sectors-while-manufacturers-struggle-5025523",
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/us/canada-diversifies-trade-tariff-free-sectors-while-manufacturers-struggle-2026-12-22/",
           "publishedAt": "2026-12-22"
         }
       ],
-      "updatedAt": "2026-12-22T21:23:41.737Z"
+      "updatedAt": "2026-12-23T00:04:25Z"
     }
   ]
 }
