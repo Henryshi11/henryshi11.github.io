@@ -1,128 +1,113 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-24T00:00:00Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-24T14:06:42Z",
   "stories": [
-    {
-      "id": "us-chip-export-modernization-bill-december-2026",
-      "topic": "US–China trade",
-      "headline": "US and China extend trade truce as chip dispute deepens",
-      "summary": "On December 23, US Treasury Secretary Scott Bessent announced that the two countries agreed to extend their trade pact by six months, through July 10, 2027.",
-      "impact": "The extension eases immediate trade uncertainty but does not settle tensions over technology exports and critical minerals.",
-      "detail": "Separately, Reuters reported that Beijing is considering wider rare-earth restrictions in response to the US chip legislation passed by Congress on December 21. No new Chinese restrictions have been confirmed. President Donald Trump has not committed to signing the bill.",
-      "zh": {
-        "topic": "中美贸易",
-        "headline": "中美延长贸易休战，芯片争端仍在加剧",
-        "summary": "12 月 23 日，美国财政部长斯科特·贝森特宣布，两国同意将贸易协议延长六个月，至 2027 年 7 月 10 日。",
-        "impact": "延期缓解了短期贸易不确定性，但并未解决技术出口与关键矿产方面的争端。",
-        "detail": "另据路透社报道，北京正考虑扩大稀土出口限制，以回应美国国会 12 月 21 日通过的芯片管制法案。尚未确认中国出台新的限制措施。美国总统特朗普尚未承诺签署该法案。"
-      },
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/",
-          "publishedAt": "2026-12-23T21:18:28Z"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/",
-          "publishedAt": "2026-12-23T08:40:18Z"
-        }
-      ],
-      "updatedAt": "2026-12-24T00:00:00Z"
-    },
     {
       "id": "ukraine-holiday-ceasefire-december-2026",
       "topic": "Ukraine",
-      "headline": "First Ukraine holiday ceasefire begins, but compliance is unverified",
-      "summary": "Russia's defence ministry said the first of three 48-hour holiday truces came into force on December 23 at 21:00 UTC, after fresh attacks damaged Ukrainian infrastructure.",
-      "impact": "The pause could provide civilians temporary relief, but it does not establish a lasting peace.",
-      "detail": "Before the deadline, Ukrainian President Volodymyr Zelenskyy said Ukraine was prepared to observe the truce and would respond to violations. Reuters reported there was no immediate confirmation from Kyiv after the start; compliance across the front remains unverified. Further pauses are planned for New Year and Orthodox Christmas.",
+      "headline": "Ukraine Christmas truce mostly holds as European leaders seek longer pause",
+      "summary": "The first of three US-brokered holiday ceasefires appeared largely to hold on December 24, despite reported violations. Kyiv and European leaders called for a continuous truce through January 8.",
+      "impact": "A longer cessation of hostilities could offer civilians more time to recover and repair damaged infrastructure.",
+      "detail": "Russia said it was observing the truce but alleged Ukrainian violations; Ukraine also reported violations. A Ukrainian negotiator said the US had begun monitoring compliance. The Kremlin said no additional ceasefire decisions had been made.",
       "zh": {
         "topic": "乌克兰",
-        "headline": "乌克兰首轮节日停火启动，实际执行仍待核实",
-        "summary": "俄罗斯国防部称，三轮各 48 小时的节日停火中，第一轮于 12 月 23 日 21:00（UTC）生效。此前，新一轮袭击造成乌克兰基础设施受损。",
-        "impact": "停火可能暂时缓解平民面临的困境，但并不意味着实现持久和平。",
-        "detail": "停火前，乌克兰总统泽连斯基表示，乌方准备遵守停火，并将对违规行为作出回应。路透社报道，停火启动后尚未立即得到基辅方面确认；前线实际执行情况仍待核实。元旦与东正教圣诞节还计划实施后续停火。"
+        "headline": "乌克兰圣诞停火总体维持，欧洲领导人呼吁延长停火",
+        "summary": "12 月 24 日，美国斡旋的三轮节日停火中，第一轮看来总体得到遵守，但仍有违规报告。基辅和欧洲领导人呼吁将停火连续延长至 1 月 8 日。",
+        "impact": "更长时间的停火可能让平民有更多时间恢复生活和修复受损基础设施。",
+        "detail": "俄方称其正在遵守停火，但指责乌方违规；乌方也报告了违规行为。一名乌克兰谈判代表称，美国已开始监督停火执行情况。克里姆林宫表示，尚未作出其他停火决定。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/russia-launches-heavy-missile-attack-ukraine-hours-before-christmas-ceasefire-2026-12-23/",
-          "publishedAt": "2026-12-23T09:06:12Z"
+          "url": "https://www.reuters.com/world/europe/us-monitor-christmas-ceasefire-ukraine-kyiv-says-2026-12-24/",
+          "publishedAt": "2026-12-24T07:52:04Z"
         },
         {
-          "name": "Office of the President of Ukraine",
-          "url": "https://www.president.gov.ua/news/sogodni-vvecheri-o-23-j-za-kiyevom-maye-pochatisya-pershij-e-107945",
-          "publishedAt": "2026-12-23T20:45:00+02:00"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/russia-ukraine-war-ceasefire-trump-e3b92129ffc2db9cc4e56f2ef914c482",
+          "publishedAt": "2026-12-24"
         },
         {
-          "name": "Sky News",
-          "url": "https://news.sky.com/story/ukraine-war-latest-ceasefire-putin-moscow-zelenskyy-live-kyiv-12541713?postid=13093483",
-          "publishedAt": "2026-12-23T21:15:23Z"
+          "name": "European Council",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/",
+          "publishedAt": "2026-12-24"
         }
       ],
-      "updatedAt": "2026-12-24T00:00:00Z"
+      "updatedAt": "2026-12-24T14:06:42Z"
     },
     {
-      "id": "south-sudan-famine-risk-december-2026",
-      "topic": "South Sudan",
-      "headline": "South Sudan faces worsening hunger ahead of 2027 lean season",
-      "summary": "The IPC's December 21 assessment projects famine in three areas of Jonglei by late March 2027. WHO reiterated the warning on December 22.",
-      "impact": "Displacement, drought and limits on aid delivery are threatening access to food and medical care.",
-      "detail": "The IPC estimates that 7.3 million people face crisis-level acute food insecurity or worse between December and March; around 8.7 million are projected to face such conditions in April–July. The projections are not confirmations of famine. Humanitarian agencies say assistance must reach affected households before conditions deteriorate.",
+      "id": "us-chip-export-modernization-bill-december-2026",
+      "topic": "US–China trade",
+      "headline": "Trade truce extension lifts markets, but chip tensions persist",
+      "summary": "Global stocks rose in thin Christmas Eve trading after US Treasury Secretary Scott Bessent announced on December 23 that the trade pact with China would be extended through July 10, 2027.",
+      "impact": "Businesses face less immediate tariff uncertainty, but technology and rare-earth supply risks remain.",
+      "detail": "Reuters reported that Beijing was considering broader rare-earth export controls in response to a US chip bill approved by Congress on December 21. The proposed Chinese measures have not been confirmed. US President Donald Trump declined on December 22 to say whether he would sign the bill.",
       "zh": {
-        "topic": "南苏丹",
-        "headline": "南苏丹在 2027 年粮食短缺季到来前面临饥饿危机加剧",
-        "summary": "粮食安全阶段综合分类（IPC）于 12 月 21 日发布评估，预测琼莱州三个地区将在 2027 年 3 月底前面临饥荒。世界卫生组织（WHO）于 12 月 22 日重申这一警告。",
-        "impact": "人口流离失所、干旱和援助通行受限，正威胁民众获得食物与医疗服务的能力。",
-        "detail": "IPC 估计，12 月至次年 3 月，730 万人面临危机级或更严重的急性粮食不安全；预计 2027 年 4 至 7 月约 870 万人将面临此类状况。这些预测不等于确认饥荒已经发生。人道援助机构指出，必须在情况恶化前将援助送达受影响的家庭。"
-      },
-      "sources": [
-        {
-          "name": "World Health Organization",
-          "url": "https://www.who.int/news/item/22-12-2026-ipc-south-sudan-food-insecurity-and-malnutrition--analysis",
-          "publishedAt": "2026-12-22"
-        },
-        {
-          "name": "IPC",
-          "url": "https://www.ipcinfo.org/ipc-country-analysis/details-map/en/c/1165514/",
-          "publishedAt": "2026-12-21"
-        },
-        {
-          "name": "FAO, UNICEF and WFP",
-          "url": "https://www.unicef.org/press-releases/famine-projected-three-areas-south-sudan-un-agencies-call-urgent-action",
-          "publishedAt": "2026-12-21"
-        }
-      ],
-      "updatedAt": "2026-12-24T00:00:00Z"
-    },
-    {
-      "id": "canada-gdp-october-2026",
-      "topic": "Canada economy",
-      "headline": "Canada grew 0.2% in October; November estimate points to contraction",
-      "summary": "Statistics Canada figures released December 23 show monthly GDP rose 0.2% in October, while a preliminary November estimate suggests a 0.1% decline.",
-      "impact": "Uneven growth complicates the economic outlook for Canadian businesses, workers and borrowers.",
-      "detail": "Manufacturing and resource extraction expanded in October, while wholesale and retail activity contracted. A separate Bank of Canada account published December 23 explains its December 9 decision to raise the policy rate to 2.75%: officials saw less need for stimulus and wanted to contain inflation risks. November GDP is preliminary; future rate decisions will depend on incoming data.",
-      "zh": {
-        "topic": "加拿大经济",
-        "headline": "加拿大 10 月经济增长 0.2%，11 月初步估计转为萎缩",
-        "summary": "加拿大统计局 12 月 23 日公布的数据显示，10 月 GDP 环比增长 0.2%，而 11 月初步估计显示可能下降 0.1%。",
-        "impact": "不均衡的经济增长使加拿大企业、劳动者及借款人面临更复杂的前景。",
-        "detail": "10 月制造业及资源开采增长，批发和零售活动则收缩。加拿大央行同日公布的会议纪要解释了 12 月 9 日将政策利率提高至 2.75% 的决定：决策者认为经济刺激的必要性降低，并希望抑制通胀风险。11 月 GDP 仍属初步估计，未来利率决定取决于后续数据。"
+        "topic": "中美贸易",
+        "headline": "贸易休战延期提振市场，芯片争端仍未解决",
+        "summary": "美国财政部长斯科特·贝森特于 12 月 23 日宣布，中美贸易协议将延长至 2027 年 7 月 10 日。受此影响，全球股市在圣诞前夕交投清淡的情况下上涨。",
+        "impact": "企业面临的短期关税不确定性有所缓解，但技术及稀土供应风险仍然存在。",
+        "detail": "据路透社报道，北京正考虑扩大稀土出口限制，以回应美国国会 12 月 21 日通过的芯片法案。尚未确认中国将实施这些拟议措施。美国总统特朗普于 12 月 22 日拒绝透露是否会签署该法案。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/americas/canadas-economy-posts-modest-02-growth-october-matching-expectations-2026-12-23/",
-          "publishedAt": "2026-12-23T13:33:57Z"
+          "url": "https://www.reuters.com/world/china/global-markets-update-1-2026-12-24/",
+          "publishedAt": "2026-12-24T04:35:20Z"
         },
         {
-          "name": "Bank of Canada",
-          "url": "https://www.bankofcanada.ca/2026/12/summary-of-governing-council-deliberations-fixed-announcement-date-of-december-9-2026/",
-          "publishedAt": "2026-12-23T13:30:00-05:00"
+          "name": "Reuters via Investing.com",
+          "url": "https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-5102036",
+          "publishedAt": "2026-12-23"
         }
       ],
-      "updatedAt": "2026-12-24T00:00:00Z"
+      "updatedAt": "2026-12-24T14:06:42Z"
+    },
+    {
+      "id": "japan-growth-investment-plan-december-2026",
+      "topic": "Japan economy",
+      "headline": "Japan outlines ¥38 trillion government investment drive",
+      "summary": "On December 24, Japan presented a five-year government spending estimate of ¥38 trillion (about US$235 billion) from April 2027, as part of a broader public-private growth strategy.",
+      "impact": "The plan could encourage investment in artificial intelligence, semiconductor manufacturing and other strategic industries.",
+      "detail": "Japan expects combined public and private investment of ¥160 trillion over the five fiscal years. A proposed special account would provide more predictable multi-year financing. The figures are plans and estimates, not money already spent or guaranteed private investment.",
+      "zh": {
+        "topic": "日本经济",
+        "headline": "日本提出 38 万亿日元政府投资计划",
+        "summary": "12 月 24 日，日本公布一项自 2027 年 4 月起为期五年的政府支出估算，规模达 38 万亿日元（约 2350 亿美元），属于更广泛的政府与民间共同推动经济增长的战略。",
+        "impact": "该计划可能促进人工智能、半导体制造及其他战略产业的投资。",
+        "detail": "日本预计五个财年内政府与民间投资总额将达 160 万亿日元，并拟设立特别账户，为多年期项目提供更可预测的融资。这些数字是计划和估算，并非已经支出的资金，也不代表民间投资一定到位。"
+      },
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/asia/japan-plans-235-billion-five-year-spending-blitz-power-growth-2026-12-24/",
+          "publishedAt": "2026-12-24"
+        }
+      ],
+      "updatedAt": "2026-12-24T14:06:42Z"
+    },
+    {
+      "id": "singapore-nhg-health-data-breach-december-2026",
+      "topic": "Cybersecurity",
+      "headline": "Singapore health group reports unauthorized access to 1.1 million people's data",
+      "summary": "On December 24, NHG Health and Synapxe disclosed unauthorized access to information relating to approximately 1.1 million people in an administrative system. The incident was detected on December 22.",
+      "impact": "Affected residents face possible identity fraud and phishing risks, even though separate medical and financial records were not accessed.",
+      "detail": "The organizations said the affected information included names, contact details, national identity numbers, age and administrative chronic-disease codes. They disabled the affected account and notified authorities. The cause remains under investigation.",
+      "zh": {
+        "topic": "网络安全",
+        "headline": "新加坡医疗集团披露约 110 万人的数据遭未经授权访问",
+        "summary": "12 月 24 日，新加坡 NHG Health 与 Synapxe 披露，其行政管理系统中涉及约 110 万人的信息遭未经授权访问。事件于 12 月 22 日被发现。",
+        "impact": "受影响居民可能面临身份盗用和钓鱼诈骗风险，但独立存放的医疗及金融记录未被访问。",
+        "detail": "两家机构称，受影响信息包括姓名、联系方式、国民身份证号码、年龄及慢性疾病行政编码。机构已停用受影响账户，并通报有关部门。事件原因仍在调查中。"
+      },
+      "sources": [
+        {
+          "name": "NHG Health and Synapxe",
+          "url": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+          "publishedAt": "2026-12-24"
+        }
+      ],
+      "updatedAt": "2026-12-24T14:06:42Z"
     }
   ]
 }
