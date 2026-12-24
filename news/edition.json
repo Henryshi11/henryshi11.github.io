@@ -1,118 +1,128 @@
 {
   "edition": "evening",
-  "updatedAt": "2026-12-23T00:04:25Z",
+  "updatedAt": "2026-12-24T00:00:00Z",
   "stories": [
     {
       "id": "us-chip-export-modernization-bill-december-2026",
-      "topic": "AI chips",
-      "headline": "Trump has not committed to signing AI chip restrictions",
-      "summary": "On December 22, President Donald Trump said he was reviewing the export-control legislation approved unanimously by Congress, without saying whether he would sign it.",
-      "impact": "Chip suppliers and countries trading with China face uncertainty over future restrictions.",
-      "detail": "The House passed the bill 331–0 on December 21. China, the EU and Japan have criticized the proposed restrictions; Trump also voiced concern about harm to the U.S. chip industry. The bill is not yet law.",
+      "topic": "US–China trade",
+      "headline": "US and China extend trade truce as chip dispute deepens",
+      "summary": "On December 23, US Treasury Secretary Scott Bessent announced that the two countries agreed to extend their trade pact by six months, through July 10, 2027.",
+      "impact": "The extension eases immediate trade uncertainty but does not settle tensions over technology exports and critical minerals.",
+      "detail": "Separately, Reuters reported that Beijing is considering wider rare-earth restrictions in response to the US chip legislation passed by Congress on December 21. No new Chinese restrictions have been confirmed. President Donald Trump has not committed to signing the bill.",
       "zh": {
-        "topic": "AI 芯片",
-        "headline": "特朗普尚未承诺签署 AI 芯片出口管制法案",
-        "summary": "12 月 22 日，美国总统特朗普表示，正在审阅国会一致通过的出口管制法案，但未表明是否签署。",
-        "impact": "芯片供应商及与中国开展贸易的国家，仍面临未来管制措施的不确定性。",
-        "detail": "众议院于 12 月 21 日以 331 比 0 通过法案。中国、欧盟和日本均批评拟议管制；特朗普也表达了对美国芯片产业可能受损的担忧。该法案尚未成为法律。"
+        "topic": "中美贸易",
+        "headline": "中美延长贸易休战，芯片争端仍在加剧",
+        "summary": "12 月 23 日，美国财政部长斯科特·贝森特宣布，两国同意将贸易协议延长六个月，至 2027 年 7 月 10 日。",
+        "impact": "延期缓解了短期贸易不确定性，但并未解决技术出口与关键矿产方面的争端。",
+        "detail": "另据路透社报道，北京正考虑扩大稀土出口限制，以回应美国国会 12 月 21 日通过的芯片管制法案。尚未确认中国出台新的限制措施。美国总统特朗普尚未承诺签署该法案。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill-2026-12-22/",
-          "publishedAt": "2026-12-22T23:33:47Z"
+          "url": "https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/",
+          "publishedAt": "2026-12-23T21:18:28Z"
         },
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/ba1fe950c5155986810fb0067e1c94e3",
-          "publishedAt": "2026-12-22T08:46:38Z"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/",
+          "publishedAt": "2026-12-23T08:40:18Z"
         }
       ],
-      "updatedAt": "2026-12-23T00:04:25Z"
+      "updatedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "id": "ukraine-holiday-ceasefire-december-2026",
+      "topic": "Ukraine",
+      "headline": "First Ukraine holiday ceasefire begins, but compliance is unverified",
+      "summary": "Russia's defence ministry said the first of three 48-hour holiday truces came into force on December 23 at 21:00 UTC, after fresh attacks damaged Ukrainian infrastructure.",
+      "impact": "The pause could provide civilians temporary relief, but it does not establish a lasting peace.",
+      "detail": "Before the deadline, Ukrainian President Volodymyr Zelenskyy said Ukraine was prepared to observe the truce and would respond to violations. Reuters reported there was no immediate confirmation from Kyiv after the start; compliance across the front remains unverified. Further pauses are planned for New Year and Orthodox Christmas.",
+      "zh": {
+        "topic": "乌克兰",
+        "headline": "乌克兰首轮节日停火启动，实际执行仍待核实",
+        "summary": "俄罗斯国防部称，三轮各 48 小时的节日停火中，第一轮于 12 月 23 日 21:00（UTC）生效。此前，新一轮袭击造成乌克兰基础设施受损。",
+        "impact": "停火可能暂时缓解平民面临的困境，但并不意味着实现持久和平。",
+        "detail": "停火前，乌克兰总统泽连斯基表示，乌方准备遵守停火，并将对违规行为作出回应。路透社报道，停火启动后尚未立即得到基辅方面确认；前线实际执行情况仍待核实。元旦与东正教圣诞节还计划实施后续停火。"
+      },
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/europe/russia-launches-heavy-missile-attack-ukraine-hours-before-christmas-ceasefire-2026-12-23/",
+          "publishedAt": "2026-12-23T09:06:12Z"
+        },
+        {
+          "name": "Office of the President of Ukraine",
+          "url": "https://www.president.gov.ua/news/sogodni-vvecheri-o-23-j-za-kiyevom-maye-pochatisya-pershij-e-107945",
+          "publishedAt": "2026-12-23T20:45:00+02:00"
+        },
+        {
+          "name": "Sky News",
+          "url": "https://news.sky.com/story/ukraine-war-latest-ceasefire-putin-moscow-zelenskyy-live-kyiv-12541713?postid=13093483",
+          "publishedAt": "2026-12-23T21:15:23Z"
+        }
+      ],
+      "updatedAt": "2026-12-24T00:00:00Z"
     },
     {
       "id": "south-sudan-famine-risk-december-2026",
       "topic": "South Sudan",
-      "headline": "UN agencies urge action on South Sudan famine projections",
-      "summary": "An IPC assessment released December 21 projects famine in Nyirol, Uror and Akobo West in Jonglei state by the end of March 2027.",
-      "impact": "Conflict, displacement and restricted humanitarian access are making emergency food assistance more urgent.",
-      "detail": "About 7.3 million people nationwide are projected to face crisis-level hunger or worse between December and March. Famine is projected in the three areas; it has not been confirmed there.",
+      "headline": "South Sudan faces worsening hunger ahead of 2027 lean season",
+      "summary": "The IPC's December 21 assessment projects famine in three areas of Jonglei by late March 2027. WHO reiterated the warning on December 22.",
+      "impact": "Displacement, drought and limits on aid delivery are threatening access to food and medical care.",
+      "detail": "The IPC estimates that 7.3 million people face crisis-level acute food insecurity or worse between December and March; around 8.7 million are projected to face such conditions in April–July. The projections are not confirmations of famine. Humanitarian agencies say assistance must reach affected households before conditions deteriorate.",
       "zh": {
         "topic": "南苏丹",
-        "headline": "联合国机构呼吁紧急应对南苏丹饥荒风险",
-        "summary": "12 月 21 日公布的粮食安全阶段综合分类（IPC）评估预测，琼莱州的尼罗尔、乌罗尔和阿科博西部可能在 2027 年 3 月底前发生饥荒。",
-        "impact": "冲突、人口流离失所和人道援助通行受限，使紧急粮食援助需求更加迫切。",
-        "detail": "预测显示，12 月至次年 3 月，全国约 730 万人将面临危机级或更严重的粮食短缺。这三个地区的饥荒属于预测，并非已确认发生。"
+        "headline": "南苏丹在 2027 年粮食短缺季到来前面临饥饿危机加剧",
+        "summary": "粮食安全阶段综合分类（IPC）于 12 月 21 日发布评估，预测琼莱州三个地区将在 2027 年 3 月底前面临饥荒。世界卫生组织（WHO）于 12 月 22 日重申这一警告。",
+        "impact": "人口流离失所、干旱和援助通行受限，正威胁民众获得食物与医疗服务的能力。",
+        "detail": "IPC 估计，12 月至次年 3 月，730 万人面临危机级或更严重的急性粮食不安全；预计 2027 年 4 至 7 月约 870 万人将面临此类状况。这些预测不等于确认饥荒已经发生。人道援助机构指出，必须在情况恶化前将援助送达受影响的家庭。"
       },
       "sources": [
         {
+          "name": "World Health Organization",
+          "url": "https://www.who.int/news/item/22-12-2026-ipc-south-sudan-food-insecurity-and-malnutrition--analysis",
+          "publishedAt": "2026-12-22"
+        },
+        {
           "name": "IPC",
-          "url": "https://www.ipcinfo.org/ipc-country-analysis/details-map/fi/c/1165514/?iso3=SSD",
+          "url": "https://www.ipcinfo.org/ipc-country-analysis/details-map/en/c/1165514/",
           "publishedAt": "2026-12-21"
         },
         {
           "name": "FAO, UNICEF and WFP",
-          "url": "https://www.wfp.org/news/famine-projected-three-areas-south-sudan-un-agencies-call-urgent-action",
+          "url": "https://www.unicef.org/press-releases/famine-projected-three-areas-south-sudan-un-agencies-call-urgent-action",
           "publishedAt": "2026-12-21"
         }
       ],
-      "updatedAt": "2026-12-23T00:04:25Z"
+      "updatedAt": "2026-12-24T00:00:00Z"
     },
     {
-      "id": "eu-ukraine-support-loan-december-2026",
-      "topic": "Ukraine",
-      "headline": "Ukraine secures IMF funding after nearly €10 billion EU payment",
-      "summary": "On December 22, the IMF approved about US$1.6 billion in financing for Ukraine, following a nearly €10 billion EU loan payment announced earlier that day.",
-      "impact": "The funding supports Ukraine’s finances as wartime damage disrupts economic activity.",
-      "detail": "The IMF approval follows two program reviews and brings its total disbursements under the program to about US$3.9 billion. The IMF forecasts economic contraction of 0.8% in 2026 and 1% in 2027.",
+      "id": "canada-gdp-october-2026",
+      "topic": "Canada economy",
+      "headline": "Canada grew 0.2% in October; November estimate points to contraction",
+      "summary": "Statistics Canada figures released December 23 show monthly GDP rose 0.2% in October, while a preliminary November estimate suggests a 0.1% decline.",
+      "impact": "Uneven growth complicates the economic outlook for Canadian businesses, workers and borrowers.",
+      "detail": "Manufacturing and resource extraction expanded in October, while wholesale and retail activity contracted. A separate Bank of Canada account published December 23 explains its December 9 decision to raise the policy rate to 2.75%: officials saw less need for stimulus and wanted to contain inflation risks. November GDP is preliminary; future rate decisions will depend on incoming data.",
       "zh": {
-        "topic": "乌克兰",
-        "headline": "乌克兰获近百亿欧元欧盟援助后，再获 IMF 资金批准",
-        "summary": "12 月 22 日，国际货币基金组织（IMF）批准向乌克兰提供约 16 亿美元融资；同日早些时候，欧盟已宣布拨付近 100 亿欧元贷款。",
-        "impact": "战时破坏扰乱经济活动，这些资金有助于维持乌克兰的财政稳定。",
-        "detail": "IMF 完成两次项目审查后批准资金，使该项目累计拨款达到约 39 亿美元。IMF 预测乌克兰经济在 2026 年萎缩 0.8%，2027 年再萎缩 1%。"
-      },
-      "sources": [
-        {
-          "name": "Government of Ukraine",
-          "url": "https://www.kmu.gov.ua/en/news/ukraina-otrymaie-maizhe-16-mlrd-za-rezultatamy-druhoho-ta-tretoho-perehliadiv-prohramy-eff-z-mvf-premier-ministr",
-          "publishedAt": "2026-12-22T21:07:00+02:00"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/imf-approves-16-billion-ukraine-russian-attacks-strain-economy-2026-12-22/",
-          "publishedAt": "2026-12-22"
-        },
-        {
-          "name": "Government of Ukraine",
-          "url": "https://www.kmu.gov.ua/en/news/serhii-koretskyi-ukraina-otrymala-shche-985-mlrd-ievro-vid-ies-v-mezhakh-finansovoho-instrumentu-ukraine-support-loan",
-          "publishedAt": "2026-12-22T13:14:00+02:00"
-        }
-      ],
-      "updatedAt": "2026-12-23T00:04:25Z"
-    },
-    {
-      "id": "canada-trade-diversification-december-2026",
-      "topic": "Canada trade",
-      "headline": "Canada finds new commodity buyers, but manufacturers struggle",
-      "summary": "Reuters’ analysis of Statistics Canada figures found that tariff-hit exports recovered only about one fifth of lost U.S. sales through other markets in the first ten months of 2026, compared with 2024.",
-      "impact": "Manufacturers such as steel and vehicle producers remain vulnerable to U.S. trade barriers despite diversification efforts.",
-      "detail": "The U.S. share of Canadian goods exports by value fell from 76.5% to roughly 69% over the same comparison period. Gold, oil and canola accounted for much of the increase in exports elsewhere.",
-      "zh": {
-        "topic": "加拿大贸易",
-        "headline": "加拿大大宗商品出口拓展新市场，制造业仍承压",
-        "summary": "路透社分析加拿大统计局数据发现，与 2024 年同期相比，2026 年前十个月，受关税冲击的出口商品在其他市场新增的销售额，仅弥补了约五分之一的对美销售损失。",
-        "impact": "尽管加拿大努力开拓多元市场，钢铁和汽车等制造业仍易受美国贸易壁垒影响。",
-        "detail": "同期，加拿大商品出口额中美国市场的占比从 76.5% 降至约 69%。黄金、石油和油菜籽贡献了其他市场出口增长的很大一部分。"
+        "topic": "加拿大经济",
+        "headline": "加拿大 10 月经济增长 0.2%，11 月初步估计转为萎缩",
+        "summary": "加拿大统计局 12 月 23 日公布的数据显示，10 月 GDP 环比增长 0.2%，而 11 月初步估计显示可能下降 0.1%。",
+        "impact": "不均衡的经济增长使加拿大企业、劳动者及借款人面临更复杂的前景。",
+        "detail": "10 月制造业及资源开采增长，批发和零售活动则收缩。加拿大央行同日公布的会议纪要解释了 12 月 9 日将政策利率提高至 2.75% 的决定：决策者认为经济刺激的必要性降低，并希望抑制通胀风险。11 月 GDP 仍属初步估计，未来利率决定取决于后续数据。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/markets/us/canada-diversifies-trade-tariff-free-sectors-while-manufacturers-struggle-2026-12-22/",
-          "publishedAt": "2026-12-22"
+          "url": "https://www.reuters.com/world/americas/canadas-economy-posts-modest-02-growth-october-matching-expectations-2026-12-23/",
+          "publishedAt": "2026-12-23T13:33:57Z"
+        },
+        {
+          "name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/2026/12/summary-of-governing-council-deliberations-fixed-announcement-date-of-december-9-2026/",
+          "publishedAt": "2026-12-23T13:30:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-23T00:04:25Z"
+      "updatedAt": "2026-12-24T00:00:00Z"
     }
   ]
 }
