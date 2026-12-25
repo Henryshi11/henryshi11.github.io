@@ -1,83 +1,78 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-25T00:05:28Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-25T14:06:29Z",
   "stories": [
     {
       "id": "us-chip-export-modernization-bill-december-2026",
       "topic": "US–China trade",
-      "headline": "Trump says he will sign chip export bill despite extended trade truce",
-      "summary": "On December 24, US President Donald Trump confirmed his intention to sign the new semiconductor export legislation. China warned that it would respond if the measure became law.",
-      "impact": "Chipmakers and their customers face renewed supply uncertainty despite the six-month extension of the tariff truce.",
-      "detail": "The bill passed both chambers of Congress unanimously. It would expand congressional oversight of advanced chip exports, require tracking to combat diversion and tighten controls on semiconductor equipment exports by US allies. Trump has announced his intention, not an accomplished signature. Reuters reported on December 23 that China was weighing new rare-earth restrictions; those measures remain unconfirmed.",
+      "headline": "China renews retaliation warning over pending US chip export bill",
+      "summary": "China's commerce ministry reiterated on December 25 that it would respond if the US chip export bill became law. President Donald Trump said on December 24 that he intended to sign it; a completed signature has not been confirmed.",
+      "impact": "Semiconductor suppliers and their customers face continued uncertainty even after the two countries extended their tariff truce by six months.",
+      "detail": "The measure passed both chambers of Congress without opposition. It would expand congressional oversight of advanced chip exports, require chip tracking and push US allies to restrict more equipment exports to China. The tariff truce does not cover export controls, a US official told Reuters. Possible Chinese rare-earth restrictions reported earlier remain unconfirmed.",
       "zh": {
         "topic": "中美贸易",
-        "headline": "特朗普称将签署芯片出口法案，尽管贸易休战已延长",
-        "summary": "12 月 24 日，美国总统特朗普确认打算签署新的半导体出口法案。中国警告，如果法案生效，将采取反制措施。",
-        "impact": "尽管关税休战延长了六个月，芯片制造商及其客户仍面临新的供应不确定性。",
-        "detail": "该法案在美国国会两院一致通过。它将扩大国会对先进芯片出口的监督权，要求追踪芯片以防止违规转运，并收紧美国盟友对半导体设备的出口管制。特朗普宣布的是签署意向，并不代表已完成签署。路透社 12 月 23 日报道称，中国正在考虑新的稀土出口限制；这些措施尚未得到确认。"
+        "headline": "中国再度警告将反制美国待签署的芯片出口法案",
+        "summary": "12 月 25 日，中国商务部重申，如果美国芯片出口法案生效，将采取反制措施。美国总统特朗普于 12 月 24 日表示打算签署该法案；目前尚未确认已正式签署。",
+        "impact": "尽管中美关税休战延长了六个月，半导体供应商及其客户仍面临不确定性。",
+        "detail": "该法案在美国国会两院一致通过。法案将扩大国会对先进芯片出口的监督权，要求追踪芯片，并推动美国盟友进一步限制对华半导体设备出口。一名美国官员告诉路透社，关税休战不涵盖出口管制。此前报道的中国可能收紧稀土出口限制的消息仍未得到确认。"
       },
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
-          "publishedAt": "2026-12-24T17:56:42Z"
+          "name": "Reuters via MarketScreener",
+          "url": "https://www.marketscreener.com/news/trump-to-sign-china-ai-chip-crackdown-bill-despite-retaliation-threat-ce7959dbdb8dff23",
+          "publishedAt": "2026-12-24T13:30:00-05:00"
         },
         {
-          "name": "Chinese Ministry of Foreign Affairs",
-          "url": "https://www.mfa.gov.cn/eng./xw/fyrbt/lxjzh/202612/t20261224_12085881.html",
-          "publishedAt": "2026-12-24"
+          "name": "Chinese Ministry of Commerce",
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1a7ced8e0f584776bf1a671403cd6df6.html",
+          "publishedAt": "2026-12-22T13:10:00+08:00"
         }
       ],
-      "updatedAt": "2026-12-25T00:05:28Z"
+      "updatedAt": "2026-12-25T14:06:29Z"
     },
     {
       "id": "ukraine-holiday-ceasefire-december-2026",
       "topic": "Ukraine",
-      "headline": "Christmas truce reduces major fighting, but Russia resists extension",
-      "summary": "On December 24, the first US-brokered holiday ceasefire reduced large-scale fighting, but both sides reported breaches. European leaders and Kyiv sought a continuous pause through January 8; Moscow said it had received no proposal beyond the three agreed two-day pauses.",
-      "impact": "An extended truce could ease winter hardship for Ukrainian civilians, though further agreement is uncertain.",
-      "detail": "The European leaders' joint statement called for monitoring and verification. Kyiv's power provider reported restoring electricity to 350,000 residents, but city authorities said about 2,100 apartment buildings still lacked heat.",
+      "headline": "Russia and Ukraine trade accusations of Christmas truce violations",
+      "summary": "On December 25, Moscow and Kyiv each alleged that the other had breached the first of three holiday ceasefires. The Kremlin maintained that it was observing the agreement; Reuters could not independently confirm reports of violence from regional officials.",
+      "impact": "A fragile truce offers civilians a chance for relief, but continued mutual accusations make longer-term peace uncertain.",
+      "detail": "On December 24, Ukraine's president and European leaders called for a continuous ceasefire through January 8, with arrangements to monitor compliance. The parties have agreed to separate holiday pauses, not a continuous two-week ceasefire.",
       "zh": {
         "topic": "乌克兰",
-        "headline": "圣诞停火减少大规模交战，俄方对延长期限持保留态度",
-        "summary": "12 月 24 日，美国斡旋的首轮节日停火减少了大规模交战，但双方均报告违规。欧洲领导人与基辅呼吁连续停火至 1 月 8 日；俄方称未收到超出已商定的三轮各两天停火的提议。",
-        "impact": "延长停火可能减轻乌克兰平民的冬季生活困境，但能否达成进一步协议仍不确定。",
-        "detail": "欧洲领导人在联合声明中呼吁监督和核实停火执行情况。基辅供电企业称已恢复 35 万居民的电力供应，但市政府称约 2100 栋公寓楼仍未恢复供暖。"
+        "headline": "俄乌互相指责对方违反圣诞停火协议",
+        "summary": "12 月 25 日，莫斯科和基辅均指责对方违反了三轮节日停火协议中的首轮停火。克里姆林宫坚称俄方正在遵守协议；路透社未能独立证实地方官员报告的暴力事件。",
+        "impact": "脆弱的停火为平民提供了喘息机会，但双方持续相互指责，长久和平仍存在不确定性。",
+        "detail": "12 月 24 日，乌克兰总统和欧洲领导人呼吁连续停火至 1 月 8 日，并建立监督遵守协议的机制。目前双方商定的是分阶段的节日停火，而非连续两周的停火。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/us-monitor-christmas-ceasefire-ukraine-kyiv-says-2026-12-24/",
-          "publishedAt": "2026-12-24T07:52:04Z"
+          "url": "https://www.reuters.com/world/europe/several-people-injured-strikes-ukraines-zaporizhzhia-authorities-say-2026-12-25/",
+          "publishedAt": "2026-12-25T08:50:36Z"
         },
         {
-          "name": "UK Government — joint statement",
-          "url": "https://www.gov.uk/government/news/joint-statement-on-the-holiday-ceasefires-in-ukraine-24-december-2026",
-          "publishedAt": "2026-12-24"
+          "name": "President of Ukraine",
+          "url": "https://www.president.gov.ua/en/news/kozhnu-godinu-tishi-u-vijni-mi-vikoristayemo-dlya-zahistu-zh-107953",
+          "publishedAt": "2026-12-24T13:19:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-25T00:05:28Z"
+      "updatedAt": "2026-12-25T14:06:29Z"
     },
     {
       "id": "kinshasa-floods-december-2026",
       "topic": "Humanitarian crisis",
-      "headline": "Kinshasa floods kill at least 115, authorities report",
-      "summary": "On December 24, authorities in the Democratic Republic of the Congo reported at least 115 deaths from heavy rains and floods in Kinshasa since the beginning of the week. Thousands of households were affected.",
-      "impact": "Damaged clinics, roads and sanitation systems complicate emergency relief and increase disease risks.",
-      "detail": "The city's governor gave a provisional cumulative toll of 115. A health ministry report reviewed by Reuters and AP described flooding affecting at least 5,600 households; authorities called for emergency shelter, road and healthcare repairs, and safe-water measures to prevent cholera.",
+      "headline": "Kinshasa flood death toll reaches 115 as heavy rains remain a threat",
+      "summary": "On December 24, Kinshasa's governor reported a provisional toll of 115 deaths following this week's flooding. A provincial health report reviewed by AP says at least 5,600 households have been affected.",
+      "impact": "Damaged roads and homes complicate emergency relief, and further rainfall could worsen the situation for displaced families.",
+      "detail": "The governor attributed harm to overflowing rivers, landslides and collapsed walls. AP reported that the national weather agency expects heavy rain to continue at least until February. The government announced that flags would be flown at half-staff.",
       "zh": {
         "topic": "人道危机",
-        "headline": "刚果（金）首都金沙萨洪灾已造成至少 115 人死亡",
-        "summary": "12 月 24 日，刚果民主共和国当局报告，本周初以来金沙萨遭遇强降雨及洪灾，已造成至少 115 人死亡，数千户家庭受灾。",
-        "impact": "医疗机构、道路和卫生设施受损，使紧急救援更加困难，并增加疾病传播风险。",
-        "detail": "金沙萨省长公布的初步累计死亡人数为 115 人。路透社和美联社查阅的卫生部门报告显示，洪灾波及 至少 5600 户家庭；当局呼吁提供紧急避难场所、修复道路和医疗设施，并保障安全用水以预防霍乱。"
+        "headline": "金沙萨洪灾初步死亡人数达 115 人，强降雨威胁仍在",
+        "summary": "12 月 24 日，金沙萨省长公布本周洪灾的初步死亡人数为 115 人。美联社查阅的省级卫生部门报告显示，至少 5600 户家庭受灾。",
+        "impact": "道路和房屋受损使紧急救援更加困难，后续降雨可能加剧流离失所家庭的困境。",
+        "detail": "省长指出，河流泛滥、山体滑坡和墙体倒塌造成了损害。美联社报道称，国家气象机构预计强降雨将至少持续至 2 月。政府宣布将降半旗致哀。"
       },
       "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/africa/floods-kill-115-congos-capital-this-week-health-ministry-report-shows-2026-12-24/",
-          "publishedAt": "2026-12-24T17:29:13Z"
-        },
         {
           "name": "Agence Congolaise de Presse — governor's statement",
           "url": "https://acp.cd/urbain/kinshasa-115-morts-et-15-disparus-enregistres-apres-les-pluies-diluviennes-gouverneur/",
@@ -85,39 +80,39 @@
         },
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/congo-flooding-kinshasa-91d8e043e8760a68902b659ddaf03b6e",
+          "url": "https://apnews.com/article/91d8e043e8760a68902b659ddaf03b6e",
           "publishedAt": "2026-12-24T18:26:01Z"
         }
       ],
-      "updatedAt": "2026-12-25T00:05:28Z"
+      "updatedAt": "2026-12-25T14:06:29Z"
     },
     {
-      "id": "china-mers-who-december-2026",
-      "topic": "Public health",
-      "headline": "WHO reviews unexplained MERS cases in Xinjiang",
-      "summary": "On December 24, WHO published its expert assessment following China's December 18 notification of three confirmed MERS cases in Urumqi. Investigators have not established a link between the patients or identified the source of infection.",
-      "impact": "The findings warrant further surveillance, but they do not establish sustained human-to-human transmission.",
-      "detail": "WHO's December 20 report said no secondary infections had yet been detected among contacts who completed follow-up. Its advisory group supports continued investigation and regional animal and human surveillance. The global risk was last assessed as moderate, and WHO will review it as new evidence emerges.",
+      "id": "south-korea-customs-data-breach-december-2026",
+      "topic": "Cybersecurity",
+      "headline": "South Korea probes possible exposure of 860,000 travellers' records",
+      "summary": "South Korea's customs agency said on December 25 that around 860,000 people may have had data exposed in a breach of its online traveller declaration service. It suspects AI was involved but has not explained the basis for that suspicion.",
+      "impact": "Affected travellers could face privacy and impersonation risks, while authorities investigate the extent of the disclosure.",
+      "detail": "The data may include names, birth dates, partial passport numbers and declaration information. Yonhap reported that the agency had sent notices to potentially affected people and planned a joint security review with national authorities. The full scope and cause remain under investigation.",
       "zh": {
-        "topic": "公共卫生",
-        "headline": "世卫组织评估新疆感染来源不明的中东呼吸综合征病例",
-        "summary": "12 月 24 日，世卫组织公布专家评估；中国此前于 12 月 18 日通报乌鲁木齐三例确诊中东呼吸综合征（MERS）病例。调查人员尚未发现病例间的关联，也未确认感染来源。",
-        "impact": "相关情况值得进一步监测，但不能据此认定已发生持续的人际传播。",
-        "detail": "世卫组织 12 月 20 日的报告指出，在已完成随访的接触者中尚未发现二代感染。其专家组支持继续调查，并加强区域内动物与人群的监测。世卫组织上次评估的全球风险等级为中等，将依据新证据更新评估。"
+        "topic": "网络安全",
+        "headline": "韩国调查约 86 万名旅客资料可能泄露事件",
+        "summary": "12 月 25 日，韩国关税厅表示，其线上旅客申报服务遭遇网络入侵，约 86 万人的资料可能泄露。关税厅怀疑事件涉及人工智能，但尚未说明这一判断的依据。",
+        "impact": "可能受影响的旅客面临隐私及身份冒用风险，当局仍在调查资料泄露的范围。",
+        "detail": "可能泄露的资料包括姓名、出生日期、部分护照号码及申报信息。韩联社报道称，关税厅已向疑似受影响人员发送通知，并计划与国家有关机构联合开展安全检查。此次事件的完整影响范围和原因仍在调查中。"
       },
       "sources": [
         {
-          "name": "WHO — expert statement",
-          "url": "https://www.who.int/hongkongchina/news/detail-global/24-12-2026-statement-of-the-who-technical-advisory-group-on-virus-evolution-(tag-ve)-on-mers-coronavirus",
-          "publishedAt": "2026-12-24"
+          "name": "Yonhap News Agency",
+          "url": "https://www.yna.co.kr/amp/view/AKR20261225038052002",
+          "publishedAt": "2026-12-25T15:24:00+09:00"
         },
         {
-          "name": "WHO — outbreak report",
-          "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
-          "publishedAt": "2026-12-20"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/",
+          "publishedAt": "2026-12-25"
         }
       ],
-      "updatedAt": "2026-12-25T00:05:28Z"
+      "updatedAt": "2026-12-25T14:06:29Z"
     }
   ]
 }
