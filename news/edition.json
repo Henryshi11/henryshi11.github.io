@@ -1,20 +1,48 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-24T14:06:42Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-25T00:05:28Z",
   "stories": [
+    {
+      "id": "us-chip-export-modernization-bill-december-2026",
+      "topic": "US–China trade",
+      "headline": "Trump says he will sign chip export bill despite extended trade truce",
+      "summary": "On December 24, US President Donald Trump confirmed his intention to sign the new semiconductor export legislation. China warned that it would respond if the measure became law.",
+      "impact": "Chipmakers and their customers face renewed supply uncertainty despite the six-month extension of the tariff truce.",
+      "detail": "The bill passed both chambers of Congress unanimously. It would expand congressional oversight of advanced chip exports, require tracking to combat diversion and tighten controls on semiconductor equipment exports by US allies. Trump has announced his intention, not an accomplished signature. Reuters reported on December 23 that China was weighing new rare-earth restrictions; those measures remain unconfirmed.",
+      "zh": {
+        "topic": "中美贸易",
+        "headline": "特朗普称将签署芯片出口法案，尽管贸易休战已延长",
+        "summary": "12 月 24 日，美国总统特朗普确认打算签署新的半导体出口法案。中国警告，如果法案生效，将采取反制措施。",
+        "impact": "尽管关税休战延长了六个月，芯片制造商及其客户仍面临新的供应不确定性。",
+        "detail": "该法案在美国国会两院一致通过。它将扩大国会对先进芯片出口的监督权，要求追踪芯片以防止违规转运，并收紧美国盟友对半导体设备的出口管制。特朗普宣布的是签署意向，并不代表已完成签署。路透社 12 月 23 日报道称，中国正在考虑新的稀土出口限制；这些措施尚未得到确认。"
+      },
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+          "publishedAt": "2026-12-24T17:56:42Z"
+        },
+        {
+          "name": "Chinese Ministry of Foreign Affairs",
+          "url": "https://www.mfa.gov.cn/eng./xw/fyrbt/lxjzh/202612/t20261224_12085881.html",
+          "publishedAt": "2026-12-24"
+        }
+      ],
+      "updatedAt": "2026-12-25T00:05:28Z"
+    },
     {
       "id": "ukraine-holiday-ceasefire-december-2026",
       "topic": "Ukraine",
-      "headline": "Ukraine Christmas truce mostly holds as European leaders seek longer pause",
-      "summary": "The first of three US-brokered holiday ceasefires appeared largely to hold on December 24, despite reported violations. Kyiv and European leaders called for a continuous truce through January 8.",
-      "impact": "A longer cessation of hostilities could offer civilians more time to recover and repair damaged infrastructure.",
-      "detail": "Russia said it was observing the truce but alleged Ukrainian violations; Ukraine also reported violations. A Ukrainian negotiator said the US had begun monitoring compliance. The Kremlin said no additional ceasefire decisions had been made.",
+      "headline": "Christmas truce reduces major fighting, but Russia resists extension",
+      "summary": "On December 24, the first US-brokered holiday ceasefire reduced large-scale fighting, but both sides reported breaches. European leaders and Kyiv sought a continuous pause through January 8; Moscow said it had received no proposal beyond the three agreed two-day pauses.",
+      "impact": "An extended truce could ease winter hardship for Ukrainian civilians, though further agreement is uncertain.",
+      "detail": "The European leaders' joint statement called for monitoring and verification. Kyiv's power provider reported restoring electricity to 350,000 residents, but city authorities said about 2,100 apartment buildings still lacked heat.",
       "zh": {
         "topic": "乌克兰",
-        "headline": "乌克兰圣诞停火总体维持，欧洲领导人呼吁延长停火",
-        "summary": "12 月 24 日，美国斡旋的三轮节日停火中，第一轮看来总体得到遵守，但仍有违规报告。基辅和欧洲领导人呼吁将停火连续延长至 1 月 8 日。",
-        "impact": "更长时间的停火可能让平民有更多时间恢复生活和修复受损基础设施。",
-        "detail": "俄方称其正在遵守停火，但指责乌方违规；乌方也报告了违规行为。一名乌克兰谈判代表称，美国已开始监督停火执行情况。克里姆林宫表示，尚未作出其他停火决定。"
+        "headline": "圣诞停火减少大规模交战，俄方对延长期限持保留态度",
+        "summary": "12 月 24 日，美国斡旋的首轮节日停火减少了大规模交战，但双方均报告违规。欧洲领导人与基辅呼吁连续停火至 1 月 8 日；俄方称未收到超出已商定的三轮各两天停火的提议。",
+        "impact": "延长停火可能减轻乌克兰平民的冬季生活困境，但能否达成进一步协议仍不确定。",
+        "detail": "欧洲领导人在联合声明中呼吁监督和核实停火执行情况。基辅供电企业称已恢复 35 万居民的电力供应，但市政府称约 2100 栋公寓楼仍未恢复供暖。"
       },
       "sources": [
         {
@@ -23,91 +51,73 @@
           "publishedAt": "2026-12-24T07:52:04Z"
         },
         {
+          "name": "UK Government — joint statement",
+          "url": "https://www.gov.uk/government/news/joint-statement-on-the-holiday-ceasefires-in-ukraine-24-december-2026",
+          "publishedAt": "2026-12-24"
+        }
+      ],
+      "updatedAt": "2026-12-25T00:05:28Z"
+    },
+    {
+      "id": "kinshasa-floods-december-2026",
+      "topic": "Humanitarian crisis",
+      "headline": "Kinshasa floods kill at least 115, authorities report",
+      "summary": "On December 24, authorities in the Democratic Republic of the Congo reported at least 115 deaths from heavy rains and floods in Kinshasa since the beginning of the week. Thousands of households were affected.",
+      "impact": "Damaged clinics, roads and sanitation systems complicate emergency relief and increase disease risks.",
+      "detail": "The city's governor gave a provisional cumulative toll of 115. A health ministry report reviewed by Reuters and AP described flooding affecting at least 5,600 households; authorities called for emergency shelter, road and healthcare repairs, and safe-water measures to prevent cholera.",
+      "zh": {
+        "topic": "人道危机",
+        "headline": "刚果（金）首都金沙萨洪灾已造成至少 115 人死亡",
+        "summary": "12 月 24 日，刚果民主共和国当局报告，本周初以来金沙萨遭遇强降雨及洪灾，已造成至少 115 人死亡，数千户家庭受灾。",
+        "impact": "医疗机构、道路和卫生设施受损，使紧急救援更加困难，并增加疾病传播风险。",
+        "detail": "金沙萨省长公布的初步累计死亡人数为 115 人。路透社和美联社查阅的卫生部门报告显示，洪灾波及 至少 5600 户家庭；当局呼吁提供紧急避难场所、修复道路和医疗设施，并保障安全用水以预防霍乱。"
+      },
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/africa/floods-kill-115-congos-capital-this-week-health-ministry-report-shows-2026-12-24/",
+          "publishedAt": "2026-12-24T17:29:13Z"
+        },
+        {
+          "name": "Agence Congolaise de Presse — governor's statement",
+          "url": "https://acp.cd/urbain/kinshasa-115-morts-et-15-disparus-enregistres-apres-les-pluies-diluviennes-gouverneur/",
+          "publishedAt": "2026-12-24"
+        },
+        {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/russia-ukraine-war-ceasefire-trump-e3b92129ffc2db9cc4e56f2ef914c482",
+          "url": "https://apnews.com/article/congo-flooding-kinshasa-91d8e043e8760a68902b659ddaf03b6e",
+          "publishedAt": "2026-12-24T18:26:01Z"
+        }
+      ],
+      "updatedAt": "2026-12-25T00:05:28Z"
+    },
+    {
+      "id": "china-mers-who-december-2026",
+      "topic": "Public health",
+      "headline": "WHO reviews unexplained MERS cases in Xinjiang",
+      "summary": "On December 24, WHO published its expert assessment following China's December 18 notification of three confirmed MERS cases in Urumqi. Investigators have not established a link between the patients or identified the source of infection.",
+      "impact": "The findings warrant further surveillance, but they do not establish sustained human-to-human transmission.",
+      "detail": "WHO's December 20 report said no secondary infections had yet been detected among contacts who completed follow-up. Its advisory group supports continued investigation and regional animal and human surveillance. The global risk was last assessed as moderate, and WHO will review it as new evidence emerges.",
+      "zh": {
+        "topic": "公共卫生",
+        "headline": "世卫组织评估新疆感染来源不明的中东呼吸综合征病例",
+        "summary": "12 月 24 日，世卫组织公布专家评估；中国此前于 12 月 18 日通报乌鲁木齐三例确诊中东呼吸综合征（MERS）病例。调查人员尚未发现病例间的关联，也未确认感染来源。",
+        "impact": "相关情况值得进一步监测，但不能据此认定已发生持续的人际传播。",
+        "detail": "世卫组织 12 月 20 日的报告指出，在已完成随访的接触者中尚未发现二代感染。其专家组支持继续调查，并加强区域内动物与人群的监测。世卫组织上次评估的全球风险等级为中等，将依据新证据更新评估。"
+      },
+      "sources": [
+        {
+          "name": "WHO — expert statement",
+          "url": "https://www.who.int/hongkongchina/news/detail-global/24-12-2026-statement-of-the-who-technical-advisory-group-on-virus-evolution-(tag-ve)-on-mers-coronavirus",
           "publishedAt": "2026-12-24"
         },
         {
-          "name": "European Council",
-          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/",
-          "publishedAt": "2026-12-24"
+          "name": "WHO — outbreak report",
+          "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+          "publishedAt": "2026-12-20"
         }
       ],
-      "updatedAt": "2026-12-24T14:06:42Z"
-    },
-    {
-      "id": "us-chip-export-modernization-bill-december-2026",
-      "topic": "US–China trade",
-      "headline": "Trade truce extension lifts markets, but chip tensions persist",
-      "summary": "Global stocks rose in thin Christmas Eve trading after US Treasury Secretary Scott Bessent announced on December 23 that the trade pact with China would be extended through July 10, 2027.",
-      "impact": "Businesses face less immediate tariff uncertainty, but technology and rare-earth supply risks remain.",
-      "detail": "Reuters reported that Beijing was considering broader rare-earth export controls in response to a US chip bill approved by Congress on December 21. The proposed Chinese measures have not been confirmed. US President Donald Trump declined on December 22 to say whether he would sign the bill.",
-      "zh": {
-        "topic": "中美贸易",
-        "headline": "贸易休战延期提振市场，芯片争端仍未解决",
-        "summary": "美国财政部长斯科特·贝森特于 12 月 23 日宣布，中美贸易协议将延长至 2027 年 7 月 10 日。受此影响，全球股市在圣诞前夕交投清淡的情况下上涨。",
-        "impact": "企业面临的短期关税不确定性有所缓解，但技术及稀土供应风险仍然存在。",
-        "detail": "据路透社报道，北京正考虑扩大稀土出口限制，以回应美国国会 12 月 21 日通过的芯片法案。尚未确认中国将实施这些拟议措施。美国总统特朗普于 12 月 22 日拒绝透露是否会签署该法案。"
-      },
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/china/global-markets-update-1-2026-12-24/",
-          "publishedAt": "2026-12-24T04:35:20Z"
-        },
-        {
-          "name": "Reuters via Investing.com",
-          "url": "https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-5102036",
-          "publishedAt": "2026-12-23"
-        }
-      ],
-      "updatedAt": "2026-12-24T14:06:42Z"
-    },
-    {
-      "id": "japan-growth-investment-plan-december-2026",
-      "topic": "Japan economy",
-      "headline": "Japan outlines ¥38 trillion government investment drive",
-      "summary": "On December 24, Japan presented a five-year government spending estimate of ¥38 trillion (about US$235 billion) from April 2027, as part of a broader public-private growth strategy.",
-      "impact": "The plan could encourage investment in artificial intelligence, semiconductor manufacturing and other strategic industries.",
-      "detail": "Japan expects combined public and private investment of ¥160 trillion over the five fiscal years. A proposed special account would provide more predictable multi-year financing. The figures are plans and estimates, not money already spent or guaranteed private investment.",
-      "zh": {
-        "topic": "日本经济",
-        "headline": "日本提出 38 万亿日元政府投资计划",
-        "summary": "12 月 24 日，日本公布一项自 2027 年 4 月起为期五年的政府支出估算，规模达 38 万亿日元（约 2350 亿美元），属于更广泛的政府与民间共同推动经济增长的战略。",
-        "impact": "该计划可能促进人工智能、半导体制造及其他战略产业的投资。",
-        "detail": "日本预计五个财年内政府与民间投资总额将达 160 万亿日元，并拟设立特别账户，为多年期项目提供更可预测的融资。这些数字是计划和估算，并非已经支出的资金，也不代表民间投资一定到位。"
-      },
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/markets/asia/japan-plans-235-billion-five-year-spending-blitz-power-growth-2026-12-24/",
-          "publishedAt": "2026-12-24"
-        }
-      ],
-      "updatedAt": "2026-12-24T14:06:42Z"
-    },
-    {
-      "id": "singapore-nhg-health-data-breach-december-2026",
-      "topic": "Cybersecurity",
-      "headline": "Singapore health group reports unauthorized access to 1.1 million people's data",
-      "summary": "On December 24, NHG Health and Synapxe disclosed unauthorized access to information relating to approximately 1.1 million people in an administrative system. The incident was detected on December 22.",
-      "impact": "Affected residents face possible identity fraud and phishing risks, even though separate medical and financial records were not accessed.",
-      "detail": "The organizations said the affected information included names, contact details, national identity numbers, age and administrative chronic-disease codes. They disabled the affected account and notified authorities. The cause remains under investigation.",
-      "zh": {
-        "topic": "网络安全",
-        "headline": "新加坡医疗集团披露约 110 万人的数据遭未经授权访问",
-        "summary": "12 月 24 日，新加坡 NHG Health 与 Synapxe 披露，其行政管理系统中涉及约 110 万人的信息遭未经授权访问。事件于 12 月 22 日被发现。",
-        "impact": "受影响居民可能面临身份盗用和钓鱼诈骗风险，但独立存放的医疗及金融记录未被访问。",
-        "detail": "两家机构称，受影响信息包括姓名、联系方式、国民身份证号码、年龄及慢性疾病行政编码。机构已停用受影响账户，并通报有关部门。事件原因仍在调查中。"
-      },
-      "sources": [
-        {
-          "name": "NHG Health and Synapxe",
-          "url": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
-          "publishedAt": "2026-12-24"
-        }
-      ],
-      "updatedAt": "2026-12-24T14:06:42Z"
+      "updatedAt": "2026-12-25T00:05:28Z"
     }
   ]
 }
