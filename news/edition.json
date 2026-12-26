@@ -1,48 +1,48 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-25T14:06:29Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-25T23:59:26Z",
   "stories": [
     {
       "id": "us-chip-export-modernization-bill-december-2026",
       "topic": "US–China trade",
-      "headline": "China renews retaliation warning over pending US chip export bill",
-      "summary": "China's commerce ministry reiterated on December 25 that it would respond if the US chip export bill became law. President Donald Trump said on December 24 that he intended to sign it; a completed signature has not been confirmed.",
-      "impact": "Semiconductor suppliers and their customers face continued uncertainty even after the two countries extended their tariff truce by six months.",
-      "detail": "The measure passed both chambers of Congress without opposition. It would expand congressional oversight of advanced chip exports, require chip tracking and push US allies to restrict more equipment exports to China. The tariff truce does not cover export controls, a US official told Reuters. Possible Chinese rare-earth restrictions reported earlier remain unconfirmed.",
+      "headline": "Beijing confirms opposition to US chip bill as signature remains unconfirmed",
+      "summary": "China's commerce ministry issued a fresh warning on December 25 after President Donald Trump said he would sign the Export Control Modernization Act. A completed signature has not been confirmed.",
+      "impact": "The prospect of new restrictions adds uncertainty for semiconductor suppliers and customers despite the six-month tariff truce extension.",
+      "detail": "Congress passed the bill unanimously. It would expand congressional oversight of advanced chip exports, impose chip tracking requirements and require tighter allied controls on chipmaking equipment. Reuters reported that the tariff truce excludes export controls; possible Chinese rare-earth export restrictions remain unconfirmed.",
       "zh": {
         "topic": "中美贸易",
-        "headline": "中国再度警告将反制美国待签署的芯片出口法案",
-        "summary": "12 月 25 日，中国商务部重申，如果美国芯片出口法案生效，将采取反制措施。美国总统特朗普于 12 月 24 日表示打算签署该法案；目前尚未确认已正式签署。",
-        "impact": "尽管中美关税休战延长了六个月，半导体供应商及其客户仍面临不确定性。",
-        "detail": "该法案在美国国会两院一致通过。法案将扩大国会对先进芯片出口的监督权，要求追踪芯片，并推动美国盟友进一步限制对华半导体设备出口。一名美国官员告诉路透社，关税休战不涵盖出口管制。此前报道的中国可能收紧稀土出口限制的消息仍未得到确认。"
+        "headline": "北京重申反对美国芯片法案，正式签署仍未获确认",
+        "summary": "美国总统特朗普表示将签署《出口管制现代化法案》后，中国商务部于12月25日再次发出反制警告。目前尚未确认法案已正式签署。",
+        "impact": "尽管中美关税休战延长六个月，新限制的可能性仍给半导体供应商及客户带来不确定性。",
+        "detail": "美国国会一致通过该法案。法案将扩大国会对先进芯片出口的监督权，提出芯片追踪要求，并要求盟友收紧芯片制造设备出口管制。路透社报道称，关税休战不包括出口管制；中国可能收紧稀土出口限制的消息仍未得到确认。"
       },
       "sources": [
+        {
+          "name": "Chinese Ministry of Commerce",
+          "url": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html",
+          "publishedAt": "2026-12-25T19:51:00+08:00"
+        },
         {
           "name": "Reuters via MarketScreener",
           "url": "https://www.marketscreener.com/news/trump-to-sign-china-ai-chip-crackdown-bill-despite-retaliation-threat-ce7959dbdb8dff23",
           "publishedAt": "2026-12-24T13:30:00-05:00"
-        },
-        {
-          "name": "Chinese Ministry of Commerce",
-          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1a7ced8e0f584776bf1a671403cd6df6.html",
-          "publishedAt": "2026-12-22T13:10:00+08:00"
         }
       ],
-      "updatedAt": "2026-12-25T14:06:29Z"
+      "updatedAt": "2026-12-25T23:59:26Z"
     },
     {
       "id": "ukraine-holiday-ceasefire-december-2026",
       "topic": "Ukraine",
-      "headline": "Russia and Ukraine trade accusations of Christmas truce violations",
-      "summary": "On December 25, Moscow and Kyiv each alleged that the other had breached the first of three holiday ceasefires. The Kremlin maintained that it was observing the agreement; Reuters could not independently confirm reports of violence from regional officials.",
-      "impact": "A fragile truce offers civilians a chance for relief, but continued mutual accusations make longer-term peace uncertain.",
-      "detail": "On December 24, Ukraine's president and European leaders called for a continuous ceasefire through January 8, with arrangements to monitor compliance. The parties have agreed to separate holiday pauses, not a continuous two-week ceasefire.",
+      "headline": "US military reports relative calm during Christmas truce in Ukraine",
+      "summary": "On December 25, US European Command said neither side had reported major long-range attacks during the Christmas truce. Russia and Ukraine nevertheless accused each other of violations, and Reuters could not independently verify local reports of harm.",
+      "impact": "Cities experienced a rare respite, but reports of continuing fighting and the lack of a longer agreement leave lasting peace uncertain.",
+      "detail": "The US-backed arrangement consists of three separate holiday ceasefires. Ukraine's president and European leaders called on December 24 for an uninterrupted truce through January 8 with monitoring of compliance. Russia has not agreed to that extension.",
       "zh": {
         "topic": "乌克兰",
-        "headline": "俄乌互相指责对方违反圣诞停火协议",
-        "summary": "12 月 25 日，莫斯科和基辅均指责对方违反了三轮节日停火协议中的首轮停火。克里姆林宫坚称俄方正在遵守协议；路透社未能独立证实地方官员报告的暴力事件。",
-        "impact": "脆弱的停火为平民提供了喘息机会，但双方持续相互指责，长久和平仍存在不确定性。",
-        "detail": "12 月 24 日，乌克兰总统和欧洲领导人呼吁连续停火至 1 月 8 日，并建立监督遵守协议的机制。目前双方商定的是分阶段的节日停火，而非连续两周的停火。"
+        "headline": "美军称乌克兰圣诞停火期间局势相对平静",
+        "summary": "12月25日，美国欧洲司令部表示，圣诞停火期间未收到双方实施大规模远程袭击的报告。但俄乌仍互相指责对方违反协议，路透社未能独立核实地方关于人员伤害的报告。",
+        "impact": "城市迎来难得的喘息期，但持续交战的报告和缺乏长期协议，意味着持久和平仍不确定。",
+        "detail": "美国斡旋的安排包括三次独立的节日停火。乌克兰总统和欧洲领导人于12月24日呼吁连续停火至1月8日，并监督协议执行情况。俄罗斯尚未同意延长停火。"
       },
       "sources": [
         {
@@ -56,63 +56,63 @@
           "publishedAt": "2026-12-24T13:19:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-25T14:06:29Z"
+      "updatedAt": "2026-12-25T23:59:26Z"
     },
     {
       "id": "kinshasa-floods-december-2026",
       "topic": "Humanitarian crisis",
-      "headline": "Kinshasa flood death toll reaches 115 as heavy rains remain a threat",
-      "summary": "On December 24, Kinshasa's governor reported a provisional toll of 115 deaths following this week's flooding. A provincial health report reviewed by AP says at least 5,600 households have been affected.",
-      "impact": "Damaged roads and homes complicate emergency relief, and further rainfall could worsen the situation for displaced families.",
-      "detail": "The governor attributed harm to overflowing rivers, landslides and collapsed walls. AP reported that the national weather agency expects heavy rain to continue at least until February. The government announced that flags would be flown at half-staff.",
+      "headline": "Kinshasa flood response expands as authorities confirm provisional toll of 115",
+      "summary": "A Congolese government statement reported on December 25 put the provisional death toll from this week's flooding at 115, with 12 people missing. A health ministry report reviewed by Reuters said more than 5,600 households had been affected.",
+      "impact": "Damaged sanitation and health facilities increase the risk of disease, creating an urgent need for clean water, shelter and medical care.",
+      "detail": "The government said it had identified safe locations for displaced households and would continue searches, assistance and disease prevention efforts. Officials warned that further rain could expose 20,000 to 30,000 households; this is a forecast of potential exposure, not a confirmed count of additional victims.",
       "zh": {
         "topic": "人道危机",
-        "headline": "金沙萨洪灾初步死亡人数达 115 人，强降雨威胁仍在",
-        "summary": "12 月 24 日，金沙萨省长公布本周洪灾的初步死亡人数为 115 人。美联社查阅的省级卫生部门报告显示，至少 5600 户家庭受灾。",
-        "impact": "道路和房屋受损使紧急救援更加困难，后续降雨可能加剧流离失所家庭的困境。",
-        "detail": "省长指出，河流泛滥、山体滑坡和墙体倒塌造成了损害。美联社报道称，国家气象机构预计强降雨将至少持续至 2 月。政府宣布将降半旗致哀。"
+        "headline": "金沙萨扩大洪灾救援，官方公布初步死亡人数为115人",
+        "summary": "据12月25日报道，刚果民主共和国政府公布本周洪灾的初步死亡人数为115人，另有12人失踪。路透社查阅的卫生部门报告显示，超过5600户家庭受灾。",
+        "impact": "卫生设施和医疗机构受损，增加了疾病传播风险；灾区迫切需要清洁饮水、临时住所和医疗服务。",
+        "detail": "政府表示已确定可安置流离失所家庭的安全地点，并将继续搜救、提供援助和采取疾病预防措施。官员警告后续降雨可能使2万至3万户家庭面临洪灾风险；这是潜在受影响范围的预测，并非已经确认的新增受灾人数。"
       },
       "sources": [
         {
-          "name": "Agence Congolaise de Presse — governor's statement",
-          "url": "https://acp.cd/urbain/kinshasa-115-morts-et-15-disparus-enregistres-apres-les-pluies-diluviennes-gouverneur/",
-          "publishedAt": "2026-12-24"
+          "name": "Agence Congolaise de Presse — government statement",
+          "url": "https://acp.cd/nation/rdc-115-morts-et-12-personnes-disparues-bilan-des-pluies-torrentielles-a-kinshasagouvernement/",
+          "publishedAt": "2026-12-25"
         },
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/91d8e043e8760a68902b659ddaf03b6e",
-          "publishedAt": "2026-12-24T18:26:01Z"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/africa/floods-kill-115-congos-capital-this-week-health-ministry-report-shows-2026-12-24/",
+          "publishedAt": "2026-12-24"
         }
       ],
-      "updatedAt": "2026-12-25T14:06:29Z"
+      "updatedAt": "2026-12-25T23:59:26Z"
     },
     {
       "id": "south-korea-customs-data-breach-december-2026",
       "topic": "Cybersecurity",
-      "headline": "South Korea probes possible exposure of 860,000 travellers' records",
-      "summary": "South Korea's customs agency said on December 25 that around 860,000 people may have had data exposed in a breach of its online traveller declaration service. It suspects AI was involved but has not explained the basis for that suspicion.",
-      "impact": "Affected travellers could face privacy and impersonation risks, while authorities investigate the extent of the disclosure.",
-      "detail": "The data may include names, birth dates, partial passport numbers and declaration information. Yonhap reported that the agency had sent notices to potentially affected people and planned a joint security review with national authorities. The full scope and cause remain under investigation.",
+      "headline": "South Korea notifies travellers after suspected customs data breach",
+      "summary": "South Korea's customs agency estimated on December 25 that a breach of its online traveller declaration service may have exposed data on 860,000 people. Yonhap reported that the agency sent notifications to potentially affected travellers.",
+      "impact": "Travellers could face privacy and impersonation risks; the size and cause of the breach remain under investigation.",
+      "detail": "The agency said the records span about five years and may include names, birth dates, the first three characters of passport numbers and travel declaration details. It suspects AI was involved but did not explain why, according to Reuters. South Korea's national security office said it was increasing holiday cybersecurity readiness.",
       "zh": {
         "topic": "网络安全",
-        "headline": "韩国调查约 86 万名旅客资料可能泄露事件",
-        "summary": "12 月 25 日，韩国关税厅表示，其线上旅客申报服务遭遇网络入侵，约 86 万人的资料可能泄露。关税厅怀疑事件涉及人工智能，但尚未说明这一判断的依据。",
-        "impact": "可能受影响的旅客面临隐私及身份冒用风险，当局仍在调查资料泄露的范围。",
-        "detail": "可能泄露的资料包括姓名、出生日期、部分护照号码及申报信息。韩联社报道称，关税厅已向疑似受影响人员发送通知，并计划与国家有关机构联合开展安全检查。此次事件的完整影响范围和原因仍在调查中。"
+        "headline": "韩国就疑似海关资料泄露事件向旅客发出通知",
+        "summary": "12月25日，韩国关税厅估计，线上旅客申报服务遭遇网络入侵，约86万人的资料可能泄露。韩联社报道称，关税厅已向可能受影响的旅客发送通知。",
+        "impact": "旅客可能面临隐私及身份冒用风险；泄露范围和原因仍在调查中。",
+        "detail": "关税厅称，相关资料积累时间约为五年，可能包括姓名、出生日期、护照号码前三个字符和旅客申报详情。据路透社报道，关税厅怀疑事件涉及人工智能，但未说明依据。韩国国家安全室表示，正加强节日期间的网络安全准备工作。"
       },
       "sources": [
         {
           "name": "Yonhap News Agency",
-          "url": "https://www.yna.co.kr/amp/view/AKR20261225038052002",
-          "publishedAt": "2026-12-25T15:24:00+09:00"
+          "url": "https://en.yna.co.kr/view/AEN20261225002551320",
+          "publishedAt": "2026-12-25T16:44:00+09:00"
         },
         {
           "name": "Reuters",
           "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/",
-          "publishedAt": "2026-12-25"
+          "publishedAt": "2026-12-25T06:03:18Z"
         }
       ],
-      "updatedAt": "2026-12-25T14:06:29Z"
+      "updatedAt": "2026-12-25T23:59:26Z"
     }
   ]
 }
