@@ -1,20 +1,20 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-25T23:59:26Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-26T14:01:14Z",
   "stories": [
     {
       "id": "us-chip-export-modernization-bill-december-2026",
       "topic": "US–China trade",
-      "headline": "Beijing confirms opposition to US chip bill as signature remains unconfirmed",
-      "summary": "China's commerce ministry issued a fresh warning on December 25 after President Donald Trump said he would sign the Export Control Modernization Act. A completed signature has not been confirmed.",
-      "impact": "The prospect of new restrictions adds uncertainty for semiconductor suppliers and customers despite the six-month tariff truce extension.",
-      "detail": "Congress passed the bill unanimously. It would expand congressional oversight of advanced chip exports, impose chip tracking requirements and require tighter allied controls on chipmaking equipment. Reuters reported that the tariff truce excludes export controls; possible Chinese rare-earth export restrictions remain unconfirmed.",
+      "headline": "US chip export bill remains pending after Beijing's warning",
+      "summary": "President Donald Trump said on December 24 that he would sign the Export Controls Modernization Act. China's commerce ministry warned of retaliation on December 25. No completed signature or new Chinese measures had been confirmed as of this edition.",
+      "impact": "Chipmakers and their customers face uncertainty over access to advanced technology even as Washington and Beijing have extended their tariff truce.",
+      "detail": "The bill passed both houses unanimously, and would increase congressional oversight, introduce requirements to trace chips and tighten controls on equipment exports by US allies. The tariff truce does not cover export controls. Reuters reported that Beijing was considering broader restrictions on rare-earth exports; these have not been announced.",
       "zh": {
         "topic": "中美贸易",
-        "headline": "北京重申反对美国芯片法案，正式签署仍未获确认",
-        "summary": "美国总统特朗普表示将签署《出口管制现代化法案》后，中国商务部于12月25日再次发出反制警告。目前尚未确认法案已正式签署。",
-        "impact": "尽管中美关税休战延长六个月，新限制的可能性仍给半导体供应商及客户带来不确定性。",
-        "detail": "美国国会一致通过该法案。法案将扩大国会对先进芯片出口的监督权，提出芯片追踪要求，并要求盟友收紧芯片制造设备出口管制。路透社报道称，关税休战不包括出口管制；中国可能收紧稀土出口限制的消息仍未得到确认。"
+        "headline": "北京发出反制警告后，美国芯片出口法案仍待签署",
+        "summary": "美国总统特朗普12月24日表示将签署《出口管制现代化法案》。中国商务部12月25日警告将采取反制措施。截至本版核实时间，尚未确认法案已正式签署或中国已出台新的反制措施。",
+        "impact": "尽管中美延长关税休战，芯片制造商及客户仍面临先进技术获取方面的不确定性。",
+        "detail": "该法案在美国国会两院一致获得通过，将扩大国会监督权，提出芯片追踪要求，并收紧美国盟友的芯片制造设备出口管制。关税休战不涵盖出口管制。路透社报道称，北京正在考虑扩大稀土出口限制；这些措施尚未公布。"
       },
       "sources": [
         {
@@ -23,96 +23,106 @@
           "publishedAt": "2026-12-25T19:51:00+08:00"
         },
         {
-          "name": "Reuters via MarketScreener",
-          "url": "https://www.marketscreener.com/news/trump-to-sign-china-ai-chip-crackdown-bill-despite-retaliation-threat-ce7959dbdb8dff23",
-          "publishedAt": "2026-12-24T13:30:00-05:00"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+          "publishedAt": "2026-12-24"
+        },
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/12/25/china-us-chips-rare-earths",
+          "publishedAt": "2026-12-25"
         }
       ],
-      "updatedAt": "2026-12-25T23:59:26Z"
+      "updatedAt": "2026-12-26T14:01:14Z"
     },
     {
       "id": "ukraine-holiday-ceasefire-december-2026",
       "topic": "Ukraine",
-      "headline": "US military reports relative calm during Christmas truce in Ukraine",
-      "summary": "On December 25, US European Command said neither side had reported major long-range attacks during the Christmas truce. Russia and Ukraine nevertheless accused each other of violations, and Reuters could not independently verify local reports of harm.",
-      "impact": "Cities experienced a rare respite, but reports of continuing fighting and the lack of a longer agreement leave lasting peace uncertain.",
-      "detail": "The US-backed arrangement consists of three separate holiday ceasefires. Ukraine's president and European leaders called on December 24 for an uninterrupted truce through January 8 with monitoring of compliance. Russia has not agreed to that extension.",
+      "headline": "Christmas truce expires as Kyiv faces renewed disruption",
+      "summary": "Reports on December 26 confirmed renewed Russian attacks in Ukraine following the expiry of the first holiday ceasefire. Ukrainian authorities reported electricity and water supply disruptions in Kyiv and power outages in several other regions.",
+      "impact": "Residents face further hardship in winter while repair crews work to restore essential services.",
+      "detail": "Ukraine and Russia accused each other of breaching the holiday pause, though the US military reported a halt in major long-range attacks during it. Two further holiday ceasefires remain planned. Moscow has not agreed to Kyiv's proposal for a continuous ceasefire through January 8.",
       "zh": {
         "topic": "乌克兰",
-        "headline": "美军称乌克兰圣诞停火期间局势相对平静",
-        "summary": "12月25日，美国欧洲司令部表示，圣诞停火期间未收到双方实施大规模远程袭击的报告。但俄乌仍互相指责对方违反协议，路透社未能独立核实地方关于人员伤害的报告。",
-        "impact": "城市迎来难得的喘息期，但持续交战的报告和缺乏长期协议，意味着持久和平仍不确定。",
-        "detail": "美国斡旋的安排包括三次独立的节日停火。乌克兰总统和欧洲领导人于12月24日呼吁连续停火至1月8日，并监督协议执行情况。俄罗斯尚未同意延长停火。"
+        "headline": "圣诞停火结束，基辅公共服务再受影响",
+        "summary": "12月26日的报道证实，首轮节日停火结束后，俄罗斯恢复对乌克兰的袭击。乌克兰方面报告称，基辅电力和供水受到影响，多个其他地区出现停电。",
+        "impact": "居民将在冬季面临更多困难，维修人员正努力恢复基本公共服务。",
+        "detail": "俄乌互相指责对方违反节日停火协议，不过美国军方称停火期间大规模远程袭击曾暂停。后续仍计划进行两轮节日停火。莫斯科尚未同意基辅提出的连续停火至1月8日的方案。"
       },
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/several-people-injured-strikes-ukraines-zaporizhzhia-authorities-say-2026-12-25/",
-          "publishedAt": "2026-12-25T08:50:36Z"
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/08ca5e9d0296462084e720b09efafcf0",
+          "publishedAt": "2026-12-26T08:32:47Z"
         },
         {
-          "name": "President of Ukraine",
-          "url": "https://www.president.gov.ua/en/news/kozhnu-godinu-tishi-u-vijni-mi-vikoristayemo-dlya-zahistu-zh-107953",
-          "publishedAt": "2026-12-24T13:19:00+02:00"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire-2026-12-25/",
+          "publishedAt": "2026-12-25T23:42:39Z"
+        },
+        {
+          "name": "Interfax-Ukraine (Energy Ministry statement)",
+          "url": "https://en.interfax.com.ua/news/general/1258206.html",
+          "publishedAt": "2026-12-26T13:49:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-25T23:59:26Z"
+      "updatedAt": "2026-12-26T14:01:14Z"
     },
     {
-      "id": "kinshasa-floods-december-2026",
-      "topic": "Humanitarian crisis",
-      "headline": "Kinshasa flood response expands as authorities confirm provisional toll of 115",
-      "summary": "A Congolese government statement reported on December 25 put the provisional death toll from this week's flooding at 115, with 12 people missing. A health ministry report reviewed by Reuters said more than 5,600 households had been affected.",
-      "impact": "Damaged sanitation and health facilities increase the risk of disease, creating an urgent need for clean water, shelter and medical care.",
-      "detail": "The government said it had identified safe locations for displaced households and would continue searches, assistance and disease prevention efforts. Officials warned that further rain could expose 20,000 to 30,000 households; this is a forecast of potential exposure, not a confirmed count of additional victims.",
+      "id": "japan-fy2027-budget-december-2026",
+      "topic": "Japan economy",
+      "headline": "Japan's cabinet approves record ¥151.7 trillion budget proposal",
+      "summary": "Japan's cabinet approved its fiscal 2027 budget plan on December 25. The general-account proposal totals ¥151.7 trillion, 24% above the previous year's initial budget, with expanded investment and defence expenditure.",
+      "impact": "The larger spending programme could support economic activity, but growing debt-service costs and reliance on rising tax receipts pose fiscal risks.",
+      "detail": "The Ministry of Finance projects nearly ¥99.8 trillion in tax and stamp revenue and ¥39.5 trillion in new bond issuance. Debt-service costs are projected at about ¥34.7 trillion. The cabinet's plan is a budget proposal, not final parliamentary approval.",
       "zh": {
-        "topic": "人道危机",
-        "headline": "金沙萨扩大洪灾救援，官方公布初步死亡人数为115人",
-        "summary": "据12月25日报道，刚果民主共和国政府公布本周洪灾的初步死亡人数为115人，另有12人失踪。路透社查阅的卫生部门报告显示，超过5600户家庭受灾。",
-        "impact": "卫生设施和医疗机构受损，增加了疾病传播风险；灾区迫切需要清洁饮水、临时住所和医疗服务。",
-        "detail": "政府表示已确定可安置流离失所家庭的安全地点，并将继续搜救、提供援助和采取疾病预防措施。官员警告后续降雨可能使2万至3万户家庭面临洪灾风险；这是潜在受影响范围的预测，并非已经确认的新增受灾人数。"
+        "topic": "日本经济",
+        "headline": "日本内阁通过151.7万亿日元创纪录预算案",
+        "summary": "日本内阁12月25日通过2027财年预算方案。一般会计预算案总额达151.7万亿日元，比上一财年初始预算高24%，投资和防务支出均有扩大。",
+        "impact": "更大规模的支出计划可能支持经济活动，但债务偿付成本上升和对税收增长的依赖带来财政风险。",
+        "detail": "日本财务省预计税收及印花税收入接近99.8万亿日元，新发行国债约39.5万亿日元，债务偿付成本约34.7万亿日元。内阁通过的是政府预算案，并非国会最终批准。"
       },
       "sources": [
         {
-          "name": "Agence Congolaise de Presse — government statement",
-          "url": "https://acp.cd/nation/rdc-115-morts-et-12-personnes-disparues-bilan-des-pluies-torrentielles-a-kinshasagouvernement/",
+          "name": "Japan Ministry of Finance",
+          "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/03.pdf",
           "publishedAt": "2026-12-25"
         },
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/africa/floods-kill-115-congos-capital-this-week-health-ministry-report-shows-2026-12-24/",
-          "publishedAt": "2026-12-24"
+          "url": "https://www.reuters.com/world/japans-cabinet-approves-record-budget-raising-sustainability-questions-2026-12-25/",
+          "publishedAt": "2026-12-25T00:19:47Z"
         }
       ],
-      "updatedAt": "2026-12-25T23:59:26Z"
+      "updatedAt": "2026-12-26T14:01:14Z"
     },
     {
-      "id": "south-korea-customs-data-breach-december-2026",
-      "topic": "Cybersecurity",
-      "headline": "South Korea notifies travellers after suspected customs data breach",
-      "summary": "South Korea's customs agency estimated on December 25 that a breach of its online traveller declaration service may have exposed data on 860,000 people. Yonhap reported that the agency sent notifications to potentially affected travellers.",
-      "impact": "Travellers could face privacy and impersonation risks; the size and cause of the breach remain under investigation.",
-      "detail": "The agency said the records span about five years and may include names, birth dates, the first three characters of passport numbers and travel declaration details. It suspects AI was involved but did not explain why, according to Reuters. South Korea's national security office said it was increasing holiday cybersecurity readiness.",
+      "id": "pakistan-al-jazeera-closure-december-2026",
+      "topic": "Press freedom",
+      "headline": "Pakistan revokes Al Jazeera's permission to operate",
+      "summary": "Reuters reported on December 26 that Pakistan had ended Al Jazeera's authorization to operate, citing a government order issued December 24. The decision follows a dispute over the network's coverage of an attack on Barrick Mining's Reko Diq project.",
+      "impact": "The closure restricts a major international news outlet's local reporting and raises concerns about press freedom.",
+      "detail": "Pakistan's government cited regulatory noncompliance and criticized the network's description of the attackers. Al Jazeera condemned the decision and said its English-language television and website access had been disrupted. The dispute comes amid wider restrictions on international media in Pakistan.",
       "zh": {
-        "topic": "网络安全",
-        "headline": "韩国就疑似海关资料泄露事件向旅客发出通知",
-        "summary": "12月25日，韩国关税厅估计，线上旅客申报服务遭遇网络入侵，约86万人的资料可能泄露。韩联社报道称，关税厅已向可能受影响的旅客发送通知。",
-        "impact": "旅客可能面临隐私及身份冒用风险；泄露范围和原因仍在调查中。",
-        "detail": "关税厅称，相关资料积累时间约为五年，可能包括姓名、出生日期、护照号码前三个字符和旅客申报详情。据路透社报道，关税厅怀疑事件涉及人工智能，但未说明依据。韩国国家安全室表示，正加强节日期间的网络安全准备工作。"
+        "topic": "新闻自由",
+        "headline": "巴基斯坦撤销半岛电视台运营许可",
+        "summary": "路透社12月26日报道，巴基斯坦已撤销半岛电视台在该国运营的许可，依据是政府12月24日发布的一项命令。此前，该电视台报道巴里克矿业雷科迪克项目遭袭事件引发争议。",
+        "impact": "此次关闭限制了一家主要国际新闻机构的当地报道活动，并引发对新闻自由的担忧。",
+        "detail": "巴基斯坦政府称该机构未符合监管要求，并批评其对袭击者的表述。半岛电视台谴责这一决定，并称其英语电视节目及网站访问受到干扰。这一争议发生在巴基斯坦对国际媒体实施更广泛限制的背景下。"
       },
       "sources": [
         {
-          "name": "Yonhap News Agency",
-          "url": "https://en.yna.co.kr/view/AEN20261225002551320",
-          "publishedAt": "2026-12-25T16:44:00+09:00"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/media-telecom/pakistan-shuts-down-al-jazeera-operations-over-barrick-mine-attack-coverage-2026-12-26/",
+          "publishedAt": "2026-12-26T11:27:26Z"
         },
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/",
-          "publishedAt": "2026-12-25T06:03:18Z"
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/amp/news/2026/12/25/al-jazeera-condemns-pakistan-decision-to-close-its-islamabad-bureau",
+          "publishedAt": "2026-12-25"
         }
       ],
-      "updatedAt": "2026-12-25T23:59:26Z"
+      "updatedAt": "2026-12-26T14:01:14Z"
     }
   ]
 }
