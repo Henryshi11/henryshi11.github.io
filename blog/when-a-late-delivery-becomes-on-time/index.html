@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8f3">
-<meta name="description" content="An Uber Eats experience that raised a much bigger question about consumer protection.">
+<meta name="description" content="Two screenshots one minute apart, three on-time replies, and a refund. Which estimate did Uber Eats use?">
 <title>When a Late Delivery Becomes “On Time” · Northworks</title>
 <link rel="canonical" href="https://henryshi11.github.io/blog/when-a-late-delivery-becomes-on-time/">
 <link rel="stylesheet" href="../../src/navigation.css?v=gallery2">
@@ -19,6 +19,8 @@
 .essay-text figure a{display:block}.essay-text figcaption{line-height:1.5}
 .essay-text blockquote{margin:1.1rem 0;padding:.6rem 1rem;border-left:3px solid #ae8b50;background:#f2ede2}.essay-text blockquote p{margin:0}
 .essay h1{max-width:19ch}
+
+.order-evidence{margin:1.5rem 0}.order-evidence summary{cursor:pointer;color:var(--gold);font-weight:650;padding:.45rem 0}.evidence-list [hidden],.order-evidence summary [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -28,50 +30,65 @@
 <nav class="site-nav" aria-label="Main navigation"><a href="../../#projects">Work</a><a href="../../news/">News</a><a href="../../ui-gallery/">UI Gallery</a><a href="../../resources/tools/">Tools</a><a href="../../resources/">Resources</a><a href="../" aria-current="page">Blog</a><a href="../../#about">About</a><a href="../../#services">Contact</a></nav>
 </header>
 <main class="essay" id="article">
-<div class="essay-toolbar"><a class="back" id="back-blog" href="../?tag=reflections">← Blog / Reflections</a><span class="essay-meta">English</span></div>
-<article lang="en" aria-labelledby="title-en">
-<header class="essay-head"><p class="eyebrow">Essay / Reflections</p><h1 id="title-en">When a Late Delivery Becomes “On Time”</h1><p class="deck">An Uber Eats experience that raised a much bigger question about consumer protection.</p><p class="essay-meta"><time datetime="2026-12-22">December 22, 2026</time></p></header>
-<div class="essay-text"><details class="essay-toc"><summary>Contents</summary><nav aria-label="Article contents"><ul><li><a href="#it-was-never-really-about-the-money">It Was Never Really About the Money</a></li><li><a href="#a-delivery-estimate-changed-within-one-minute">A Delivery Estimate Changed Within One Minute</a></li><li><a href="#three-support-agents-told-me-my-order-was-on-time">Three Support Agents Told Me My Order Was On Time</a></li><li><a href="#i-stopped-asking-for-compensation">I Stopped Asking for Compensation</a></li><li><a href="#uber-eventually-confirmed-the-original-estimate">Uber Eventually Confirmed the Original Estimate</a></li><li><a href="#why-this-matters-beyond-my-order">Why This Matters Beyond My Order</a></li><li><a href="#a-refund-does-not-resolve-a-question-of-fairness">A Refund Does Not Resolve a Question of Fairness</a></li></ul></nav></details>
-<h2 id="it-was-never-really-about-the-money">It Was Never Really About the Money</h2>
-<p>On December 20, 2026, I placed an order through Uber Eats. I understand that delivery estimates are not guarantees. If an order estimated to take 40 or 50 minutes takes an hour, I can generally accept that. Delays happen. Initially, all I wanted was reasonable compensation for a significantly delayed order. What happened afterward changed my perspective entirely.</p>
-<h2 id="a-delivery-estimate-changed-within-one-minute">A Delivery Estimate Changed Within One Minute</h2>
-<p>At 6:53 PM, Uber’s own support system displayed a <strong>“Latest arrival by” time of 6:24 PM</strong>. The courier was still on the way, and the system explicitly acknowledged a delay due to restaurant preparation. The displayed deadline had already passed by 29 minutes.</p>
-<figure><a href="evidence/E01.png"><img src="evidence/E01.png" alt="Evidence 01: Latest arrival by 6:24 PM" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 1. Uber’s status at 6:53 PM acknowledges the delay.</figcaption></figure>
-<p>I pointed out that it was already 6:54 PM. Uber responded that the earlier time was outdated and displayed a new arrival estimate of <strong>7:15–7:24 PM</strong>. Within one minute, the displayed upper time had moved forward by an hour. The new display was an arrival range, not explicitly a revised “Latest arrival by” field.</p>
-<figure><a href="evidence/E02.png"><img src="evidence/E02.png" alt="Evidence 02: Updated arrival estimate" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 2. The updated arrival range at 6:54 PM.</figcaption></figure>
-<p>Updating a prediction is reasonable. But should an updated prediction be used to erase a delay that has already occurred? I asked for reasonable compensation rather than another status update.</p>
-<figure><a href="evidence/E03.png"><img src="evidence/E03.png" alt="Evidence 03: Request for compensation" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 3. My request for compensation and human support.</figcaption></figure>
-<h2 id="three-support-agents-told-me-my-order-was-on-time">Three Support Agents Told Me My Order Was On Time</h2>
-<p>Over approximately a day, I contacted Uber multiple times, at different times, through in-app support and email. Three distinct support identifiers gave me substantially similar determinations.</p>
-<blockquote><p>Your order was delivered within the estimated timeframe, so I can’t add credits or a refund.</p></blockquote>
-<figure><a href="evidence/E05.png"><img src="evidence/E05.png" alt="Evidence 05: Refund denial" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 4. A support response denies compensation based on the estimated timeframe.</figcaption></figure>
-<blockquote><p>I reviewed your order and confirmed it was delivered on time.</p></blockquote>
-<figure><a href="evidence/E04.png"><img src="evidence/E04.png" alt="Evidence 04: Another denial" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 5. Another support response confirms an on-time determination and denies compensation.</figcaption></figure>
-<p>This was what angered me most. Not the late food. Not the money. But being repeatedly told something that appeared inconsistent with the company’s own earlier records.</p>
-<h2 id="i-stopped-asking-for-compensation">I Stopped Asking for Compensation</h2>
-<p>I explicitly stopped requesting a refund and instead asked for the original checkout estimate, subsequent changes, order and delivery timestamps, internal case notes and complete support transcripts. Even then, another support response maintained:</p>
-<blockquote><p>As I&#x27;ve checked your order has been delivered within the maximum time of arrival.</p></blockquote>
-<figure><a href="evidence/E06.png"><img src="evidence/E06.png" alt="Evidence 06: Evidence request and maximum arrival determination" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 6. My withdrawal of the refund request and a third on-time determination.</figcaption></figure>
-<p>I requested preservation of records for potential legal proceedings and asked for escalation.</p>
-<figure><a href="evidence/E07.png"><img src="evidence/E07.png" alt="Evidence 07: Preservation request" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 7. Request to preserve and disclose evidence.</figcaption></figure>
-<figure><a href="evidence/E08.png"><img src="evidence/E08.png" alt="Evidence 08: Email escalation" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 8. Support transfers the matter to its email team.</figcaption></figure>
-<p>Ironically, after I stopped asking for compensation and began requesting evidence, Uber reported refunding CAD $38.20 to my original payment method and crediting CAD $8.57 in Uber Cash. The email also apologized for the late order.</p>
-<figure><a href="evidence/E09.png"><img src="evidence/E09.png" alt="Evidence 09: Refund and acknowledgment of delay" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 9. Uber’s refund email acknowledges that the order was late.</figcaption></figure>
-<h2 id="uber-eventually-confirmed-the-original-estimate">Uber Eventually Confirmed the Original Estimate</h2>
-<p>In a subsequent email, a representative confirmed that the original estimated delivery time was <strong>6:45 PM</strong>, but did not provide a screenshot or timestamped record. I appreciate the representative’s willingness to answer directly. My criticism is directed at the process, not individual employees.</p>
-<figure><a href="evidence/E10.png"><img src="evidence/E10.png" alt="Evidence 10: Original estimate confirmed" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption>Figure 10. Written confirmation of the original estimate.</figcaption></figure>
-<p>Which deadline did the three previous support responses use? Why did the displayed latest arrival time of 6:24 PM differ from the subsequently reported original estimate of 6:45 PM? The actual delivery timestamp and backend decision records remain unavailable to me.</p>
-<h2 id="why-this-matters-beyond-my-order">Why This Matters Beyond My Order</h2>
-<p>Many consumers would understandably accept an initial rejection and move on. Spending an entire day intermittently pursuing a complaint is hardly worth a small refund for most people. If consumers who repeatedly challenge decisions receive compensation while others in comparable circumstances do not, a company’s compensation costs may depend partly on customer persistence. That possibility deserves scrutiny.</p>
-<p>I cannot establish whether my experience reflects a systematic business practice, inaccurate data, a technical problem or support errors. Nor do the screenshots establish that Uber intentionally changed an internal compensation deadline. That is precisely why I believe independent investigation is warranted.</p>
-<p>I would like regulators to examine whether original estimates and deadlines are preserved, whether updated estimates influence compensation eligibility, whether support agents use consistent criteria, and whether other consumers have been unfairly denied compensation.</p>
-<h2 id="a-refund-does-not-resolve-a-question-of-fairness">A Refund Does Not Resolve a Question of Fairness</h2>
-<p>I have received a refund and am not seeking further personal compensation. If this was an isolated error, an investigation may establish that. If it reflects a broader problem, other consumers deserve protection.</p>
-<p>I intend to submit the relevant evidence to the appropriate Canadian regulatory authorities, including Alberta’s consumer protection authorities and the Competition Bureau, for independent review.</p>
-<p>The accompanying screenshots have been anonymized to protect the privacy of those involved. Unmodified originals have been retained separately.</p>
-<p>This is not about punishing an individual employee or obtaining more money. It is about whether consumers are treated fairly, regardless of how persistent they are.</p>
-<figure id="final-email"><a href="evidence/E11.png"><img src="evidence/E11.png" alt="My final email to Uber, thanking the representative and explaining that I intend to seek independent review rather than further personal compensation" width="672" height="912" loading="lazy" decoding="async"></a><figcaption>Figure 11. My final email to Uber: no further compensation requested; I intend to seek independent regulatory review.</figcaption></figure>
-<p><strong>Fairness should be the default, not something consumers have to fight for.</strong></p></div></article>
-<div class="essay-toolbar"><a class="back" href="../?tag=reflections">← Back to Reflections</a></div></main>
-<script>if(new URLSearchParams(location.search).get('lang')==='zh')document.querySelectorAll('.back').forEach(a=>a.href='../?lang=zh&tag=reflections')</script>
+<div class="essay-toolbar"><a class="back" id="back-blog" href="../?tag=reflections">← Back to Reflections</a><nav class="lang-links" aria-label="Language / 语言"><a id="switch-en" href="?lang=en" lang="en">English</a><a id="switch-zh" href="?lang=zh" lang="zh-Hans">中文</a></nav></div>
+<article class="essay-version" id="english" lang="en" aria-labelledby="title-en">
+<header class="essay-head"><p class="eyebrow">Reflections</p><h1 id="title-en">When a Late Delivery Becomes “On Time”</h1><p class="essay-meta"><time datetime="2026-12-22">December 22, 2026</time></p></header>
+<div class="essay-text">
+<p id="a-delivery-estimate-changed-within-one-minute">At 6:53 p.m. on December 20, my Uber Eats order was still on the way. The app showed “Latest arrival by 6:24 PM” and said the restaurant needed more time. At 6:54, the screen showed a new arrival window of 7:15–7:24.</p>
+<p id="three-support-agents-told-me-my-order-was-on-time">Three support replies called the order on time. I stopped asking for compensation and asked for the original estimate, the changes and the actual delivery time. Uber later apologized for the delay and said it had sent C$38.20 back to my payment method and credited C$8.57 in Uber Cash.</p>
+<p id="uber-eventually-confirmed-the-original-estimate">One agent later put the original estimate at 6:45 p.m. I never got the timestamped record or the actual delivery time. Which time did support use to call this order on time?</p>
+</div>
+</article>
+<article class="essay-version" id="chinese" lang="zh-Hans" aria-labelledby="title-zh" hidden>
+<header class="essay-head"><p class="eyebrow">随笔</p><h1 id="title-zh">当迟到的配送变成“准时”</h1><p class="essay-meta"><time datetime="2026-12-22">2026 年 12 月 22 日</time></p></header>
+<div class="essay-text">
+<p>12 月 20 日晚上 6:53，我的 Uber Eats 外卖还在路上。页面写着“最晚 6:24 送达”，说餐厅备餐耽误了。6:54 再看，预计送达已经变成 7:15 到 7:24。</p>
+<p>接下来三次客服回复都说这单准时。我不再要赔偿，只问最初预计几点送到、中途几点改过、实际几点送到。后来 Uber 为延误致歉，说已原路退回 38.20 加元，另给了 8.57 加元的 Uber Cash。</p>
+<p>又一位客服说，最初预计是 6:45。我始终没拿到带时间戳的记录，也没拿到实际送达时间。前面三次说“准时”，到底是按几点算的？</p>
+</div>
+</article>
+<div class="essay-text">
+<details id="evidence" class="order-evidence">
+<summary><span lang="en" data-en>View all 11 screenshots</span><span lang="zh-Hans" data-zh hidden>查看 11 张原始记录截图</span></summary>
+<div class="evidence-list">
+<figure><a href="evidence/E01.png"><img src="evidence/E01.png" alt="Evidence 01: Latest arrival by 6:24 PM" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>1. 6:53 p.m. The courier is on the way. Latest arrival shown as 6:24.</span><span lang="zh-Hans" data-zh hidden>1. 晚上 6:53，骑手还在路上，页面显示最晚 6:24 送达。</span></figcaption></figure>
+<figure><a href="evidence/E02.png"><img src="evidence/E02.png" alt="Evidence 02: Updated arrival estimate" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>2. 6:54 p.m. The estimated arrival shifts to 7:15–7:24.</span><span lang="zh-Hans" data-zh hidden>2. 晚上 6:54，预计送达变成 7:15 到 7:24。</span></figcaption></figure>
+<figure><a href="evidence/E03.png"><img src="evidence/E03.png" alt="Evidence 03: Request for compensation" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>3. My request for compensation and a human agent.</span><span lang="zh-Hans" data-zh hidden>3. 我申请赔偿，并要求转人工。</span></figcaption></figure>
+<figure><a href="evidence/E05.png"><img src="evidence/E05.png" alt="Evidence 05: Refund denial" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>4. First reply declining compensation.</span><span lang="zh-Hans" data-zh hidden>4. 第一次回复拒绝赔偿。</span></figcaption></figure>
+<figure><a href="evidence/E04.png"><img src="evidence/E04.png" alt="Evidence 04: Another denial" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>5. Second reply calling the order on time.</span><span lang="zh-Hans" data-zh hidden>5. 第二次回复说这单准时。</span></figcaption></figure>
+<figure><a href="evidence/E06.png"><img src="evidence/E06.png" alt="Evidence 06: Evidence request and maximum arrival determination" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>6. I ask for records. A third reply calls the order on time.</span><span lang="zh-Hans" data-zh hidden>6. 我改要时间记录，第三次回复仍说准时。</span></figcaption></figure>
+<figure><a href="evidence/E07.png"><img src="evidence/E07.png" alt="Evidence 07: Preservation request" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>7. My request to preserve the order’s timing records.</span><span lang="zh-Hans" data-zh hidden>7. 我请 Uber 保留订单的时间记录。</span></figcaption></figure>
+<figure><a href="evidence/E08.png"><img src="evidence/E08.png" alt="Evidence 08: Email escalation" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>8. Support moves the conversation to email.</span><span lang="zh-Hans" data-zh hidden>8. 客服把对话转到邮件。</span></figcaption></figure>
+<figure><a href="evidence/E09.png"><img src="evidence/E09.png" alt="Evidence 09: Refund and acknowledgment of delay" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>9. Uber apologizes for the delay and reports the refund and credit.</span><span lang="zh-Hans" data-zh hidden>9. Uber 为延误致歉，并告知退款和余额补偿金额。</span></figcaption></figure>
+<figure><a href="evidence/E10.png"><img src="evidence/E10.png" alt="Evidence 10: Original estimate confirmed" width="1179" height="2556" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>10. A representative gives 6:45 p.m. as the original estimate.</span><span lang="zh-Hans" data-zh hidden>10. 一位客服称，原先预计晚上 6:45 送达。</span></figcaption></figure>
+<figure id="final-email"><a href="evidence/E11.png"><img src="evidence/E11.png" alt="My final email to Uber, thanking the representative and explaining that I intend to seek independent review rather than further personal compensation" width="672" height="912" loading="lazy" decoding="async"></a><figcaption><span lang="en" data-en>11. My final email asks for no further compensation and says I intend to seek independent review.</span><span lang="zh-Hans" data-zh hidden>11. 我在最后一封邮件里说明不再要赔偿，打算寻求独立审查。</span></figcaption></figure>
+</div>
+</details>
+</div>
+</main>
+<script>
+(() => {
+  const zh = new URLSearchParams(location.search).get('lang') === 'zh';
+  document.documentElement.lang = zh ? 'zh-Hans' : 'en';
+  document.getElementById('english').hidden = zh;
+  document.getElementById('chinese').hidden = !zh;
+  document.title = document.getElementById(zh ? 'title-zh' : 'title-en').textContent + ' · Henry Shi';
+  document.getElementById(zh ? 'switch-zh' : 'switch-en').setAttribute('aria-current', 'true');
+  document.querySelectorAll('[data-en]').forEach(el => { el.hidden = zh; });
+  document.querySelectorAll('[data-zh]').forEach(el => { el.hidden = !zh; });
+  if (zh) {
+    const back = document.getElementById('back-blog');
+    back.href = '../?lang=zh&tag=reflections';
+    back.textContent = '← 返回随笔';
+  }
+  const revealScreenshot = () => {
+    if (location.hash === '#final-email') {
+      document.getElementById('evidence').open = true;
+      document.getElementById('final-email').scrollIntoView();
+    }
+  };
+  revealScreenshot();
+  window.addEventListener('hashchange', revealScreenshot);
+})();
+</script>
 </body></html>
