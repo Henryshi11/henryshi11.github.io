@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8f3">
-<meta name="description" content="DeepSeek’s H800 training run illustrates what chip restrictions change for Chinese buyers and for Huawei.">
-<title>Who Gets the Order When Nvidia Can’t Sell? · Henry Shi</title>
+<meta name="description" content="What the cost of moving from Nvidia to Huawei means for U.S. chip export restrictions.">
+<title>How Chip Restrictions Change a Purchase Order · Henry Shi</title>
 <link rel="canonical" href="https://henryshi11.github.io/blog/technological-containment/">
 <link rel="stylesheet" href="../../src/navigation.css?v=gallery2">
 <link rel="stylesheet" href="../blog.css">
@@ -22,21 +22,21 @@
 <main class="essay" id="article">
 <div class="essay-toolbar"><a class="back" id="back-blog" href="../">← Blog / 博客</a><nav class="lang-links" aria-label="Language / 语言"><a id="switch-en" href="?lang=en" lang="en">English</a><a id="switch-zh" href="?lang=zh" lang="zh-Hans">中文</a></nav></div>
 <article class="essay-version" id="english" lang="en" aria-labelledby="title-en">
-<header class="essay-head"><p class="eyebrow">Personal Essay / Technology &amp; Strategy</p><h1 id="title-en">Who Gets the Order When Nvidia Can’t Sell?</h1><p class="essay-meta">Henry Shi · <time datetime="2026-12-05">December 5, 2026</time></p></header>
+<header class="essay-head"><p class="eyebrow">Personal Essay / Technology &amp; Strategy</p><h1 id="title-en">How Chip Restrictions Change a Purchase Order</h1><p class="essay-meta">Henry Shi · <time datetime="2026-12-05">December 5, 2026</time></p></header>
 <div class="essay-text">
-<p id="en-2">DeepSeek reported 2.788 million GPU-hours on Nvidia H800s to train V3.<sup><a href="#source-4">[1]</a></sup> A Chinese lab built a model that could compete with American ones. Nvidia still sold the chips.</p>
-<p id="en-4">Say you run the next training job. Your code already works on CUDA. Before you buy Huawei’s Ascend chips, someone has to port that code, check the results and figure out why yesterday’s fast job now runs slowly. An older Nvidia chip you can reliably reorder is a tough competitor. Take it off the shelf, and paying for the port starts to make sense. Huawei gets an order and an engineering team that knows its hardware.</p>
-<p id="en-6">The same thing can happen one layer up. A developer who can’t buy access to a foreign model has a reason to pay a domestic provider. That revenue helps fund the next training run. Export rules, the providers’ own policies and Beijing’s regulations all affect which services are available.</p>
-<p id="en-11">I’d judge the restrictions by what the U.S. can do with the time they buy. If a few years secure a lasting lead, the trade may be worth it. If the hardware gap closes anyway, Nvidia has given customers a reason to learn a rival’s tools. Lifting the restrictions won’t make them unlearn those tools.</p>
+<p id="en-2">DeepSeek reported using 2.788 million Nvidia H800 GPU-hours to train V3.<sup><a href="#source-4">[1]</a></sup> A Chinese model can gain ground on American models and still be good business for Nvidia.</p>
+<p id="en-4">Moving a training job from Nvidia to Huawei’s Ascend chips means porting CUDA code, checking the results and tuning performance again. If the team can reliably buy an older Nvidia chip, it has little reason to take on that work. If it can’t, a supplier that can actually deliver has an advantage. Once the port is done, buying Ascend again is easier.</p>
+<p id="en-6">There’s a similar effect in software. A team that can’t buy a foreign model’s API has a reason to pay a domestic provider. Provider policies and Chinese regulations also affect what the team can buy.</p>
+<p id="en-11">U.S. restrictions can buy time for American chipmakers. They also give competitors orders and customers with experience using their hardware. Whether that trade pays off depends on how much of a lead the U.S. can build in those years.</p>
 </div>
 </article>
 <article class="essay-version" id="chinese" lang="zh-Hans" aria-labelledby="title-zh" hidden>
-<header class="essay-head"><p class="eyebrow">个人评论 / 科技与产业战略</p><h1 id="title-zh">英伟达卖不了，谁接走订单？</h1><p class="essay-meta">Henry Shi · <time datetime="2026-12-05">2026 年 12 月 5 日</time></p></header>
+<header class="essay-head"><p class="eyebrow">个人评论 / 科技与产业战略</p><h1 id="title-zh">限售以后，芯片订单去了哪儿</h1><p class="essay-meta">Henry Shi · <time datetime="2026-12-05">2026 年 12 月 5 日</time></p></header>
 <div class="essay-text">
-<p id="zh-1">DeepSeek 在技术报告里写，训练 V3 用了 278.8 万个 H800 GPU 小时。<sup><a href="#source-4">[1]</a></sup> 中国公司练出了能和美国模型竞争的模型，英伟达照样卖了芯片。</p>
-<p id="zh-3">假设下一轮训练归你管。代码已经能在 CUDA 上跑，换成华为昇腾，谁来移植？结果对不对？昨天还很快的任务，今天怎么慢了？只要英伟达的老卡还能稳定补货，华为就得给你一个值得折腾的价钱。现在老卡也未必买得到，这笔移植费就可能值得花了。华为接到一单，客户那边也多了一组会用昇腾的工程师。</p>
-<p id="zh-5">模型服务也有类似的账。开发者买不到海外模型的 API，就更有理由给国内厂商付费。这笔收入又能拿去训练下一代模型。哪些服务能买到，还取决于厂商自己的政策，也取决于北京的监管。</p>
-<p id="zh-10">我会看美国用限售争取来的几年做成了什么。如果这几年足以拉开长期差距，这笔账可能划算。如果硬件差距照样缩小，客户倒先把对手的工具学会了。以后恢复供货，这批人也用不着从头再学。</p>
+<p id="zh-1">DeepSeek 在技术报告里写，训练 V3 用了 278.8 万个英伟达 H800 GPU 小时。<sup><a href="#source-4">[1]</a></sup> 中国模型做起来，英伟达照样有生意。</p>
+<p id="zh-3">从英伟达换到华为昇腾，要移植 CUDA 代码、核对结果，还要重新调性能。只要能稳定买到英伟达的老卡，很多团队没必要花这笔钱。遇到限售，华为能交货就成了优势。适配做完，下次继续买昇腾也省事。</p>
+<p id="zh-5">模型服务也有类似的情况。买不到海外模型 API 的团队，更可能给国内厂商付费。哪些服务能买到，还取决于海外厂商自己的政策和中国的监管。</p>
+<p id="zh-10">限售能给美国芯片厂商争取几年时间，也会让竞争对手接到订单，多一批用熟了它家硬件的客户。这几年能把技术差距拉开多少，决定这笔账划不划算。</p>
 </div>
 </article>
 <aside class="references" aria-labelledby="references-title"><h2 id="references-title"><span lang="en">Source</span> / <span lang="zh-Hans">资料来源</span></h2><ol>
@@ -44,7 +44,7 @@
 </ol></aside>
 </main>
 <script>
-(()=>{const zh=new URLSearchParams(location.search).get("lang")==="zh";document.documentElement.lang=zh?"zh-Hans":"en";document.title=(zh?"英伟达卖不了，谁接走订单？":"Who Gets the Order When Nvidia Can’t Sell?")+" · Henry Shi";document.getElementById("english").hidden=zh;document.getElementById("chinese").hidden=!zh;document.getElementById(zh?"switch-zh":"switch-en").setAttribute("aria-current","true");document.getElementById("back-blog").href=zh?"../?lang=zh":"../";})();
+(()=>{const zh=new URLSearchParams(location.search).get("lang")==="zh";document.documentElement.lang=zh?"zh-Hans":"en";document.title=(zh?"限售以后，芯片订单去了哪儿":"How Chip Restrictions Change a Purchase Order")+" · Henry Shi";document.getElementById("english").hidden=zh;document.getElementById("chinese").hidden=!zh;document.getElementById(zh?"switch-zh":"switch-en").setAttribute("aria-current","true");document.getElementById("back-blog").href=zh?"../?lang=zh":"../";})();
 </script>
 </body>
 </html>
