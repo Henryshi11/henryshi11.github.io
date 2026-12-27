@@ -1,122 +1,140 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-27T00:02:36Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-27T14:00:14Z",
   "stories": [
     {
-      "id": "ukraine-holiday-ceasefire-december-2026",
-      "topic": "Ukraine",
-      "headline": "At least 3,000 Kyiv apartment buildings lack heat, Zelenskyy says",
-      "summary": "On December 26, President Volodymyr Zelenskyy said at least 3,000 apartment buildings in Kyiv were without heat following two Russian attacks. Electricity and water services were also disrupted.",
-      "impact": "Winter conditions make loss of heating especially serious as residents and repair crews contend with damaged infrastructure.",
-      "detail": "Ukraine is coordinating with the European Union on emergency generators, equipment and fuel. Both sides reported violations of the Christmas ceasefire. Two more temporary holiday pauses remain planned, but Moscow has not accepted a continuous truce through January 8.",
+      "id": "drc-ebola-outbreak-december-2026",
+      "topic": "Public health",
+      "headline": "Congo's recorded Ebola cases exceed 14,000",
+      "summary": "Reuters, citing government figures released on December 27, reported 14,001 confirmed Ebola cases across eight provinces in the Democratic Republic of the Congo. WHO's December 20 data had recorded 13,709 cases and 6,879 deaths.",
+      "impact": "Continued transmission is straining health services, especially in conflict-affected communities where medical teams struggle to reach patients.",
+      "detail": "The outbreak was declared in May and involves the Bundibugyo virus. WHO's December 18 assessment said no vaccine or specific treatment had yet been approved for this virus; clinical trials are continuing. The agency says insecurity is hampering case detection, care and contact tracing. The latest government counts may be revised.",
       "zh": {
-        "topic": "乌克兰",
-        "headline": "泽连斯基称基辅至少3000栋公寓楼缺乏供暖",
-        "summary": "乌克兰总统泽连斯基12月26日表示，俄罗斯两次袭击后，基辅至少3000栋公寓楼陷入供暖中断状态。电力和供水服务也受到影响。",
-        "impact": "冬季天气使供暖中断尤为严重，居民及维修人员正面临基础设施受损带来的困难。",
-        "detail": "乌克兰正在与欧盟协调应急发电机、设备及燃料供应。俄乌双方均报告圣诞停火期间存在违规行为。后续仍计划进行两轮短期节日停火，但莫斯科尚未接受连续停火至1月8日的方案。"
+        "topic": "公共卫生",
+        "headline": "刚果（金）记录的埃博拉确诊病例已超1.4万",
+        "summary": "路透社12月27日援引刚果民主共和国政府发布的数据报道，该国八个省累计确诊14001例埃博拉病例。世卫组织截至12月20日的数据为13709例确诊、6879例死亡。",
+        "impact": "持续传播使医疗服务承压，尤其在受冲突影响的社区，医护人员难以接触患者。",
+        "detail": "此次疫情于5月宣布，涉及本迪布焦病毒。世卫组织12月18日的评估指出，针对该病毒尚无获批疫苗或特异性治疗手段，临床试验仍在进行。世卫组织称，安全局势妨碍病例发现、医疗救治和接触者追踪。最新政府统计可能修订。"
       },
       "sources": [
         {
-          "name": "Interfax-Ukraine (President's statement)",
-          "url": "https://en.interfax.com.ua/news/general/1258228.html",
-          "publishedAt": "2026-12-26T16:09:00+02:00"
+          "name": "Reuters (government data)",
+          "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/",
+          "publishedAt": "2026-12-27T08:36:35Z"
         },
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire-2026-12-25/",
-          "publishedAt": "2026-12-25T23:42:39Z"
+          "name": "WHO (daily epidemiological update)",
+          "url": "https://www.who.int/emergencies/alert-and-response"
+        },
+        {
+          "name": "WHO (Disease Outbreak News)",
+          "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636",
+          "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-27T00:02:36Z"
+      "updatedAt": "2026-12-27T14:00:14Z"
     },
     {
       "id": "us-chip-export-modernization-bill-december-2026",
       "topic": "US–China trade",
-      "headline": "US chip export bill still awaits confirmed signature",
-      "summary": "President Donald Trump said on December 24 that he intended to sign the Export Controls Modernization Act. China's commerce ministry reiterated its opposition and threatened countermeasures on December 25. By this edition's verification, a completed signature and new Chinese measures had not been confirmed.",
-      "impact": "Chipmakers and their customers face uncertainty over access to advanced technology even as Washington and Beijing have extended their tariff truce.",
-      "detail": "The legislation passed Congress unanimously and would restrict exports of advanced chips and chipmaking equipment. Washington and Beijing agreed to extend their trade truce by six months; the dispute over technology access remains unresolved. The specific form of any Chinese retaliation is not yet confirmed.",
+      "headline": "China finishes two US trade investigations without releasing findings",
+      "summary": "China's commerce ministry said on December 27 that it had completed two inquiries into US trade barriers affecting supply chains and green products. It will publish its conclusions later.",
+      "impact": "Businesses still face uncertainty over tariffs, technology exports and possible Chinese countermeasures despite the extended trade truce.",
+      "detail": "Beijing launched the inquiries on March 27 in response to US Section 301 investigations. The two countries extended their trade truce to July 10, 2027. President Donald Trump said on December 24 he intended to sign the US chip export control bill; Beijing warned of retaliation on December 25. This edition has not confirmed a completed signature or specific new countermeasures.",
       "zh": {
         "topic": "中美贸易",
-        "headline": "美国芯片出口法案仍未确认正式签署",
-        "summary": "美国总统特朗普12月24日表示有意签署《出口管制现代化法案》。中国商务部12月25日再次表示反对，并警告将采取反制措施。截至本版核实时间，尚未确认法案已正式签署或中国已出台新的反制措施。",
-        "impact": "尽管中美延长关税休战，芯片制造商及客户仍面临先进技术获取方面的不确定性。",
-        "detail": "该法案在美国国会获得一致通过，将限制先进芯片及芯片制造设备的出口。中美同意将贸易休战延长六个月，但技术获取方面的争议仍未解决。中国可能采取何种具体反制措施尚未确认。"
+        "headline": "中国完成两项对美贸易壁垒调查，暂未公布结论",
+        "summary": "中国商务部12月27日表示，已完成涉及美国相关措施对全球供应链及绿色产品贸易影响的两项贸易壁垒调查，结论将在适当时候公布。",
+        "impact": "尽管贸易休战已延长，企业仍面临关税、技术出口及中国可能反制等不确定性。",
+        "detail": "中方于3月27日针对美方301调查启动对等调查。两国将贸易休战延长至2027年7月10日。美国总统特朗普12月24日表示有意签署芯片出口管制法案，中方于12月25日警告将反制。截至本版核实时间，尚未确认法案已正式签署或具体的新反制措施。"
       },
       "sources": [
         {
           "name": "Chinese Ministry of Commerce",
-          "url": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html",
-          "publishedAt": "2026-12-25T19:51:00+08:00"
-        },
-        {
-          "name": "Chinese Ministry of Foreign Affairs",
-          "url": "https://www.mfa.gov.cn/eng/xw/fyrbt/202612/t20261224_12085881.html",
-          "publishedAt": "2026-12-24T18:08:00+08:00"
-        },
-        {
-          "name": "Axios",
-          "url": "https://www.axios.com/2026/12/25/china-us-chips-rare-earths",
-          "publishedAt": "2026-12-25"
-        }
-      ],
-      "updatedAt": "2026-12-27T00:02:36Z"
-    },
-    {
-      "id": "japan-fy2027-budget-december-2026",
-      "topic": "Japan economy",
-      "headline": "Japan's cabinet approves record ¥151.7 trillion budget proposal",
-      "summary": "Japan's cabinet approved its fiscal 2027 budget plan on December 25. The general-account proposal totals ¥151.7 trillion, 24% above the previous year's initial budget, with expanded investment and defence expenditure.",
-      "impact": "The larger spending programme could support economic activity, but growing debt-service costs and reliance on rising tax receipts pose fiscal risks.",
-      "detail": "The Ministry of Finance projects nearly ¥99.8 trillion in tax and stamp revenue and ¥39.5 trillion in new bond issuance. Debt-service costs are projected at about ¥34.7 trillion. The cabinet's plan is a budget proposal, not final parliamentary approval.",
-      "zh": {
-        "topic": "日本经济",
-        "headline": "日本内阁通过151.7万亿日元创纪录预算案",
-        "summary": "日本内阁12月25日通过2027财年预算方案。一般会计预算案总额达151.7万亿日元，比上一财年初始预算高24%，投资和防务支出均有扩大。",
-        "impact": "更大规模的支出计划可能支持经济活动，但债务偿付成本上升和对税收增长的依赖带来财政风险。",
-        "detail": "日本财务省预计税收及印花税收入接近99.8万亿日元，新发行国债约39.5万亿日元，债务偿付成本约34.7万亿日元。内阁通过的是政府预算案，并非国会最终批准。"
-      },
-      "sources": [
-        {
-          "name": "Japan Ministry of Finance",
-          "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/03.pdf",
-          "publishedAt": "2026-12-25"
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_fbaaf51cf0b84caa83dee6e48b2c063b.html",
+          "publishedAt": "2026-12-27T16:59:00+08:00"
         },
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/japans-cabinet-approves-record-budget-raising-sustainability-questions-2026-12-25/",
-          "publishedAt": "2026-12-25T00:19:47Z"
+          "url": "https://www.reuters.com/world/china/china-completes-us-trade-barrier-probes-holds-back-findings-2026-12-27/",
+          "publishedAt": "2026-12-27T10:15:00Z"
+        },
+        {
+          "name": "Chinese Ministry of Commerce (chip bill)",
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_9c02d085f8f9496fbd75a9a66b6f3790.html",
+          "publishedAt": "2026-12-25T19:51:00+08:00"
+        },
+        {
+          "name": "Reuters (chip bill status)",
+          "url": "https://www.reuters.com/legal/government/what-has-trump-said-bill-passed-by-congress-restrict-chinas-access-ai-chips-2026-12-25/",
+          "publishedAt": "2026-12-25"
         }
       ],
-      "updatedAt": "2026-12-27T00:02:36Z"
+      "updatedAt": "2026-12-27T14:00:14Z"
     },
     {
-      "id": "japan-mynaportal-data-incident-december-2026",
-      "topic": "Cybersecurity",
-      "headline": "Japan investigates potential exposure of 300,000 application records",
-      "summary": "Japan's Digital Agency disclosed on December 25 that unauthorized access discovered on December 19 may have exposed personal data in government application systems, with about 300,000 records potentially affected.",
-      "impact": "Applicants face possible privacy and phishing risks while some administrative processes must be completed in person or by mail.",
-      "detail": "The agency estimates that the affected information may include 9,000 national identification numbers and 11,000 bank account numbers. It has not confirmed subsequent misuse and says the investigation continues. Affected online application and company registration services were suspended; the agency aims to restore them in January.",
+      "id": "ukraine-holiday-ceasefire-december-2026",
+      "topic": "Ukraine",
+      "headline": "Kyiv restores water network as heating repairs continue",
+      "summary": "Kyiv's administration reported on December 27 that water network repairs were complete and pressure had stabilized across the city. Individual buildings still needed reconnection, while heating supply was only partly restored.",
+      "impact": "Restoring water eases one urgent winter hardship, but residents without heat still face serious disruption.",
+      "detail": "President Volodymyr Zelenskyy said on December 26 that about 3,000 apartment buildings lacked heat after Russian attacks. He called for the three US-mediated holiday ceasefires to become one continuous truce; that extension has not been agreed. City officials say repair operations continue.",
       "zh": {
-        "topic": "网络安全",
-        "headline": "日本调查约30万条政务申请记录可能泄露事件",
-        "summary": "日本数字厅12月25日公布，12月19日发现的未经授权访问可能导致政务申请系统中的个人信息泄露，约30万条记录可能受到影响。",
-        "impact": "申请人面临潜在的隐私及网络钓鱼风险，部分行政手续暂需现场办理或邮寄材料。",
-        "detail": "数字厅估计，受影响的信息可能包括9000个个人身份号码和11000个银行账号。目前尚未确认信息被进一步滥用，调查仍在进行。受影响的在线申请及企业注册服务已经暂停，数字厅力争于明年1月恢复。"
+        "topic": "乌克兰",
+        "headline": "基辅供水管网恢复，供暖抢修仍在继续",
+        "summary": "基辅市政府12月27日通报，供水管网维修已经完成，全市水压趋于稳定。部分楼宇仍需重新接入供水系统，供暖则仅部分恢复。",
+        "impact": "供水恢复缓解了一项紧迫的冬季民生困难，但尚未恢复供暖的居民仍面临严重不便。",
+        "detail": "乌克兰总统泽连斯基12月26日表示，俄罗斯袭击后约3000栋公寓楼缺乏供暖。他呼吁将美国斡旋的三轮节日停火合并为连续停火，目前尚未达成延长停火的协议。市政府称抢修工作仍在继续。"
       },
       "sources": [
         {
-          "name": "Japan Digital Agency",
-          "url": "https://www.digital.go.jp/en/press/20261225_01",
-          "publishedAt": "2026-12-25"
+          "name": "ThePublic (Kyiv City State Administration)",
+          "url": "https://thepublic.info/en/news/water-supply-has-been-restored-in-all-districts-of-kyiv-what-is-known-about-heating-1798367513.html",
+          "publishedAt": "2026-12-27T12:33:00+02:00"
         },
         {
-          "name": "Japan Digital Agency (FAQ)",
-          "url": "https://www.digital.go.jp/en/press/20261225_01/FAQ"
+          "name": "Ukrainian National News",
+          "url": "https://unn.ua/en/news/water-supply-has-been-restored-and-pressure-stabilized-in-all-districts-of-kyiv-kcsa",
+          "publishedAt": "2026-12-27T09:47:00+02:00"
+        },
+        {
+          "name": "President of Ukraine",
+          "url": "https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985",
+          "publishedAt": "2026-12-26T16:35:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-27T00:02:36Z"
+      "updatedAt": "2026-12-27T14:00:14Z"
+    },
+    {
+      "id": "osce-chairmanship-agreement-december-2026",
+      "topic": "International security",
+      "headline": "OSCE council reaches preliminary deal on four years of leadership",
+      "summary": "On December 26, Switzerland announced that the Organization for Security and Co-operation in Europe's permanent council backed a plan for Norway, Azerbaijan, Austria and Armenia to chair the organization in 2027–2030 respectively.",
+      "impact": "The proposed agreement could preserve the organization's conflict-monitoring and election-observation work, including a possible role in a future Ukrainian ceasefire.",
+      "detail": "The 57-state security organization includes Ukraine, Russia, the United States and Canada. The draft is subject to a five-day period during which a member can object; final ministerial approval is therefore not yet guaranteed. The leadership agreement is not itself a peace settlement.",
+      "zh": {
+        "topic": "国际安全",
+        "headline": "欧安组织常设理事会就未来四年主席国达成初步协议",
+        "summary": "瑞士12月26日宣布，欧洲安全与合作组织常设理事会支持一项方案，由挪威、阿塞拜疆、奥地利和亚美尼亚分别担任2027至2030年的轮值主席国。",
+        "impact": "该方案有望维持欧安组织的冲突监测和选举观察工作，其中包括未来可能参与乌克兰停火监督。",
+        "detail": "这一由57个成员国组成的安全组织包括乌克兰、俄罗斯、美国和加拿大。草案须经过为期五天的静默程序，期间成员国仍可提出反对，因此部长级最终批准尚未确定。主席国协议本身并不代表达成和平协议。"
+      },
+      "sources": [
+        {
+          "name": "Reuters (Swiss chair's announcement)",
+          "url": "https://www.reuters.com/world/osce-agrees-four-year-plan-future-chairs-switzerland-says-2026-12-26/",
+          "publishedAt": "2026-12-26"
+        },
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/osce-security-georgia-chairmanship-blockade-vacuum-75d385b707df81de4d461bf59956687d"
+        },
+        {
+          "name": "OSCE (participating states)",
+          "url": "https://www.osce.org/countries"
+        }
+      ],
+      "updatedAt": "2026-12-27T14:00:14Z"
     }
   ]
 }
