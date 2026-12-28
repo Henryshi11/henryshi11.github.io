@@ -1,24 +1,76 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-28T00:00:00Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-28T14:03:39.513Z",
   "stories": [
     {
-      "id": "us-chip-export-modernization-bill-december-2026",
-      "topic": "US–China trade",
-      "headline": "Trump says he will let the AI chip export bill become law without signing it",
-      "summary": "On December 27, President Donald Trump said he would let the Export Controls Modernization Act of 2026 become law without his signature, reversing his December 24 promise to sign it.",
-      "impact": "Chip suppliers and their customers face the prospect of stricter export rules and further trade uncertainty.",
-      "detail": "The proposed law increases congressional oversight of advanced chip exports, requires chip tracking and tightens restrictions on manufacturing equipment exports to China by US allies. A bill can become law without a signature after ten days, excluding Sundays, if Congress can receive a veto. China warned of countermeasures on December 25. Trump's statement is not confirmation that the law has taken effect.",
+      "id": "us-cuba-strikes-december-2026",
+      "topic": "US–Cuba",
+      "headline": "US strikes Cuba; Havana rejects Washington's justification",
+      "summary": "On December 28, President Donald Trump announced US military action against Cuba. Cuban President Miguel Díaz-Canel confirmed infrastructure damage in Havana and disputed Washington's claim that Cuba posed an offensive threat.",
+      "impact": "The confrontation raises the risk of further regional instability and is already affecting international air travel.",
+      "detail": "Díaz-Canel said Cuba would seek to avoid escalation while retaining its right to defend itself. Mexico and France condemned the US action, while Colombia supported it, Reuters reported. Canada's travel advisory tells people currently in Cuba to shelter in place and follow developments; its existing advice is to avoid non-essential travel.",
       "zh": {
-        "topic": "中美贸易",
-        "headline": "特朗普称将不签署AI芯片出口管制法案，但会允许其成为法律",
-        "summary": "12月27日，美国总统特朗普表示将允许《2026年出口管制现代化法案》在没有他签署的情况下成为法律，改变了他12月24日承诺签署的立场。",
-        "impact": "芯片供应商及其客户可能面临更严格的出口规定，以及进一步增加的贸易不确定性。",
-        "detail": "该法案拟加强国会对先进芯片出口的监督，要求追踪芯片，并收紧美国盟友对中国出口芯片制造设备的限制。如果国会仍能接收总统否决，法案在十天（不含周日）内未签署也未遭否决即可成为法律。中国12月25日警告将采取反制措施。特朗普的表态不代表法案已经生效。"
+        "topic": "美国与古巴",
+        "headline": "美国对古巴发动军事行动，哈瓦那反驳美方理由",
+        "summary": "12月28日，美国总统特朗普宣布对古巴采取军事行动。古巴总统米格尔·迪亚斯-卡内尔确认哈瓦那有基础设施受损，并反驳美方有关古巴构成进攻性威胁的说法。",
+        "impact": "此次冲突增加了地区局势进一步动荡的风险，国际航空出行已受到影响。",
+        "detail": "迪亚斯-卡内尔表示，古巴将努力避免局势升级，同时保留自卫权。路透社报道，墨西哥和法国谴责美方行动，哥伦比亚则表示支持。加拿大旅行安全提示要求目前在古巴的人就地避险、关注事态进展；此前已建议避免非必要旅行。"
       },
       "sources": [
         {
-          "name": "Donald Trump (archived Truth Social statement)",
+          "name": "Reuters (Trump statement)",
+          "url": "https://www.reuters.com/world/us/trump-says-us-struck-military-targets-cuba-destroyed-weapons-2026-12-28/",
+          "publishedAt": "2026-12-28T09:11:55Z"
+        },
+        {
+          "name": "Reuters (Cuban president's response)",
+          "url": "https://www.reuters.com/world/americas/cubas-diaz-canel-rejects-us-justification-strike-says-military-ready-respond-2026-12-28/",
+          "publishedAt": "2026-12-28T11:41:46Z"
+        },
+        {
+          "name": "Reuters (international reactions)",
+          "url": "https://www.reuters.com/world/china/us-attack-cuba-divides-washingtons-allies-2026-12-28/",
+          "publishedAt": "2026-12-28"
+        },
+        {
+          "name": "Reuters (Lufthansa response)",
+          "url": "https://www.reuters.com/world/lufthansa-group-suspends-havana-overflights-after-us-strikes-2026-12-28/",
+          "publishedAt": "2026-12-28T10:52:41Z"
+        },
+        {
+          "name": "Government of Canada (travel advisory)",
+          "url": "https://travel.gc.ca/destinations/cuba"
+        }
+      ],
+      "updatedAt": "2026-12-28T14:03:39.513Z"
+    },
+    {
+      "id": "us-chip-export-modernization-bill-december-2026",
+      "topic": "AI chips and trade",
+      "headline": "China renews countermeasure warning as Singapore charges former Nvidia customer",
+      "summary": "On December 28, Beijing reiterated its opposition to the pending US chip export bill after President Trump said on December 27 that he would let it become law unsigned. Separately, Singapore police announced two charges against cloud provider Megaspeed.",
+      "impact": "Chip supply chains face uncertainty over both new US restrictions and enforcement of existing rules.",
+      "detail": "The US bill would strengthen oversight, require tracking of advanced chips and restrict allied chipmaking equipment exports to China. It has not been confirmed in force. Singapore's case concerns an alleged unlawful transfer of 576 Nvidia-equipped servers worth about US$161.84 million; charges are allegations rather than findings of guilt. The police say the wider investigation is ongoing.",
+      "zh": {
+        "topic": "AI芯片与贸易",
+        "headline": "中国重申反制警告，新加坡起诉英伟达前客户",
+        "summary": "12月28日，中国再次反对尚未生效的美国芯片出口管制法案。特朗普12月27日表示，他将允许法案在未签署的情况下成为法律。另据新加坡警方通报，云计算企业Megaspeed面临两项指控。",
+        "impact": "芯片供应链面临新出口限制及现有规定执行力度带来的不确定性。",
+        "detail": "美国法案拟加强监督、要求追踪先进芯片，并限制美国盟友向中国出口芯片制造设备。目前尚未确认该法案生效。新加坡案件涉及涉嫌非法转移576台配有英伟达芯片的服务器，价值约1.6184亿美元；指控不等于定罪。警方表示，更广泛的调查仍在继续。"
+      },
+      "sources": [
+        {
+          "name": "Chinese Ministry of Foreign Affairs",
+          "url": "https://www.mfa.gov.cn/fyrbt_673021/jzhsl_673025/202612/t20261228_12087380.shtml",
+          "publishedAt": "2026-12-28T18:38:00+08:00"
+        },
+        {
+          "name": "Singapore Police Force",
+          "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
+          "publishedAt": "2026-12-28T10:20:00+08:00"
+        },
+        {
+          "name": "Donald Trump (archived statement)",
           "url": "https://www.trumpstruth.org/statuses/44092",
           "publishedAt": "2026-12-27T16:26:00-05:00"
         },
@@ -26,14 +78,42 @@
           "name": "Reuters",
           "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
           "publishedAt": "2026-12-27"
-        },
-        {
-          "name": "Chinese Ministry of Commerce",
-          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_9c02d085f8f9496fbd75a9a66b6f3790.html",
-          "publishedAt": "2026-12-25T19:51:00+08:00"
         }
       ],
-      "updatedAt": "2026-12-28T00:00:00Z"
+      "updatedAt": "2026-12-28T14:03:39.513Z"
+    },
+    {
+      "id": "ukraine-holiday-ceasefire-december-2026",
+      "topic": "Ukraine",
+      "headline": "Russia rejects a permanent ceasefire as holiday talks continue",
+      "summary": "On December 28, Russian Foreign Minister Sergei Lavrov told TASS that Moscow would not accept a permanent ceasefire with Ukraine. His statement came as another temporary holiday pause was being prepared.",
+      "impact": "A durable pause in fighting remains uncertain, prolonging risks to Ukraine's residents and essential services during winter.",
+      "detail": "Ukraine's President Volodymyr Zelenskyy had called for an uninterrupted holiday truce, with the option of extending it further. Russia has agreed to three separate short holiday pauses instead. Lavrov said Russia believes a permanent ceasefire would benefit Ukraine's military; this is Moscow's stated position, not an established outcome of negotiations.",
+      "zh": {
+        "topic": "乌克兰",
+        "headline": "俄罗斯拒绝永久停火，节日停火磋商仍在继续",
+        "summary": "12月28日，俄罗斯外长拉夫罗夫接受塔斯社采访时表示，莫斯科不会接受与乌克兰的永久停火。此时各方正在为下一轮临时节日停火做准备。",
+        "impact": "持久停火仍存在不确定性，乌克兰居民和基本公共服务在冬季继续面临风险。",
+        "detail": "乌克兰总统泽连斯基此前呼吁实施连续的节日停火，并保留进一步延长的可能。俄罗斯则同意三轮分开进行的短期节日停火。拉夫罗夫称俄罗斯认为永久停火会有利于乌克兰军方；这是莫斯科表达的立场，而非谈判已经确定的结果。"
+      },
+      "sources": [
+        {
+          "name": "TASS (Lavrov interview)",
+          "url": "https://tass.com/politics/2241843",
+          "publishedAt": "2026-12-28"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/europe/russia-wont-agree-permanent-ceasefire-lavrov-tells-tass-2026-12-28/",
+          "publishedAt": "2026-12-28T04:06:17Z"
+        },
+        {
+          "name": "President of Ukraine",
+          "url": "https://www.president.gov.ua/en/news/kozhnu-godinu-tishi-u-vijni-mi-vikoristayemo-dlya-zahistu-zh-107953",
+          "publishedAt": "2026-12-24T13:19:00+02:00"
+        }
+      ],
+      "updatedAt": "2026-12-28T14:03:39.513Z"
     },
     {
       "id": "drc-ebola-outbreak-december-2026",
@@ -66,78 +146,7 @@
           "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-28T00:00:00Z"
-    },
-    {
-      "id": "ukraine-holiday-ceasefire-december-2026",
-      "topic": "Ukraine",
-      "headline": "Fresh attacks compound Ukraine's winter hardship as holiday truce remains limited",
-      "summary": "Reuters reported on December 27 that regional officials described injuries and damage to residential buildings in Kyiv and other Ukrainian cities. The holiday ceasefire plan has not brought a lasting halt to fighting.",
-      "impact": "Repeated disruptions to power and heating make it difficult for households and repair teams to recover during winter.",
-      "detail": "On December 26, President Volodymyr Zelenskyy said about 3,000 Kyiv apartment buildings lacked heating. Ukraine and European leaders have called for a continuous holiday ceasefire through January 8 rather than three separate pauses. A continuous agreement has not been confirmed.",
-      "zh": {
-        "topic": "乌克兰",
-        "headline": "乌克兰再遭袭击，冬季民生困难加剧，节日停火仍有限",
-        "summary": "路透社12月27日报道，乌克兰地方官员通报基辅及其他城市出现人员受伤和住宅受损。节日停火安排并未带来持久停战。",
-        "impact": "电力和供暖反复中断，使居民及抢修人员在冬季更难恢复正常生活和服务。",
-        "detail": "乌克兰总统泽连斯基12月26日表示，基辅约3000栋公寓楼缺乏供暖。乌克兰与欧洲领导人呼吁将三轮分段停火改为持续至1月8日的连续节日停火。截至目前，尚未确认达成连续停火协议。"
-      },
-      "sources": [
-        {
-          "name": "Reuters (regional officials)",
-          "url": "https://www.reuters.com/world/russian-drone-strikes-ukrainian-capital-kyiv-kill-one-injure-six-mayor-says-2026-12-27/",
-          "publishedAt": "2026-12-27T18:20:18Z"
-        },
-        {
-          "name": "AFP (Zelenskyy address)",
-          "url": "https://www.afp.com/fr/node/3859564",
-          "publishedAt": "2026-12-26"
-        },
-        {
-          "name": "President of Ukraine",
-          "url": "https://www.president.gov.ua/en/news/kozhnu-godinu-tishi-u-vijni-mi-vikoristayemo-dlya-zahistu-zh-107953",
-          "publishedAt": "2026-12-24T13:19:00+02:00"
-        }
-      ],
-      "updatedAt": "2026-12-28T00:00:00Z"
-    },
-    {
-      "id": "serbia-presidential-election-december-2026",
-      "topic": "Serbia",
-      "headline": "Student-backed Saičić leads Serbia's presidential vote by a wide margin",
-      "summary": "Election monitor CRTA's preliminary sample on December 27 put chemistry professor Radomir Saičić at 83.7% of the presidential vote. Reuters reported that the partial official tally also showed him far ahead, at 82.87% with 56% of polling stations counted.",
-      "impact": "The result points toward a new political leadership, but Serbia still needs to form a government and address its stalled EU accession.",
-      "detail": "CRTA estimated turnout at 33.2%, and the previously dominant Serbian Progressive Party boycotted the vote. The student-backed movement won the October 25 parliamentary election, but its majority has yet to form a government. Serbia's presidency has limited executive powers. The final certified presidential count is not yet confirmed in this edition.",
-      "zh": {
-        "topic": "塞尔维亚",
-        "headline": "学生运动支持的赛契奇在塞尔维亚总统选举中大幅领先",
-        "summary": "选举观察组织CRTA于12月27日公布的初步抽样结果显示，化学教授拉多米尔·赛契奇获得83.7%的总统选举选票。路透社报道，官方初步计票也显示其遥遥领先：已统计56%的投票站，得票率为82.87%。",
-        "impact": "结果表明塞尔维亚可能迎来新的政治领导层，但该国仍需组建政府，并处理停滞的入欧进程。",
-        "detail": "CRTA估计投票率为33.2%，此前占主导地位的塞尔维亚进步党抵制了此次投票。学生运动支持的阵营赢得了10月25日议会选举，但议会多数派尚未组建政府。塞尔维亚总统的行政权力有限。本版尚未确认总统选举最终认证结果。"
-      },
-      "sources": [
-        {
-          "name": "CRTA (election night live update)",
-          "url": "https://crta.rs/2115-radomir-saicic-izabran-za-predsednika-srbije/",
-          "publishedAt": "2026-12-27T21:15:00+01:00"
-        },
-        {
-          "name": "CRTA (preliminary election observation)",
-          "url": "https://crta.rs/en/radomir-saicic-elected-president-of-serbia/",
-          "publishedAt": "2026-12-27"
-        },
-        {
-          "name": "Reuters (partial commission tally)",
-          "url": "https://www.reuters.com/world/serbia-choose-president-vote-overshadowed-by-deadly-munitions-plant-explosion-2026-12-26/",
-          "publishedAt": "2026-12-26T23:07:07Z"
-        },
-        {
-          "name": "RTS (election results)",
-          "url": "https://www.rts.rs/lat/vesti/predsednicki-izbori-2026/6116047/radomir-saicic-pobedio-u-prvom-krugu-predsednickih-izbora-sa-837-odsto-glasova-slavlje-u-stabu-studenti-ponovo-pobedjuju.html",
-          "publishedAt": "2026-12-27"
-        }
-      ],
-      "updatedAt": "2026-12-28T00:00:00Z"
+      "updatedAt": "2026-12-28T14:03:39.513Z"
     }
   ]
 }
