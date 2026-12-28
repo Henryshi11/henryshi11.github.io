@@ -1,140 +1,143 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-27T14:00:14Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-28T00:00:00Z",
   "stories": [
     {
-      "id": "drc-ebola-outbreak-december-2026",
-      "topic": "Public health",
-      "headline": "Congo's recorded Ebola cases exceed 14,000",
-      "summary": "Reuters, citing government figures released on December 27, reported 14,001 confirmed Ebola cases across eight provinces in the Democratic Republic of the Congo. WHO's December 20 data had recorded 13,709 cases and 6,879 deaths.",
-      "impact": "Continued transmission is straining health services, especially in conflict-affected communities where medical teams struggle to reach patients.",
-      "detail": "The outbreak was declared in May and involves the Bundibugyo virus. WHO's December 18 assessment said no vaccine or specific treatment had yet been approved for this virus; clinical trials are continuing. The agency says insecurity is hampering case detection, care and contact tracing. The latest government counts may be revised.",
+      "id": "us-chip-export-modernization-bill-december-2026",
+      "topic": "US–China trade",
+      "headline": "Trump says he will let the AI chip export bill become law without signing it",
+      "summary": "On December 27, President Donald Trump said he would let the Export Controls Modernization Act of 2026 become law without his signature, reversing his December 24 promise to sign it.",
+      "impact": "Chip suppliers and their customers face the prospect of stricter export rules and further trade uncertainty.",
+      "detail": "The proposed law increases congressional oversight of advanced chip exports, requires chip tracking and tightens restrictions on manufacturing equipment exports to China by US allies. A bill can become law without a signature after ten days, excluding Sundays, if Congress can receive a veto. China warned of countermeasures on December 25. Trump's statement is not confirmation that the law has taken effect.",
       "zh": {
-        "topic": "公共卫生",
-        "headline": "刚果（金）记录的埃博拉确诊病例已超1.4万",
-        "summary": "路透社12月27日援引刚果民主共和国政府发布的数据报道，该国八个省累计确诊14001例埃博拉病例。世卫组织截至12月20日的数据为13709例确诊、6879例死亡。",
-        "impact": "持续传播使医疗服务承压，尤其在受冲突影响的社区，医护人员难以接触患者。",
-        "detail": "此次疫情于5月宣布，涉及本迪布焦病毒。世卫组织12月18日的评估指出，针对该病毒尚无获批疫苗或特异性治疗手段，临床试验仍在进行。世卫组织称，安全局势妨碍病例发现、医疗救治和接触者追踪。最新政府统计可能修订。"
+        "topic": "中美贸易",
+        "headline": "特朗普称将不签署AI芯片出口管制法案，但会允许其成为法律",
+        "summary": "12月27日，美国总统特朗普表示将允许《2026年出口管制现代化法案》在没有他签署的情况下成为法律，改变了他12月24日承诺签署的立场。",
+        "impact": "芯片供应商及其客户可能面临更严格的出口规定，以及进一步增加的贸易不确定性。",
+        "detail": "该法案拟加强国会对先进芯片出口的监督，要求追踪芯片，并收紧美国盟友对中国出口芯片制造设备的限制。如果国会仍能接收总统否决，法案在十天（不含周日）内未签署也未遭否决即可成为法律。中国12月25日警告将采取反制措施。特朗普的表态不代表法案已经生效。"
       },
       "sources": [
         {
-          "name": "Reuters (government data)",
-          "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/",
-          "publishedAt": "2026-12-27T08:36:35Z"
+          "name": "Donald Trump (archived Truth Social statement)",
+          "url": "https://www.trumpstruth.org/statuses/44092",
+          "publishedAt": "2026-12-27T16:26:00-05:00"
         },
         {
-          "name": "WHO (daily epidemiological update)",
-          "url": "https://www.who.int/emergencies/alert-and-response"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
+          "publishedAt": "2026-12-27"
         },
         {
-          "name": "WHO (Disease Outbreak News)",
+          "name": "Chinese Ministry of Commerce",
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_9c02d085f8f9496fbd75a9a66b6f3790.html",
+          "publishedAt": "2026-12-25T19:51:00+08:00"
+        }
+      ],
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "drc-ebola-outbreak-december-2026",
+      "topic": "Public health",
+      "headline": "Congo's Ebola outbreak exceeds 14,000 recorded cases",
+      "summary": "The Associated Press reported on December 27 that the Democratic Republic of the Congo's health ministry had recorded 14,001 confirmed Ebola cases in eight provinces since the outbreak began in May.",
+      "impact": "Health services are under sustained pressure, with insecurity and distrust obstructing treatment and outbreak containment.",
+      "detail": "AP reported more than 8,800 confirmed cases in Ituri, the most affected province. WHO's December 18 assessment said there was no approved vaccine or specific treatment for the Bundibugyo virus responsible for this outbreak. On December 20 WHO welcomed the expansion of a vaccine trial, while warning that violence continues to disrupt medical care and contact tracing.",
+      "zh": {
+        "topic": "公共卫生",
+        "headline": "刚果（金）埃博拉疫情累计确诊已超过1.4万例",
+        "summary": "美联社12月27日援引刚果民主共和国卫生部数据报道，自5月疫情暴发以来，该国八个省累计确诊14001例埃博拉病例。",
+        "impact": "医疗服务持续承压，安全局势及社区不信任阻碍救治和疫情控制。",
+        "detail": "美联社报道称，受影响最严重的伊图里省累计确诊已超过8800例。世卫组织12月18日评估指出，此次疫情由本迪布焦病毒引起，针对该病毒尚无获批疫苗或特异性治疗手段。世卫组织12月20日对疫苗试验扩大表示欢迎，同时警告暴力冲突仍在妨碍医疗救治及接触者追踪。"
+      },
+      "sources": [
+        {
+          "name": "Associated Press (health ministry figures)",
+          "url": "https://apnews.com/article/congo-ebola-outbreak-340a0d0c71874f7caeff21def06ea418",
+          "publishedAt": "2026-12-27T15:29:50Z"
+        },
+        {
+          "name": "WHO (December 20 statement)",
+          "url": "https://www.who.int/naoero/news/detail-global/20-12-2026-who-chief-concludes-dr-congo-visit-with-urgent-appeal-for-peace-to-stop-ebola",
+          "publishedAt": "2026-12-20"
+        },
+        {
+          "name": "WHO (outbreak assessment)",
           "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636",
           "publishedAt": "2026-12-18"
         }
       ],
-      "updatedAt": "2026-12-27T14:00:14Z"
-    },
-    {
-      "id": "us-chip-export-modernization-bill-december-2026",
-      "topic": "US–China trade",
-      "headline": "China finishes two US trade investigations without releasing findings",
-      "summary": "China's commerce ministry said on December 27 that it had completed two inquiries into US trade barriers affecting supply chains and green products. It will publish its conclusions later.",
-      "impact": "Businesses still face uncertainty over tariffs, technology exports and possible Chinese countermeasures despite the extended trade truce.",
-      "detail": "Beijing launched the inquiries on March 27 in response to US Section 301 investigations. The two countries extended their trade truce to July 10, 2027. President Donald Trump said on December 24 he intended to sign the US chip export control bill; Beijing warned of retaliation on December 25. This edition has not confirmed a completed signature or specific new countermeasures.",
-      "zh": {
-        "topic": "中美贸易",
-        "headline": "中国完成两项对美贸易壁垒调查，暂未公布结论",
-        "summary": "中国商务部12月27日表示，已完成涉及美国相关措施对全球供应链及绿色产品贸易影响的两项贸易壁垒调查，结论将在适当时候公布。",
-        "impact": "尽管贸易休战已延长，企业仍面临关税、技术出口及中国可能反制等不确定性。",
-        "detail": "中方于3月27日针对美方301调查启动对等调查。两国将贸易休战延长至2027年7月10日。美国总统特朗普12月24日表示有意签署芯片出口管制法案，中方于12月25日警告将反制。截至本版核实时间，尚未确认法案已正式签署或具体的新反制措施。"
-      },
-      "sources": [
-        {
-          "name": "Chinese Ministry of Commerce",
-          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_fbaaf51cf0b84caa83dee6e48b2c063b.html",
-          "publishedAt": "2026-12-27T16:59:00+08:00"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/china/china-completes-us-trade-barrier-probes-holds-back-findings-2026-12-27/",
-          "publishedAt": "2026-12-27T10:15:00Z"
-        },
-        {
-          "name": "Chinese Ministry of Commerce (chip bill)",
-          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_9c02d085f8f9496fbd75a9a66b6f3790.html",
-          "publishedAt": "2026-12-25T19:51:00+08:00"
-        },
-        {
-          "name": "Reuters (chip bill status)",
-          "url": "https://www.reuters.com/legal/government/what-has-trump-said-bill-passed-by-congress-restrict-chinas-access-ai-chips-2026-12-25/",
-          "publishedAt": "2026-12-25"
-        }
-      ],
-      "updatedAt": "2026-12-27T14:00:14Z"
+      "updatedAt": "2026-12-28T00:00:00Z"
     },
     {
       "id": "ukraine-holiday-ceasefire-december-2026",
       "topic": "Ukraine",
-      "headline": "Kyiv restores water network as heating repairs continue",
-      "summary": "Kyiv's administration reported on December 27 that water network repairs were complete and pressure had stabilized across the city. Individual buildings still needed reconnection, while heating supply was only partly restored.",
-      "impact": "Restoring water eases one urgent winter hardship, but residents without heat still face serious disruption.",
-      "detail": "President Volodymyr Zelenskyy said on December 26 that about 3,000 apartment buildings lacked heat after Russian attacks. He called for the three US-mediated holiday ceasefires to become one continuous truce; that extension has not been agreed. City officials say repair operations continue.",
+      "headline": "Fresh attacks compound Ukraine's winter hardship as holiday truce remains limited",
+      "summary": "Reuters reported on December 27 that regional officials described injuries and damage to residential buildings in Kyiv and other Ukrainian cities. The holiday ceasefire plan has not brought a lasting halt to fighting.",
+      "impact": "Repeated disruptions to power and heating make it difficult for households and repair teams to recover during winter.",
+      "detail": "On December 26, President Volodymyr Zelenskyy said about 3,000 Kyiv apartment buildings lacked heating. Ukraine and European leaders have called for a continuous holiday ceasefire through January 8 rather than three separate pauses. A continuous agreement has not been confirmed.",
       "zh": {
         "topic": "乌克兰",
-        "headline": "基辅供水管网恢复，供暖抢修仍在继续",
-        "summary": "基辅市政府12月27日通报，供水管网维修已经完成，全市水压趋于稳定。部分楼宇仍需重新接入供水系统，供暖则仅部分恢复。",
-        "impact": "供水恢复缓解了一项紧迫的冬季民生困难，但尚未恢复供暖的居民仍面临严重不便。",
-        "detail": "乌克兰总统泽连斯基12月26日表示，俄罗斯袭击后约3000栋公寓楼缺乏供暖。他呼吁将美国斡旋的三轮节日停火合并为连续停火，目前尚未达成延长停火的协议。市政府称抢修工作仍在继续。"
+        "headline": "乌克兰再遭袭击，冬季民生困难加剧，节日停火仍有限",
+        "summary": "路透社12月27日报道，乌克兰地方官员通报基辅及其他城市出现人员受伤和住宅受损。节日停火安排并未带来持久停战。",
+        "impact": "电力和供暖反复中断，使居民及抢修人员在冬季更难恢复正常生活和服务。",
+        "detail": "乌克兰总统泽连斯基12月26日表示，基辅约3000栋公寓楼缺乏供暖。乌克兰与欧洲领导人呼吁将三轮分段停火改为持续至1月8日的连续节日停火。截至目前，尚未确认达成连续停火协议。"
       },
       "sources": [
         {
-          "name": "ThePublic (Kyiv City State Administration)",
-          "url": "https://thepublic.info/en/news/water-supply-has-been-restored-in-all-districts-of-kyiv-what-is-known-about-heating-1798367513.html",
-          "publishedAt": "2026-12-27T12:33:00+02:00"
+          "name": "Reuters (regional officials)",
+          "url": "https://www.reuters.com/world/russian-drone-strikes-ukrainian-capital-kyiv-kill-one-injure-six-mayor-says-2026-12-27/",
+          "publishedAt": "2026-12-27T18:20:18Z"
         },
         {
-          "name": "Ukrainian National News",
-          "url": "https://unn.ua/en/news/water-supply-has-been-restored-and-pressure-stabilized-in-all-districts-of-kyiv-kcsa",
-          "publishedAt": "2026-12-27T09:47:00+02:00"
-        },
-        {
-          "name": "President of Ukraine",
-          "url": "https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985",
-          "publishedAt": "2026-12-26T16:35:00+02:00"
-        }
-      ],
-      "updatedAt": "2026-12-27T14:00:14Z"
-    },
-    {
-      "id": "osce-chairmanship-agreement-december-2026",
-      "topic": "International security",
-      "headline": "OSCE council reaches preliminary deal on four years of leadership",
-      "summary": "On December 26, Switzerland announced that the Organization for Security and Co-operation in Europe's permanent council backed a plan for Norway, Azerbaijan, Austria and Armenia to chair the organization in 2027–2030 respectively.",
-      "impact": "The proposed agreement could preserve the organization's conflict-monitoring and election-observation work, including a possible role in a future Ukrainian ceasefire.",
-      "detail": "The 57-state security organization includes Ukraine, Russia, the United States and Canada. The draft is subject to a five-day period during which a member can object; final ministerial approval is therefore not yet guaranteed. The leadership agreement is not itself a peace settlement.",
-      "zh": {
-        "topic": "国际安全",
-        "headline": "欧安组织常设理事会就未来四年主席国达成初步协议",
-        "summary": "瑞士12月26日宣布，欧洲安全与合作组织常设理事会支持一项方案，由挪威、阿塞拜疆、奥地利和亚美尼亚分别担任2027至2030年的轮值主席国。",
-        "impact": "该方案有望维持欧安组织的冲突监测和选举观察工作，其中包括未来可能参与乌克兰停火监督。",
-        "detail": "这一由57个成员国组成的安全组织包括乌克兰、俄罗斯、美国和加拿大。草案须经过为期五天的静默程序，期间成员国仍可提出反对，因此部长级最终批准尚未确定。主席国协议本身并不代表达成和平协议。"
-      },
-      "sources": [
-        {
-          "name": "Reuters (Swiss chair's announcement)",
-          "url": "https://www.reuters.com/world/osce-agrees-four-year-plan-future-chairs-switzerland-says-2026-12-26/",
+          "name": "AFP (Zelenskyy address)",
+          "url": "https://www.afp.com/fr/node/3859564",
           "publishedAt": "2026-12-26"
         },
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/osce-security-georgia-chairmanship-blockade-vacuum-75d385b707df81de4d461bf59956687d"
-        },
-        {
-          "name": "OSCE (participating states)",
-          "url": "https://www.osce.org/countries"
+          "name": "President of Ukraine",
+          "url": "https://www.president.gov.ua/en/news/kozhnu-godinu-tishi-u-vijni-mi-vikoristayemo-dlya-zahistu-zh-107953",
+          "publishedAt": "2026-12-24T13:19:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-27T14:00:14Z"
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "serbia-presidential-election-december-2026",
+      "topic": "Serbia",
+      "headline": "Student-backed Saičić leads Serbia's presidential vote by a wide margin",
+      "summary": "Election monitor CRTA's preliminary sample on December 27 put chemistry professor Radomir Saičić at 83.7% of the presidential vote. Reuters reported that the partial official tally also showed him far ahead, at 82.87% with 56% of polling stations counted.",
+      "impact": "The result points toward a new political leadership, but Serbia still needs to form a government and address its stalled EU accession.",
+      "detail": "CRTA estimated turnout at 33.2%, and the previously dominant Serbian Progressive Party boycotted the vote. The student-backed movement won the October 25 parliamentary election, but its majority has yet to form a government. Serbia's presidency has limited executive powers. The final certified presidential count is not yet confirmed in this edition.",
+      "zh": {
+        "topic": "塞尔维亚",
+        "headline": "学生运动支持的赛契奇在塞尔维亚总统选举中大幅领先",
+        "summary": "选举观察组织CRTA于12月27日公布的初步抽样结果显示，化学教授拉多米尔·赛契奇获得83.7%的总统选举选票。路透社报道，官方初步计票也显示其遥遥领先：已统计56%的投票站，得票率为82.87%。",
+        "impact": "结果表明塞尔维亚可能迎来新的政治领导层，但该国仍需组建政府，并处理停滞的入欧进程。",
+        "detail": "CRTA估计投票率为33.2%，此前占主导地位的塞尔维亚进步党抵制了此次投票。学生运动支持的阵营赢得了10月25日议会选举，但议会多数派尚未组建政府。塞尔维亚总统的行政权力有限。本版尚未确认总统选举最终认证结果。"
+      },
+      "sources": [
+        {
+          "name": "CRTA (election night live update)",
+          "url": "https://crta.rs/2115-radomir-saicic-izabran-za-predsednika-srbije/",
+          "publishedAt": "2026-12-27T21:15:00+01:00"
+        },
+        {
+          "name": "CRTA (preliminary election observation)",
+          "url": "https://crta.rs/en/radomir-saicic-elected-president-of-serbia/",
+          "publishedAt": "2026-12-27"
+        },
+        {
+          "name": "Reuters (partial commission tally)",
+          "url": "https://www.reuters.com/world/serbia-choose-president-vote-overshadowed-by-deadly-munitions-plant-explosion-2026-12-26/",
+          "publishedAt": "2026-12-26T23:07:07Z"
+        },
+        {
+          "name": "RTS (election results)",
+          "url": "https://www.rts.rs/lat/vesti/predsednicki-izbori-2026/6116047/radomir-saicic-pobedio-u-prvom-krugu-predsednickih-izbora-sa-837-odsto-glasova-slavlje-u-stabu-studenti-ponovo-pobedjuju.html",
+          "publishedAt": "2026-12-27"
+        }
+      ],
+      "updatedAt": "2026-12-28T00:00:00Z"
     }
   ]
 }
