@@ -1,152 +1,153 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-28T14:03:39.513Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-29T00:01:49.450Z",
   "stories": [
     {
       "id": "us-cuba-strikes-december-2026",
       "topic": "US–Cuba",
-      "headline": "US strikes Cuba; Havana rejects Washington's justification",
-      "summary": "On December 28, President Donald Trump announced US military action against Cuba. Cuban President Miguel Díaz-Canel confirmed infrastructure damage in Havana and disputed Washington's claim that Cuba posed an offensive threat.",
-      "impact": "The confrontation raises the risk of further regional instability and is already affecting international air travel.",
-      "detail": "Díaz-Canel said Cuba would seek to avoid escalation while retaining its right to defend itself. Mexico and France condemned the US action, while Colombia supported it, Reuters reported. Canada's travel advisory tells people currently in Cuba to shelter in place and follow developments; its existing advice is to avoid non-essential travel.",
+      "headline": "Cuba cuts diplomatic ties with US; Canada warns against all travel",
+      "summary": "On December 28, Cuban Foreign Minister Bruno Rodríguez announced that Cuba was breaking off diplomatic relations with the United States following US military strikes. Havana also announced the departure of US diplomats and suspended the return of Cuban migrants under existing agreements.",
+      "impact": "The diplomatic rupture deepens the regional crisis, while travel disruption and limited consular services leave visitors with fewer options.",
+      "detail": "Cuba requested emergency meetings of the UN Security Council and General Assembly. UN Secretary-General António Guterres condemned the US action and urged both countries to resolve their dispute peacefully. Canada raised its advisory to avoid all travel to Cuba and told Canadians already there to continue sheltering in place. The advisory reports no international commercial flights on December 28 and advises considering departure when options become available.",
       "zh": {
         "topic": "美国与古巴",
-        "headline": "美国对古巴发动军事行动，哈瓦那反驳美方理由",
-        "summary": "12月28日，美国总统特朗普宣布对古巴采取军事行动。古巴总统米格尔·迪亚斯-卡内尔确认哈瓦那有基础设施受损，并反驳美方有关古巴构成进攻性威胁的说法。",
-        "impact": "此次冲突增加了地区局势进一步动荡的风险，国际航空出行已受到影响。",
-        "detail": "迪亚斯-卡内尔表示，古巴将努力避免局势升级，同时保留自卫权。路透社报道，墨西哥和法国谴责美方行动，哥伦比亚则表示支持。加拿大旅行安全提示要求目前在古巴的人就地避险、关注事态进展；此前已建议避免非必要旅行。"
+        "headline": "古巴宣布与美国断交，加拿大建议避免一切赴古旅行",
+        "summary": "12月28日，古巴外长布鲁诺·罗德里格斯宣布，在美国对古巴采取军事行动后，古巴与美国断绝外交关系。古巴还宣布将要求美国外交人员离境，并暂停根据现有协议接收从美国遣返的古巴移民。",
+        "impact": "外交关系破裂进一步加剧地区危机，航班中断与领事服务受限使旅客可选择的应对方式减少。",
+        "detail": "古巴要求联合国安理会及联大召开紧急会议。联合国秘书长古特雷斯谴责美方行动，并敦促两国和平解决争端。加拿大将旅行警示提高至避免一切赴古旅行，并要求已在古巴的加拿大人继续就地避险。该警示称12月28日没有国际商业航班，并建议在有离境选择时考虑离开。"
       },
       "sources": [
         {
-          "name": "Reuters (Trump statement)",
-          "url": "https://www.reuters.com/world/us/trump-says-us-struck-military-targets-cuba-destroyed-weapons-2026-12-28/",
-          "publishedAt": "2026-12-28T09:11:55Z"
-        },
-        {
-          "name": "Reuters (Cuban president's response)",
-          "url": "https://www.reuters.com/world/americas/cubas-diaz-canel-rejects-us-justification-strike-says-military-ready-respond-2026-12-28/",
-          "publishedAt": "2026-12-28T11:41:46Z"
-        },
-        {
-          "name": "Reuters (international reactions)",
-          "url": "https://www.reuters.com/world/china/us-attack-cuba-divides-washingtons-allies-2026-12-28/",
+          "name": "Anadolu Agency (Cuban foreign minister)",
+          "url": "https://www.aa.com.tr/en/americas/cuba-severs-diplomatic-ties-with-us-after-overnight-airstrikes-on-havana/4173722",
           "publishedAt": "2026-12-28"
         },
         {
-          "name": "Reuters (Lufthansa response)",
-          "url": "https://www.reuters.com/world/lufthansa-group-suspends-havana-overflights-after-us-strikes-2026-12-28/",
-          "publishedAt": "2026-12-28T10:52:41Z"
+          "name": "Associated Press via ABC News",
+          "url": "https://abcnews.com/International/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204917",
+          "publishedAt": "2026-12-28"
         },
         {
           "name": "Government of Canada (travel advisory)",
-          "url": "https://travel.gc.ca/destinations/cuba"
+          "url": "https://travel.gc.ca/destinations/cuba",
+          "publishedAt": "2026-12-28T15:07:00-05:00"
+        },
+        {
+          "name": "Reuters (UN meeting request)",
+          "url": "https://www.reuters.com/world/americas/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-2026-12-28/",
+          "publishedAt": "2026-12-28T16:53:33Z"
+        },
+        {
+          "name": "Reuters (UN secretary-general)",
+          "url": "https://www.reuters.com/world/americas/un-chief-guterres-condemns-us-strikes-cuba-calls-de-escalation-2026-12-28/",
+          "publishedAt": "2026-12-28"
         }
       ],
-      "updatedAt": "2026-12-28T14:03:39.513Z"
+      "updatedAt": "2026-12-29T00:01:49.450Z"
+    },
+    {
+      "id": "us-iran-direct-talks-december-2026",
+      "topic": "Middle East",
+      "headline": "Iran rejects US direct talks without sanctions relief and end to blockade",
+      "summary": "Iran's Foreign Ministry spokesperson Esmaeil Baghaei said on December 28 that Tehran would not begin negotiations unless sanctions were lifted, the US naval blockade ended and fighting stopped on all fronts. He confirmed that Washington had proposed direct talks but excluded sanctions and the blockade from discussion.",
+      "impact": "The impasse leaves a lasting settlement uncertain and maintains risks to energy and shipping through the Strait of Hormuz.",
+      "detail": "Baghaei said Tehran had already communicated its position to mediators. The two sides remain divided over Iran's nuclear program and security guarantees. Reuters reported that US officials had not immediately commented on the proposed talks. An agreement to resume negotiations has not been announced.",
+      "zh": {
+        "topic": "中东",
+        "headline": "伊朗拒绝在未解除制裁及封锁的情况下与美国直接谈判",
+        "summary": "12月28日，伊朗外交部发言人巴加埃表示，除非解除制裁、结束美国海上封锁并停止各战线的战事，否则伊朗不会开始谈判。他确认美方提出直接谈判，但将制裁与封锁排除在谈判议题之外。",
+        "impact": "僵局使持久解决方案仍存在不确定性，霍尔木兹海峡的能源运输与航运风险持续存在。",
+        "detail": "巴加埃表示，伊朗已通过调解方转达自身立场。双方在伊朗核计划及安全保障问题上仍有分歧。路透社报道称，美国官员尚未立即就谈判提议置评。目前尚未宣布达成恢复谈判的协议。"
+      },
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended-2026-12-28/",
+          "publishedAt": "2026-12-28"
+        },
+        {
+          "name": "Anadolu Agency (IRNA account of briefing)",
+          "url": "https://f.aa.com.tr/en/middle-east/iran-says-direct-talks-with-us-meaningless-without-addressing-sanctions/4173462",
+          "publishedAt": "2026-12-28"
+        },
+        {
+          "name": "Armenpress",
+          "url": "https://armenpress.am/en/article/1269492",
+          "publishedAt": "2026-12-28"
+        }
+      ],
+      "updatedAt": "2026-12-29T00:01:49.450Z"
     },
     {
       "id": "us-chip-export-modernization-bill-december-2026",
       "topic": "AI chips and trade",
-      "headline": "China renews countermeasure warning as Singapore charges former Nvidia customer",
-      "summary": "On December 28, Beijing reiterated its opposition to the pending US chip export bill after President Trump said on December 27 that he would let it become law unsigned. Separately, Singapore police announced two charges against cloud provider Megaspeed.",
-      "impact": "Chip supply chains face uncertainty over both new US restrictions and enforcement of existing rules.",
-      "detail": "The US bill would strengthen oversight, require tracking of advanced chips and restrict allied chipmaking equipment exports to China. It has not been confirmed in force. Singapore's case concerns an alleged unlawful transfer of 576 Nvidia-equipped servers worth about US$161.84 million; charges are allegations rather than findings of guilt. The police say the wider investigation is ongoing.",
+      "headline": "US chip curbs poised to become law January 1; Singapore case adjourned",
+      "summary": "President Trump said December 27 he would allow the US chip export bill to become law unsigned; AP reports January 1 is the expected enactment date. Beijing reiterated its warning of retaliation on December 28. Separately, Singapore charged cloud provider Megaspeed and the case was adjourned to February 22.",
+      "impact": "Chinese AI firms and international chip suppliers face tighter restrictions and uncertainty over enforcement.",
+      "detail": "The US bill would introduce stricter licensing, congressional oversight and safeguards against diversion of advanced chips; enactment is not yet confirmed. Singapore's two charges concern alleged unlawful transfers of 576 Nvidia-equipped servers valued at about US$161.8 million under Singapore law, not violations of US export controls. The allegations have not been established in court.",
       "zh": {
         "topic": "AI芯片与贸易",
-        "headline": "中国重申反制警告，新加坡起诉英伟达前客户",
-        "summary": "12月28日，中国再次反对尚未生效的美国芯片出口管制法案。特朗普12月27日表示，他将允许法案在未签署的情况下成为法律。另据新加坡警方通报，云计算企业Megaspeed面临两项指控。",
-        "impact": "芯片供应链面临新出口限制及现有规定执行力度带来的不确定性。",
-        "detail": "美国法案拟加强监督、要求追踪先进芯片，并限制美国盟友向中国出口芯片制造设备。目前尚未确认该法案生效。新加坡案件涉及涉嫌非法转移576台配有英伟达芯片的服务器，价值约1.6184亿美元；指控不等于定罪。警方表示，更广泛的调查仍在继续。"
+        "headline": "美国芯片管制法案预计1月1日成为法律，新加坡案件延期审理",
+        "summary": "特朗普12月27日表示，将允许美国芯片出口管制法案在未签署的情况下成为法律；美联社报道预计将于1月1日成为法律。中国12月28日重申反制警告。另据新加坡方面消息，云计算企业Megaspeed被起诉，案件延期至2月22日审理。",
+        "impact": "中国AI企业及国际芯片供应商面临更严格的限制，以及执法方面的不确定性。",
+        "detail": "美国法案拟加强许可要求、国会监督及防止先进芯片被违规转移的措施；目前尚未确认法案已成为法律。新加坡的两项指控涉及涉嫌非法转移576台配备英伟达芯片的服务器，价值约1.618亿美元，依据的是新加坡法律，并非美国出口管制规定。相关指控尚未经法院认定。"
       },
       "sources": [
         {
-          "name": "Chinese Ministry of Foreign Affairs",
-          "url": "https://www.mfa.gov.cn/fyrbt_673021/jzhsl_673025/202612/t20261228_12087380.shtml",
-          "publishedAt": "2026-12-28T18:38:00+08:00"
-        },
-        {
-          "name": "Singapore Police Force",
-          "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
-          "publishedAt": "2026-12-28T10:20:00+08:00"
-        },
-        {
-          "name": "Donald Trump (archived statement)",
-          "url": "https://www.trumpstruth.org/statuses/44092",
-          "publishedAt": "2026-12-27T16:26:00-05:00"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
+          "name": "Associated Press via Global News",
+          "url": "https://globalnews.ca/news/12207730/us-chips-export-control-law-trump/",
           "publishedAt": "2026-12-27"
+        },
+        {
+          "name": "Reuters (China response)",
+          "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
+          "publishedAt": "2026-12-27T21:39:55Z"
+        },
+        {
+          "name": "US Congressional Record",
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-21/html/CREC-2026-12-21-pt1-PgH8119.htm",
+          "publishedAt": "2026-12-21"
+        },
+        {
+          "name": "Associated Press (Singapore hearing)",
+          "url": "https://apnews.com/article/singapore-megaspeed-charges-nvidia-chips-transfers-98d10c6a918aaebd940a7efabb7768c2",
+          "publishedAt": "2026-12-28T05:45:49Z"
+        },
+        {
+          "name": "Reuters via MarketScreener",
+          "url": "https://www.marketscreener.com/news/singapore-prosecutors-charge-megaspeed-in-case-linked-to-nvidia-chips-ce7959dbdc8ffe27",
+          "publishedAt": "2026-12-28"
         }
       ],
-      "updatedAt": "2026-12-28T14:03:39.513Z"
+      "updatedAt": "2026-12-29T00:01:49.450Z"
     },
     {
       "id": "ukraine-holiday-ceasefire-december-2026",
       "topic": "Ukraine",
-      "headline": "Russia rejects a permanent ceasefire as holiday talks continue",
-      "summary": "On December 28, Russian Foreign Minister Sergei Lavrov told TASS that Moscow would not accept a permanent ceasefire with Ukraine. His statement came as another temporary holiday pause was being prepared.",
-      "impact": "A durable pause in fighting remains uncertain, prolonging risks to Ukraine's residents and essential services during winter.",
-      "detail": "Ukraine's President Volodymyr Zelenskyy had called for an uninterrupted holiday truce, with the option of extending it further. Russia has agreed to three separate short holiday pauses instead. Lavrov said Russia believes a permanent ceasefire would benefit Ukraine's military; this is Moscow's stated position, not an established outcome of negotiations.",
+      "headline": "Zelenskyy warns of renewed infrastructure attacks as Russia rejects lasting truce",
+      "summary": "On December 28, Ukraine's President Volodymyr Zelenskyy warned of possible renewed Russian attacks on essential infrastructure, citing Ukrainian intelligence. Earlier, Russian Foreign Minister Sergei Lavrov said Moscow would not accept a permanent ceasefire.",
+      "impact": "A durable peace remains uncertain, and Ukraine's energy and water services face continued risks during winter.",
+      "detail": "Zelenskyy said he had asked Ukrainian negotiators to raise the warning with their US counterparts and stressed the need for the next temporary truce to proceed. His intelligence-based warning is a claim about possible future events, not confirmation that those attacks occurred. Russia has agreed to three separate short holiday pauses rather than the uninterrupted truce sought by Kyiv.",
       "zh": {
         "topic": "乌克兰",
-        "headline": "俄罗斯拒绝永久停火，节日停火磋商仍在继续",
-        "summary": "12月28日，俄罗斯外长拉夫罗夫接受塔斯社采访时表示，莫斯科不会接受与乌克兰的永久停火。此时各方正在为下一轮临时节日停火做准备。",
-        "impact": "持久停火仍存在不确定性，乌克兰居民和基本公共服务在冬季继续面临风险。",
-        "detail": "乌克兰总统泽连斯基此前呼吁实施连续的节日停火，并保留进一步延长的可能。俄罗斯则同意三轮分开进行的短期节日停火。拉夫罗夫称俄罗斯认为永久停火会有利于乌克兰军方；这是莫斯科表达的立场，而非谈判已经确定的结果。"
+        "headline": "泽连斯基警告基础设施可能再遭袭击，俄罗斯拒绝持久停火",
+        "summary": "12月28日，乌克兰总统泽连斯基援引乌方情报，警告俄罗斯可能再次袭击重要基础设施。同日稍早，俄罗斯外长拉夫罗夫表示，莫斯科不会接受永久停火。",
+        "impact": "持久和平仍存在不确定性，乌克兰的能源与供水服务在冬季持续面临风险。",
+        "detail": "泽连斯基表示，他已要求乌方谈判人员向美国谈判人员转达这一警告，并强调下一轮临时停火必须继续推进。他基于情报发出的警告针对未来可能发生的事件，并不意味着相关袭击已发生。俄罗斯同意的是三轮分开的短期节日停火，而非基辅寻求的连续停火。"
       },
       "sources": [
         {
-          "name": "TASS (Lavrov interview)",
-          "url": "https://tass.com/politics/2241843",
+          "name": "Reuters (Zelenskyy address)",
+          "url": "https://www.reuters.com/world/europe/zelenskiy-says-russia-gearing-up-new-mass-attacks-infrastructure-2026-12-28/",
+          "publishedAt": "2026-12-28T19:21:35Z"
+        },
+        {
+          "name": "Reuters via Internazionale (Lavrov interview)",
+          "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/russia-won-t-agree-to-a-permanent-ceasefire-lavrov-tells-tass",
           "publishedAt": "2026-12-28"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/russia-wont-agree-permanent-ceasefire-lavrov-tells-tass-2026-12-28/",
-          "publishedAt": "2026-12-28T04:06:17Z"
-        },
-        {
-          "name": "President of Ukraine",
-          "url": "https://www.president.gov.ua/en/news/kozhnu-godinu-tishi-u-vijni-mi-vikoristayemo-dlya-zahistu-zh-107953",
-          "publishedAt": "2026-12-24T13:19:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-28T14:03:39.513Z"
-    },
-    {
-      "id": "drc-ebola-outbreak-december-2026",
-      "topic": "Public health",
-      "headline": "Congo's Ebola outbreak exceeds 14,000 recorded cases",
-      "summary": "The Associated Press reported on December 27 that the Democratic Republic of the Congo's health ministry had recorded 14,001 confirmed Ebola cases in eight provinces since the outbreak began in May.",
-      "impact": "Health services are under sustained pressure, with insecurity and distrust obstructing treatment and outbreak containment.",
-      "detail": "AP reported more than 8,800 confirmed cases in Ituri, the most affected province. WHO's December 18 assessment said there was no approved vaccine or specific treatment for the Bundibugyo virus responsible for this outbreak. On December 20 WHO welcomed the expansion of a vaccine trial, while warning that violence continues to disrupt medical care and contact tracing.",
-      "zh": {
-        "topic": "公共卫生",
-        "headline": "刚果（金）埃博拉疫情累计确诊已超过1.4万例",
-        "summary": "美联社12月27日援引刚果民主共和国卫生部数据报道，自5月疫情暴发以来，该国八个省累计确诊14001例埃博拉病例。",
-        "impact": "医疗服务持续承压，安全局势及社区不信任阻碍救治和疫情控制。",
-        "detail": "美联社报道称，受影响最严重的伊图里省累计确诊已超过8800例。世卫组织12月18日评估指出，此次疫情由本迪布焦病毒引起，针对该病毒尚无获批疫苗或特异性治疗手段。世卫组织12月20日对疫苗试验扩大表示欢迎，同时警告暴力冲突仍在妨碍医疗救治及接触者追踪。"
-      },
-      "sources": [
-        {
-          "name": "Associated Press (health ministry figures)",
-          "url": "https://apnews.com/article/congo-ebola-outbreak-340a0d0c71874f7caeff21def06ea418",
-          "publishedAt": "2026-12-27T15:29:50Z"
-        },
-        {
-          "name": "WHO (December 20 statement)",
-          "url": "https://www.who.int/naoero/news/detail-global/20-12-2026-who-chief-concludes-dr-congo-visit-with-urgent-appeal-for-peace-to-stop-ebola",
-          "publishedAt": "2026-12-20"
-        },
-        {
-          "name": "WHO (outbreak assessment)",
-          "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636",
-          "publishedAt": "2026-12-18"
-        }
-      ],
-      "updatedAt": "2026-12-28T14:03:39.513Z"
+      "updatedAt": "2026-12-29T00:01:49.450Z"
     }
   ]
 }
