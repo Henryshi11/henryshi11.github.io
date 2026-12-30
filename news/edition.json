@@ -1,153 +1,123 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-30T00:00:00.502Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-30T14:02:57.364Z",
   "stories": [
-    {
-      "id": "us-cuba-strikes-december-2026",
-      "topic": "US–Cuba",
-      "headline": "UK and France reject US strikes on Cuba at UN emergency meeting",
-      "summary": "At the Security Council meeting on December 29, Britain and France declined to endorse US military action against Cuba. UN Secretary-General António Guterres urged restraint and a diplomatic solution; Washington defended its actions while Havana condemned them.",
-      "impact": "Disagreement among close US allies increases diplomatic pressure, while Cubans face an ongoing humanitarian crisis and shrinking travel options.",
-      "detail": "Canada, Brazil and Mexico jointly called for de-escalation and respect for Cuban sovereignty. Canada's updated travel advisory warns against all travel to Cuba, says few commercial flights remain and cautions that consular assistance is extremely limited.",
-      "zh": {
-        "topic": "美国与古巴",
-        "headline": "英国和法国在联合国紧急会议上反对美国对古巴采取军事行动",
-        "summary": "12月29日，英国和法国在联合国安理会会议上拒绝支持美国对古巴采取的军事行动。联合国秘书长古特雷斯呼吁保持克制并寻求外交解决方案；美方为其行动辩护，古巴予以谴责。",
-        "impact": "美国与亲密盟友之间的分歧加大了外交压力，古巴民众则仍面临人道主义危机及日益有限的出行选择。",
-        "detail": "加拿大、巴西和墨西哥联合呼吁缓和局势、尊重古巴主权。加拿大更新的旅行提示建议避免一切赴古旅行，并指出剩余商业航班有限，领事协助能力也极为有限。"
-      },
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/americas/france-uk-make-rare-break-with-nato-ally-us-over-cuba-strikes-un-2026-12-29/",
-          "publishedAt": "2026-12-29"
-        },
-        {
-          "name": "UK Foreign, Commonwealth & Development Office",
-          "url": "https://www.gov.uk/government/speeches/the-united-kingdom-is-concerned-by-developments-in-cuba-uk-statement-at-the-un-security-council",
-          "publishedAt": "2026-12-29"
-        },
-        {
-          "name": "Government of Canada (travel advisory)",
-          "url": "https://travel.gc.ca/destinations/cuba",
-          "publishedAt": "2026-12-29T16:22:00-05:00"
-        },
-        {
-          "name": "Global Affairs Canada",
-          "url": "https://www.canada.ca/en/global-affairs/news/2026/12/joint-statement-by-the-foreign-ministers-of-canada-brazil-and-mexico-on-the-situation-in-cuba.html",
-          "publishedAt": "2026-12-28"
-        }
-      ],
-      "updatedAt": "2026-12-30T00:00:00.502Z"
-    },
-    {
-      "id": "gulf-shipping-korea-mission-december-2026",
-      "topic": "Energy and shipping",
-      "headline": "Oil closes lower despite renewed Gulf shipping concerns",
-      "summary": "December 29 oil futures ended lower after reversing earlier gains. Brent settled at US$89.37 a barrel and West Texas Intermediate at US$78.93, despite new reports of tanker incidents in the region.",
-      "impact": "The retreat in oil prices does not resolve the underlying risk to energy supply and transport costs.",
-      "detail": "Iran continues to insist that sanctions and the US naval blockade be lifted before talks. South Korea's parliament extended and expanded its anti-piracy mission through 2027 by 215 votes to 14, with five abstentions. Seoul describes it as maritime protection, while Iran condemned the decision.",
-      "zh": {
-        "topic": "能源与航运",
-        "headline": "海湾航运风险再现，国际油价仍收跌",
-        "summary": "12月29日，国际原油期货回吐早前涨幅，最终收跌。尽管海湾地区再有油轮安全事件通报，布伦特原油仍收于每桶89.37美元，西得克萨斯中质原油收于78.93美元。",
-        "impact": "油价回落并不意味着能源供应和运输成本面临的潜在风险已经消除。",
-        "detail": "伊朗仍坚持将解除制裁及美国海上封锁作为谈判前提。韩国国会以215票赞成、14票反对、5票弃权，将反海盗任务延长至2027年并扩大范围。韩方称其旨在保护航运，伊朗则谴责这一决定。"
-      },
-      "sources": [
-        {
-          "name": "MarketWatch",
-          "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-sp500-nasdaq-mixed-cautious-tech-rally-bond-yiields-jump/card/oil-prices-look-to-fall-for-the-month-gain-for-the-year-b2jFEMTNWJSs8jgweKWX",
-          "publishedAt": "2026-12-29T20:09:52Z"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/business/energy/oil-edges-up-hormuz-attacks-stoke-supply-concern-2026-12-29/",
-          "publishedAt": "2026-12-29T01:44:13Z"
-        },
-        {
-          "name": "Korea JoongAng Daily",
-          "url": "https://www.koreajoongangdaily.com/korea/parliament-passes-middle-east-naval-deployment-livelihood-bills-after-ppp-pauses-filibuster-plan/13045187",
-          "publishedAt": "2026-12-29"
-        },
-        {
-          "name": "Reuters (South Korean vote and Iran's response)",
-          "url": "https://www.reuters.com/world/asia-pacific/south-korean-parliament-approves-expanded-naval-mission-near-hormuz-2026-12-29/",
-          "publishedAt": "2026-12-29"
-        }
-      ],
-      "updatedAt": "2026-12-30T00:00:00.502Z"
-    },
     {
       "id": "russia-ukraine-prisoner-exchange-december-2026",
       "topic": "Russia–Ukraine",
-      "headline": "Russia and Ukraine plan return of 1,400 prisoners of war",
-      "summary": "Officials on both sides confirmed plans for a further exchange of 700 prisoners each. Russia's lead negotiator said the exchange would take place over December 30 and 31, completing the planned exchange of about 3,400 prisoners this month.",
-      "impact": "The planned return offers hope to hundreds of families on both sides, but does not establish a durable peace settlement.",
-      "detail": "President Trump said the exchange would take place in Belarus. Two further temporary holiday ceasefires are planned, but the sides remain divided over the terms of lasting peace. On December 29 Zelenskyy reported prolonged power outages in Kyiv and said restoration work continued. The new exchange and ceasefires have yet to take place.",
+      "headline": "Final stage of Russia–Ukraine prisoner exchange begins",
+      "summary": "On December 30, Russian state media reported that the final round of the exchange had begun in Belarus. US envoy Steve Witkoff said another 1,400 prisoners, 700 from each side, are expected to return home over two days. The full exchange has not yet been confirmed.",
+      "impact": "The exchange offers hundreds of families a chance to reunite, even though the parties remain divided over a lasting peace.",
+      "detail": "About 2,000 prisoners were exchanged in mid-December. Ukrainian President Volodymyr Zelenskyy also reported widespread power and water outages on December 30. Further temporary holiday ceasefires are planned, but a comprehensive peace agreement remains elusive.",
       "zh": {
         "topic": "俄乌局势",
-        "headline": "俄罗斯与乌克兰计划再交换1400名战俘",
-        "summary": "俄乌双方官员确认，计划各交换700名战俘。俄方首席谈判代表表示，交换将于12月30日至31日进行，完成本月计划交换约3400名战俘的安排。",
-        "impact": "这项安排为双方数百个家庭带来团聚希望，但尚不代表达成持久和平协议。",
-        "detail": "美国总统特朗普表示，交换将在白俄罗斯进行。双方还计划在节日期间实施另外两次临时停火，但对持久和平的条件仍存在分歧。12月29日，泽连斯基通报基辅持续停电，修复工作仍在进行。新一轮换俘和停火尚未实施。"
+        "headline": "俄乌启动本月最后一阶段换俘",
+        "summary": "12月30日，俄罗斯国有媒体报道，最后一轮换俘已在白俄罗斯启动。美国特使威特科夫表示，预计俄乌双方将在两天内各迎回700名战俘，共1400人。目前尚未确认全部交换已经完成。",
+        "impact": "换俘让数百个家庭有望团聚，但双方对持久和平的条件仍存在分歧。",
+        "detail": "12月中旬，双方已交换约2000名战俘。乌克兰总统泽连斯基12月30日还通报了大范围停电和供水中断。双方计划在节日期间再次临时停火，但全面和平协议仍未达成。"
       },
       "sources": [
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116",
+          "publishedAt": "2026-12-30T08:40:40Z"
+        },
+        {
+          "name": "RBC-Ukraine",
+          "url": "https://newsukraine.rbc.ua/news/witkoff-comments-on-exchange-of-1-400-pows-1798613709.html",
+          "publishedAt": "2026-12-30"
+        },
         {
           "name": "Reuters",
           "url": "https://www.reuters.com/world/europe/russia-ukraine-exchange-1400-prisoners-war-december-30-31-2026-12-29/",
           "publishedAt": "2026-12-29T17:01:30Z"
-        },
-        {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173",
-          "publishedAt": "2026-12-29T09:28:26Z"
-        },
-        {
-          "name": "Office of the President of Ukraine",
-          "url": "https://www.president.gov.ua/en/news/volodimir-zelenskij-proviv-rozmovu-z-papoyu-rimskim-levom-xi-107941",
-          "publishedAt": "2026-12-23T20:11:00+02:00"
-        },
-        {
-          "name": "Office of the President of Ukraine (December 29 address)",
-          "url": "https://www.president.gov.ua/en/news/nastupni-nich-i-den-do-chasu-pripinennya-vognyu-na-novij-rik-108021",
-          "publishedAt": "2026-12-29T21:17:00+02:00"
         }
       ],
-      "updatedAt": "2026-12-30T00:00:00.502Z"
+      "updatedAt": "2026-12-30T14:02:57.364Z"
     },
     {
-      "id": "us-chip-export-modernization-bill-december-2026",
-      "topic": "AI chips and trade",
-      "headline": "AI chip customers weigh alternatives as US export controls approach",
-      "summary": "Reuters reported on December 29 that more Nvidia customers are considering rival processors, including chips from Google and AMD. Meanwhile, a new US export-control bill is expected to become law on January 1 without President Trump's signature.",
-      "impact": "Stricter export rules and greater competition could reshape how cloud providers procure AI hardware, although a rapid shift away from Nvidia is not established.",
-      "detail": "Industry sources told Reuters that software changes are making competing AI chips easier to adopt; Microsoft has said it intends to diversify its processors. Nvidia says demand still exceeds supply. The congressional bill would strengthen licensing and congressional oversight of advanced chip exports to designated countries, including China. It has not yet become law.",
+      "id": "us-cuba-strikes-december-2026",
+      "topic": "US–Cuba",
+      "headline": "US eases Cuba flight restrictions but cancellations continue",
+      "summary": "On December 29, the US Federal Aviation Administration narrowed its restrictions on American aircraft flying over Cuba. Miami International Airport says commercial flights between Miami and Cuba are canceled through January 1.",
+      "impact": "Travellers may still face cancellations and longer journeys across the Caribbean; the partial reopening does not mean normal service has resumed.",
+      "detail": "European aviation safety authorities continue to advise affected operators to avoid Cuban airspace until January 4 unless the advisory is revised sooner. Canada advises against all travel to Cuba and warns that remaining commercial flights and consular help are very limited.",
       "zh": {
-        "topic": "AI芯片与贸易",
-        "headline": "美国芯片出口管制临近生效，AI芯片客户考虑替代供应商",
-        "summary": "路透社12月29日报道，越来越多英伟达客户正在考虑竞争对手的处理器，包括谷歌和AMD的芯片。与此同时，美国新的出口管制法案预计于1月1日在特朗普未签署的情况下成为法律。",
-        "impact": "更严格的出口规则与竞争加剧可能改变云服务商采购AI硬件的方式，但尚无证据表明市场将迅速转向英伟达以外的供应商。",
-        "detail": "行业人士向路透社表示，软件变化使采用竞争对手的AI芯片更加容易；微软也表示有意实现处理器供应多元化。英伟达称需求仍超过供应。国会法案拟加强向中国等指定国家出口先进芯片的许可要求及国会监督。目前该法案尚未成为法律。"
+        "topic": "美国与古巴",
+        "headline": "美国放宽古巴空域飞行限制，但航班仍大规模取消",
+        "summary": "12月29日，美国联邦航空管理局缩小了美国飞机飞越古巴空域的限制范围。迈阿密国际机场表示，迈阿密与古巴之间的商业航班取消安排将持续至1月1日。",
+        "impact": "加勒比地区旅客仍可能面临航班取消及行程延长；部分空域重新开放并不意味着航班已恢复正常。",
+        "detail": "欧洲航空安全机构仍建议适用该公告的运营商避免进入古巴空域，公告有效至1月4日，除非提前调整。加拿大建议避免一切赴古旅行，并警告剩余商业航班及领事协助都十分有限。"
+      },
+      "sources": [
+        {
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/cuba-us-travel-delays-flight-cancellations-8676e19ea83b66c1d08f15898d5cde0d",
+          "publishedAt": "2026-12-30"
+        },
+        {
+          "name": "European Union Aviation Safety Agency",
+          "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10",
+          "publishedAt": "2026-12-28"
+        },
+        {
+          "name": "Government of Canada",
+          "url": "https://travel.gc.ca/destinations/cuba",
+          "publishedAt": "2026-12-29T16:22:00-05:00"
+        }
+      ],
+      "updatedAt": "2026-12-30T14:02:57.364Z"
+    },
+    {
+      "id": "google-gemini-code-breach-december-2026",
+      "topic": "AI security",
+      "headline": "Alphabet discloses theft of code from two Gemini models",
+      "summary": "Alphabet disclosed on December 29 that an unauthorized party copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon in a breach of Google's separate testing environment on December 24 and 25. The extent of the code obtained remains undisclosed.",
+      "impact": "The incident highlights risks to valuable AI intellectual property, but does not establish that the attacker obtained model weights or user data.",
+      "detail": "Alphabet's SEC filing says access was blocked and that investigators found no indication of model alteration or unauthorized access to customer, user or training data. Google says its services continue operating normally and it is cooperating with law enforcement.",
+      "zh": {
+        "topic": "AI安全",
+        "headline": "Alphabet披露两款Gemini模型代码遭窃",
+        "summary": "Alphabet于12月29日披露，谷歌独立测试环境在12月24日和25日遭到入侵，未经授权的人员复制了Gemini 4 Hydrogen和Gemini 4 Carbon部分版本的代码。被获取代码的具体范围尚未公布。",
+        "impact": "该事件凸显了AI知识产权面临的安全风险，但尚不能据此认定入侵者取得了模型权重或用户数据。",
+        "detail": "Alphabet向美国证券交易委员会提交的文件称，入侵者的访问已被阻断，目前未发现模型被篡改、客户或用户数据及训练数据遭未经授权访问的迹象。谷歌表示服务仍正常运行，并正与执法机构合作。"
+      },
+      "sources": [
+        {
+          "name": "Alphabet SEC Form 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+          "publishedAt": "2026-12-29T09:24:27-05:00"
+        },
+        {
+          "name": "Reuters via Investing.com",
+          "url": "https://www.investing.com/news/stock-market-news/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach-5106129",
+          "publishedAt": "2026-12-29"
+        }
+      ],
+      "updatedAt": "2026-12-30T14:02:57.364Z"
+    },
+    {
+      "id": "gulf-shipping-korea-mission-december-2026",
+      "topic": "Energy and shipping",
+      "headline": "Oil falls more than 2% amid signs of rising US inventories",
+      "summary": "On December 30, Brent futures fell to US$87.43 a barrel and West Texas Intermediate to US$77.12 at 13:27 UTC. Industry sources citing American Petroleum Institute figures reported an unexpected weekly US crude inventory increase of 8.5 million barrels.",
+      "impact": "Signs of greater supply put pressure on prices even as geopolitical risks remain, with implications for fuel costs and oil-producing economies.",
+      "detail": "Official US government inventory figures are due later on December 30; the preliminary industry estimate is not yet confirmed by that report. Despite the decline, both crude benchmarks remain on course for substantial annual gains following energy supply disruptions.",
+      "zh": {
+        "topic": "能源与航运",
+        "headline": "美国原油库存或增加，国际油价跌逾2%",
+        "summary": "12月30日13时27分（UTC），布伦特原油期货跌至每桶87.43美元，西得克萨斯中质原油期货跌至77.12美元。行业消息人士援引美国石油协会数据称，美国一周原油库存意外增加850万桶。",
+        "impact": "即使地缘政治风险仍存，供应增加的迹象也给油价带来下行压力，可能影响燃料成本及产油经济体。",
+        "detail": "美国政府官方库存数据预计于12月30日晚些时候公布；行业初步估计尚未得到该报告确认。尽管当日下跌，受能源供应中断影响，两大原油基准今年仍有望大幅上涨。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/",
-          "publishedAt": "2026-12-29T17:03:52Z"
-        },
-        {
-          "name": "Associated Press via Global News",
-          "url": "https://globalnews.ca/news/12207730/us-chips-export-control-law-trump/",
-          "publishedAt": "2026-12-27"
-        },
-        {
-          "name": "US Congressional Record",
-          "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-21/html/CREC-2026-12-21-pt1-PgH8119.htm",
-          "publishedAt": "2026-12-21"
+          "url": "https://www.reuters.com/business/energy/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-2026-12-30/",
+          "publishedAt": "2026-12-30T02:01:19Z"
         }
       ],
-      "updatedAt": "2026-12-30T00:00:00.502Z"
+      "updatedAt": "2026-12-30T14:02:57.364Z"
     }
   ]
 }
