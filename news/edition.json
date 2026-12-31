@@ -1,118 +1,118 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-31T00:00:07.345Z",
+  "edition": "morning",
+  "updatedAt": "2026-12-31T14:05:48.787Z",
   "stories": [
     {
       "id": "russia-ukraine-prisoner-exchange-december-2026",
       "topic": "Russia–Ukraine",
-      "headline": "Russia and Ukraine exchange 700 prisoners as New Year truce begins",
-      "summary": "On December 30, Russia and Ukraine confirmed the return of 350 prisoners of war to each side. The two countries also announced that their New Year ceasefire had begun. A further 350 prisoners from each side are expected to be released on December 31.",
-      "impact": "Hundreds of families can reunite, but a temporary truce does not resolve the core disputes blocking a lasting peace.",
-      "detail": "The exchange follows the release of 1,002 prisoners by each side earlier in December. Ukrainian President Volodymyr Zelenskyy reported that more than 420,000 households had lost electricity following fresh attacks. The United States and United Arab Emirates helped mediate the prisoner deal.",
+      "headline": "Russia and Ukraine complete 1,400-prisoner exchange as truce faces accusations",
+      "summary": "Russia and Ukraine returned another 350 prisoners of war to each side on December 31, bringing the two-day exchange to 1,400 people. Both sides accused the other of violating the New Year ceasefire.",
+      "impact": "Hundreds more families can reunite, but the competing allegations underline the fragility of the temporary truce.",
+      "detail": "The United States and United Arab Emirates helped arrange the swaps. AP reported that the December exchanges have returned more than 3,400 prisoners overall. Ukrainian officials say they are preparing a further exchange around January 7; it has not yet taken place.",
       "zh": {
         "topic": "俄乌局势",
-        "headline": "俄乌交换700名战俘，新年停火启动",
-        "summary": "12月30日，俄乌确认双方各有350名战俘获释回国。两国还宣布新年停火已启动。预计12月31日双方将再各释放350名战俘。",
-        "impact": "数百个家庭得以团聚，但临时停火并未解决阻碍持久和平的核心分歧。",
-        "detail": "12月早些时候，双方已各释放1002名战俘。乌克兰总统泽连斯基表示，新一轮袭击导致逾42万户家庭停电。美国和阿联酋参与了换俘协议的斡旋。"
+        "headline": "俄乌完成1400人换俘，两国互指对方违反停火",
+        "summary": "12月31日，俄乌双方再各释放350名战俘，两天内共交换1400人。双方互相指责对方违反新年停火协议。",
+        "impact": "又有数百个家庭得以团聚，但双方相互指责凸显临时停火的脆弱性。",
+        "detail": "美国和阿联酋协助斡旋换俘。美联社报道，12月以来双方已累计释放超过3400名战俘。乌方官员称正筹备1月7日前后的下一轮换俘，目前尚未实施。"
       },
       "sources": [
         {
-          "name": "Radio Free Europe/Radio Liberty",
-          "url": "https://www.rferl.org/amp/russia-attacks-ukraine-ahead-of-ceasefire-and-pow-exchange/33930537.html",
-          "publishedAt": "2026-12-30T22:52:00+01:00"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/europe/russia-accuses-ukraine-violating-new-year-truce-700-pows-are-exchanged-2026-12-31/",
+          "publishedAt": "2026-12-31T10:35:10Z"
         },
         {
           "name": "Associated Press",
-          "url": "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116",
-          "publishedAt": "2026-12-30T08:40:40Z"
+          "url": "https://apnews.com/article/russia-ukraine-war-ceasefire-prisoner-exchange-bd174b4676c52a669054ea42af13f14a",
+          "publishedAt": "2026-12-31T07:45:02Z"
         }
       ],
-      "updatedAt": "2026-12-31T00:00:07.345Z"
+      "updatedAt": "2026-12-31T14:05:48.787Z"
     },
     {
-      "id": "us-cuba-strikes-december-2026",
-      "topic": "US–Cuba",
-      "headline": "Air Europa extends Cuba flight cancellations into January",
-      "summary": "On December 30, Spain's Air Europa extended cancellations of its Cuba flights until January 4. American Airlines had canceled service through January 1, and Air China canceled its December 30 Beijing–Madrid–Havana flight. The US aviation regulator has eased its airspace restrictions, but airlines remain cautious.",
-      "impact": "People trying to leave Cuba still face limited options and a risk of last-minute flight cancellations.",
-      "detail": "Canada continues to advise against all travel to Cuba. It warns that consular assistance is severely restricted, that Canadian airlines have suspended service since February 2026, and that international flight availability can change quickly.",
+      "id": "us-fed-december-2026-policy-minutes",
+      "topic": "Interest rates",
+      "headline": "Fed minutes signal broad support for further rate increases",
+      "summary": "Minutes published on December 30 show that nearly all Federal Reserve meeting participants considered additional interest-rate increases likely under their economic outlooks. The December 9 decision raised the US policy-rate target by a quarter point to 4%–4.25%.",
+      "impact": "Borrowers and investors face the possibility of higher financing costs in 2027.",
+      "detail": "Officials cited persistent inflation and stronger economic activity. They also acknowledged risks to growth and employment, and stressed that future decisions depend on incoming information. The minutes describe the December meeting rather than a new rate decision.",
       "zh": {
-        "topic": "美国与古巴",
-        "headline": "西班牙Air Europa延长古巴航班取消安排至1月",
-        "summary": "12月30日，西班牙航空公司Air Europa将古巴航班的取消安排延长至1月4日。美国航空此前已取消截至1月1日的赴古航班，中国国航也取消了12月30日北京经马德里至哈瓦那的航班。美国航空监管机构已放宽空域限制，但航空公司仍保持谨慎。",
-        "impact": "希望离开古巴的人仍面临选择有限及航班临时取消的风险。",
-        "detail": "加拿大仍建议避免一切赴古旅行，并警告领事协助极为有限、加拿大航司自2026年2月起已停飞古巴，国际航班供应也可能迅速变化。"
+        "topic": "利率政策",
+        "headline": "美联储会议纪要显示，几乎所有与会者均认为可能需要继续加息",
+        "summary": "12月30日公布的会议纪要显示，几乎所有美联储与会者认为，按各自的经济前景判断，未来很可能需要继续加息。12月9日的决议已将美国政策利率目标区间上调0.25个百分点至4%–4.25%。",
+        "impact": "2027年借款人及投资者可能面临更高的融资成本。",
+        "detail": "官员提到通胀持续偏高及经济活动强劲，同时也认识到经济增长和就业面临风险，并强调未来决策取决于后续数据。这份纪要记录的是12月会议，并非新的利率决议。"
       },
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/americas/airlines-suspend-flights-cuba-following-us-military-strikes-2026-12-30/",
-          "publishedAt": "2026-12-30T14:57:52Z"
+          "name": "Federal Reserve – December meeting minutes",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+          "publishedAt": "2026-12-30T14:00:00-05:00"
         },
         {
-          "name": "Government of Canada",
-          "url": "https://travel.gc.ca/destinations/cuba",
-          "publishedAt": "2026-12-29T16:22:00-05:00"
+          "name": "Federal Reserve – release notice",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+          "publishedAt": "2026-12-30T14:00:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-31T00:00:07.345Z"
+      "updatedAt": "2026-12-31T14:05:48.787Z"
     },
     {
-      "id": "google-gemini-code-breach-december-2026",
-      "topic": "AI security",
-      "headline": "Anthropic reportedly blocks hacking attempts amid Gemini code theft",
-      "summary": "Reuters reported on December 30, citing a person familiar with the matter, that Anthropic stopped attempted intrusions similar to the one Google disclosed on December 29. The source said Anthropic found no evidence of theft. Whether the same attacker was involved remains unknown.",
-      "impact": "The incidents raise concerns about protecting valuable AI technology and the systems that support it.",
-      "detail": "Alphabet's filing says code from versions of Gemini 4 Hydrogen and Carbon was copied from a separate test environment on December 24 and 25. It gives no indication of unauthorized access to customer, user or training data. The exact extent of the stolen code, including whether model weights were obtained, remains unconfirmed.",
+      "id": "us-refined-copper-tariffs-december-2026",
+      "topic": "Trade and industry",
+      "headline": "US announces 15% refined copper tariff starting January 1",
+      "summary": "President Donald Trump signed a proclamation on December 30 imposing a 15% tariff on specified imported refined copper products, including copper alloys, from January 1, 2027. The rate is scheduled to rise to 30% on January 1, 2028.",
+      "impact": "The measure could benefit US copper refiners while increasing input costs for businesses that use imported copper.",
+      "detail": "The administration says it wants to expand domestic refining capacity and reduce reliance on imports. The proclamation permits certain manufacturing-duty refunds for qualifying products from trade partners, including Canada, subject to conditions. It also provides for negotiations with trading partners.",
       "zh": {
-        "topic": "AI安全",
-        "headline": "Gemini代码遭窃之际，据报道Anthropic阻止了类似入侵尝试",
-        "summary": "路透社12月30日援引知情人士报道，Anthropic阻止了与谷歌12月29日披露事件类似的入侵尝试。消息人士称，Anthropic未发现任何信息被窃取的证据。目前尚不清楚是否涉及同一攻击者。",
-        "impact": "这些事件引发了对AI核心技术及其支撑系统安全保护的担忧。",
-        "detail": "Alphabet提交的监管文件称，Gemini 4 Hydrogen和Carbon部分版本的代码于12月24日和25日被从独立测试环境中复制。文件称未发现客户、用户或训练数据遭未经授权访问的迹象。遭窃代码的确切范围及是否包含模型权重仍未确认。"
+        "topic": "贸易与工业",
+        "headline": "美国宣布自1月1日起对精炼铜加征15%关税",
+        "summary": "美国总统特朗普于12月30日签署公告，自2027年1月1日起对指定进口精炼铜产品（包括铜合金）加征15%关税，计划从2028年1月1日起提高至30%。",
+        "impact": "该措施可能利好美国铜冶炼企业，但也可能增加依赖进口铜的企业的原材料成本。",
+        "detail": "美国政府称，政策旨在扩大本国精炼产能并减少进口依赖。公告允许包括加拿大在内的贸易伙伴对符合条件的产品申请特定制造环节关税退税，也规定了与贸易伙伴开展谈判的安排。"
       },
       "sources": [
         {
-          "name": "Reuters via StreetInsider",
-          "url": "https://www.streetinsider.com/Reuters/Exclusive-Anthropic%2Bsaw%2Bunsuccessful%2Bhacking%2Battempts%2Baround%2Bsame%2Btime%2Bas%2BGoogle%2BAI%2Bbreach,%2Bsource%2Bsays/27526946.html",
-          "publishedAt": "2026-12-30T13:33:00-05:00"
+          "name": "White House – presidential proclamation",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+          "publishedAt": "2026-12-30"
         },
         {
-          "name": "Alphabet SEC Form 8-K",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
-          "publishedAt": "2026-12-29T09:24:27-05:00"
-        }
-      ],
-      "updatedAt": "2026-12-31T00:00:07.345Z"
-    },
-    {
-      "id": "gulf-shipping-korea-mission-december-2026",
-      "topic": "Energy and shipping",
-      "headline": "Oil prices fall around 3% as US crude stocks increase",
-      "summary": "On December 30, Brent crude settled at US$87.03 per barrel, down 2.62%, and US West Texas Intermediate ended at US$76.36, down 3.26%. Official US data showed commercial crude stocks rose by 5 million barrels to 428.3 million in the week ending December 25.",
-      "impact": "Higher inventories can ease pressure on fuel prices, although geopolitical disruptions remain a risk for supply and oil-producing economies.",
-      "detail": "The official increase contrasted with the 2.1 million-barrel draw expected in a Reuters poll. Commercial crude stocks are now 1% above their five-year seasonal average. Both oil benchmarks remain substantially higher than at the start of 2026.",
-      "zh": {
-        "topic": "能源与航运",
-        "headline": "美国原油库存增加，国际油价下跌约3%",
-        "summary": "12月30日，布伦特原油期货收于每桶87.03美元，下跌2.62%；美国西得克萨斯中质原油期货收于76.36美元，下跌3.26%。美国官方数据显示，截至12月25日的一周，商业原油库存增加500万桶，至4.283亿桶。",
-        "impact": "库存增加可能缓解燃料价格上涨压力，但地缘政治扰动仍给原油供应及产油经济体带来风险。",
-        "detail": "官方库存增加与路透社调查所预期的减少210万桶形成反差。商业原油库存目前比过去五年同期均值高1%。两大原油基准价格仍明显高于2026年初。"
-      },
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/business/energy/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-2026-12-30/",
-          "publishedAt": "2026-12-30T02:01:19Z"
-        },
-        {
-          "name": "US Energy Information Administration",
-          "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_30/download/summary.txt",
+          "name": "White House – fact sheet",
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
           "publishedAt": "2026-12-30"
         }
       ],
-      "updatedAt": "2026-12-31T00:00:07.345Z"
+      "updatedAt": "2026-12-31T14:05:48.787Z"
+    },
+    {
+      "id": "china-canada-agricultural-tariffs-december-2026",
+      "topic": "Canada–China trade",
+      "headline": "China confirms tariff relief for Canadian farm and seafood exports through 2028",
+      "summary": "China's tariff commission announced on December 31 that suspension of additional 100% tariffs on Canadian canola meal and peas and 25% tariffs on lobster and crab will continue through December 2028. Certain other seafood and pork imports will also avoid additional 25% tariffs over the same period.",
+      "impact": "Canadian farmers and seafood exporters gain more predictable access to a major export market.",
+      "detail": "The measures apply from January 1, 2027, to December 31, 2028. Canada announced an agreed extension for canola meal, peas, lobster and crab on November 4 and said it would extend earlier relief for certain Chinese steel and aluminum products not made in Canada. The announcement does not eliminate every tariff between the two countries.",
+      "zh": {
+        "topic": "中加贸易",
+        "headline": "中国确认延续加拿大农产品及海产品关税减免至2028年底",
+        "summary": "中国国务院关税税则委员会12月31日宣布，继续暂停对加拿大油菜籽粕及豌豆加征的100%关税，以及对龙虾和蟹加征的25%关税，延续至2028年底。部分其他海产品及猪肉同期也不再加征25%关税。",
+        "impact": "加拿大农民和海产品出口商将获得更稳定、可预期的主要出口市场准入。",
+        "detail": "措施适用期为2027年1月1日至2028年12月31日。加拿大于11月4日宣布已就油菜籽粕、豌豆、龙虾和蟹达成延长减免安排，并表示将延续对部分加拿大不生产的中国钢铝产品的既有关税减免。这并不意味着两国取消了所有关税。"
+      },
+      "sources": [
+        {
+          "name": "China State Council Tariff Commission",
+          "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261231_4007735.htm",
+          "publishedAt": "2026-12-31"
+        },
+        {
+          "name": "Global Affairs Canada",
+          "url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-announces-extension-of-favourable-market-access-for-canadian-canola-meal-peas-lobsters-and-crab-through-2028.html",
+          "publishedAt": "2026-11-04"
+        }
+      ],
+      "updatedAt": "2026-12-31T14:05:48.787Z"
     }
   ]
 }
