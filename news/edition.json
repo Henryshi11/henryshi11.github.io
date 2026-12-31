@@ -1,64 +1,54 @@
 {
-  "edition": "morning",
-  "updatedAt": "2026-12-30T14:02:57.364Z",
+  "edition": "evening",
+  "updatedAt": "2026-12-31T00:00:07.345Z",
   "stories": [
     {
       "id": "russia-ukraine-prisoner-exchange-december-2026",
       "topic": "Russia–Ukraine",
-      "headline": "Final stage of Russia–Ukraine prisoner exchange begins",
-      "summary": "On December 30, Russian state media reported that the final round of the exchange had begun in Belarus. US envoy Steve Witkoff said another 1,400 prisoners, 700 from each side, are expected to return home over two days. The full exchange has not yet been confirmed.",
-      "impact": "The exchange offers hundreds of families a chance to reunite, even though the parties remain divided over a lasting peace.",
-      "detail": "About 2,000 prisoners were exchanged in mid-December. Ukrainian President Volodymyr Zelenskyy also reported widespread power and water outages on December 30. Further temporary holiday ceasefires are planned, but a comprehensive peace agreement remains elusive.",
+      "headline": "Russia and Ukraine exchange 700 prisoners as New Year truce begins",
+      "summary": "On December 30, Russia and Ukraine confirmed the return of 350 prisoners of war to each side. The two countries also announced that their New Year ceasefire had begun. A further 350 prisoners from each side are expected to be released on December 31.",
+      "impact": "Hundreds of families can reunite, but a temporary truce does not resolve the core disputes blocking a lasting peace.",
+      "detail": "The exchange follows the release of 1,002 prisoners by each side earlier in December. Ukrainian President Volodymyr Zelenskyy reported that more than 420,000 households had lost electricity following fresh attacks. The United States and United Arab Emirates helped mediate the prisoner deal.",
       "zh": {
         "topic": "俄乌局势",
-        "headline": "俄乌启动本月最后一阶段换俘",
-        "summary": "12月30日，俄罗斯国有媒体报道，最后一轮换俘已在白俄罗斯启动。美国特使威特科夫表示，预计俄乌双方将在两天内各迎回700名战俘，共1400人。目前尚未确认全部交换已经完成。",
-        "impact": "换俘让数百个家庭有望团聚，但双方对持久和平的条件仍存在分歧。",
-        "detail": "12月中旬，双方已交换约2000名战俘。乌克兰总统泽连斯基12月30日还通报了大范围停电和供水中断。双方计划在节日期间再次临时停火，但全面和平协议仍未达成。"
+        "headline": "俄乌交换700名战俘，新年停火启动",
+        "summary": "12月30日，俄乌确认双方各有350名战俘获释回国。两国还宣布新年停火已启动。预计12月31日双方将再各释放350名战俘。",
+        "impact": "数百个家庭得以团聚，但临时停火并未解决阻碍持久和平的核心分歧。",
+        "detail": "12月早些时候，双方已各释放1002名战俘。乌克兰总统泽连斯基表示，新一轮袭击导致逾42万户家庭停电。美国和阿联酋参与了换俘协议的斡旋。"
       },
       "sources": [
+        {
+          "name": "Radio Free Europe/Radio Liberty",
+          "url": "https://www.rferl.org/amp/russia-attacks-ukraine-ahead-of-ceasefire-and-pow-exchange/33930537.html",
+          "publishedAt": "2026-12-30T22:52:00+01:00"
+        },
         {
           "name": "Associated Press",
           "url": "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116",
           "publishedAt": "2026-12-30T08:40:40Z"
-        },
-        {
-          "name": "RBC-Ukraine",
-          "url": "https://newsukraine.rbc.ua/news/witkoff-comments-on-exchange-of-1-400-pows-1798613709.html",
-          "publishedAt": "2026-12-30"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/russia-ukraine-exchange-1400-prisoners-war-december-30-31-2026-12-29/",
-          "publishedAt": "2026-12-29T17:01:30Z"
         }
       ],
-      "updatedAt": "2026-12-30T14:02:57.364Z"
+      "updatedAt": "2026-12-31T00:00:07.345Z"
     },
     {
       "id": "us-cuba-strikes-december-2026",
       "topic": "US–Cuba",
-      "headline": "US eases Cuba flight restrictions but cancellations continue",
-      "summary": "On December 29, the US Federal Aviation Administration narrowed its restrictions on American aircraft flying over Cuba. Miami International Airport says commercial flights between Miami and Cuba are canceled through January 1.",
-      "impact": "Travellers may still face cancellations and longer journeys across the Caribbean; the partial reopening does not mean normal service has resumed.",
-      "detail": "European aviation safety authorities continue to advise affected operators to avoid Cuban airspace until January 4 unless the advisory is revised sooner. Canada advises against all travel to Cuba and warns that remaining commercial flights and consular help are very limited.",
+      "headline": "Air Europa extends Cuba flight cancellations into January",
+      "summary": "On December 30, Spain's Air Europa extended cancellations of its Cuba flights until January 4. American Airlines had canceled service through January 1, and Air China canceled its December 30 Beijing–Madrid–Havana flight. The US aviation regulator has eased its airspace restrictions, but airlines remain cautious.",
+      "impact": "People trying to leave Cuba still face limited options and a risk of last-minute flight cancellations.",
+      "detail": "Canada continues to advise against all travel to Cuba. It warns that consular assistance is severely restricted, that Canadian airlines have suspended service since February 2026, and that international flight availability can change quickly.",
       "zh": {
         "topic": "美国与古巴",
-        "headline": "美国放宽古巴空域飞行限制，但航班仍大规模取消",
-        "summary": "12月29日，美国联邦航空管理局缩小了美国飞机飞越古巴空域的限制范围。迈阿密国际机场表示，迈阿密与古巴之间的商业航班取消安排将持续至1月1日。",
-        "impact": "加勒比地区旅客仍可能面临航班取消及行程延长；部分空域重新开放并不意味着航班已恢复正常。",
-        "detail": "欧洲航空安全机构仍建议适用该公告的运营商避免进入古巴空域，公告有效至1月4日，除非提前调整。加拿大建议避免一切赴古旅行，并警告剩余商业航班及领事协助都十分有限。"
+        "headline": "西班牙Air Europa延长古巴航班取消安排至1月",
+        "summary": "12月30日，西班牙航空公司Air Europa将古巴航班的取消安排延长至1月4日。美国航空此前已取消截至1月1日的赴古航班，中国国航也取消了12月30日北京经马德里至哈瓦那的航班。美国航空监管机构已放宽空域限制，但航空公司仍保持谨慎。",
+        "impact": "希望离开古巴的人仍面临选择有限及航班临时取消的风险。",
+        "detail": "加拿大仍建议避免一切赴古旅行，并警告领事协助极为有限、加拿大航司自2026年2月起已停飞古巴，国际航班供应也可能迅速变化。"
       },
       "sources": [
         {
-          "name": "Associated Press",
-          "url": "https://apnews.com/article/cuba-us-travel-delays-flight-cancellations-8676e19ea83b66c1d08f15898d5cde0d",
-          "publishedAt": "2026-12-30"
-        },
-        {
-          "name": "European Union Aviation Safety Agency",
-          "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10",
-          "publishedAt": "2026-12-28"
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/airlines-suspend-flights-cuba-following-us-military-strikes-2026-12-30/",
+          "publishedAt": "2026-12-30T14:57:52Z"
         },
         {
           "name": "Government of Canada",
@@ -66,58 +56,63 @@
           "publishedAt": "2026-12-29T16:22:00-05:00"
         }
       ],
-      "updatedAt": "2026-12-30T14:02:57.364Z"
+      "updatedAt": "2026-12-31T00:00:07.345Z"
     },
     {
       "id": "google-gemini-code-breach-december-2026",
       "topic": "AI security",
-      "headline": "Alphabet discloses theft of code from two Gemini models",
-      "summary": "Alphabet disclosed on December 29 that an unauthorized party copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon in a breach of Google's separate testing environment on December 24 and 25. The extent of the code obtained remains undisclosed.",
-      "impact": "The incident highlights risks to valuable AI intellectual property, but does not establish that the attacker obtained model weights or user data.",
-      "detail": "Alphabet's SEC filing says access was blocked and that investigators found no indication of model alteration or unauthorized access to customer, user or training data. Google says its services continue operating normally and it is cooperating with law enforcement.",
+      "headline": "Anthropic reportedly blocks hacking attempts amid Gemini code theft",
+      "summary": "Reuters reported on December 30, citing a person familiar with the matter, that Anthropic stopped attempted intrusions similar to the one Google disclosed on December 29. The source said Anthropic found no evidence of theft. Whether the same attacker was involved remains unknown.",
+      "impact": "The incidents raise concerns about protecting valuable AI technology and the systems that support it.",
+      "detail": "Alphabet's filing says code from versions of Gemini 4 Hydrogen and Carbon was copied from a separate test environment on December 24 and 25. It gives no indication of unauthorized access to customer, user or training data. The exact extent of the stolen code, including whether model weights were obtained, remains unconfirmed.",
       "zh": {
         "topic": "AI安全",
-        "headline": "Alphabet披露两款Gemini模型代码遭窃",
-        "summary": "Alphabet于12月29日披露，谷歌独立测试环境在12月24日和25日遭到入侵，未经授权的人员复制了Gemini 4 Hydrogen和Gemini 4 Carbon部分版本的代码。被获取代码的具体范围尚未公布。",
-        "impact": "该事件凸显了AI知识产权面临的安全风险，但尚不能据此认定入侵者取得了模型权重或用户数据。",
-        "detail": "Alphabet向美国证券交易委员会提交的文件称，入侵者的访问已被阻断，目前未发现模型被篡改、客户或用户数据及训练数据遭未经授权访问的迹象。谷歌表示服务仍正常运行，并正与执法机构合作。"
+        "headline": "Gemini代码遭窃之际，据报道Anthropic阻止了类似入侵尝试",
+        "summary": "路透社12月30日援引知情人士报道，Anthropic阻止了与谷歌12月29日披露事件类似的入侵尝试。消息人士称，Anthropic未发现任何信息被窃取的证据。目前尚不清楚是否涉及同一攻击者。",
+        "impact": "这些事件引发了对AI核心技术及其支撑系统安全保护的担忧。",
+        "detail": "Alphabet提交的监管文件称，Gemini 4 Hydrogen和Carbon部分版本的代码于12月24日和25日被从独立测试环境中复制。文件称未发现客户、用户或训练数据遭未经授权访问的迹象。遭窃代码的确切范围及是否包含模型权重仍未确认。"
       },
       "sources": [
+        {
+          "name": "Reuters via StreetInsider",
+          "url": "https://www.streetinsider.com/Reuters/Exclusive-Anthropic%2Bsaw%2Bunsuccessful%2Bhacking%2Battempts%2Baround%2Bsame%2Btime%2Bas%2BGoogle%2BAI%2Bbreach,%2Bsource%2Bsays/27526946.html",
+          "publishedAt": "2026-12-30T13:33:00-05:00"
+        },
         {
           "name": "Alphabet SEC Form 8-K",
           "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
           "publishedAt": "2026-12-29T09:24:27-05:00"
-        },
-        {
-          "name": "Reuters via Investing.com",
-          "url": "https://www.investing.com/news/stock-market-news/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach-5106129",
-          "publishedAt": "2026-12-29"
         }
       ],
-      "updatedAt": "2026-12-30T14:02:57.364Z"
+      "updatedAt": "2026-12-31T00:00:07.345Z"
     },
     {
       "id": "gulf-shipping-korea-mission-december-2026",
       "topic": "Energy and shipping",
-      "headline": "Oil falls more than 2% amid signs of rising US inventories",
-      "summary": "On December 30, Brent futures fell to US$87.43 a barrel and West Texas Intermediate to US$77.12 at 13:27 UTC. Industry sources citing American Petroleum Institute figures reported an unexpected weekly US crude inventory increase of 8.5 million barrels.",
-      "impact": "Signs of greater supply put pressure on prices even as geopolitical risks remain, with implications for fuel costs and oil-producing economies.",
-      "detail": "Official US government inventory figures are due later on December 30; the preliminary industry estimate is not yet confirmed by that report. Despite the decline, both crude benchmarks remain on course for substantial annual gains following energy supply disruptions.",
+      "headline": "Oil prices fall around 3% as US crude stocks increase",
+      "summary": "On December 30, Brent crude settled at US$87.03 per barrel, down 2.62%, and US West Texas Intermediate ended at US$76.36, down 3.26%. Official US data showed commercial crude stocks rose by 5 million barrels to 428.3 million in the week ending December 25.",
+      "impact": "Higher inventories can ease pressure on fuel prices, although geopolitical disruptions remain a risk for supply and oil-producing economies.",
+      "detail": "The official increase contrasted with the 2.1 million-barrel draw expected in a Reuters poll. Commercial crude stocks are now 1% above their five-year seasonal average. Both oil benchmarks remain substantially higher than at the start of 2026.",
       "zh": {
         "topic": "能源与航运",
-        "headline": "美国原油库存或增加，国际油价跌逾2%",
-        "summary": "12月30日13时27分（UTC），布伦特原油期货跌至每桶87.43美元，西得克萨斯中质原油期货跌至77.12美元。行业消息人士援引美国石油协会数据称，美国一周原油库存意外增加850万桶。",
-        "impact": "即使地缘政治风险仍存，供应增加的迹象也给油价带来下行压力，可能影响燃料成本及产油经济体。",
-        "detail": "美国政府官方库存数据预计于12月30日晚些时候公布；行业初步估计尚未得到该报告确认。尽管当日下跌，受能源供应中断影响，两大原油基准今年仍有望大幅上涨。"
+        "headline": "美国原油库存增加，国际油价下跌约3%",
+        "summary": "12月30日，布伦特原油期货收于每桶87.03美元，下跌2.62%；美国西得克萨斯中质原油期货收于76.36美元，下跌3.26%。美国官方数据显示，截至12月25日的一周，商业原油库存增加500万桶，至4.283亿桶。",
+        "impact": "库存增加可能缓解燃料价格上涨压力，但地缘政治扰动仍给原油供应及产油经济体带来风险。",
+        "detail": "官方库存增加与路透社调查所预期的减少210万桶形成反差。商业原油库存目前比过去五年同期均值高1%。两大原油基准价格仍明显高于2026年初。"
       },
       "sources": [
         {
           "name": "Reuters",
           "url": "https://www.reuters.com/business/energy/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-2026-12-30/",
           "publishedAt": "2026-12-30T02:01:19Z"
+        },
+        {
+          "name": "US Energy Information Administration",
+          "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_30/download/summary.txt",
+          "publishedAt": "2026-12-30"
         }
       ],
-      "updatedAt": "2026-12-30T14:02:57.364Z"
+      "updatedAt": "2026-12-31T00:00:07.345Z"
     }
   ]
 }
