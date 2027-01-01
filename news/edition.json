@@ -1,20 +1,20 @@
 {
-  "edition": "evening",
-  "updatedAt": "2026-12-31T23:57:19.726Z",
+  "edition": "morning",
+  "updatedAt": "2027-01-01T13:59:54.289Z",
   "stories": [
     {
       "id": "us-canada-auto-tariffs-december-2026",
       "topic": "Canada–US trade",
-      "headline": "US announces 35% tariff on Canadian passenger vehicles and key auto parts",
+      "headline": "Canada weighs response to US plan for 35% auto tariffs",
       "summary": "On December 31, President Donald Trump signed a proclamation raising duties on Canadian passenger vehicles from 25% to 35% and setting a 35% rate for key auto parts. For qualifying USMCA goods, only the non-US share of their value is subject to the tariff.",
-      "impact": "The decision threatens jobs and raises costs across an integrated North American car industry.",
-      "detail": "The White House says the changes will take effect no later than one week after the US Commerce Department publishes a notice in the Federal Register; it has not specified a calendar date. Canadian Prime Minister Mark Carney disputed the measure's compatibility with USMCA and said Ottawa was assessing a response.",
+      "impact": "The higher duties could strain cross-border supply chains, increase manufacturing costs and put Canadian jobs at risk.",
+      "detail": "The White House says the higher duties will begin within a week of a Commerce Department notice in the Federal Register. An exact start date was not specified in the announcement. Ottawa disputes the measure under USMCA; Reuters reports that Trump expressed optimism about a possible deal late on December 31, but no agreement has been announced.",
       "zh": {
         "topic": "加美贸易",
-        "headline": "美国宣布将加拿大乘用车和核心汽车零件关税提高至35%",
+        "headline": "加拿大评估美国35%汽车关税的应对措施",
         "summary": "12月31日，美国总统特朗普签署公告，将加拿大乘用车关税从25%提高至35%，核心汽车零件也适用35%的税率。符合《美墨加协定》优惠条件的产品，仅按其非美国成分价值征税。",
-        "impact": "这一决定可能威胁北美一体化汽车产业的就业，并推高生产成本。",
-        "detail": "白宫称，新税率将在美国商务部于《联邦公报》发布通知后一周内生效，尚未公布具体日期。加拿大总理卡尼认为此举违反《美墨加协定》，并表示加方正在评估应对措施。"
+        "impact": "较高的关税可能给跨境供应链带来压力，推高生产成本，并威胁加拿大就业。",
+        "detail": "白宫称，新税率将在商务部于《联邦公报》发布通知后一周内生效。公告未明确具体生效日期。加拿大政府认为此举违反《美墨加协定》；路透社报道，特朗普12月31日晚对达成协议表示乐观，但尚未宣布达成协议。"
       },
       "sources": [
         {
@@ -28,91 +28,88 @@
           "publishedAt": "2026-12-31"
         }
       ],
-      "updatedAt": "2026-12-31T23:57:19.726Z"
+      "updatedAt": "2027-01-01T13:59:54.289Z"
     },
     {
-      "id": "global-oil-price-year-end-december-2026",
-      "topic": "Energy markets",
-      "headline": "Brent climbs 7.1% on year-end fears of renewed Iran conflict",
-      "summary": "Brent futures reached US$90.33 a barrel on December 31, rising 7.1%, while US WTI rose 5.9% to US$80.87. Reuters linked the rise to renewed fears of escalation in the Iran conflict and unrest in Saudi Arabia.",
-      "impact": "Persistently higher oil prices could increase fuel and transportation costs and complicate efforts to reduce inflation.",
-      "detail": "Brent rose roughly 48% over 2026; WTI gained about 41%. Reuters separately reported that US interest-rate futures now imply quarter-point increases in January and March, with another in June increasingly likely. These are market expectations, not confirmed Federal Reserve decisions.",
+      "id": "iran-regional-dialogue-new-year-2027",
+      "topic": "Middle East",
+      "headline": "Iran signals regional talks as Trump plays down immediate escalation",
+      "summary": "On December 31, Trump said he was not planning imminent new attacks on Iran. Tehran's foreign ministry said it intended to convene a regional meeting to pursue dialogue, while Qatar's government reported a call between its emir and Trump on reducing tensions.",
+      "impact": "Diplomatic efforts could ease pressure on energy supplies and shipping, but there is no confirmed new peace agreement.",
+      "detail": "Reuters reports that oil prices rose sharply on December 31 as renewed military escalation was feared. Previous diplomatic efforts have stalled, including a June ceasefire that broke down within weeks.",
       "zh": {
-        "topic": "能源市场",
-        "headline": "市场担忧伊朗冲突再升级，布伦特原油年末上涨7.1%",
-        "summary": "12月31日，布伦特原油期货上涨7.1%，至每桶90.33美元；美国WTI原油期货上涨5.9%，至80.87美元。路透社将涨势与市场对伊朗冲突再度升级的担忧及沙特局势紧张联系起来。",
-        "impact": "如果油价持续走高，燃油与运输成本可能增加，控制通胀也会更加困难。",
-        "detail": "2026年布伦特原油累计上涨约48%，WTI上涨约41%。路透社另报，美国利率期货反映出市场预期美联储明年1月和3月各加息0.25个百分点，6月再次加息的可能性也在上升。这是市场预期，并非美联储已作出的决定。"
-      },
-      "sources": [
-        {
-          "name": "Reuters – oil markets",
-          "url": "https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/",
-          "publishedAt": "2026-12-31"
-        },
-        {
-          "name": "Reuters – interest-rate futures",
-          "url": "https://www.reuters.com/business/traders-expect-three-fed-rate-hikes-by-june-inflation-risks-rise-2026-12-31/",
-          "publishedAt": "2026-12-31T18:23:31Z"
-        }
-      ],
-      "updatedAt": "2026-12-31T23:57:19.726Z"
-    },
-    {
-      "id": "russia-ukraine-prisoner-exchange-december-2026",
-      "topic": "Russia–Ukraine",
-      "headline": "Russia and Ukraine complete 1,400-prisoner exchange as power cuts persist",
-      "summary": "Russia and Ukraine each returned 350 prisoners on December 31, bringing the week's exchange to 1,400. Both governments accused one another of violating the New Year truce.",
-      "impact": "The exchange reunites families, but ongoing power interruptions and competing allegations leave the outlook for peace uncertain.",
-      "detail": "US and Emirati mediation helped arrange the exchange. Ukraine's grid operator reported evening outages in Kyiv and other regions. Ukrainian ombudsman Dmytro Lubinets said a preliminary agreement envisages a further exchange on January 7, with 500 Ukrainians expected home; this remains pending.",
-      "zh": {
-        "topic": "俄乌局势",
-        "headline": "俄乌完成1400人换俘，多地停电仍在持续",
-        "summary": "12月31日，俄乌双方各释放350名战俘，本周共交换1400人。双方政府均指责对方违反新年停火协议。",
-        "impact": "换俘让许多家庭重聚，但持续停电和双方相互指责使和平前景仍不明朗。",
-        "detail": "美国和阿联酋协助斡旋换俘。乌克兰电网运营商报告，基辅及其他地区晚间出现停电。乌克兰人权监察专员卢比涅茨称，双方初步商定1月7日再次换俘，预计500名乌克兰人回国；该计划尚未实施。"
+        "topic": "中东局势",
+        "headline": "伊朗拟举行地区对话，特朗普淡化冲突立即升级的可能",
+        "summary": "12月31日，特朗普表示目前没有即将对伊朗采取新军事行动的计划。伊朗外交部表示拟召集地区会议推动对话；卡塔尔政府则通报，其埃米尔与特朗普通话讨论缓和紧张局势。",
+        "impact": "外交努力或有助于缓解能源供应和航运压力，但尚无新的和平协议得到确认。",
+        "detail": "路透社报道，市场担忧军事冲突再度升级，12月31日油价大幅上涨。此前的外交努力屡次受阻，包括6月达成但数周内破裂的停火协议。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/russia-accuses-ukraine-violating-new-year-truce-700-pows-are-exchanged-2026-12-31/",
-          "publishedAt": "2026-12-31T10:35:10Z"
+          "url": "https://www.reuters.com/world/middle-east/iran-says-new-us-attack-would-threaten-whole-region-2026-12-31/",
+          "publishedAt": "2026-12-31"
         }
       ],
-      "updatedAt": "2026-12-31T23:57:19.726Z"
+      "updatedAt": "2027-01-01T13:59:54.289Z"
     },
     {
-      "id": "china-canada-agricultural-tariffs-december-2026",
-      "topic": "Canada–China trade",
-      "headline": "China confirms tariff relief for Canadian farm and seafood exports through 2028",
-      "summary": "China's tariff commission announced on December 31 that suspension of additional 100% tariffs on Canadian canola meal and peas and 25% tariffs on lobster and crab will continue through December 2028. Certain other seafood and pork imports will also avoid additional 25% tariffs over the same period.",
-      "impact": "Canadian farmers and seafood exporters gain more predictable access to a major export market.",
-      "detail": "The measures apply from January 1, 2027, to December 31, 2028. Canada announced an agreed extension for canola meal, peas, lobster and crab on November 4 and said it would extend earlier relief for certain Chinese steel and aluminum products not made in Canada. The announcement does not eliminate every tariff between the two countries.",
+      "id": "us-refined-copper-tariff-2027",
+      "topic": "Industrial supply chains",
+      "headline": "US 15% tariff on refined copper takes effect",
+      "summary": "The United States began applying a 15% import duty to covered refined copper and copper alloys on January 1, under a proclamation signed December 30. The scheduled rate rises to 30% on January 1, 2028, unless changed.",
+      "impact": "Copper-dependent industries, including electrical equipment and vehicle manufacturing, could face higher input costs; Canadian exporters are also exposed.",
+      "detail": "The administration says the measure is intended to build domestic refining capacity. Reuters reports that copper futures jumped in the US, London and Shanghai on December 31, and that analysts warned about regional supply shortages. The tariff does not itself create new refining capacity.",
       "zh": {
-        "topic": "中加贸易",
-        "headline": "中国确认延续加拿大农产品及海产品关税减免至2028年底",
-        "summary": "中国国务院关税税则委员会12月31日宣布，继续暂停对加拿大油菜籽粕及豌豆加征的100%关税，以及对龙虾和蟹加征的25%关税，延续至2028年底。部分其他海产品及猪肉同期也不再加征25%关税。",
-        "impact": "加拿大农民和海产品出口商将获得更稳定、可预期的主要出口市场准入。",
-        "detail": "措施适用期为2027年1月1日至2028年12月31日。加拿大于11月4日宣布已就油菜籽粕、豌豆、龙虾和蟹达成延长减免安排，并表示将延续对部分加拿大不生产的中国钢铝产品的既有关税减免。这并不意味着两国取消了所有关税。"
+        "topic": "工业供应链",
+        "headline": "美国对精炼铜进口征收15%关税，今日生效",
+        "summary": "根据12月30日签署的公告，美国自1月1日起对规定范围内的精炼铜及铜合金进口征收15%关税。除非政策调整，税率将于2028年1月1日升至30%。",
+        "impact": "电气设备、汽车制造等依赖铜的行业可能面临更高原材料成本，加拿大出口商也受到影响。",
+        "detail": "美国政府称此举旨在扩大本国炼铜产能。路透社报道，12月31日美国、伦敦和上海铜期货价格上涨，分析人士警告地区供给可能趋紧。关税本身并不会增加炼铜产能。"
       },
       "sources": [
         {
-          "name": "China State Council Tariff Commission – official explanation",
-          "url": "https://gss.mof.gov.cn/gzdt/zhengcejiedu/202612/t20261231_4007737.htm",
-          "publishedAt": "2026-12-31"
-        },
-        {
-          "name": "Global Affairs Canada",
-          "url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-announces-extension-of-favourable-market-access-for-canadian-canola-meal-peas-lobsters-and-crab-through-2028.html",
-          "publishedAt": "2026-11-04"
+          "name": "White House – proclamation",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+          "publishedAt": "2026-12-30"
         },
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/china-extends-tariff-suspensions-canadian-farm-seafood-goods-through-2028-2026-12-31/",
+          "url": "https://www.reuters.com/business/trump-signs-proclamation-imposing-15-import-duty-refined-copper-january-1-2026-12-31/",
           "publishedAt": "2026-12-31"
         }
       ],
-      "updatedAt": "2026-12-31T23:57:19.726Z"
+      "updatedAt": "2027-01-01T13:59:54.289Z"
+    },
+    {
+      "id": "alberta-care-first-insurance-2027",
+      "topic": "Alberta",
+      "headline": "Alberta's new Care-First auto insurance system begins",
+      "summary": "Alberta's Care-First insurance framework applies to collisions occurring from January 1. People injured in eligible crashes can receive medical, rehabilitation and income support benefits regardless of fault, while private insurers continue to provide coverage.",
+      "impact": "The reform changes how injured motorists obtain benefits and limits most lawsuits against at-fault drivers.",
+      "detail": "The province says medical coverage can continue while treatment helps recovery or prevents deterioration. The right to sue remains in certain circumstances, including specified serious driving offences. Drivers may review coverage with their broker or insurer at renewal; the reform does not guarantee every individual a lower premium.",
+      "zh": {
+        "topic": "阿尔伯塔省",
+        "headline": "阿尔伯塔省 Care-First 汽车保险新制度今日启动",
+        "summary": "阿尔伯塔省 Care-First 保险制度适用于1月1日起发生的交通事故。符合条件的伤者不论事故责任归属，均可获得医疗、康复及收入补偿福利，保险仍由私人保险公司提供。",
+        "impact": "改革改变了交通事故伤者领取福利的方式，并限制了大多数针对责任驾驶人的诉讼。",
+        "detail": "省政府表示，只要治疗有助于康复或防止病情恶化，医疗保障即可持续。某些情形仍保留诉讼权，包括特定的严重驾驶违法行为。车主可在续保时与经纪人或保险公司核对保障；改革并不保证每个人的保费都会降低。"
+      },
+      "sources": [
+        {
+          "name": "Government of Alberta – Care-First",
+          "url": "https://www.alberta.ca/care-first-auto-insurance"
+        },
+        {
+          "name": "Government of Alberta – driver guidance",
+          "url": "https://www.alberta.ca/care-first-for-drivers"
+        },
+        {
+          "name": "Alberta Superintendent of Insurance",
+          "url": "https://www.alberta.ca/insurance-information-insurers"
+        }
+      ],
+      "updatedAt": "2027-01-01T13:59:54.289Z"
     }
   ]
 }
