@@ -1,48 +1,91 @@
 {
-  "edition": "evening",
-  "updatedAt": "2027-01-02T00:02:47.766Z",
+  "edition": "morning",
+  "updatedAt": "2027-01-02T14:02:16.186Z",
   "stories": [
     {
       "id": "iran-regional-dialogue-new-year-2027",
-      "topic": "Middle East",
-      "headline": "US and Israel announce renewed strikes on Iran",
-      "summary": "On January 1, US President Donald Trump announced fresh US military action against Iran, and Israel's military separately confirmed a joint operation. The escalation follows months of stalled negotiations and comes after Trump's December 31 remarks playing down the likelihood of immediate action.",
-      "impact": "Renewed fighting risks disrupting Gulf shipping and energy supplies, with consequences for global fuel costs and regional stability.",
-      "detail": "Washington has pressed Tehran over its nuclear programme and navigation through the Strait of Hormuz. Iran denies seeking a nuclear weapon and has warned it would respond to renewed attacks. The scale and consequences of the latest developments remain uncertain.",
+      "topic": "Middle East & energy",
+      "headline": "Gulf ports suspend operations as Iran conflict escalates",
+      "summary": "QatarEnergy announced on January 2 that operations at two major industrial ports were suspended and vessels ordered to leave. Reuters also reported a halt to oil exports from southern Iraqi terminals, citing four sources.",
+      "impact": "Further disruption to Gulf energy shipments could push up global fuel and transport costs.",
+      "detail": "The renewed hostilities between the US, Israel and Iran follow months of stalled talks. Before the war, roughly one fifth of global oil and liquefied natural gas supplies passed through the Strait of Hormuz, according to Reuters. The duration of the port suspensions and the eventual effect on prices remain uncertain.",
       "zh": {
-        "topic": "中东局势",
-        "headline": "美国与以色列宣布恢复对伊朗的军事行动",
-        "summary": "1月1日，美国总统特朗普宣布对伊朗采取新的军事行动，以色列军方也确认了联合行动。此轮局势升级发生在谈判停滞数月之后，而特朗普曾于12月31日淡化立即采取行动的可能性。",
-        "impact": "冲突再度升级可能扰乱海湾航运和能源供应，影响全球燃料成本及地区稳定。",
-        "detail": "美国一直就伊朗核计划和霍尔木兹海峡航行问题向德黑兰施压。伊朗否认寻求核武器，并警告将回应新的攻击。最新事态的规模及后续影响仍不确定。"
+        "topic": "中东与能源",
+        "headline": "伊朗冲突升级，海湾港口暂停运营",
+        "summary": "卡塔尔能源公司1月2日宣布暂停两处主要工业港口运营，并要求船只撤离。路透社援引四名消息人士称，伊拉克南部油港的出口也已停止。",
+        "impact": "海湾能源运输进一步受扰，可能推高全球燃料及交通运输成本。",
+        "detail": "美国、以色列与伊朗再度爆发冲突，此前谈判已停滞数月。据路透社报道，战争爆发前，全球约五分之一的石油和液化天然气供应经由霍尔木兹海峡运输。港口停运将持续多久以及最终对价格产生何种影响仍不确定。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/",
-          "publishedAt": "2027-01-01T22:29:03Z"
+          "url": "https://www.reuters.com/world/middle-east/middle-east-ports-order-vessels-leave-after-iran-threats-2027-01-02/",
+          "publishedAt": "2027-01-02"
+        },
+        {
+          "name": "QatarEnergy",
+          "url": "https://www.qatarenergy.qa/en/MediaCenter/Pages/newsdetails.aspx?ItemId=3934",
+          "publishedAt": "2027-01-02"
         }
       ],
-      "updatedAt": "2027-01-02T00:02:47.766Z"
+      "updatedAt": "2027-01-02T14:02:16.186Z"
+    },
+    {
+      "id": "us-china-export-controls-modernization-2027",
+      "topic": "AI & semiconductor trade",
+      "headline": "US legislation tightening advanced chip exports becomes law",
+      "summary": "On January 2, the Export Controls Modernization Act became law without President Trump's signature. The bipartisan package increases oversight of advanced chip licences, reinforces remote-access restrictions and introduces measures against illicit diversion.",
+      "impact": "The new controls could constrain China's access to advanced AI computing and increase compliance costs for international semiconductor suppliers.",
+      "detail": "A December 21 House Foreign Affairs Committee summary says the package also seeks aligned restrictions on chipmaking equipment among US allies, with a 150-day period for alignment. Beijing has threatened countermeasures; any new response and its economic consequences remain uncertain.",
+      "zh": {
+        "topic": "人工智能与芯片贸易",
+        "headline": "美国收紧先进芯片出口的立法正式生效",
+        "summary": "1月2日，《出口管制现代化法案》在特朗普未签署的情况下成为法律。该两党立法加强对先进芯片出口许可的监督、强化远程访问限制，并引入防止非法转运的措施。",
+        "impact": "新管制可能限制中国获取先进AI算力，并增加国际半导体供应商的合规成本。",
+        "detail": "美国众议院外交委员会12月21日发布的概要显示，法案还推动美国盟友协调芯片制造设备出口限制，协调期限为150天。北京已警告将采取反制措施；新的具体回应及其经济后果仍不确定。"
+      },
+      "sources": [
+        {
+          "name": "US Senate Democratic Caucus",
+          "url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-statement-on-export-control-legislation-finally-becoming-law",
+          "publishedAt": "2027-01-02"
+        },
+        {
+          "name": "US House Foreign Affairs Committee",
+          "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026",
+          "publishedAt": "2026-12-21"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/government/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-2027-01-01/",
+          "publishedAt": "2027-01-01"
+        }
+      ],
+      "updatedAt": "2027-01-02T14:02:16.186Z"
     },
     {
       "id": "us-canada-auto-tariffs-december-2026",
       "topic": "Canada–US trade",
-      "headline": "Canada reviews proposed 35% US auto tariffs",
-      "summary": "The December 31 US proclamation would increase tariffs on Canadian passenger vehicles from 25% to 35% and set a 35% rate for core automotive parts. Prime Minister Mark Carney says Canada is reviewing its response and disputes the measure under CUSMA.",
-      "impact": "Higher duties could raise costs and threaten jobs on both sides of the integrated North American automotive supply chain.",
-      "detail": "The White House says qualifying trade-agreement goods will be taxed only on the non-US portion of their value. Implementation is tied to a Commerce Department notice in the Federal Register, with the new rate taking effect no later than one week after publication. The announcement itself does not specify the effective date.",
+      "headline": "Canada plans further talks over proposed 35% US auto tariffs",
+      "summary": "Canadian trade minister Dominic LeBlanc said on January 1 that negotiations with Washington would continue over the weekend. The US announced a proposed increase to 35% on Canadian passenger vehicles and core automotive parts on December 31; no agreement or effective date was confirmed in the latest reporting.",
+      "impact": "Higher duties could disrupt integrated North American manufacturing, raising costs and putting jobs at risk.",
+      "detail": "The White House says goods qualifying under the North American trade agreement would be taxed only on their non-US content. The increase is tied to a Commerce Department Federal Register notice and must take effect within a week of its publication. Prime Minister Mark Carney disputes the measure under CUSMA.",
       "zh": {
         "topic": "加美贸易",
-        "headline": "加拿大评估美国拟实施的35%汽车关税",
-        "summary": "美国12月31日签署的公告拟将加拿大乘用车关税从25%提高至35%，并对核心汽车零件征收35%的关税。加拿大总理卡尼表示正在评估应对措施，并认为此举违反《美墨加协定》。",
-        "impact": "更高的关税可能推高北美一体化汽车供应链的成本，并威胁美加两国就业。",
-        "detail": "白宫称，符合贸易协定优惠条件的产品仅按其非美国成分价值征税。实施取决于商务部在《联邦公报》发布通知，新税率将在通知发布后最迟一周内生效。公告本身未明确具体生效日期。"
+        "headline": "加拿大拟就美国35%汽车关税继续谈判",
+        "summary": "加拿大贸易部长勒布朗1月1日表示，加美谈判将在周末继续。美国12月31日宣布拟对加拿大乘用车和核心汽车零件实施35%的关税；最新报道尚未确认达成协议或具体生效日期。",
+        "impact": "更高的关税可能扰乱北美一体化制造体系，推高成本并威胁就业。",
+        "detail": "白宫称，符合北美贸易协定优惠条件的商品仅按非美国成分价值征税。税率上调取决于美国商务部在《联邦公报》发布通知，并须在通知发布后一周内生效。加拿大总理卡尼认为该措施违反《美墨加协定》。"
       },
       "sources": [
         {
-          "name": "White House – fact sheet",
-          "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
+          "name": "Canada News Media – CBC interview reporting",
+          "url": "https://canadanewsmedia.ca/leblanc-us-trade-talks-weekend-auto-tariff/",
+          "publishedAt": "2027-01-01"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us-raises-tariff-canadian-passenger-vehicles-35-25-2026-12-31/",
           "publishedAt": "2026-12-31"
         },
         {
@@ -51,68 +94,30 @@
           "publishedAt": "2026-12-31"
         }
       ],
-      "updatedAt": "2027-01-02T00:02:47.766Z"
+      "updatedAt": "2027-01-02T14:02:16.186Z"
     },
     {
-      "id": "russia-ukraine-new-year-truce-2027",
-      "topic": "Europe",
-      "headline": "Russia–Ukraine New Year ceasefire expires amid mutual accusations",
-      "summary": "A 48-hour holiday ceasefire ended on January 1. Both sides reported thousands of alleged violations; Reuters could not independently establish either side's figures. US European Command, which monitored the truce, said no major long-range strikes were recorded during it.",
-      "impact": "The pause offered limited relief amid winter disruption in Ukraine, but persistent clashes underscore difficulties in reaching lasting peace.",
-      "detail": "Ukrainian authorities issued air alerts following the truce's expiry and later lifted many of them. Negotiations have led to prisoner exchanges, and another holiday ceasefire is planned for January 6–7; that is not a permanent settlement.",
+      "id": "alberta-cybersecurity-breach-notification-2027",
+      "topic": "Alberta & privacy",
+      "headline": "Alberta prepares January notifications after government data breach",
+      "summary": "Alberta's December 31 update estimates that up to about 350,000 people may be affected by a government computer-system breach reported on December 12. The province says notifications will be mailed in waves beginning in January.",
+      "impact": "Affected residents may face risks of identity misuse; the actual information exposed varies by person.",
+      "detail": "The province says stolen information may include names, addresses, dates of birth, health care numbers and social insurance numbers, but not every affected person had all these types exposed. Confirmed victims will be offered credit monitoring and identity protection through Equifax. Alberta says it will not ask for sensitive information or payment by phone, text or email regarding the incident.",
       "zh": {
-        "topic": "欧洲",
-        "headline": "俄乌新年停火结束，双方互指对方违约",
-        "summary": "为期48小时的节日期间停火于1月1日结束。双方均称对方存在数千次违规行为，路透社未能独立核实任何一方的数字。负责监督停火的美国欧洲司令部表示，停火期间未记录到重大远程袭击。",
-        "impact": "这次暂停为乌克兰冬季困境带来有限缓解，但持续冲突凸显达成持久和平的困难。",
-        "detail": "停火结束后，乌克兰有关部门发布空袭警报，随后解除其中许多警报。谈判已促成战俘交换，下一次节日停火计划于1月6日至7日实施，但这并非永久和平协议。"
+        "topic": "阿尔伯塔省与隐私",
+        "headline": "阿省政府数据泄露事件将于1月分批通知受影响者",
+        "summary": "阿尔伯塔省12月31日更新称，12月12日上报的政府计算机系统数据泄露事件可能影响最多约35万人。省政府表示，将从1月开始分批邮寄通知。",
+        "impact": "受影响居民可能面临身份信息被滥用的风险；每人实际泄露的信息有所不同。",
+        "detail": "省政府称，被窃取的信息可能包括姓名、地址、出生日期、医疗保险号码和社会保险号码，但并非每名受影响者的上述所有信息都已泄露。确认受影响者将获提供Equifax信用监测及身份保护服务。阿省表示，不会因该事件通过电话、短信或电子邮件索要敏感信息或付款。"
       },
       "sources": [
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/europe/russia-kills-six-violation-ceasefire-ukraine-says-2027-01-01/",
-          "publishedAt": "2027-01-01T07:47:36Z"
-        },
-        {
-          "name": "Reuters – latest alerts",
-          "url": "https://www.reuters.com/world/authorities-issue-then-lift-missile-alerts-kyiv-after-new-year-ceasefire-expires-2027-01-01/",
-          "publishedAt": "2027-01-01T21:53:22Z"
+          "name": "Government of Alberta",
+          "url": "https://www.alberta.ca/cybersecurity-incident",
+          "publishedAt": "2026-12-31"
         }
       ],
-      "updatedAt": "2027-01-02T00:02:47.766Z"
-    },
-    {
-      "id": "new-york-raise-act-2027",
-      "topic": "AI regulation",
-      "headline": "New York's AI safety law introduces 72-hour incident reporting",
-      "summary": "New York's RAISE Act took effect on January 1. Covered frontier AI developers must report defined critical safety incidents to the state within 72 hours and publish transparency information for new or substantially changed models.",
-      "impact": "The rules create enforceable reporting obligations for powerful AI developers and could influence safety standards beyond New York.",
-      "detail": "Larger covered developers, with more than US$500 million in annual gross revenue including affiliates, face additional safety-framework, risk-assessment and registration obligations. The state attorney general may bring civil actions; penalties can reach US$1 million for a first violation and US$3 million for subsequent ones.",
-      "zh": {
-        "topic": "人工智能监管",
-        "headline": "纽约州AI安全法生效，要求72小时内报告重大安全事件",
-        "summary": "纽约州《RAISE法案》于1月1日生效。符合适用条件的前沿AI开发商必须在72小时内向州政府报告法定重大安全事件，并在发布新模型或实质性修改模型时披露透明度信息。",
-        "impact": "新规为高能力AI开发商设立了可依法执行的报告义务，并可能影响纽约州以外的安全标准。",
-        "detail": "年总收入（包括关联企业）超过5亿美元的较大型受监管开发商还须满足安全框架、风险评估和登记等额外要求。州总检察长可提起民事诉讼，首次违规罚款最高100万美元，后续违规最高300万美元。"
-      },
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/",
-          "publishedAt": "2027-01-01"
-        },
-        {
-          "name": "New York Attorney General",
-          "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-creation-ai-safety-standards-enforcement-and?_bhlid=c3c748691a2d5a1bde678e3dcdb913ff9031ef62",
-          "publishedAt": "2026-11-17"
-        },
-        {
-          "name": "New York State Senate",
-          "url": "https://www.nysenate.gov/newsroom/press-releases/2025/andrew-gounardes/landmark-ai-safety-bill-signed-law",
-          "publishedAt": "2025-12-19"
-        }
-      ],
-      "updatedAt": "2027-01-02T00:02:47.766Z"
+      "updatedAt": "2027-01-02T14:02:16.186Z"
     }
   ]
 }
