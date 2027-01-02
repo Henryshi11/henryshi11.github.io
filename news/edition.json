@@ -1,20 +1,43 @@
 {
-  "edition": "morning",
-  "updatedAt": "2027-01-01T13:59:54.289Z",
+  "edition": "evening",
+  "updatedAt": "2027-01-02T00:02:47.766Z",
   "stories": [
+    {
+      "id": "iran-regional-dialogue-new-year-2027",
+      "topic": "Middle East",
+      "headline": "US and Israel announce renewed strikes on Iran",
+      "summary": "On January 1, US President Donald Trump announced fresh US military action against Iran, and Israel's military separately confirmed a joint operation. The escalation follows months of stalled negotiations and comes after Trump's December 31 remarks playing down the likelihood of immediate action.",
+      "impact": "Renewed fighting risks disrupting Gulf shipping and energy supplies, with consequences for global fuel costs and regional stability.",
+      "detail": "Washington has pressed Tehran over its nuclear programme and navigation through the Strait of Hormuz. Iran denies seeking a nuclear weapon and has warned it would respond to renewed attacks. The scale and consequences of the latest developments remain uncertain.",
+      "zh": {
+        "topic": "中东局势",
+        "headline": "美国与以色列宣布恢复对伊朗的军事行动",
+        "summary": "1月1日，美国总统特朗普宣布对伊朗采取新的军事行动，以色列军方也确认了联合行动。此轮局势升级发生在谈判停滞数月之后，而特朗普曾于12月31日淡化立即采取行动的可能性。",
+        "impact": "冲突再度升级可能扰乱海湾航运和能源供应，影响全球燃料成本及地区稳定。",
+        "detail": "美国一直就伊朗核计划和霍尔木兹海峡航行问题向德黑兰施压。伊朗否认寻求核武器，并警告将回应新的攻击。最新事态的规模及后续影响仍不确定。"
+      },
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/",
+          "publishedAt": "2027-01-01T22:29:03Z"
+        }
+      ],
+      "updatedAt": "2027-01-02T00:02:47.766Z"
+    },
     {
       "id": "us-canada-auto-tariffs-december-2026",
       "topic": "Canada–US trade",
-      "headline": "Canada weighs response to US plan for 35% auto tariffs",
-      "summary": "On December 31, President Donald Trump signed a proclamation raising duties on Canadian passenger vehicles from 25% to 35% and setting a 35% rate for key auto parts. For qualifying USMCA goods, only the non-US share of their value is subject to the tariff.",
-      "impact": "The higher duties could strain cross-border supply chains, increase manufacturing costs and put Canadian jobs at risk.",
-      "detail": "The White House says the higher duties will begin within a week of a Commerce Department notice in the Federal Register. An exact start date was not specified in the announcement. Ottawa disputes the measure under USMCA; Reuters reports that Trump expressed optimism about a possible deal late on December 31, but no agreement has been announced.",
+      "headline": "Canada reviews proposed 35% US auto tariffs",
+      "summary": "The December 31 US proclamation would increase tariffs on Canadian passenger vehicles from 25% to 35% and set a 35% rate for core automotive parts. Prime Minister Mark Carney says Canada is reviewing its response and disputes the measure under CUSMA.",
+      "impact": "Higher duties could raise costs and threaten jobs on both sides of the integrated North American automotive supply chain.",
+      "detail": "The White House says qualifying trade-agreement goods will be taxed only on the non-US portion of their value. Implementation is tied to a Commerce Department notice in the Federal Register, with the new rate taking effect no later than one week after publication. The announcement itself does not specify the effective date.",
       "zh": {
         "topic": "加美贸易",
-        "headline": "加拿大评估美国35%汽车关税的应对措施",
-        "summary": "12月31日，美国总统特朗普签署公告，将加拿大乘用车关税从25%提高至35%，核心汽车零件也适用35%的税率。符合《美墨加协定》优惠条件的产品，仅按其非美国成分价值征税。",
-        "impact": "较高的关税可能给跨境供应链带来压力，推高生产成本，并威胁加拿大就业。",
-        "detail": "白宫称，新税率将在商务部于《联邦公报》发布通知后一周内生效。公告未明确具体生效日期。加拿大政府认为此举违反《美墨加协定》；路透社报道，特朗普12月31日晚对达成协议表示乐观，但尚未宣布达成协议。"
+        "headline": "加拿大评估美国拟实施的35%汽车关税",
+        "summary": "美国12月31日签署的公告拟将加拿大乘用车关税从25%提高至35%，并对核心汽车零件征收35%的关税。加拿大总理卡尼表示正在评估应对措施，并认为此举违反《美墨加协定》。",
+        "impact": "更高的关税可能推高北美一体化汽车供应链的成本，并威胁美加两国就业。",
+        "detail": "白宫称，符合贸易协定优惠条件的产品仅按其非美国成分价值征税。实施取决于商务部在《联邦公报》发布通知，新税率将在通知发布后最迟一周内生效。公告本身未明确具体生效日期。"
       },
       "sources": [
         {
@@ -23,93 +46,73 @@
           "publishedAt": "2026-12-31"
         },
         {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/us-raises-tariff-canadian-passenger-vehicles-35-25-2026-12-31/",
+          "name": "Prime Minister of Canada",
+          "url": "https://www.pm.gc.ca/en/news/statements/2026/12/31/statement-prime-minister-carney-proposed-us-auto-tariffs",
           "publishedAt": "2026-12-31"
         }
       ],
-      "updatedAt": "2027-01-01T13:59:54.289Z"
+      "updatedAt": "2027-01-02T00:02:47.766Z"
     },
     {
-      "id": "iran-regional-dialogue-new-year-2027",
-      "topic": "Middle East",
-      "headline": "Iran signals regional talks as Trump plays down immediate escalation",
-      "summary": "On December 31, Trump said he was not planning imminent new attacks on Iran. Tehran's foreign ministry said it intended to convene a regional meeting to pursue dialogue, while Qatar's government reported a call between its emir and Trump on reducing tensions.",
-      "impact": "Diplomatic efforts could ease pressure on energy supplies and shipping, but there is no confirmed new peace agreement.",
-      "detail": "Reuters reports that oil prices rose sharply on December 31 as renewed military escalation was feared. Previous diplomatic efforts have stalled, including a June ceasefire that broke down within weeks.",
+      "id": "russia-ukraine-new-year-truce-2027",
+      "topic": "Europe",
+      "headline": "Russia–Ukraine New Year ceasefire expires amid mutual accusations",
+      "summary": "A 48-hour holiday ceasefire ended on January 1. Both sides reported thousands of alleged violations; Reuters could not independently establish either side's figures. US European Command, which monitored the truce, said no major long-range strikes were recorded during it.",
+      "impact": "The pause offered limited relief amid winter disruption in Ukraine, but persistent clashes underscore difficulties in reaching lasting peace.",
+      "detail": "Ukrainian authorities issued air alerts following the truce's expiry and later lifted many of them. Negotiations have led to prisoner exchanges, and another holiday ceasefire is planned for January 6–7; that is not a permanent settlement.",
       "zh": {
-        "topic": "中东局势",
-        "headline": "伊朗拟举行地区对话，特朗普淡化冲突立即升级的可能",
-        "summary": "12月31日，特朗普表示目前没有即将对伊朗采取新军事行动的计划。伊朗外交部表示拟召集地区会议推动对话；卡塔尔政府则通报，其埃米尔与特朗普通话讨论缓和紧张局势。",
-        "impact": "外交努力或有助于缓解能源供应和航运压力，但尚无新的和平协议得到确认。",
-        "detail": "路透社报道，市场担忧军事冲突再度升级，12月31日油价大幅上涨。此前的外交努力屡次受阻，包括6月达成但数周内破裂的停火协议。"
+        "topic": "欧洲",
+        "headline": "俄乌新年停火结束，双方互指对方违约",
+        "summary": "为期48小时的节日期间停火于1月1日结束。双方均称对方存在数千次违规行为，路透社未能独立核实任何一方的数字。负责监督停火的美国欧洲司令部表示，停火期间未记录到重大远程袭击。",
+        "impact": "这次暂停为乌克兰冬季困境带来有限缓解，但持续冲突凸显达成持久和平的困难。",
+        "detail": "停火结束后，乌克兰有关部门发布空袭警报，随后解除其中许多警报。谈判已促成战俘交换，下一次节日停火计划于1月6日至7日实施，但这并非永久和平协议。"
       },
       "sources": [
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/world/middle-east/iran-says-new-us-attack-would-threaten-whole-region-2026-12-31/",
-          "publishedAt": "2026-12-31"
+          "url": "https://www.reuters.com/world/europe/russia-kills-six-violation-ceasefire-ukraine-says-2027-01-01/",
+          "publishedAt": "2027-01-01T07:47:36Z"
+        },
+        {
+          "name": "Reuters – latest alerts",
+          "url": "https://www.reuters.com/world/authorities-issue-then-lift-missile-alerts-kyiv-after-new-year-ceasefire-expires-2027-01-01/",
+          "publishedAt": "2027-01-01T21:53:22Z"
         }
       ],
-      "updatedAt": "2027-01-01T13:59:54.289Z"
+      "updatedAt": "2027-01-02T00:02:47.766Z"
     },
     {
-      "id": "us-refined-copper-tariff-2027",
-      "topic": "Industrial supply chains",
-      "headline": "US 15% tariff on refined copper takes effect",
-      "summary": "The United States began applying a 15% import duty to covered refined copper and copper alloys on January 1, under a proclamation signed December 30. The scheduled rate rises to 30% on January 1, 2028, unless changed.",
-      "impact": "Copper-dependent industries, including electrical equipment and vehicle manufacturing, could face higher input costs; Canadian exporters are also exposed.",
-      "detail": "The administration says the measure is intended to build domestic refining capacity. Reuters reports that copper futures jumped in the US, London and Shanghai on December 31, and that analysts warned about regional supply shortages. The tariff does not itself create new refining capacity.",
+      "id": "new-york-raise-act-2027",
+      "topic": "AI regulation",
+      "headline": "New York's AI safety law introduces 72-hour incident reporting",
+      "summary": "New York's RAISE Act took effect on January 1. Covered frontier AI developers must report defined critical safety incidents to the state within 72 hours and publish transparency information for new or substantially changed models.",
+      "impact": "The rules create enforceable reporting obligations for powerful AI developers and could influence safety standards beyond New York.",
+      "detail": "Larger covered developers, with more than US$500 million in annual gross revenue including affiliates, face additional safety-framework, risk-assessment and registration obligations. The state attorney general may bring civil actions; penalties can reach US$1 million for a first violation and US$3 million for subsequent ones.",
       "zh": {
-        "topic": "工业供应链",
-        "headline": "美国对精炼铜进口征收15%关税，今日生效",
-        "summary": "根据12月30日签署的公告，美国自1月1日起对规定范围内的精炼铜及铜合金进口征收15%关税。除非政策调整，税率将于2028年1月1日升至30%。",
-        "impact": "电气设备、汽车制造等依赖铜的行业可能面临更高原材料成本，加拿大出口商也受到影响。",
-        "detail": "美国政府称此举旨在扩大本国炼铜产能。路透社报道，12月31日美国、伦敦和上海铜期货价格上涨，分析人士警告地区供给可能趋紧。关税本身并不会增加炼铜产能。"
+        "topic": "人工智能监管",
+        "headline": "纽约州AI安全法生效，要求72小时内报告重大安全事件",
+        "summary": "纽约州《RAISE法案》于1月1日生效。符合适用条件的前沿AI开发商必须在72小时内向州政府报告法定重大安全事件，并在发布新模型或实质性修改模型时披露透明度信息。",
+        "impact": "新规为高能力AI开发商设立了可依法执行的报告义务，并可能影响纽约州以外的安全标准。",
+        "detail": "年总收入（包括关联企业）超过5亿美元的较大型受监管开发商还须满足安全框架、风险评估和登记等额外要求。州总检察长可提起民事诉讼，首次违规罚款最高100万美元，后续违规最高300万美元。"
       },
       "sources": [
-        {
-          "name": "White House – proclamation",
-          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
-          "publishedAt": "2026-12-30"
-        },
         {
           "name": "Reuters",
-          "url": "https://www.reuters.com/business/trump-signs-proclamation-imposing-15-import-duty-refined-copper-january-1-2026-12-31/",
-          "publishedAt": "2026-12-31"
-        }
-      ],
-      "updatedAt": "2027-01-01T13:59:54.289Z"
-    },
-    {
-      "id": "alberta-care-first-insurance-2027",
-      "topic": "Alberta",
-      "headline": "Alberta's new Care-First auto insurance system begins",
-      "summary": "Alberta's Care-First insurance framework applies to collisions occurring from January 1. People injured in eligible crashes can receive medical, rehabilitation and income support benefits regardless of fault, while private insurers continue to provide coverage.",
-      "impact": "The reform changes how injured motorists obtain benefits and limits most lawsuits against at-fault drivers.",
-      "detail": "The province says medical coverage can continue while treatment helps recovery or prevents deterioration. The right to sue remains in certain circumstances, including specified serious driving offences. Drivers may review coverage with their broker or insurer at renewal; the reform does not guarantee every individual a lower premium.",
-      "zh": {
-        "topic": "阿尔伯塔省",
-        "headline": "阿尔伯塔省 Care-First 汽车保险新制度今日启动",
-        "summary": "阿尔伯塔省 Care-First 保险制度适用于1月1日起发生的交通事故。符合条件的伤者不论事故责任归属，均可获得医疗、康复及收入补偿福利，保险仍由私人保险公司提供。",
-        "impact": "改革改变了交通事故伤者领取福利的方式，并限制了大多数针对责任驾驶人的诉讼。",
-        "detail": "省政府表示，只要治疗有助于康复或防止病情恶化，医疗保障即可持续。某些情形仍保留诉讼权，包括特定的严重驾驶违法行为。车主可在续保时与经纪人或保险公司核对保障；改革并不保证每个人的保费都会降低。"
-      },
-      "sources": [
-        {
-          "name": "Government of Alberta – Care-First",
-          "url": "https://www.alberta.ca/care-first-auto-insurance"
+          "url": "https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/",
+          "publishedAt": "2027-01-01"
         },
         {
-          "name": "Government of Alberta – driver guidance",
-          "url": "https://www.alberta.ca/care-first-for-drivers"
+          "name": "New York Attorney General",
+          "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-creation-ai-safety-standards-enforcement-and?_bhlid=c3c748691a2d5a1bde678e3dcdb913ff9031ef62",
+          "publishedAt": "2026-11-17"
         },
         {
-          "name": "Alberta Superintendent of Insurance",
-          "url": "https://www.alberta.ca/insurance-information-insurers"
+          "name": "New York State Senate",
+          "url": "https://www.nysenate.gov/newsroom/press-releases/2025/andrew-gounardes/landmark-ai-safety-bill-signed-law",
+          "publishedAt": "2025-12-19"
         }
       ],
-      "updatedAt": "2027-01-01T13:59:54.289Z"
+      "updatedAt": "2027-01-02T00:02:47.766Z"
     }
   ]
 }
